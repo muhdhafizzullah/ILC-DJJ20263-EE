@@ -21,7 +21,7 @@
       max-width: 500px;
       background: #FFFFFF;
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
       overflow: hidden;
       border-top: 5px solid #E0A526;
     }
@@ -41,35 +41,67 @@
     }
     .login-hero h1 { font-size: 1.22rem; font-weight: 800; margin-bottom: 0.25rem; }
     .login-hero p { font-size: 0.83rem; color: #C9DEF4; }
-    .login-tabs {
-      display: flex;
-      background: #F4F7FB;
-      border-bottom: 1px solid #D0E1F0;
+    .login-body { padding: 1.5rem 1.75rem 1.65rem; }
+
+    .role-selector-box {
+      background: #EFF6FB;
+      border: 2px solid #1F5FA8;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
     }
-    .login-tab {
-      flex: 1;
-      padding: 0.8rem 0.5rem;
-      border: none;
-      background: transparent;
-      font-weight: 700;
+    .role-selector-box label {
+      display: block;
       font-size: 0.85rem;
-      color: #5B6675;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
+      font-weight: 800;
+      color: #0B2A4A;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
-    .login-tab.active {
+    .role-dropdown {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1.5px solid #1F5FA8;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: #0B2A4A;
       background: #FFFFFF;
-      border-bottom-color: #E0A526;
+      cursor: pointer;
     }
-    .login-body { padding: 1.45rem 1.75rem 1.65rem; }
-    .login-panel { display: none; }
-    .login-panel.active { display: block; }
+    .role-dropdown:focus { outline: none; box-shadow: 0 0 0 3px rgba(31,95,168,0.2); }
+
+    .student-subtabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .subtab-btn {
+      flex: 1;
+      padding: 0.55rem;
+      border: 1.5px solid #C9D3E0;
+      background: #F4F7FB;
+      color: #4A5B70;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: #0B2A4A;
+      color: #FFFFFF;
+      border-color: #0B2A4A;
+    }
+
+    .role-section { display: none; }
+    .role-section.active { display: block; }
+
     .form-group { margin-bottom: 0.95rem; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: #0B2A4A; margin-bottom: 0.32rem; }
     .form-input {
       width: 100%;
-      padding: 0.62rem 0.85rem;
+      padding: 0.65rem 0.85rem;
       border: 1.5px solid #C9D3E0;
       border-radius: 8px;
       font-size: 0.94rem;
@@ -77,7 +109,7 @@
     .form-input:focus { outline: none; border-color: #1F5FA8; box-shadow: 0 0 0 3px rgba(31,95,168,0.15); }
     .btn-primary-login {
       width: 100%;
-      padding: 0.76rem;
+      padding: 0.78rem;
       background: linear-gradient(90deg, #0B2A4A, #1F5FA8);
       color: #FFFFFF;
       border: none;
@@ -92,17 +124,17 @@
       color: #0B2A4A;
     }
     .btn-primary-login:hover { opacity: 0.94; }
-    .login-footer-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 1.15rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid #E6EFF8;
+
+    .staff-note {
+      background: #FFF4D6;
+      border-left: 4px solid #E0A526;
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
       font-size: 0.83rem;
+      color: #5C3D00;
+      margin-bottom: 1rem;
+      line-height: 1.45;
     }
-    .login-footer-links a { color: #1F5FA8; font-weight: 600; text-decoration: none; }
-    .login-footer-links a:hover { text-decoration: underline; }
     .logged-banner {
       background: #E6F4EA;
       border: 1px solid #A8DAB5;
@@ -113,14 +145,13 @@
       font-size: 0.86rem;
       display: none;
     }
-    .staff-note {
-      background: #FFF4D6;
-      border-left: 3px solid #E0A526;
-      padding: 0.65rem 0.85rem;
-      border-radius: 6px;
+    .login-footer-note {
+      margin-top: 1.15rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #E6EFF8;
       font-size: 0.82rem;
-      color: #5C3D00;
-      margin-bottom: 1rem;
+      color: #5B6675;
+      text-align: center;
     }
   </style>
 </head>
@@ -129,20 +160,29 @@
     <div class="login-hero">
       <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka" class="login-logo">
       <h1>DJJ20263 – Electrical &amp; Electronic Technology</h1>
-      <p>Portal Log Masuk Pelajar &amp; Staf/Admin • JKM Politeknik Merlimau Melaka</p>
-    </div>
-
-    <div class="login-tabs">
-      <button type="button" class="login-tab active" id="tab-reg">Daftar Pelajar</button>
-      <button type="button" class="login-tab" id="tab-log">Resume Pelajar</button>
-      <button type="button" class="login-tab" id="tab-staff">🛡️ Staf / Admin</button>
+      <p>Interactive Learning Course • Jabatan Kejuruteraan Mekanikal (PMM)</p>
     </div>
 
     <div class="login-body">
       <div id="already-logged" class="logged-banner"></div>
 
-      <!-- Register Student Panel -->
-      <div id="panel-reg" class="login-panel active">
+      <!-- Unified Role Dropdown (Student / Staff / Admin) -->
+      <div class="role-selector-box">
+        <label for="role-dropdown">Pilih Peranan Log Masuk / Select Role</label>
+        <select id="role-dropdown" class="role-dropdown">
+          <option value="student">👤 Pelajar (Student)</option>
+          <option value="staff">🛡️ Staf / Pensyarah (Staff)</option>
+          <option value="admin">👑 Admin Kursus (Admin)</option>
+        </select>
+      </div>
+
+      <!-- STUDENT SECTION -->
+      <div id="section-student" class="role-section active">
+        <div class="student-subtabs">
+          <button type="button" class="subtab-btn active" id="sub-reg">Daftar Baharu</button>
+          <button type="button" class="subtab-btn" id="sub-resume">Log Masuk (Resume)</button>
+        </div>
+
         <form id="page-register-form">
           <div class="form-group">
             <label for="p-reg-name">Nama Penuh Pelajar</label>
@@ -156,16 +196,10 @@
             <label for="p-reg-class">Kelas / Seksyen</label>
             <input type="text" id="p-reg-class" class="form-input" placeholder="Contoh: DKM2A / DKM2B" style="text-transform:uppercase;" required>
           </div>
-          <button type="submit" class="btn-primary-login">Simpan Profil &amp; Masuk Kursus &rarr;</button>
+          <button type="submit" class="btn-primary-login">Daftar &amp; Masuk Kursus &rarr;</button>
         </form>
-      </div>
 
-      <!-- Resume Student Panel -->
-      <div id="panel-log" class="login-panel">
-        <p style="font-size:0.85rem; color:#5B6675; margin-bottom:1rem;">
-          Masukkan No. Pendaftaran anda untuk menyambung (resume) kemajuan pembelajaran dan rekod kuiz DJJ20263.
-        </p>
-        <form id="page-login-form">
+        <form id="page-login-form" style="display:none;">
           <div class="form-group">
             <label for="p-log-matric">No. Pendaftaran (Matrik)</label>
             <input type="text" id="p-log-matric" class="form-input" placeholder="Contoh: 14DKM25F1001" style="text-transform:uppercase;" required>
@@ -174,39 +208,31 @@
             <label for="p-log-name">Nama Penuh (Pilihan)</label>
             <input type="text" id="p-log-name" class="form-input" placeholder="Nama anda">
           </div>
-          <button type="submit" class="btn-primary-login">Log Masuk &amp; Teruskan &rarr;</button>
-          <div id="page-login-msg" style="margin-top:0.7rem; font-size:0.84rem; font-weight:600;"></div>
+          <button type="submit" class="btn-primary-login">Log Masuk &amp; Resume &rarr;</button>
         </form>
       </div>
 
-      <!-- Staff / Admin Panel -->
-      <div id="panel-staff" class="login-panel">
-        <div class="staff-note">
-          <strong>🛡️ Akses Pensyarah / Admin:</strong> Mengaktifkan kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Laser Pointer, Pen Conteng, Tukar Slaid &amp; Zoom In/Out serentak ke peranti pelajar).
+      <!-- STAFF / ADMIN SECTION -->
+      <div id="section-staff" class="role-section">
+        <div class="staff-note" id="staff-role-desc">
+          <strong>🛡️ Mod Staf / Pensyarah:</strong> Membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Tukar Slaid, Laser Pointer, Pen Conteng &amp; Zoom In/Out serentak ke peranti pelajar).
         </div>
         <form id="page-staff-form">
           <div class="form-group">
-            <label for="p-staff-name">Nama Pensyarah / Staf</label>
+            <label for="p-staff-name" id="staff-name-label">Nama Pensyarah / Staf</label>
             <input type="text" id="p-staff-name" class="form-input" placeholder="Contoh: En. Muhd Hafizzullah / Pn. Nor Hamidah" required>
-          </div>
-          <div class="form-group">
-            <label for="p-staff-role">Peranan (Role)</label>
-            <select id="p-staff-role" class="form-input">
-              <option value="admin">Admin Kursus (Kawalan Penuh)</option>
-              <option value="staff">Staf / Pensyarah (Hos Live Classroom)</option>
-            </select>
           </div>
           <div class="form-group">
             <label for="p-staff-pin">Kod Akses Staf / Admin</label>
             <input type="password" id="p-staff-pin" class="form-input" placeholder="Masukkan Kod Akses JKM" required>
           </div>
-          <button type="submit" class="btn-primary-login btn-staff-login">🛡️ Log Masuk Staf / Admin &amp; Buka Live Slides &rarr;</button>
-          <div id="staff-login-msg" style="margin-top:0.7rem; font-size:0.84rem; font-weight:700;"></div>
+          <button type="submit" class="btn-primary-login btn-staff-login" id="staff-submit-btn">🛡️ Log Masuk Staf &amp; Buka Kursus &rarr;</button>
+          <div id="staff-login-msg" style="margin-top:0.7rem; font-size:0.85rem; font-weight:700;"></div>
         </form>
       </div>
 
-      <div class="login-footer-links" style="justify-content:center; color:#5B6675;">
-        <span>🔒 Sila log masuk (Pelajar atau Staf/Admin) untuk mengakses kandungan kursus DJJ20263.</span>
+      <div class="login-footer-note">
+        🔒 Akses kursus DJJ20263 dikunci sehingga anda log masuk sebagai Pelajar, Staf, atau Admin.
       </div>
     </div>
   </div>
@@ -214,44 +240,72 @@
   <script src="assets/js/tracker.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const tabs = { reg: document.getElementById('tab-reg'), log: document.getElementById('tab-log'), staff: document.getElementById('tab-staff') };
-      const panels = { reg: document.getElementById('panel-reg'), log: document.getElementById('panel-log'), staff: document.getElementById('panel-staff') };
+      const roleDropdown = document.getElementById('role-dropdown');
+      const secStudent = document.getElementById('section-student');
+      const secStaff = document.getElementById('section-staff');
+      const staffDesc = document.getElementById('staff-role-desc');
+      const staffNameLabel = document.getElementById('staff-name-label');
+      const staffSubmitBtn = document.getElementById('staff-submit-btn');
+
+      const subReg = document.getElementById('sub-reg');
+      const subResume = document.getElementById('sub-resume');
+      const formReg = document.getElementById('page-register-form');
+      const formLog = document.getElementById('page-login-form');
       const banner = document.getElementById('already-logged');
 
-      function activate(key) {
-        Object.keys(tabs).forEach(k => {
-          tabs[k].classList.toggle('active', k === key);
-          panels[k].classList.toggle('active', k === key);
-        });
+      function updateRoleView() {
+        const val = roleDropdown.value;
+        if (val === 'student') {
+          secStudent.classList.add('active');
+          secStaff.classList.remove('active');
+        } else {
+          secStudent.classList.remove('active');
+          secStaff.classList.add('active');
+          if (val === 'admin') {
+            staffNameLabel.textContent = 'Nama Admin Kursus';
+            staffDesc.innerHTML = '<strong>👑 Mod Admin Kursus:</strong> Kawalan pentadbir penuh termasuk <strong>Smart Classroom Live Broadcast</strong> (Slaid, Laser Pointer, Conteng &amp; Zoom In/Out ke skrin pelajar).';
+            staffSubmitBtn.textContent = '👑 Log Masuk Admin & Buka Live Slides →';
+          } else {
+            staffNameLabel.textContent = 'Nama Pensyarah / Staf';
+            staffDesc.innerHTML = '<strong>🛡️ Mod Staf / Pensyarah:</strong> Membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Tukar Slaid, Laser Pointer, Pen Conteng &amp; Zoom In/Out serentak ke peranti pelajar).';
+            staffSubmitBtn.textContent = '🛡️ Log Masuk Staf & Buka Live Slides →';
+          }
+        }
       }
 
-      if (window.location.hash === '#staff') activate('staff');
+      roleDropdown.addEventListener('change', updateRoleView);
+      if (window.location.hash === '#staff') { roleDropdown.value = 'staff'; updateRoleView(); }
+      if (window.location.hash === '#admin') { roleDropdown.value = 'admin'; updateRoleView(); }
 
-      tabs.reg.addEventListener('click', () => activate('reg'));
-      tabs.log.addEventListener('click', () => activate('log'));
-      tabs.staff.addEventListener('click', () => activate('staff'));
+      subReg.addEventListener('click', () => {
+        subReg.classList.add('active'); subResume.classList.remove('active');
+        formReg.style.display = 'block'; formLog.style.display = 'none';
+      });
+      subResume.addEventListener('click', () => {
+        subResume.classList.add('active'); subReg.classList.remove('active');
+        formLog.style.display = 'block'; formReg.style.display = 'none';
+      });
 
       const existing = EETTracker.getProfile();
       if (existing && (existing.role === 'admin' || existing.role === 'staff')) {
         banner.style.display = 'block';
-        banner.innerHTML = `🛡️ Log masuk aktif sebagai <strong>${existing.role.toUpperCase()}: ${existing.name}</strong>. <a href="interactive_slides.html" style="font-weight:700; color:#0B2A4A;">Buka Live Classroom Slides &rarr;</a>`;
+        banner.innerHTML = `🛡️ Log masuk aktif sebagai <strong>${existing.role.toUpperCase()}: ${existing.name}</strong>. <a href="index.html" style="font-weight:700; color:#0B2A4A;">Course Hub</a> &bull; <a href="interactive_slides.html" style="font-weight:700; color:#0B2A4A;">Live Slides &rarr;</a>`;
       } else if (existing && existing.matric) {
         banner.style.display = 'block';
-        banner.innerHTML = `✓ Log masuk aktif sebagai <strong>${existing.name} (${existing.matric})</strong> — ${existing.studentClass}. <a href="index.html" style="font-weight:700; color:#0B2A4A;">Masuk Course Hub &rarr;</a>`;
+        banner.innerHTML = `✓ Log masuk aktif sebagai <strong>${existing.name} (${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#0B2A4A;">Masuk Course Hub &rarr;</a>`;
       }
 
       const params = new URLSearchParams(window.location.search);
       const nextParam = params.get('next');
       function getSafeNext(fallback) {
         if (!nextParam) return fallback;
-        // Allow only local relative html pages (prevent open redirect)
         if (/^[a-zA-Z0-9_.-]+\.html(\?[^\s]*)?(#[^\s]*)?$/.test(nextParam) && !nextParam.startsWith('login.html')) {
           return nextParam;
         }
         return fallback;
       }
 
-      document.getElementById('page-register-form').addEventListener('submit', (e) => {
+      formReg.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('p-reg-name').value.trim();
         const matric = document.getElementById('p-reg-matric').value.trim().toUpperCase();
@@ -261,7 +315,7 @@
         window.location.replace(getSafeNext('index.html'));
       });
 
-      document.getElementById('page-login-form').addEventListener('submit', (e) => {
+      formLog.addEventListener('submit', (e) => {
         e.preventDefault();
         const matric = document.getElementById('p-log-matric').value.trim().toUpperCase();
         const name = document.getElementById('p-log-name').value.trim() || 'Pelajar';
@@ -270,30 +324,22 @@
         window.location.replace(getSafeNext('index.html'));
       });
 
-      // Staff / Admin login verification (Accepted access codes: PMM2026 or JKM2026)
-      async function verifyStaffPin(pin) {
-        const clean = pin.trim().toUpperCase();
-        if (clean === 'PMM2026' || clean === 'JKM2026') return true;
-        return false;
-      }
-
-      document.getElementById('page-staff-form').addEventListener('submit', async (e) => {
+      document.getElementById('page-staff-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('p-staff-name').value.trim();
-        const role = document.getElementById('p-staff-role').value;
-        const pin = document.getElementById('p-staff-pin').value;
+        const role = roleDropdown.value === 'admin' ? 'admin' : 'staff';
+        const pin = document.getElementById('p-staff-pin').value.trim().toUpperCase();
         const msg = document.getElementById('staff-login-msg');
 
-        const ok = await verifyStaffPin(pin);
-        if (!ok) {
+        if (pin !== 'PMM2026' && pin !== 'JKM2026') {
           msg.style.color = '#991B1B';
           msg.textContent = '✗ Kod Akses Staf/Admin tidak sah. Sila cuba lagi.';
           return;
         }
         EETTracker.setProfile({ role, name, matric: role.toUpperCase() + '-PMM', studentClass: 'JKM' });
         msg.style.color = '#166534';
-        msg.textContent = '✓ Pengesahan berjaya! Membuka Smart Classroom...';
-        setTimeout(() => { window.location.replace(getSafeNext('interactive_slides.html')); }, 450);
+        msg.textContent = '✓ Pengesahan berjaya! Membuka kursus...';
+        setTimeout(() => { window.location.replace(getSafeNext('index.html')); }, 400);
       });
     });
   </script>
