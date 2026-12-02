@@ -63,13 +63,14 @@
       <ul class="toc-list">
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-topo" class="toc-link">1. Series, Parallel &amp; Combination Topologies</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-examples" class="toc-link">2. Pure R, L &amp; C Quick Worked Examples</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-formulas" class="toc-link">3. AC Impedance Formulas Overview</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rc-circuits" class="toc-link">4. R–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rl-circuits" class="toc-link">5. R–L Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-circuits" class="toc-link">6. R–L–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">7. Interactive R / L / R-L / R-C / R-L-C Explorer</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">8. Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">9. ✍️ Paper-Work Practice &amp; Upload Checker</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-dc-vs-ac" class="toc-link">3. DC vs AC Behaviour (R–C, R–L &amp; R–L–C)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-formulas" class="toc-link">4. AC Impedance Formulas Overview</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rc-circuits" class="toc-link">5. R–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rl-circuits" class="toc-link">6. R–L Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-circuits" class="toc-link">7. R–L–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">8. Interactive R / L / R-L / R-C / R-L-C Explorer</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">9. Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">10. ✍️ Paper-Work Practice &amp; Upload Checker</a></div></li>
       </ul>
     </aside>
 
@@ -417,12 +418,175 @@
         </div>
       </section>
 
-      <!-- SECTION 3: R-L, R-C, R-L-C AC FORMULAS -->
+      <!-- SECTION 3: DC VS AC BEHAVIOUR OF R-C, R-L & R-L-C CIRCUITS -->
+      <section id="sec-dc-vs-ac" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">3. DC vs AC Behaviour of R–C, R–L &amp; R–L–C Circuits <span class="auth-badge badge-official">Essential Field Knowledge</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Inductors (<em>L</em>) and Capacitors (<em>C</em>) behave <strong>completely differently under DC (<em>f = 0 Hz</em>) compared to AC (<em>50 Hz</em>)</strong>. Knowing this prevents dangerous equipment damage on site (such as burning out an AC solenoid or transformer by connecting it to DC, or forgetting a flyback diode on a DC relay coil).</p>
+
+          <!-- DC vs AC Equivalent Behaviour SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 232" width="740" height="232" role="img" aria-label="DC vs AC Equivalent Behaviour of Resistor, Inductor, Capacitor, and R-C, R-L, R-L-C Circuits">
+              <rect x="0" y="0" width="740" height="232" rx="8" fill="#FFFFFF"/>
+
+              <!-- PANEL 1: STEADY-STATE DC COMPONENT EQUIVALENTS -->
+              <rect x="6" y="8" width="236" height="216" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="124" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0B2A4A">1. STEADY-STATE DC (f = 0 Hz)</text>
+              <text x="124" y="41" text-anchor="middle" font-size="9" font-weight="600" fill="#5B6675">After initial switch-on transient</text>
+
+              <!-- Row 1: R -> R -->
+              <line x1="18" y1="74" x2="34" y2="74" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="34" y="66" width="36" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="70" y1="74" x2="86" y2="74" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="52" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R</text>
+              <line x1="94" y1="74" x2="112" y2="74" stroke="#1F5FA8" stroke-width="2"/>
+              <polygon points="118,74 110,70 110,78" fill="#1F5FA8"/>
+              <text x="126" y="71" font-size="9.5" font-weight="800" fill="#0B2A4A">Same R (&Omega;)</text>
+              <text x="126" y="83" font-size="8.5" fill="#4A5B70">Limits I = V / R</text>
+
+              <!-- Row 2: L -> SHORT CIRCUIT -->
+              <line x1="18" y1="128" x2="28" y2="128" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M28 128 A5 5 0 0 1 38 128 A5 5 0 0 1 48 128 A5 5 0 0 1 58 128 A5 5 0 0 1 68 128" fill="none" stroke="#B45309" stroke-width="2.2"/>
+              <line x1="68" y1="128" x2="86" y2="128" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="48" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">L</text>
+              <line x1="94" y1="128" x2="112" y2="128" stroke="#B45309" stroke-width="2"/>
+              <polygon points="118,128 110,124 110,132" fill="#B45309"/>
+              <line x1="126" y1="128" x2="174" y2="128" stroke="#B45309" stroke-width="3"/>
+              <circle cx="126" cy="128" r="2.8" fill="#0B2A4A"/><circle cx="174" cy="128" r="2.8" fill="#0B2A4A"/>
+              <text x="180" y="125" font-size="9.5" font-weight="800" fill="#B45309">SHORT</text>
+              <text x="180" y="137" font-size="8.5" fill="#4A5B70">X_L = 0 &Omega;</text>
+
+              <!-- Row 3: C -> OPEN CIRCUIT -->
+              <line x1="18" y1="182" x2="48" y2="182" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="48" y1="170" x2="48" y2="194" stroke="#15803D" stroke-width="2.6"/>
+              <line x1="56" y1="170" x2="56" y2="194" stroke="#15803D" stroke-width="2.6"/>
+              <line x1="56" y1="182" x2="86" y2="182" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="52" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">C</text>
+              <line x1="94" y1="182" x2="112" y2="182" stroke="#C92A2A" stroke-width="2"/>
+              <polygon points="118,182 110,178 110,186" fill="#C92A2A"/>
+              <line x1="126" y1="182" x2="142" y2="182" stroke="#C92A2A" stroke-width="2.2"/>
+              <circle cx="142" cy="182" r="3" fill="#FFFFFF" stroke="#C92A2A" stroke-width="1.8"/>
+              <circle cx="158" cy="182" r="3" fill="#FFFFFF" stroke="#C92A2A" stroke-width="1.8"/>
+              <line x1="158" y1="182" x2="174" y2="182" stroke="#C92A2A" stroke-width="2.2"/>
+              <text x="180" y="179" font-size="9.5" font-weight="800" fill="#C92A2A">OPEN</text>
+              <text x="180" y="191" font-size="8.5" fill="#4A5B70">Blocks DC</text>
+
+              <!-- PANEL 2: COMBINATION CIRCUITS ON DC -->
+              <rect x="252" y="8" width="236" height="216" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+              <text x="370" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400E">2. R–C, R–L &amp; R–L–C ON DC</text>
+              <text x="370" y="41" text-anchor="middle" font-size="9" font-weight="600" fill="#78350F">What happens at steady-state DC?</text>
+
+              <!-- Mini Series R-C on DC (C open -> I=0) -->
+              <text x="264" y="61" font-size="9" font-weight="800" fill="#0E7490">Series R–C (DC):</text>
+              <line x1="276" y1="70" x2="276" y2="83" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="269" y1="83" x2="283" y2="83" stroke="#C92A2A" stroke-width="2.2"/>
+              <line x1="272" y1="91" x2="280" y2="91" stroke="#0B2A4A" stroke-width="2.8"/>
+              <line x1="276" y1="91" x2="276" y2="104" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="276" y1="70" x2="300" y2="70" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="300" y="64" width="28" height="12" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="328" y1="70" x2="362" y2="70" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="362" y1="70" x2="362" y2="80" stroke="#C92A2A" stroke-width="1.8"/>
+              <circle cx="362" cy="80" r="2.5" fill="#FFF" stroke="#C92A2A" stroke-width="1.6"/>
+              <circle cx="362" cy="94" r="2.5" fill="#FFF" stroke="#C92A2A" stroke-width="1.6"/>
+              <line x1="362" y1="94" x2="362" y2="104" stroke="#C92A2A" stroke-width="1.8"/>
+              <line x1="276" y1="104" x2="362" y2="104" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="374" y="84" font-size="9.5" font-weight="800" fill="#C92A2A">C = OPEN</text>
+              <text x="374" y="97" font-size="9" font-weight="700" fill="#0B2A4A">I = 0 A (V_C = V_S)</text>
+
+              <!-- Mini Series R-L on DC (L short -> I=V/R) -->
+              <text x="264" y="123" font-size="9" font-weight="800" fill="#B45309">Series R–L (DC):</text>
+              <line x1="276" y1="132" x2="276" y2="145" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="269" y1="145" x2="283" y2="145" stroke="#C92A2A" stroke-width="2.2"/>
+              <line x1="272" y1="153" x2="280" y2="153" stroke="#0B2A4A" stroke-width="2.8"/>
+              <line x1="276" y1="153" x2="276" y2="166" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="276" y1="132" x2="300" y2="132" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="300" y="126" width="28" height="12" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="328" y1="132" x2="362" y2="132" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="362" y1="132" x2="362" y2="166" stroke="#B45309" stroke-width="2.8"/>
+              <line x1="276" y1="166" x2="362" y2="166" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="374" y="146" font-size="9.5" font-weight="800" fill="#B45309">L = SHORT</text>
+              <text x="374" y="159" font-size="9" font-weight="700" fill="#0B2A4A">I = V_S / R (High!)</text>
+
+              <!-- RLC DC note box -->
+              <rect x="262" y="177" width="216" height="38" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+              <text x="370" y="192" text-anchor="middle" font-size="8.8" font-weight="800" fill="#991B1B">Series RLC (DC): C opens &rarr; I = 0 A</text>
+              <text x="370" y="206" text-anchor="middle" font-size="8.8" font-weight="800" fill="#991B1B">Parallel RLC (DC): L shorts DC supply!</text>
+
+              <!-- PANEL 3: COMBINATION CIRCUITS ON AC (50 Hz) -->
+              <rect x="498" y="8" width="236" height="216" rx="8" fill="#EFF6FB" stroke="#93C5FD"/>
+              <text x="616" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1E3A8A">3. AC SUPPLY (50 Hz MAINS)</text>
+              <text x="616" y="41" text-anchor="middle" font-size="9" font-weight="600" fill="#1F5FA8">Both X_L &amp; X_C actively oppose AC</text>
+
+              <!-- Clean closed-loop AC R-L-C schematic -->
+              <line x1="528" y1="68" x2="528" y2="83" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="528" cy="96" r="13" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M520 96 Q524 89 528 96 T536 96" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="528" y1="109" x2="528" y2="124" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Top rail: R, L, C cleanly separated -->
+              <line x1="528" y1="68" x2="550" y2="68" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="550" y="61" width="32" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="566" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R</text>
+              <line x1="582" y1="68" x2="600" y2="68" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M600 68 A5 5 0 0 1 610 68 A5 5 0 0 1 620 68 A5 5 0 0 1 630 68" fill="none" stroke="#B45309" stroke-width="2.2"/>
+              <text x="615" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">X_L</text>
+              <line x1="630" y1="68" x2="664" y2="68" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="664" y1="58" x2="664" y2="78" stroke="#15803D" stroke-width="2.5"/>
+              <line x1="671" y1="58" x2="671" y2="78" stroke="#15803D" stroke-width="2.5"/>
+              <text x="668" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803D">X_C</text>
+              <line x1="671" y1="68" x2="706" y2="68" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="706" y1="68" x2="706" y2="124" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="528" y1="124" x2="706" y2="124" stroke="#0B2A4A" stroke-width="2"/>
+
+              <!-- AC bullet highlights -->
+              <text x="512" y="148" font-size="9.2" font-weight="700" fill="#0E7490">&bull; R–C: Continuous AC, I LEADS V</text>
+              <text x="512" y="166" font-size="9.2" font-weight="700" fill="#B45309">&bull; R–L: Continuous AC, I LAGS V</text>
+              <text x="512" y="184" font-size="9.2" font-weight="700" fill="#6D28D9">&bull; R–L–C: X_L &amp; X_C cancel each other</text>
+              <text x="512" y="203" font-size="9" font-weight="700" fill="#15803D">&bull; At X_L = X_C: Resonance (PF = 1.0)</text>
+            </svg>
+            <div class="diagram-caption">Figure C.2: Comparison of DC (f = 0 Hz) vs AC (50 Hz) circuit behaviour — in steady-state DC, an inductor acts as a short circuit and a capacitor acts as an open circuit; in AC, both provide continuous reactance.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Circuit</th><th>With DC Supply (<em>f = 0 Hz</em>)</th><th>With AC Supply (<em>50 Hz</em>)</th><th>Critical Field &amp; Workshop Lesson</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>R–C Circuit</strong></td>
+                  <td><strong>Switch-ON:</strong> Brief charging current (time constant <em>&tau; = RC</em>; fully charged in &approx; 5&tau;).<br><strong>Steady-State DC:</strong> Capacitor becomes an <strong>OPEN CIRCUIT</strong> &rarr; <strong><em>I = 0 A</em></strong>, <em>V<sub>C</sub> = V<sub>S</sub></em>, <em>V<sub>R</sub> = 0 V</em>.</td>
+                  <td>Capacitor charges &amp; discharges continuously every half-cycle &rarr; <strong>continuous AC current flows</strong> (<em>Z = &radic;(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em>); current <strong>LEADS</strong> voltage.</td>
+                  <td>Capacitors <strong>block DC</strong> while passing AC — used for DC power-supply smoothing, RC timer delays, and AC motor start/run circuits.</td>
+                </tr>
+                <tr>
+                  <td><strong>R–L Circuit</strong></td>
+                  <td><strong>Switch-ON:</strong> Current rises gradually (<em>&tau; = L/R</em>).<br><strong>Steady-State DC:</strong> Inductor becomes a <strong>SHORT CIRCUIT</strong> (<em>X<sub>L</sub> = 0 &Omega;</em>) &rarr; only <em>R</em> limits current (<em>I = V<sub>S</sub> / R</em>).<br><strong>Switch-OFF:</strong> Large inductive voltage spike (<em>e = &minus;L di/dt</em>)!</td>
+                  <td>Both <em>R</em> and <em>X<sub>L</sub> = 2&pi;fL</em> limit current (<em>Z = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em>) &rarr; AC current is <strong>much lower</strong> than DC current at the same voltage; current <strong>LAGS</strong> voltage.</td>
+                  <td><strong>⚠️ Burnout Warning:</strong> Connecting a 230 V AC coil or transformer to 230 V DC will <strong>overheat &amp; burn it out</strong> (no <em>X<sub>L</sub></em>!). Always install a <strong>flyback diode</strong> across DC relay/solenoid coils.</td>
+                </tr>
+                <tr>
+                  <td><strong>R–L–C Circuit</strong></td>
+                  <td><strong>Series R–L–C:</strong> <em>C</em> opens &amp; <em>L</em> shorts &rarr; <strong>steady-state <em>I = 0 A</em></strong> (brief ringing possible on switch-ON).<br><strong>Parallel R–L–C:</strong> <em>C</em> opens while <em>L</em> creates a <strong>direct DC short circuit</strong> across the supply!</td>
+                  <td><em>X<sub>L</sub></em> and <em>X<sub>C</sub></em> oppose each other (<em>X<sub>net</sub> = |X<sub>L</sub> &minus; X<sub>C</sub>|</em>). Continuous controlled AC current flows; at resonance (<em>X<sub>L</sub> = X<sub>C</sub></em>), <em>cos&phi; = 1.0</em>.</td>
+                  <td>Parallel R–L–C is how factory <strong>Power Factor Correction capacitor banks</strong> cancel lagging motor current on AC mains — never energise an AC parallel inductive tank with raw DC!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: R-L, R-C, R-L-C AC FORMULAS -->
       <section id="sec-rlc-formulas" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3. AC Impedance Formulas Overview (R–C, R–L &amp; R–L–C) <span class="auth-badge badge-supp">Practical Field Reference</span></h2>
+            <h2 class="section-title">4. AC Impedance Formulas Overview (R–C, R–L &amp; R–L–C) <span class="auth-badge badge-supp">Practical Field Reference</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -461,7 +625,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4. R–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
+            <h2 class="section-title">5. R–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -512,55 +676,55 @@
               <text x="277" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
               <text x="277" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T (Leading)</text>
 
-              <!-- Panel 3: SERIES-PARALLEL R-C -->
+              <!-- Panel 3: SERIES-PARALLEL R-C [C series (R1 || R2)] -->
               <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">3. SERIES–PARALLEL R–C</text>
-              <line x1="382" y1="92" x2="396" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <rect x="396" y="84" width="30" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="411" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
-              <line x1="426" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="382" y1="92" x2="407" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="407" y1="78" x2="407" y2="106" stroke="#16A34A" stroke-width="2.6"/><line x1="415" y1="78" x2="415" y2="106" stroke="#16A34A" stroke-width="2.6"/>
+              <text x="411" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">C</text>
+              <line x1="415" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="444" y1="64" x2="444" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="524" y1="64" x2="524" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="524" y1="92" x2="540" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <!-- Top R2 -->
+              <!-- Top R1 -->
               <line x1="444" y1="64" x2="468" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
               <rect x="468" y="56" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="500" y1="64" x2="524" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
-              <!-- Bottom C -->
-              <line x1="444" y1="120" x2="480" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <line x1="480" y1="108" x2="480" y2="132" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="108" x2="488" y2="132" stroke="#16A34A" stroke-width="2.6"/>
-              <line x1="488" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="484" y="103" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <!-- Bottom R2 -->
+              <line x1="444" y1="120" x2="468" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="468" y="112" width="32" height="16" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="500" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
               <circle cx="444" cy="92" r="3" fill="#0B2A4A"/><circle cx="524" cy="92" r="3" fill="#0B2A4A"/>
               <text x="461" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">C series (R1 || R2)</text>
               <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P = (R1&times;R2)/(R1+R2)</text>
               <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_C&sup2;)</text>
               <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Simple Pythagoras!</text>
 
-              <!-- Panel 4: PARALLEL-SERIES R-C -->
+              <!-- Panel 4: PARALLEL-SERIES R-C [(R1+R2) || (C1+C2)] -->
               <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">4. PARALLEL–SERIES R–C</text>
               <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <!-- Branch A: R1 + C1 -->
-              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="64" x2="668" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <line x1="668" y1="53" x2="668" y2="75" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="53" x2="675" y2="75" stroke="#16A34A" stroke-width="2.4"/>
-              <line x1="675" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
-              <text x="671" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C1</text>
-              <!-- Branch B: R2 + C2 -->
-              <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <!-- Branch A: R1 + R2 -->
+              <line x1="580" y1="64" x2="596" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="596" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="624" y1="64" x2="660" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="660" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="688" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="610" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="674" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Branch B: C1 + C2 -->
+              <line x1="580" y1="120" x2="612" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="612" y1="109" x2="612" y2="131" stroke="#16A34A" stroke-width="2.4"/><line x1="619" y1="109" x2="619" y2="131" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="619" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="668" y1="109" x2="668" y2="131" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="109" x2="675" y2="131" stroke="#16A34A" stroke-width="2.4"/>
               <line x1="675" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
-              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C2</text>
+              <text x="615" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">C1</text>
+              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">C2</text>
               <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
               <text x="646" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">(R1+R2) || (X_C1+X_C2)</text>
               <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
@@ -881,7 +1045,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5. R–L Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
+            <h2 class="section-title">6. R–L Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -932,55 +1096,55 @@
               <text x="277" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
               <text x="277" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T (Lagging)</text>
 
-              <!-- Panel 3: SERIES-PARALLEL R-L -->
+              <!-- Panel 3: SERIES-PARALLEL R-L [L series (R1 || R2)] -->
               <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">3. SERIES–PARALLEL R–L</text>
-              <line x1="382" y1="92" x2="396" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <rect x="396" y="84" width="30" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="411" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
-              <line x1="426" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="382" y1="92" x2="394" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M394 92 A5 5 0 0 1 404 92 A5 5 0 0 1 414 92 A5 5 0 0 1 424 92" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <text x="409" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">L</text>
+              <line x1="424" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="444" y1="64" x2="444" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="524" y1="64" x2="524" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="524" y1="92" x2="540" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <!-- Top R2 -->
+              <!-- Top R1 -->
               <line x1="444" y1="64" x2="468" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
               <rect x="468" y="56" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="500" y1="64" x2="524" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
-              <!-- Bottom L -->
-              <line x1="444" y1="120" x2="464" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <path d="M464 120 A5 5 0 0 1 474 120 A5 5 0 0 1 484 120 A5 5 0 0 1 494 120 A5 5 0 0 1 504 120" fill="none" stroke="#B7791F" stroke-width="2.2"/>
-              <line x1="504" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="484" y="108" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
+              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <!-- Bottom R2 -->
+              <line x1="444" y1="120" x2="468" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="468" y="112" width="32" height="16" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="500" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
               <circle cx="444" cy="92" r="3" fill="#0B2A4A"/><circle cx="524" cy="92" r="3" fill="#0B2A4A"/>
               <text x="461" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">L series (R1 || R2)</text>
               <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P = (R1&times;R2)/(R1+R2)</text>
               <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_L&sup2;)</text>
               <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Simple Pythagoras!</text>
 
-              <!-- Panel 4: PARALLEL-SERIES R-L -->
+              <!-- Panel 4: PARALLEL-SERIES R-L [(R1+R2) || (L1+L2)] -->
               <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">4. PARALLEL–SERIES R–L</text>
               <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <!-- Branch A: R1 + L1 -->
-              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="64" x2="652" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <path d="M652 64 A5 5 0 0 1 662 64 A5 5 0 0 1 672 64 A5 5 0 0 1 682 64" fill="none" stroke="#B7791F" stroke-width="2"/>
-              <line x1="682" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
-              <text x="667" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L1</text>
-              <!-- Branch B: R2 + L2 -->
+              <!-- Branch A: R1 + R2 -->
+              <line x1="580" y1="64" x2="596" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="596" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="624" y1="64" x2="660" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="660" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="688" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="610" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="674" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Branch B: L1 + L2 -->
               <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="120" x2="652" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 120 A5 5 0 0 1 604 120 A5 5 0 0 1 614 120 A5 5 0 0 1 624 120" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="624" y1="120" x2="652" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
               <path d="M652 120 A5 5 0 0 1 662 120 A5 5 0 0 1 672 120 A5 5 0 0 1 682 120" fill="none" stroke="#B7791F" stroke-width="2"/>
               <line x1="682" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
-              <text x="667" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L2</text>
+              <text x="609" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">L1</text>
+              <text x="667" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">L2</text>
               <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
               <text x="646" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">(R1+R2) || (X_L1+X_L2)</text>
               <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
@@ -1296,7 +1460,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">6. R–L–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance &amp; Resonance</span></h2>
+            <h2 class="section-title">7. R–L–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance &amp; Resonance</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -1355,58 +1519,58 @@
               <text x="277" y="198" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
               <text x="277" y="216" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T</text>
 
-              <!-- Panel 3: SERIES-PARALLEL R-L-C -->
+              <!-- Panel 3: SERIES-PARALLEL R-L-C [(L+C) series (R1 || R2)] -->
               <rect x="374" y="8" width="174" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="461" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#6D28D9">3. SERIES–PARALLEL RLC</text>
               <line x1="380" y1="92" x2="388" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="388" y="85" width="22" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <text x="399" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R1</text>
-              <line x1="410" y1="92" x2="418" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
-              <path d="M418 92 A4 4 0 0 1 426 92 A4 4 0 0 1 434 92 A4 4 0 0 1 442 92" fill="none" stroke="#B7791F" stroke-width="2"/>
-              <text x="430" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">L</text>
-              <line x1="442" y1="92" x2="456" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M388 92 A4 4 0 0 1 396 92 A4 4 0 0 1 404 92 A4 4 0 0 1 412 92" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <text x="400" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">L</text>
+              <line x1="412" y1="92" x2="430" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="430" y1="81" x2="430" y2="103" stroke="#16A34A" stroke-width="2.4"/><line x1="436" y1="81" x2="436" y2="103" stroke="#16A34A" stroke-width="2.4"/>
+              <text x="433" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803D">C</text>
+              <line x1="436" y1="92" x2="456" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="456" y1="64" x2="456" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="528" y1="64" x2="528" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="528" y1="92" x2="542" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
-              <!-- R2 top -->
+              <!-- R1 top -->
               <line x1="456" y1="64" x2="478" y2="64" stroke="#0B2A4A" stroke-width="1.6"/>
               <rect x="478" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
               <line x1="506" y1="64" x2="528" y2="64" stroke="#0B2A4A" stroke-width="1.6"/>
-              <text x="492" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R2</text>
-              <!-- C bottom -->
-              <line x1="456" y1="120" x2="488" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="488" y1="110" x2="488" y2="130" stroke="#16A34A" stroke-width="2.4"/><line x1="495" y1="110" x2="495" y2="130" stroke="#16A34A" stroke-width="2.4"/>
-              <line x1="495" y1="120" x2="528" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
-              <text x="492" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">C</text>
+              <text x="492" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R1</text>
+              <!-- R2 bottom -->
+              <line x1="456" y1="120" x2="478" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
+              <rect x="478" y="113" width="28" height="14" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="506" y1="120" x2="528" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
+              <text x="492" y="107" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R2</text>
               <circle cx="456" cy="92" r="3" fill="#0B2A4A"/><circle cx="528" cy="92" r="3" fill="#0B2A4A"/>
               <text x="461" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">(L+C) series (R1 || R2)</text>
               <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P &amp; X_net = X_L&minus;X_C</text>
               <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_net&sup2;)</text>
               <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Reduce &rarr; Pythagoras</text>
 
-              <!-- Panel 4: PARALLEL-SERIES R-L-C -->
+              <!-- Panel 4: PARALLEL-SERIES R-L-C [(R1+R2) || (L+C)] -->
               <rect x="558" y="8" width="176" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="646" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#6D28D9">4. PARALLEL–SERIES RLC</text>
               <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-              <!-- Branch A: R1 + L -->
-              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="64" x2="652" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <path d="M652 64 A5 5 0 0 1 662 64 A5 5 0 0 1 672 64 A5 5 0 0 1 682 64" fill="none" stroke="#B7791F" stroke-width="2"/>
-              <line x1="682" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
-              <text x="667" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
-              <!-- Branch B: R2 + C -->
+              <!-- Branch A: R1 + R2 -->
+              <line x1="580" y1="64" x2="596" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="596" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="624" y1="64" x2="660" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="660" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="688" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="610" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="674" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Branch B: L + C -->
               <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
-              <line x1="622" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 120 A5 5 0 0 1 604 120 A5 5 0 0 1 614 120 A5 5 0 0 1 624 120" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="624" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
               <line x1="668" y1="109" x2="668" y2="131" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="109" x2="675" y2="131" stroke="#16A34A" stroke-width="2.4"/>
               <line x1="675" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
-              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
-              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <text x="609" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">L</text>
+              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">C</text>
               <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
               <text x="646" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">(R1+R2) || (X_L &minus; X_C)</text>
               <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
@@ -1746,7 +1910,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">7. Interactive R, L, R–L, R–C &amp; R–L–C Circuit Calculator <span class="auth-badge badge-supp">Live Explorer</span></h2>
+            <h2 class="section-title">8. Interactive R, L, R–L, R–C &amp; R–L–C Circuit Calculator <span class="auth-badge badge-supp">Live Explorer</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -1780,7 +1944,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">8. Single-Phase vs Three-Phase: Star (Y) &amp; Delta (&Delta;) Connections <span class="auth-badge badge-official">Syllabus 1.2.3 &amp; 1.3.1</span></h2>
+            <h2 class="section-title">9. Single-Phase vs Three-Phase: Star (Y) &amp; Delta (&Delta;) Connections <span class="auth-badge badge-official">Syllabus 1.2.3 &amp; 1.3.1</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -1817,7 +1981,7 @@
               <text x="495" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6675">No Neutral Wire</text>
               <text x="495" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2A4A">V_L = V_P  (400 V)  |  I_L = &radic;3 &times; I_P</text>
             </svg>
-            <div class="diagram-caption">Figure C.2: Three-Phase Star (Y) connection (with Neutral point N) vs Delta (&Delta;) closed-loop connection.</div>
+            <div class="diagram-caption">Figure C.3: Three-Phase Star (Y) connection (with Neutral point N) vs Delta (&Delta;) closed-loop connection.</div>
           </div>
 
           <div class="formula-grid">
@@ -1895,7 +2059,7 @@
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">9. ✍️ Paper-Work Calculation Practice &amp; Photo Upload Checker</h2>
+            <h2 class="section-title">10. ✍️ Paper-Work Calculation Practice &amp; Photo Upload Checker</h2>
           </div>
         </div>
         <div class="section-body">

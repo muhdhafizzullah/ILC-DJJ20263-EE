@@ -41,6 +41,31 @@ pages.forEach(p => {
       check(false, `${p} inline <script> #${sIdx} syntax error: ${err.message}`);
     }
   }
+  const svgOpens = (html.match(/<svg\b/gi) || []).length;
+  const svgCloses = (html.match(/<\/svg>/gi) || []).length;
+  check(svgOpens === svgCloses, `${p} SVG tags balanced (${svgOpens})`);
+  const svgRe = /<svg\b[^>]*>([\s\S]*?)<\/svg>/gi;
+  let svgM, svgShortErr = 0;
+  while ((svgM = svgRe.exec(html))) {
+    const svgLines = [...svgM[1].matchAll(/<line\b([^>]*)\/?>/g)].map(x => {
+      const a = x[1];
+      const g = k => parseFloat((a.match(new RegExp(k + '="([^"]+)"')) || [])[1]);
+      return { x1: g('x1'), y1: g('y1'), x2: g('x2'), y2: g('y2') };
+    });
+    svgLines.forEach((v, vi) => {
+      if (v.x1 === v.x2) {
+        const yMin = Math.min(v.y1, v.y2), yMax = Math.max(v.y1, v.y2);
+        const crossed = svgLines.filter((h, hi) => hi !== vi && h.y1 === h.y2 && h.y1 > yMin + 0.5 && h.y1 < yMax - 0.5 && Math.min(h.x1, h.x2) <= v.x1 && Math.max(h.x1, h.x2) >= v.x1);
+        for (let i = 0; i < crossed.length; i++) for (let j = i + 1; j < crossed.length; j++) { const dy = Math.abs(crossed[i].y1 - crossed[j].y1); if (dy > 0 && dy <= 24) svgShortErr++; }
+      }
+      if (v.y1 === v.y2) {
+        const xMin = Math.min(v.x1, v.x2), xMax = Math.max(v.x1, v.x2);
+        const crossed = svgLines.filter((h, hi) => hi !== vi && h.x1 === h.x2 && h.x1 > xMin + 0.5 && h.x1 < xMax - 0.5 && Math.min(h.y1, h.y2) <= v.y1 && Math.max(h.y1, h.y2) >= v.y1);
+        for (let i = 0; i < crossed.length; i++) for (let j = i + 1; j < crossed.length; j++) { const dx = Math.abs(crossed[i].x1 - crossed[j].x1); if (dx > 0 && dx <= 16) svgShortErr++; }
+      }
+    });
+  }
+  check(svgShortErr === 0, `${p} has zero wires shorting across DC battery/capacitor plates`);
 });
 
 console.log('\n=== 2. VERIFYING JS SYNTAX (vm.Script), ASSETS & OPTION B FALLBACKS ===');

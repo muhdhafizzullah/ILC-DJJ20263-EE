@@ -197,21 +197,28 @@ const EET_SEARCH_INDEX = [
   },
   {
     "topic": "Circuits Lab",
-    "title": "4. R-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "title": "3. DC vs AC Behaviour of R-C, R-L & R-L-C Circuits",
+    "url": "circuits_lab.html#sec-dc-vs-ac",
+    "snippet": "What happens to R-C, R-L, and R-L-C circuits on DC (f=0 Hz: L short, C open) vs AC (50 Hz: reactance XL, XC), flyback diode & AC coil burnout warnings.",
+    "keywords": "dc vs ac rc rl rlc steady state short circuit open circuit flyback diode coil burnout"
+  },
+  {
+    "topic": "Circuits Lab",
+    "title": "5. R-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rc-circuits",
     "snippet": "AC R-C impedance Z, capacitive reactance XC, leading power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
     "keywords": "rc circuit series parallel series-parallel parallel-series capacitive reactance xc leading power factor impedance"
   },
   {
     "topic": "Circuits Lab",
-    "title": "5. R-L Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "title": "6. R-L Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rl-circuits",
     "snippet": "AC R-L impedance Z, inductive reactance XL, lagging power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
     "keywords": "rl circuit series parallel series-parallel parallel-series inductive reactance xl lagging power factor impedance"
   },
   {
     "topic": "Circuits Lab",
-    "title": "6. R-L-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "title": "7. R-L-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rlc-circuits",
     "snippet": "AC R-L-C impedance Z, resonance, net reactance XL-XC, power factor correction, 4-topology SVG schematics, and 4 worked examples.",
     "keywords": "rlc circuit series parallel series-parallel parallel-series resonance power factor correction xl xc impedance"
