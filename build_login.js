@@ -1,16 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-// Lecturer / Admin Directory (password stored ONLY as SHA-256 hash — never plaintext)
-const STAFF_DIRECTORY = {
-  JMHZ: {
-    name: 'Muhammad Hafizzullah bin Zakaria',
-    email: 'muhdhafizzullah@pmm.edu.my',
-    allowedRoles: ['admin', 'staff'],
-    passHash: 'b2588f381a06d9c79597e85c1a69db54aa839b3762c931461a6ec638462bd277'
-  }
-};
-
 const loginHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +9,8 @@ const loginHtml = `<!DOCTYPE html>
   <title>Login Portal | DJJ20263 – Electrical &amp; Electronic Technology</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/auth.js"></script>
   <style>
     body {
       min-height: 100vh;
@@ -93,9 +85,10 @@ const loginHtml = `<!DOCTYPE html>
       color: #FFFFFF; border: none; border-radius: 8px; font-size: 0.94rem;
       font-weight: 700; cursor: pointer; margin-top: 0.3rem;
     }
+    .btn-primary-login:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-gold { background: linear-gradient(90deg, #B7791F, #E1AB37); color: #14304E; }
     .btn-green { background: #16A34A; color: #FFFFFF; }
-    .btn-primary-login:hover { opacity: 0.94; }
+    .btn-primary-login:hover:not(:disabled) { opacity: 0.94; }
     .staff-note {
       background: #FFF8E6; border-left: 4px solid #E1AB37; padding: 0.65rem 0.85rem;
       border-radius: 6px; font-size: 0.82rem; color: #5C3D00; margin-bottom: 0.95rem; line-height: 1.45;
@@ -105,6 +98,11 @@ const loginHtml = `<!DOCTYPE html>
       background: #E6F4EA; border: 1px solid #A8DAB5; color: #13532B;
       border-radius: 8px; padding: 0.75rem 0.95rem; margin-bottom: 0.95rem;
       font-size: 0.85rem; display: none;
+    }
+    .api-sync-banner {
+      background: #DBEAFE; border: 1px solid #93C5FD; color: #1E3A8A;
+      border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.9rem;
+      font-size: 0.83rem; font-weight: 600; display: none;
     }
     .login-footer-note {
       margin-top: 1.1rem; padding-top: 0.85rem; border-top: 1px solid #E6EFF8;
@@ -117,84 +115,85 @@ const loginHtml = `<!DOCTYPE html>
     <div class="login-hero">
       <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka" class="login-logo">
       <h1>DJJ20263 – Electrical &amp; Electronic Technology</h1>
-      <p>Interactive Learning Course • Jabatan Kejuruteraan Mekanikal (PMM)</p>
+      <p>Interactive Learning Course &bull; Department of Mechanical Engineering (PMM)</p>
     </div>
 
     <div class="login-body">
+      <div id="api-sync-banner" class="api-sync-banner"></div>
       <div id="already-logged" class="logged-banner"></div>
 
       <!-- Unified Role Dropdown -->
       <div class="role-selector-box">
-        <label for="role-dropdown">Pilih Peranan Log Masuk / Select Role</label>
+        <label for="role-dropdown">Select Login Role</label>
         <select id="role-dropdown" class="role-dropdown">
-          <option value="student">👤 Pelajar (Student)</option>
-          <option value="staff">🛡️ Staf / Pensyarah (Staff)</option>
-          <option value="admin">👑 Admin Kursus (Admin)</option>
+          <option value="student">👤 Student</option>
+          <option value="staff">🛡️ Staff / Lecturer</option>
+          <option value="admin">👑 Course Administrator (Admin)</option>
         </select>
       </div>
 
       <!-- STUDENT SECTION (3-Layer Email TAC Registration + Login + Reset Password) -->
       <div id="section-student" class="role-section active">
         <div class="student-subtabs">
-          <button type="button" class="subtab-btn active" id="sub-login">Log Masuk</button>
-          <button type="button" class="subtab-btn" id="sub-reg">Daftar Baharu (TAC)</button>
+          <button type="button" class="subtab-btn active" id="sub-login">🔓 Login</button>
+          <button type="button" class="subtab-btn" id="sub-reg">📧 Register (TAC)</button>
           <button type="button" class="subtab-btn" id="sub-reset">🔑 Reset Password</button>
         </div>
 
         <!-- 1. Student Login -->
         <form id="page-login-form">
           <div class="form-group">
-            <label for="p-log-id">Emel atau No. Pendaftaran (Matrik)</label>
-            <input type="text" id="p-log-id" class="form-input" placeholder="Contoh: student@pmm.edu.my atau 14DKM25F1001" required>
+            <label for="p-log-id">Email or Matric Number</label>
+            <input type="text" id="p-log-id" class="form-input" placeholder="e.g., student@pmm.edu.my or 14DKM25F1001" required>
           </div>
           <div class="form-group">
-            <label for="p-log-pw">Kata Laluan (Password)</label>
-            <input type="password" id="p-log-pw" class="form-input" placeholder="Masukkan kata laluan anda" required>
+            <label for="p-log-pw">Password</label>
+            <input type="password" id="p-log-pw" class="form-input" placeholder="Enter your password" required>
           </div>
-          <button type="submit" class="btn-primary-login">Log Masuk &amp; Masuk Kursus &rarr;</button>
+          <button type="submit" class="btn-primary-login">Login &amp; Enter Course &rarr;</button>
           <div id="login-status-msg" class="status-msg"></div>
         </form>
 
-        <!-- 2. Student 3-Layer Registration (Matric + Access Code + 6-Digit Email TAC) -->
+        <!-- 2. Student 3-Layer Registration (Matric + Live Access Code Check + 6-Digit Email TAC) -->
         <form id="page-register-form" style="display:none;">
           <div class="staff-note">
-            <strong>🔐 Pengesahan 3-Lapisan:</strong> (1) No. Matrik &bull; (2) <strong>Kod Akses Pensyarah</strong> (disemak sebelum hantar TAC) &bull; (3) <strong>Kod TAC 6-Digit</strong> ke e-mel anda (sah 10 minit).
+            <strong>🔐 3-Layer Verification:</strong> (1) Student Matric No. &bull; (2) <strong>Lecturer Access Code</strong> (verified live before sending TAC) &bull; (3) <strong>6-Digit Email TAC</strong> (valid 10 minutes).
           </div>
           <div class="form-group">
-            <label for="p-reg-name">Nama Penuh Pelajar</label>
-            <input type="text" id="p-reg-name" class="form-input" placeholder="Contoh: Muhammad Amirul bin Rosli" required>
+            <label for="p-reg-name">Student Full Name</label>
+            <input type="text" id="p-reg-name" class="form-input" placeholder="e.g., Muhammad Amirul bin Rosli" required>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
             <div class="form-group">
-              <label for="p-reg-matric">No. Pendaftaran (Matrik)</label>
+              <label for="p-reg-matric">Matric Number</label>
               <input type="text" id="p-reg-matric" class="form-input" placeholder="14DKM25F1001" style="text-transform:uppercase;" required>
             </div>
             <div class="form-group">
-              <label for="p-reg-class">Kelas / Seksyen</label>
+              <label for="p-reg-class">Class / Section</label>
               <input type="text" id="p-reg-class" class="form-input" placeholder="DKM2A" style="text-transform:uppercase;" required>
             </div>
           </div>
           <div class="form-group">
-            <label for="p-reg-email">Alamat E-mel Aktif (Untuk Terima TAC 6-Digit)</label>
-            <input type="email" id="p-reg-email" class="form-input" placeholder="nama@gmail.com atau @pmm.edu.my" required>
+            <label for="p-reg-email">Active Email Address (To Receive 6-Digit TAC)</label>
+            <input type="email" id="p-reg-email" class="form-input" placeholder="name@gmail.com or @pmm.edu.my" required>
           </div>
           <div class="form-group">
-            <label for="p-reg-access">🔑 Kod Akses Pensyarah (Lecturer Access Code)</label>
-            <input type="text" id="p-reg-access" class="form-input" placeholder="Masukkan kod daripada pensyarah" style="text-transform:uppercase; font-weight:700;" required>
+            <label for="p-reg-access">🔑 Lecturer Access Code</label>
+            <input type="text" id="p-reg-access" class="form-input" placeholder="Enter active code from your lecturer" style="text-transform:uppercase; font-weight:700;" required>
           </div>
 
-          <button type="button" id="btn-request-tac" class="btn-primary-login btn-gold">📧 Hantar Kod TAC 6-Digit ke E-mel</button>
+          <button type="button" id="btn-request-tac" class="btn-primary-login btn-gold">📧 Verify Code &amp; Send 6-Digit Email TAC</button>
 
           <div id="tac-step-2" style="display:none; margin-top:0.9rem; padding-top:0.9rem; border-top:1px dashed #C9D3E0;">
             <div class="form-group">
-              <label for="p-reg-tac">Masukkan Kod TAC 6-Digit (Dari E-mel Anda)</label>
-              <input type="text" id="p-reg-tac" class="form-input" placeholder="6 digit (contoh: 482910)" maxlength="6">
+              <label for="p-reg-tac">Enter 6-Digit Email TAC</label>
+              <input type="text" id="p-reg-tac" class="form-input" placeholder="6 digits (e.g., 482910)" maxlength="6">
             </div>
             <div class="form-group">
-              <label for="p-reg-pw">Cipta Kata Laluan (Min. 6 aksara)</label>
-              <input type="password" id="p-reg-pw" class="form-input" placeholder="Minimum 6 aksara" minlength="6">
+              <label for="p-reg-pw">Create Password (Min. 6 characters)</label>
+              <input type="password" id="p-reg-pw" class="form-input" placeholder="Minimum 6 characters" minlength="6">
             </div>
-            <button type="submit" class="btn-primary-login btn-green">✅ Sahkan TAC &amp; Lengkapkan Pendaftaran</button>
+            <button type="submit" class="btn-primary-login btn-green">✅ Verify TAC &amp; Complete Registration</button>
           </div>
           <div id="reg-error-msg" class="status-msg"></div>
         </form>
@@ -202,50 +201,50 @@ const loginHtml = `<!DOCTYPE html>
         <!-- 3. Self-Service Forgot / Reset Password (6-Digit Email TAC) -->
         <form id="page-reset-form" style="display:none;">
           <div class="staff-note">
-            <strong>🔑 Reset Kata Laluan Sendiri:</strong> Masukkan e-mel berdaftar anda untuk menerima Kod TAC 6-digit dan tetapkan kata laluan baharu.
+            <strong>🔑 Self-Service Password Reset:</strong> Enter your registered email address to receive a 6-digit TAC and set a new password.
           </div>
           <div class="form-group">
-            <label for="p-res-email">E-mel Berdaftar</label>
-            <input type="email" id="p-res-email" class="form-input" placeholder="E-mel yang digunakan semasa daftar" required>
+            <label for="p-res-email">Registered Email Address</label>
+            <input type="email" id="p-res-email" class="form-input" placeholder="Email used during registration" required>
           </div>
-          <button type="button" id="btn-send-reset-tac" class="btn-primary-login btn-gold">📧 Hantar TAC Reset ke E-mel</button>
+          <button type="button" id="btn-send-reset-tac" class="btn-primary-login btn-gold">📧 Send 6-Digit Reset TAC to Email</button>
 
           <div id="reset-step-2" style="display:none; margin-top:0.9rem; padding-top:0.9rem; border-top:1px dashed #C9D3E0;">
             <div class="form-group">
-              <label for="p-res-tac">Kod TAC Reset (6-Digit)</label>
-              <input type="text" id="p-res-tac" class="form-input" placeholder="6 digit" maxlength="6">
+              <label for="p-res-tac">Reset TAC Code (6-Digit)</label>
+              <input type="text" id="p-res-tac" class="form-input" placeholder="6 digits" maxlength="6">
             </div>
             <div class="form-group">
-              <label for="p-res-newpw">Kata Laluan Baharu (Min. 6 aksara)</label>
-              <input type="password" id="p-res-newpw" class="form-input" placeholder="Minimum 6 aksara" minlength="6">
+              <label for="p-res-newpw">New Password (Min. 6 characters)</label>
+              <input type="password" id="p-res-newpw" class="form-input" placeholder="Minimum 6 characters" minlength="6">
             </div>
-            <button type="submit" class="btn-primary-login btn-green">✅ Tukar Kata Laluan</button>
+            <button type="submit" class="btn-primary-login btn-green">✅ Update Password</button>
           </div>
           <div id="reset-status-msg" class="status-msg"></div>
         </form>
       </div>
 
-      <!-- STAFF / ADMIN SECTION (Lecturer Code JMHZ or Email) -->
+      <!-- STAFF / ADMIN SECTION (Lecturer Code JMHZ or Email + Offline SHA-256 Fallback) -->
       <div id="section-staff" class="role-section">
         <div class="staff-note" id="staff-role-desc">
-          <strong>🛡️ Mod Staf / Pensyarah:</strong> Log masuk menggunakan <strong>Kod Pensyarah (JMHZ)</strong> atau e-mel PMM untuk akses Dashboard Admin &amp; Kawalan Live Slides.
+          <strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your <strong>Staff Code (JMHZ)</strong> or PMM email to access the Staff Dashboard &amp; Live Classroom Slides.
         </div>
         <form id="page-staff-form">
           <div class="form-group">
-            <label for="p-staff-code" id="staff-name-label">Kod Pensyarah (Contoh: JMHZ)</label>
-            <input type="text" id="p-staff-code" class="form-input" placeholder="JMHZ" style="text-transform:uppercase;" autocomplete="username" required>
+            <label for="p-staff-code" id="staff-name-label">Staff Code or PMM Email (e.g., JMHZ)</label>
+            <input type="text" id="p-staff-code" class="form-input" placeholder="JMHZ or muhdhafizzullah@pmm.edu.my" autocomplete="username" required>
           </div>
           <div class="form-group">
-            <label for="p-staff-pin">Kata Laluan (Password)</label>
-            <input type="password" id="p-staff-pin" class="form-input" placeholder="Masukkan kata laluan pensyarah" autocomplete="current-password" required>
+            <label for="p-staff-pin">Password</label>
+            <input type="password" id="p-staff-pin" class="form-input" placeholder="Enter staff password" autocomplete="current-password" required>
           </div>
-          <button type="submit" class="btn-primary-login btn-gold" id="staff-submit-btn">🛡️ Log Masuk Staf &amp; Buka Kursus &rarr;</button>
+          <button type="submit" class="btn-primary-login btn-gold" id="staff-submit-btn">🛡️ Login as Staff &amp; Enter Course &rarr;</button>
           <div id="staff-login-msg" class="status-msg"></div>
         </form>
       </div>
 
       <div class="login-footer-note">
-        🔒 100% kandungan kursus DJJ20263 dikunci sehingga disahkan melalui log masuk.
+        🔒 100% of DJJ20263 course content is protected until verified via login.
       </div>
     </div>
   </div>
@@ -253,6 +252,16 @@ const loginHtml = `<!DOCTYPE html>
   <script src="assets/js/tracker.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const cfg = window.EET_AUTH_CONFIG || {};
+      const STAFF_DIRECTORY = cfg.STAFF_DIRECTORY || {};
+
+      // Show auto-sync confirmation if opened via lecturer's ?api=... invite link
+      if (window.__eet_api_synced) {
+        const apiBanner = document.getElementById('api-sync-banner');
+        apiBanner.style.display = 'block';
+        apiBanner.textContent = '✓ Cloud connection synced automatically from your lecturer\'s registration link!';
+      }
+
       const roleDropdown = document.getElementById('role-dropdown');
       const secStudent = document.getElementById('section-student');
       const secStaff = document.getElementById('section-staff');
@@ -288,13 +297,13 @@ const loginHtml = `<!DOCTYPE html>
         } else {
           secStudent.classList.remove('active'); secStaff.classList.add('active');
           if (val === 'admin') {
-            staffNameLabel.textContent = 'Kod Pensyarah (Admin)';
-            staffDesc.innerHTML = '<strong>👑 Mod Admin Kursus:</strong> Akses penuh Dashboard Admin (Kod Akses, Reset Kata Laluan Pelajar) &amp; <strong>Live Classroom Slides (MQTT)</strong>.';
-            staffSubmitBtn.textContent = '👑 Log Masuk Admin & Buka Kursus →';
+            staffNameLabel.textContent = 'Admin Code or PMM Email (e.g., JMHZ)';
+            staffDesc.innerHTML = '<strong>👑 Course Administrator Mode:</strong> Full access to Staff Dashboard (Access Codes, Student Management, Password Reset) &amp; <strong>Live Classroom Slides (MQTT)</strong>.';
+            staffSubmitBtn.textContent = '👑 Login as Admin & Enter Course →';
           } else {
-            staffNameLabel.textContent = 'Kod Pensyarah (Staf)';
-            staffDesc.innerHTML = '<strong>🛡️ Mod Staf / Pensyarah:</strong> Log masuk menggunakan <strong>Kod Pensyarah (JMHZ)</strong> untuk kawalan <strong>Live Classroom Slides</strong>.';
-            staffSubmitBtn.textContent = '🛡️ Log Masuk Staf & Buka Kursus →';
+            staffNameLabel.textContent = 'Staff Code or PMM Email (e.g., JMHZ)';
+            staffDesc.innerHTML = '<strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your <strong>Staff Code (JMHZ)</strong> or PMM email for Staff Dashboard &amp; <strong>Live Classroom Slides</strong>.';
+            staffSubmitBtn.textContent = '🛡️ Login as Staff & Enter Course →';
           }
         }
       }
@@ -306,10 +315,10 @@ const loginHtml = `<!DOCTYPE html>
       const existing = EETTracker.getProfile();
       if (existing && (existing.role === 'admin' || existing.role === 'staff')) {
         banner.style.display = 'block';
-        banner.innerHTML = \`🛡️ Log masuk aktif: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Course Hub</a> &bull; <a href="lecturer_dashboard.html" style="font-weight:700; color:#14304E;">Dashboard Staf</a> &bull; <a href="interactive_slides.html" style="font-weight:700; color:#14304E;">Live Slides &rarr;</a>\`;
+        banner.innerHTML = \`🛡️ Active session: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Course Hub</a> &bull; <a href="lecturer_dashboard.html" style="font-weight:700; color:#14304E;">Staff Dashboard</a> &bull; <a href="interactive_slides.html" style="font-weight:700; color:#14304E;">Live Slides &rarr;</a>\`;
       } else if (existing && existing.matric) {
         banner.style.display = 'block';
-        banner.innerHTML = \`✓ Log masuk aktif: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Masuk Course Hub &rarr;</a>\`;
+        banner.innerHTML = \`✓ Active session: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Enter Course Hub &rarr;</a>\`;
       }
 
       const nextParam = new URLSearchParams(window.location.search).get('next');
@@ -320,9 +329,25 @@ const loginHtml = `<!DOCTYPE html>
         return fallback;
       }
 
+      function startCooldown(btn, defaultLabel, seconds = 60) {
+        let left = seconds;
+        btn.disabled = true;
+        btn.textContent = \`⏳ Resend available in \${left}s...\`;
+        const timer = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            clearInterval(timer);
+            btn.disabled = false;
+            btn.textContent = defaultLabel;
+          } else {
+            btn.textContent = \`⏳ Resend available in \${left}s...\`;
+          }
+        }, 1000);
+      }
+
       async function postApi(payload) {
         const url = EETTracker.getScriptUrl();
-        if (!url) throw new Error('Google Apps Script URL belum ditetapkan.');
+        if (!url) throw new Error('Google Apps Script Web App URL has not been configured.');
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain; charset=utf-8' },
@@ -337,44 +362,60 @@ const loginHtml = `<!DOCTYPE html>
         const identifier = document.getElementById('p-log-id').value.trim();
         const password = document.getElementById('p-log-pw').value;
         const msg = document.getElementById('login-status-msg');
-        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Menyemak akaun anda...';
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Verifying your account...';
         try {
           const data = await postApi({ action: 'login', identifier, password });
           if (!data || !data.ok) {
             msg.style.color = '#991B1B';
-            msg.textContent = '✗ ' + ((data && data.error) || 'Log masuk gagal.');
+            msg.textContent = '✗ ' + ((data && data.error) || 'Login failed.');
             return;
           }
           const u = data.user;
-          EETTracker.setProfile({ role: u.role.includes('admin') ? 'admin' : 'student', name: u.name, matric: u.matric, studentClass: u.studentClass, email: u.email });
-          msg.style.color = '#166534'; msg.textContent = \`✓ Selamat datang, \${u.name}!\`;
+          const rStr = String(u.role || 'student').toLowerCase();
+          const role = rStr.includes('admin') ? 'admin' : (rStr.includes('staff') ? 'staff' : 'student');
+          EETTracker.setProfile({ role, name: u.name, matric: u.matric, studentClass: u.studentClass, email: u.email });
+          msg.style.color = '#166534'; msg.textContent = \`✓ Welcome back, \${u.name}! Redirecting...\`;
           setTimeout(() => window.location.replace(getSafeNext('index.html')), 400);
         } catch (err) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Ralat sambungan: ' + err.message;
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Connection error: ' + err.message;
         }
       });
 
-      // === 2. STUDENT 3-LAYER REGISTRATION (STEP 1: REQUEST TAC) ===
-      document.getElementById('btn-request-tac').addEventListener('click', async () => {
+      // === 2. STUDENT 3-LAYER REGISTRATION (STEP 1: LIVE VERIFY ACCESS CODE -> REQUEST TAC + 60s COOLDOWN) ===
+      const btnReqTac = document.getElementById('btn-request-tac');
+      btnReqTac.addEventListener('click', async () => {
         const email = document.getElementById('p-reg-email').value.trim();
         const matric = document.getElementById('p-reg-matric').value.trim().toUpperCase();
         const access_code = document.getElementById('p-reg-access').value.trim().toUpperCase();
         const msg = document.getElementById('reg-error-msg');
         if (!email || !matric || !access_code) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Sila lengkapkan No. Matrik, E-mel, dan Kod Akses Pensyarah dahulu.';
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Please enter your Matric Number, Email, and Lecturer Access Code first.';
           return;
         }
-        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Mengesahkan Kod Akses & menghantar TAC 6-digit ke e-mel...';
+        const url = EETTracker.getScriptUrl();
+        if (!url) {
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Google Apps Script URL is not configured.';
+          return;
+        }
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Step 1/2: Verifying Lecturer Access Code...';
         try {
+          const checkRes = await fetch(\`\${url}?action=verify_code&code=\${encodeURIComponent(access_code)}\`).then(r => r.json());
+          if (!checkRes || !checkRes.ok) {
+            msg.style.color = '#991B1B';
+            msg.textContent = '✗ ' + ((checkRes && checkRes.error) || 'Invalid or expired Lecturer Access Code.');
+            return;
+          }
+          msg.style.color = '#1E69AA'; msg.textContent = '⏳ Step 2/2: Access Code valid! Sending 6-digit TAC to your email...';
           const data = await postApi({ action: 'request_tac', email, matric, access_code });
           if (!data || !data.ok) {
-            msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Gagal menghantar TAC.');
+            msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Failed to send TAC.');
             return;
           }
           msg.style.color = '#166534'; msg.textContent = '✓ ' + data.message;
           document.getElementById('tac-step-2').style.display = 'block';
+          startCooldown(btnReqTac, '📧 Verify Code & Send 6-Digit Email TAC', 60);
         } catch (err) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Ralat sambungan: ' + err.message;
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Connection error: ' + err.message;
         }
       });
 
@@ -392,35 +433,37 @@ const loginHtml = `<!DOCTYPE html>
           password: document.getElementById('p-reg-pw').value
         };
         const msg = document.getElementById('reg-error-msg');
-        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Mengesahkan TAC & mencipta akaun...';
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Verifying TAC and creating your account...';
         try {
           const data = await postApi(payload);
           if (!data || !data.ok) {
-            msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Pendaftaran gagal.');
+            msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Registration failed.');
             return;
           }
           const u = data.user;
           EETTracker.setProfile({ role: 'student', name: u.name, matric: u.matric, studentClass: u.studentClass, email: u.email });
-          msg.style.color = '#166534'; msg.textContent = '✓ Pendaftaran berjaya! Membuka kursus...';
+          msg.style.color = '#166534'; msg.textContent = '✓ Registration successful! Entering course...';
           setTimeout(() => window.location.replace(getSafeNext('index.html')), 450);
         } catch (err) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Ralat sambungan: ' + err.message;
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Connection error: ' + err.message;
         }
       });
 
-      // === 3. SELF-SERVICE RESET PASSWORD ===
-      document.getElementById('btn-send-reset-tac').addEventListener('click', async () => {
+      // === 3. SELF-SERVICE RESET PASSWORD (+ 60s COOLDOWN) ===
+      const btnSendReset = document.getElementById('btn-send-reset-tac');
+      btnSendReset.addEventListener('click', async () => {
         const email = document.getElementById('p-res-email').value.trim();
         const msg = document.getElementById('reset-status-msg');
-        if (!email) { msg.style.color = '#991B1B'; msg.textContent = '✗ Sila masukkan e-mel berdaftar.'; return; }
-        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Menghantar TAC Reset 6-digit...';
+        if (!email) { msg.style.color = '#991B1B'; msg.textContent = '✗ Please enter your registered email address.'; return; }
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Sending 6-digit Reset TAC...';
         try {
           const data = await postApi({ action: 'request_reset_tac', email });
-          if (!data || !data.ok) { msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Gagal.'); return; }
+          if (!data || !data.ok) { msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Failed to send Reset TAC.'); return; }
           msg.style.color = '#166534'; msg.textContent = '✓ ' + data.message;
           document.getElementById('reset-step-2').style.display = 'block';
+          startCooldown(btnSendReset, '📧 Send 6-Digit Reset TAC to Email', 60);
         } catch (err) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Ralat sambungan: ' + err.message;
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Connection error: ' + err.message;
         }
       });
 
@@ -430,49 +473,69 @@ const loginHtml = `<!DOCTYPE html>
         const tac = document.getElementById('p-res-tac').value.trim();
         const new_password = document.getElementById('p-res-newpw').value;
         const msg = document.getElementById('reset-status-msg');
-        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Mengemas kini kata laluan...';
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Updating password...';
         try {
           const data = await postApi({ action: 'verify_reset_password', email, tac, new_password });
-          if (!data || !data.ok) { msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Gagal.'); return; }
+          if (!data || !data.ok) { msg.style.color = '#991B1B'; msg.textContent = '✗ ' + ((data && data.error) || 'Password reset failed.'); return; }
           msg.style.color = '#166534'; msg.textContent = '✓ ' + data.message;
           setTimeout(() => showSub('login'), 1200);
         } catch (err) {
-          msg.style.color = '#991B1B'; msg.textContent = '✗ Ralat sambungan: ' + err.message;
+          msg.style.color = '#991B1B'; msg.textContent = '✗ Connection error: ' + err.message;
         }
       });
 
-      // === 4. STAFF / ADMIN LOGIN (JMHZ or Email + SHA-256) ===
-      const STAFF_DIRECTORY = ${JSON.stringify(STAFF_DIRECTORY)};
-      async function sha256Hex(str) {
-        const buf = new TextEncoder().encode(str);
-        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
-        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-
+      // === 4. STAFF / ADMIN LOGIN (Online Cloud + Offline SHA-256 Fallback) ===
       document.getElementById('page-staff-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const code = document.getElementById('p-staff-code').value.trim().toUpperCase();
+        const rawInput = document.getElementById('p-staff-code').value.trim();
+        const codeUp = rawInput.toUpperCase();
         const role = roleDropdown.value === 'admin' ? 'admin' : 'staff';
         const pass = document.getElementById('p-staff-pin').value;
         const msg = document.getElementById('staff-login-msg');
+        msg.style.color = '#1E69AA'; msg.textContent = '⏳ Verifying Staff / Admin credentials...';
 
-        const staff = STAFF_DIRECTORY[code] || (code === 'MUHDHAFIZZULLAH@PMM.EDU.MY' ? STAFF_DIRECTORY.JMHZ : null);
+        // Try online verification first, fall back to offline SHA-256 directory if network unavailable
+        try {
+          const online = await postApi({ action: 'login', identifier: rawInput, password: pass });
+          if (online && online.ok && online.user) {
+            const uRole = String(online.user.role || '').toLowerCase();
+            if (uRole.includes('admin') || uRole.includes('staff')) {
+              const roleLabel = role === 'admin' ? 'Admin' : 'Staff';
+              EETTracker.setProfile({
+                role,
+                name: online.user.name,
+                matric: online.user.matric || codeUp,
+                studentClass: online.user.studentClass || 'JKM PMM',
+                email: online.user.email
+              });
+              msg.style.color = '#166534';
+              msg.textContent = \`✓ Welcome, \${online.user.name} (\${roleLabel})! Entering course...\`;
+              setTimeout(() => window.location.replace(getSafeNext('index.html')), 400);
+              return;
+            }
+          }
+        } catch (netErr) {
+          // Proceed to offline SHA-256 fallback below
+        }
+
+        // Offline SHA-256 Fallback for Staff/Admin
+        const staff = STAFF_DIRECTORY[codeUp] || (codeUp === 'MUHDHAFIZZULLAH@PMM.EDU.MY' ? STAFF_DIRECTORY.JMHZ : null);
         if (!staff || !staff.allowedRoles.includes(role)) {
           msg.style.color = '#991B1B';
-          msg.textContent = '✗ Kod Pensyarah tidak dijumpai atau tiada akses untuk peranan ini.';
+          msg.textContent = '✗ Staff Code / Email not found or unauthorized for this role.';
           return;
         }
-        const enteredHash = await sha256Hex(pass);
+        const enteredHash = await window.EETAuth.sha256Hex(pass);
         if (enteredHash !== staff.passHash) {
           msg.style.color = '#991B1B';
-          msg.textContent = '✗ Kata laluan tidak tepat. Sila cuba lagi.';
+          msg.textContent = '✗ Incorrect password. Please try again.';
           return;
         }
-        const roleLabel = role === 'admin' ? 'Admin' : 'Staf';
-        EETTracker.setProfile({ role, name: staff.name, matric: 'JMHZ', studentClass: 'JKM PMM', email: staff.email });
+        const roleLabel = role === 'admin' ? 'Admin' : 'Staff';
+        EETTracker.setProfile({ role, name: staff.name, matric: 'JMHZ', studentClass: staff.department || 'JKM PMM', email: staff.email });
         msg.style.color = '#166534';
-        msg.textContent = \`✓ Selamat datang, \${staff.name} (\${roleLabel})! Membuka kursus...\`;
-        setTimeout(() => window.location.replace(getSafeNext('index.html')), 450);
+        msg.textContent = \`✓ Welcome, \${staff.name} (\${roleLabel})! Entering course...\`;
+        setTimeout(() => window.location.replace(getSafeNext('index.html')), 400);
       });
     });
   </script>
@@ -480,4 +543,4 @@ const loginHtml = `<!DOCTYPE html>
 </html>`;
 
 fs.writeFileSync(path.join(__dirname, 'login.html'), loginHtml, 'utf8');
-console.log('Generated login.html (3-Layer Email TAC + Password Reset + JMHZ Staff/Admin) successfully.');
+console.log('Generated login.html (100% English, 3-Layer TAC + 60s Cooldown + Offline SHA-256 Fallback) successfully.');

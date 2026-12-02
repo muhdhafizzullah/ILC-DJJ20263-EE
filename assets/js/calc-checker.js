@@ -130,29 +130,29 @@ const EETCalcChecker = (function() {
         const inputsHtml = currentProb.fields.map(f => `
           <div class="sim-field">
             <label for="cc-${topicId}-${f.key}">${f.label}</label>
-            <input type="number" step="any" id="cc-${topicId}-${f.key}" placeholder="Jawapan kertas anda...">
+            <input type="number" step="any" id="cc-${topicId}-${f.key}" placeholder="Your paper answer...">
           </div>`).join('');
 
         root.innerHTML = `
           <div class="sim-card" style="border-color:#0B2A4A;">
             <div class="sim-header" style="background:linear-gradient(90deg, #0B2A4A, #154273);">
-              <span>✍️ Latihan Pengiraan Kertas &amp; Semakan Automatik (Topic ${topicId}.0)</span>
-              <button type="button" class="sim-btn" id="cc-new-${topicId}" style="padding:4px 10px; font-size:0.8rem;">🎲 Soalan Baharu</button>
+              <span>✍️ Paper-Work Calculation Practice &amp; Auto-Checker (Topic ${topicId}.0)</span>
+              <button type="button" class="sim-btn" id="cc-new-${topicId}" style="padding:4px 10px; font-size:0.8rem;">🎲 New Question</button>
             </div>
             <div class="sim-body">
               <div class="we-problem" style="margin-bottom:1rem;">${currentProb.prompt}</div>
 
               <div style="background:#FFF8E6; border:1px dashed #E0A526; border-radius:8px; padding:0.9rem 1rem; margin-bottom:1rem;">
-                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Langkah 1: Selesaikan di atas kertas, kemudian muat naik / tangkap gambar jalan kerja anda:</strong>
+                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Step 1: Solve on paper, then capture or upload a photo of your handwritten working:</strong>
                 <input type="file" id="cc-file-${topicId}" accept="image/*" capture="environment" style="font-size:0.88rem;">
                 <div id="cc-preview-${topicId}" style="margin-top:0.65rem;"></div>
               </div>
 
-              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Langkah 2: Masukkan jawapan akhir daripada kertas anda untuk semakan automatik:</strong>
+              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Step 2: Enter your final answers from paper for instant automated grading:</strong>
               <div class="sim-controls">${inputsHtml}</div>
 
               <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
-                <button type="button" class="sim-btn" id="cc-check-${topicId}" style="background:#16A34A; color:#FFFFFF;">✅ Semak Jawapan &amp; Jalan Kerja</button>
+                <button type="button" class="sim-btn" id="cc-check-${topicId}" style="background:#16A34A; color:#FFFFFF;">✅ Check Answers &amp; Compare Working</button>
               </div>
 
               <div id="cc-result-${topicId}" style="margin-top:1rem;"></div>
@@ -186,7 +186,7 @@ const EETCalcChecker = (function() {
 
             rowsHtml += `
               <div style="padding:0.45rem 0.7rem; border-radius:6px; margin-bottom:0.4rem; background:${isOk ? '#DCFCE7' : '#FEE2E2'}; color:${isOk ? '#166534' : '#991B1B'}; font-size:0.9rem;">
-                ${isOk ? '✅' : '❌'} <strong>${f.label}:</strong> Jawapan anda = <em>${isNaN(userVal) ? 'Kosong' : userVal} ${f.unit}</em> | Jawapan tepat = <strong>${Number(f.expected.toFixed(3))} ${f.unit}</strong>
+                ${isOk ? '✅' : '❌'} <strong>${f.label}:</strong> Your answer = <em>${isNaN(userVal) ? 'Empty' : userVal} ${f.unit}</em> | Expected = <strong>${Number(f.expected.toFixed(3))} ${f.unit}</strong>
               </div>`;
           });
 
@@ -195,24 +195,24 @@ const EETCalcChecker = (function() {
           resBox.innerHTML = `
             <div style="border:1.5px solid ${correctCount === total ? '#16A34A' : '#E0A526'}; border-radius:10px; padding:1rem; background:#F8FBFE;">
               <div style="font-weight:800; font-size:1.02rem; color:#0B2A4A; margin-bottom:0.65rem;">
-                Keputusan Semakan: ${correctCount} / ${total} Tepat ${uploadedDataUrl ? '• 📷 Bukti Kertas Dimuat Naik' : '• (Tip: Muat naik foto kertas kerja anda untuk semakan sebelah-menyebelah)'}
+                Check Result: ${correctCount} / ${total} Correct ${uploadedDataUrl ? '&bull; 📷 Paper Evidence Uploaded' : '&bull; (Tip: Upload a photo of your paper working for side-by-side comparison)'}
               </div>
               ${rowsHtml}
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-top:0.85rem;">
                 <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;">
-                  <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📘 Jalan Kerja Rasmi (Semak Langkah Anda):</strong>
+                  <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📘 Official Step-by-Step Working:</strong>
                   <div style="font-size:0.9rem; line-height:1.6;">${currentProb.working}</div>
                 </div>
                 ${uploadedDataUrl ? `
                 <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;">
-                  <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Foto Kertas Kerja Anda:</strong>
+                  <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Your Paper Working Photo:</strong>
                   <img src="${uploadedDataUrl}" alt="Student Paper Working" style="max-width:100%; max-height:260px; border-radius:6px;">
                 </div>` : ''}
               </div>
             </div>`;
 
           if (typeof EETTracker !== 'undefined' && EETTracker.getProfile()) {
-            EETTracker.sendProgressToCloud(topicId, `Latihan Kertas: ${correctCount}/${total}`).catch(() => {});
+            EETTracker.sendProgressToCloud(topicId, `Paper Practice: ${correctCount}/${total}`).catch(() => {});
           }
         });
       }

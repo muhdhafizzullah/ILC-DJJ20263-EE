@@ -542,10 +542,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const warnings = [];
       let fault1 = false, fault2 = false, fault3 = false, fault4 = false;
 
-      if (isNaN(Vs) || Vs <= 0) { errors.push('<strong>Transformer T1 (V<sub>s</sub> &le; 0 V):</strong> Voltan sekunder mestilah lebih besar daripada 0 V AC. Tanpa voltan masukan, litar tiada tenaga.'); fault1 = true; }
-      if (isNaN(f) || f <= 0) { errors.push('<strong>Frekuensi f &le; 0 Hz:</strong> Transformer hanya berfungsi pada arus ulang-alik (AC, contohnya 50 Hz). Pada 0 Hz (DC), tiada perubahan fluks (d&Phi;/dt = 0) dan transformer boleh terbakar!'); fault1 = true; }
-      if (isNaN(C_uF) || C_uF <= 0) { errors.push('<strong>Kapasitor C<sub>1</sub> &le; 0 &mu;F:</strong> Nilai kemuatan mestilah positif (contoh: 470 &mu;F hingga 2200 &mu;F) untuk menapis riak gelombang.'); fault3 = true; }
-      if (isNaN(RL) || RL <= 0) { errors.push('<strong>Perintang Beban R<sub>L</sub> &le; 0 &Omega;:</strong> Nilai 0 &Omega; menyebabkan <strong>LITAR PINTAS (Short Circuit)</strong> terus ke bumi (GND) dan merosakkan pengatur U1!'); fault4 = true; }
+      if (isNaN(Vs) || Vs <= 0) { errors.push('<strong>Transformer T1 (V<sub>s</sub> &le; 0 V):</strong> Secondary voltage must be greater than 0 V AC. Without input voltage, the circuit has no power.'); fault1 = true; }
+      if (isNaN(f) || f <= 0) { errors.push('<strong>Frequency f &le; 0 Hz:</strong> A transformer only operates on alternating current (AC, e.g., 50 Hz). At 0 Hz (DC), there is no changing magnetic flux (d&Phi;/dt = 0) and the winding can overheat!'); fault1 = true; }
+      if (isNaN(C_uF) || C_uF <= 0) { errors.push('<strong>Capacitor C<sub>1</sub> &le; 0 &mu;F:</strong> Capacitance must be positive (e.g., 470 &mu;F to 2200 &mu;F) to filter voltage ripple.'); fault3 = true; }
+      if (isNaN(RL) || RL <= 0) { errors.push('<strong>Load Resistor R<sub>L</sub> &le; 0 &Omega;:</strong> A 0 &Omega; load creates a <strong>SHORT CIRCUIT</strong> directly to ground (GND) and damages regulator U1!'); fault4 = true; }
 
       const safeVs = Math.max(0.1, isNaN(Vs) ? 0.1 : Vs);
       const safeF = Math.max(1, isNaN(f) ? 50 : f);
@@ -563,29 +563,29 @@ document.addEventListener('DOMContentLoaded', () => {
       const Preg = Math.max(0, (VdcUnreg - Vreg) * IL);
       const headroomOk = VminFilter >= (Vreg + 2.0) && errors.length === 0;
 
-      // Engineering Design Rule Checks ("Kenapa Tak Boleh?")
+      // Engineering Design Rule Checks ("Why Doesn't This Work?")
       if (VpSec <= VdTotal && !fault1) {
-        errors.push(`<strong>Diod D1–D4 Tidak Mengalir (V<sub>p(sec)</sub> = ${VpSec.toFixed(2)} V &le; ${VdTotal.toFixed(1)} V):</strong> Voltan puncak transformer terlalu rendah untuk mengatasi kejatuhan voltan 2 diod bersiri (${VdTotal.toFixed(1)} V). Keluaran rektifier = 0 V!`);
+        errors.push(`<strong>Diodes D1–D4 Not Conducting (V<sub>p(sec)</sub> = ${VpSec.toFixed(2)} V &le; ${VdTotal.toFixed(1)} V):</strong> Transformer peak voltage is too low to overcome the forward voltage drop of 2 series diodes (${VdTotal.toFixed(1)} V). Rectifier output = 0 V!`);
         fault2 = true;
       }
       if (VpRect > C_rating) {
-        errors.push(`<strong>💥 KAPASITOR C<sub>1</sub> ROSAK / MELETUP (Over-Voltage):</strong> Voltan puncak rektifier (${VpRect.toFixed(1)} V) melebihi kadar voltan kapasitor C<sub>1</sub> (${C_rating} V)! Pilih kapasitor berkadar sekurang-kurangnya <strong>${Math.ceil(VpRect * 1.4)} V</strong> (contoh: 25 V, 35 V, atau 50 V).`);
+        errors.push(`<strong>💥 CAPACITOR C<sub>1</sub> OVER-VOLTAGE FAILURE:</strong> Peak rectified voltage (${VpRect.toFixed(1)} V) exceeds capacitor C<sub>1</sub> voltage rating (${C_rating} V)! Select a capacitor rated at least <strong>${Math.ceil(VpRect * 1.4)} V</strong> (e.g., 25 V, 35 V, or 50 V).`);
         fault3 = true;
       }
       if (VpRect > 35) {
-        errors.push(`<strong>🔥 IC PENGATUR U1 (LM78${String(Vreg).padStart(2, '0')}) TERBAKAR (Input &gt; 35 V):</strong> Had voltan masukan maksimum LM78xx ialah <strong>35 V DC</strong>, tetapi masukan semasa ialah ${VpRect.toFixed(1)} V! Turunkan voltan sekunder transformer T1.`);
+        errors.push(`<strong>🔥 REGULATOR IC U1 (LM78${String(Vreg).padStart(2, '0')}) DAMAGED (Input &gt; 35 V):</strong> Maximum input voltage for LM78xx is <strong>35 V DC</strong>, but current peak input is ${VpRect.toFixed(1)} V! Reduce transformer T1 secondary voltage.`);
         fault4 = true;
       }
       if (IL > 1.0 && !fault4) {
-        errors.push(`<strong>🔥 ARUS BEBAN MELEBIHI HAD (I<sub>L</sub> = ${IL.toFixed(2)} A &gt; 1.0 A):</strong> IC LM78xx dan diod 1N4007 hanya berkadar maksimum <strong>1.0 A</strong>! Besarkan perintang beban R<sub>L</sub> (minimum ${(Vreg / 1.0).toFixed(0)} &Omega;) supaya arus tidak melebihi 1.0 A.`);
+        errors.push(`<strong>🔥 OVER-CURRENT FAULT (I<sub>L</sub> = ${IL.toFixed(2)} A &gt; 1.0 A):</strong> LM78xx regulator and 1N4007 diodes are rated for a maximum of <strong>1.0 A</strong>! Increase load resistance R<sub>L</sub> (minimum ${(Vreg / 1.0).toFixed(0)} &Omega;) to keep current within 1.0 A.`);
         fault2 = true; fault4 = true;
       }
       if (!headroomOk && errors.length === 0) {
-        warnings.push(`<strong>⚠️ DROPOUT PENGATUR U1 (Voltan Tidak Stabil):</strong> Voltan minimum selepas penapis (V<sub>min</sub> = ${VminFilter.toFixed(2)} V) lebih rendah daripada syarat minimum LM78${String(Vreg).padStart(2, '0')} iaitu <strong>V<sub>reg</sub> + 2 V = ${(Vreg + 2).toFixed(1)} V</strong>. <em>Penyelesaian:</em> Naikkan voltan sekunder T1 (V<sub>s</sub>) atau besarkan nilai kapasitor penapis C<sub>1</sub> untuk mengecilkan riak!`);
+        warnings.push(`<strong>⚠️ REGULATOR U1 DROPOUT (Unstable Output):</strong> Minimum filtered voltage (V<sub>min</sub> = ${VminFilter.toFixed(2)} V) is below the LM78${String(Vreg).padStart(2, '0')} dropout requirement of <strong>V<sub>reg</sub> + 2 V = ${(Vreg + 2).toFixed(1)} V</strong>. <em>Fix:</em> Increase transformer voltage V<sub>s</sub> or increase filter capacitor C<sub>1</sub> to reduce ripple!`);
         fault4 = true;
       }
       if (Preg > 2.0 && errors.length === 0) {
-        warnings.push(`<strong>🌡️ AMARAN HABA PADA U1 (P<sub>loss</sub> = ${Preg.toFixed(2)} W):</strong> Pelelesapan haba pada IC LM78xx melebihi 2.0 W. Dalam amalan sebenar, anda <strong>wajib pasang Heatsink aluminium</strong> atau turunkan V<sub>s</sub> supaya litar lebih cekap.`);
+        warnings.push(`<strong>🌡️ THERMAL WARNING ON U1 (P<sub>loss</sub> = ${Preg.toFixed(2)} W):</strong> Power dissipation in LM78xx exceeds 2.0 W. In real hardware, an <strong>aluminium heatsink is required</strong> or reduce V<sub>s</sub> to improve efficiency.`);
       }
 
       // Highlight Live SVG Circuit Blocks & Update Component Labels
@@ -607,21 +607,21 @@ document.addEventListener('DOMContentLoaded', () => {
       setTxt('lbl-live-vout', errors.length ? 'FAULT / 0 V' : (headroomOk ? `Vout = ${Vreg}.00 V DC` : 'DROPOUT (Ripple!)'));
       setTxt('lbl-live-il', `IL = ${(IL * 1000).toFixed(0)} mA`);
 
-      // Render Engineering Diagnostic Banner ("Kenapa Tak Boleh?")
+      // Render Engineering Diagnostic Banner ("Why Doesn't This Work?")
       if (elDiag) {
         if (errors.length > 0) {
           elDiag.innerHTML = `<div style="background:#FEE2E2; border:2px solid #DC2626; border-radius:8px; padding:0.85rem 1rem; color:#7F1D1D; font-size:0.9rem; line-height:1.55;">
-            <div style="font-weight:800; font-size:0.98rem; margin-bottom:0.35rem;">🚫 NILAI KOMPONEN TIDAK DIBENARKAN — KENAPA TAK BOLEH?</div>
+            <div style="font-weight:800; font-size:0.98rem; margin-bottom:0.35rem;">🚫 COMPONENT VALUE FAULT — WHY DOESN'T THIS WORK?</div>
             <ul style="margin-left:1.25rem;">${errors.map(x => `<li>${x}</li>`).join('')}</ul>
           </div>`;
         } else if (warnings.length > 0) {
           elDiag.innerHTML = `<div style="background:#FEF3C7; border:2px solid #D97706; border-radius:8px; padding:0.85rem 1rem; color:#78350F; font-size:0.9rem; line-height:1.55;">
-            <div style="font-weight:800; font-size:0.96rem; margin-bottom:0.35rem;">⚠️ AMARAN REKA BENTUK KEJURUTERAAN:</div>
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:0.35rem;">⚠️ ENGINEERING DESIGN WARNING:</div>
             <ul style="margin-left:1.25rem;">${warnings.map(x => `<li>${x}</li>`).join('')}</ul>
           </div>`;
         } else {
           elDiag.innerHTML = `<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:8px; padding:0.75rem 1rem; color:#14532D; font-size:0.9rem; font-weight:700;">
-            ✅ REKA BENTUK LITAR SELAMAT &amp; STABIL! Semua komponen beroperasi dalam julat selamat dan LM78${String(Vreg).padStart(2, '0')} menghasilkan keluaran rata <strong>${Vreg}.00 V DC</strong>.
+            ✅ SAFE &amp; STABLE CIRCUIT DESIGN! All components operate within rated limits and LM78${String(Vreg).padStart(2, '0')} delivers a flat regulated <strong>${Vreg}.00 V DC</strong> output.
           </div>`;
         }
       }

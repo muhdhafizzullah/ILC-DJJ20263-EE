@@ -1,17 +1,17 @@
 /**
- * Progress Tracker & Student Cloud Sync for DJJ20263 Electrical & Electronic Technology
+ * Progress Tracker & Cloud Sync for DJJ20263 Electrical & Electronic Technology
  * Politeknik Merlimau Melaka (PMM)
- * Supports Local Persistence + Google Sheets Live Sync (doPost) & Resume (doGet)
+ * Supports Local Persistence + Google Sheets Live Sync (Real JSON doPost/doGet)
  */
 
 const EETTracker = (function() {
-  const STORAGE_KEY = 'djj20263_progress_v2025';
-  const PROFILE_KEY = 'djj20263_student_profile';
-  const ENDPOINT_KEY = 'djj20263_google_script_url';
+  const cfg = (typeof window !== 'undefined' && window.EET_AUTH_CONFIG) || {};
+  const STORAGE_KEY = cfg.PROGRESS_KEY || 'djj20263_progress_v2025';
+  const PROFILE_KEY = cfg.PROFILE_KEY || 'djj20263_student_profile';
+  const ENDPOINT_KEY = cfg.ENDPOINT_KEY || 'djj20263_google_script_url';
 
-  let googleScriptUrl = 'https://script.google.com/macros/s/AKfycbzyqMinna8Q8riamGqnuskBXo4JR-19wZFWuN_zg6l734vY0aA67VH_0cldyS2kOUjA/exec';
+  let googleScriptUrl = cfg.DEFAULT_WEB_APP_URL || 'https://script.google.com/macros/s/AKfycbzyqMinna8Q8riamGqnuskBXo4JR-19wZFWuN_zg6l734vY0aA67VH_0cldyS2kOUjA/exec';
 
-  // Auto-save Google Apps Script Web App URL if passed via ?api=https://script.google.com/...
   try {
     if (typeof window !== 'undefined' && window.location && window.location.search) {
       const apiParam = new URLSearchParams(window.location.search).get('api');
@@ -45,6 +45,7 @@ const EETTracker = (function() {
   }
 
   function getProfile() {
+    if (typeof window !== 'undefined' && window.EETAuth) return window.EETAuth.getSession();
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const p = localStorage.getItem(PROFILE_KEY);
@@ -55,17 +56,22 @@ const EETTracker = (function() {
   }
 
   function setProfile(profile) {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-        else localStorage.removeItem(PROFILE_KEY);
-      }
-    } catch (e) {}
-    window.__eet_memory_profile = profile;
+    if (typeof window !== 'undefined' && window.EETAuth) {
+      window.EETAuth.setSession(profile);
+    } else {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+          else localStorage.removeItem(PROFILE_KEY);
+        }
+      } catch (e) {}
+      window.__eet_memory_profile = profile;
+    }
     updateStudentBar();
   }
 
   function getScriptUrl() {
+    if (typeof window !== 'undefined' && window.EETAuth) return window.EETAuth.getApiUrl();
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const url = localStorage.getItem(ENDPOINT_KEY);
@@ -76,6 +82,7 @@ const EETTracker = (function() {
   }
 
   function setScriptUrl(url) {
+    if (typeof window !== 'undefined' && window.EETAuth) window.EETAuth.setApiUrl(url);
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         localStorage.setItem(ENDPOINT_KEY, url);
@@ -95,41 +102,42 @@ const EETTracker = (function() {
 
     const profile = getProfile();
     if (profile && (profile.role === 'admin' || profile.role === 'staff')) {
+      const badgeLabel = profile.role === 'admin' ? 'ADMIN' : 'STAFF';
       bar.innerHTML = `
         <div class="student-info">
-          <span style="background:#E0A526; color:#0B2A4A; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAF / PENSYARAH'}</span>
+          <span style="background:#E0A526; color:#0B2A4A; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">🛡️ ${badgeLabel}</span>
           <span class="student-badge-logged">${profile.name} (${profile.matric || 'JKM PMM'})</span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <a href="lecturer_dashboard.html" class="btn-auth-action" style="background:#16A34A; color:#FFFFFF; text-decoration:none; font-weight:700;">📊 Dashboard Staf</a>
+          <a href="lecturer_dashboard.html" class="btn-auth-action" style="background:#16A34A; color:#FFFFFF; text-decoration:none; font-weight:700;">📊 Staff Dashboard</a>
           <a href="interactive_slides.html" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">📡 Live Slides</a>
-          <button type="button" class="btn-auth-action" id="btn-change-student">Log Keluar</button>
+          <button type="button" class="btn-auth-action" id="btn-change-student">🚪 Logout</button>
         </div>
       `;
       const changeBtn = document.getElementById('btn-change-student');
       if (changeBtn) {
         changeBtn.addEventListener('click', () => {
-          if (confirm('Log keluar daripada sesi Admin / Staf?')) {
+          if (confirm('Log out from your Admin / Staff session?')) {
             setProfile(null);
-            window.location.href = 'login.html';
+            window.location.replace('login.html');
           }
         });
       }
     } else if (profile && profile.matric) {
       bar.innerHTML = `
         <div class="student-info">
-          <span>👤 Pelajar:</span>
+          <span style="background:#1E69AA; color:#FFFFFF; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">👤 STUDENT</span>
           <span class="student-badge-logged">${profile.name} (${profile.matric})</span>
-          <span style="color:#A0B8D0;">• Kelas: <strong>${profile.studentClass}</strong></span>
+          <span style="color:#A0B8D0;">&bull; Class: <strong>${profile.studentClass || '-'}</strong></span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <button type="button" class="btn-auth-action" id="btn-change-student">Tukar / Log Keluar</button>
+          <button type="button" class="btn-auth-action" id="btn-change-student">🚪 Logout</button>
         </div>
       `;
       const changeBtn = document.getElementById('btn-change-student');
       if (changeBtn) {
         changeBtn.addEventListener('click', () => {
-          if (confirm('Adakah anda ingin menukar profil / log keluar pada peranti ini?')) {
+          if (confirm('Log out from your student account on this device?')) {
             setProfile(null);
             window.location.replace('login.html');
           }
@@ -138,142 +146,22 @@ const EETTracker = (function() {
     } else {
       bar.innerHTML = `
         <div class="student-info">
-          <span>⚠️ Anda belum log masuk (Pelajar / Staf DJJ20263).</span>
+          <span>⚠️ You are not logged in (DJJ20263 Student / Staff Portal).</span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
-          <button type="button" class="btn-auth-action" id="btn-open-register">Daftar / Log Masuk</button>
-          <a href="login.html#staff" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">🛡️ Login Staf/Admin</a>
+          <a href="login.html" class="btn-auth-action" style="text-decoration:none;">🔐 Login / Register</a>
+          <a href="login.html#staff" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">🛡️ Staff / Admin Login</a>
         </div>
       `;
-      const regBtn = document.getElementById('btn-open-register');
-      if (regBtn) regBtn.addEventListener('click', () => showAuthModal('register'));
     }
-  }
-
-  function showAuthModal(defaultTab = 'register') {
-    let modal = document.getElementById('auth-modal');
-    if (!modal) modal = createAuthModalElement();
-    modal.classList.add('active');
-    switchAuthTab(defaultTab);
-  }
-
-  function hideAuthModal() {
-    const modal = document.getElementById('auth-modal');
-    if (modal) modal.classList.remove('active');
-  }
-
-  function switchAuthTab(tab) {
-    const tabReg = document.getElementById('tab-btn-register');
-    const tabLog = document.getElementById('tab-btn-login');
-    const panelReg = document.getElementById('panel-register');
-    const panelLog = document.getElementById('panel-login');
-    if (!tabReg || !panelReg) return;
-
-    if (tab === 'register') {
-      tabReg.classList.add('active'); tabLog.classList.remove('active');
-      panelReg.classList.add('active'); panelLog.classList.remove('active');
-    } else {
-      tabLog.classList.add('active'); tabReg.classList.remove('active');
-      panelLog.classList.add('active'); panelReg.classList.remove('active');
-    }
-  }
-
-  function createAuthModalElement() {
-    const div = document.createElement('div');
-    div.id = 'auth-modal';
-    div.className = 'auth-modal';
-    div.innerHTML = `
-      <div class="auth-box">
-        <div class="auth-header">
-          <h3>Profil Pelajar DJJ20263</h3>
-          <button type="button" id="auth-modal-close" style="background:none; border:none; color:#FFF; font-size:1.4rem; cursor:pointer;">&times;</button>
-        </div>
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tab-btn-register">Daftar Baharu</button>
-          <button type="button" class="auth-tab-btn" id="tab-btn-login">Log Masuk / Resume</button>
-        </div>
-        <div class="auth-body">
-          <div class="auth-tab-panel active" id="panel-register">
-            <form id="form-register-student">
-              <div class="form-group">
-                <label for="reg-name">Nama Penuh Pelajar:</label>
-                <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Muhammad Amirul bin Rosli" required>
-              </div>
-              <div class="form-group">
-                <label for="reg-matric">No. Pendaftaran (Matrik):</label>
-                <input type="text" id="reg-matric" class="form-input" placeholder="Contoh: 14DKM25F1001" style="text-transform:uppercase;" required>
-              </div>
-              <div class="form-group">
-                <label for="reg-class">Kelas / Seksyen:</label>
-                <input type="text" id="reg-class" class="form-input" placeholder="Contoh: DKM2A / DKM2B" style="text-transform:uppercase;" required>
-              </div>
-              <button type="submit" class="btn-submit-auth">Simpan &amp; Mulakan Pembelajaran</button>
-            </form>
-          </div>
-          <div class="auth-tab-panel" id="panel-login">
-            <p style="font-size:0.875rem; color:#4A5B70; margin-bottom:1rem;">
-              Masukkan No. Pendaftaran anda untuk memuat semula (resume) rekod pembelajaran di peranti ini:
-            </p>
-            <form id="form-login-student">
-              <div class="form-group">
-                <label for="login-matric">No. Pendaftaran (Matrik):</label>
-                <input type="text" id="login-matric" class="form-input" placeholder="Contoh: 14DKM25F1001" style="text-transform:uppercase;" required>
-              </div>
-              <div class="form-group">
-                <label for="login-name">Nama Penuh (Pilihan):</label>
-                <input type="text" id="login-name" class="form-input" placeholder="Nama anda">
-              </div>
-              <button type="submit" class="btn-submit-auth">Log Masuk &amp; Resume</button>
-              <div id="login-msg" style="margin-top:0.75rem; font-size:0.85rem; font-weight:600;"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(div);
-
-    document.getElementById('auth-modal-close').addEventListener('click', hideAuthModal);
-    document.getElementById('tab-btn-register').addEventListener('click', () => switchAuthTab('register'));
-    document.getElementById('tab-btn-login').addEventListener('click', () => switchAuthTab('login'));
-
-    document.getElementById('form-register-student').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const matric = document.getElementById('reg-matric').value.trim().toUpperCase();
-      const studentClass = document.getElementById('reg-class').value.trim().toUpperCase();
-      if (!name || !matric) return;
-      setProfile({ name, matric, studentClass });
-      hideAuthModal();
-    });
-
-    document.getElementById('form-login-student').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const matric = document.getElementById('login-matric').value.trim().toUpperCase();
-      const name = document.getElementById('login-name').value.trim() || 'Pelajar';
-      const msg = document.getElementById('login-msg');
-      if (!matric) return;
-      const scriptUrl = getScriptUrl();
-      if (scriptUrl) {
-        msg.textContent = 'Menyemak rekod...';
-        fetch(`${scriptUrl}?matric=${encodeURIComponent(matric)}`)
-          .then(res => res.json())
-          .then(data => {
-            setProfile({ name, matric, studentClass: 'PMM' });
-            msg.textContent = data.found ? `✓ ${data.records.length} rekod ditemui!` : '✓ Profil diaktifkan.';
-            setTimeout(() => hideAuthModal(), 900);
-          })
-          .catch(() => { setProfile({ name, matric, studentClass: 'PMM' }); hideAuthModal(); });
-      } else {
-        setProfile({ name, matric, studentClass: 'PMM' });
-        hideAuthModal();
-      }
-    });
-
-    return div;
   }
 
   return {
-    getProfile, setProfile, isStaffOrAdmin, getScriptUrl, setScriptUrl, showAuthModal,
+    getProfile,
+    setProfile,
+    isStaffOrAdmin,
+    getScriptUrl,
+    setScriptUrl,
 
     getStoredTopicPct: function(topicId, totalSections) {
       const data = getStorageData();
@@ -304,62 +192,41 @@ const EETTracker = (function() {
       return Math.round((doneCount / uniqueSections.size) * 100);
     },
 
-    registerStudentToCloud: function(profile, accessCode = 'EET2026') {
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl || !profile || !profile.matric) return Promise.resolve({ local: true });
-      const payload = {
-        action: 'register',
-        course: 'DJJ20263',
-        matric: profile.matric,
-        name: profile.name,
-        studentClass: profile.studentClass,
-        accessCode: accessCode
-      };
-      return fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(() => ({ success: true })).catch(() => ({ local: true }));
-    },
-
     fetchDashboardData: function() {
       const scriptUrl = getScriptUrl();
-      if (!scriptUrl) return Promise.reject('Google Apps Script URL belum ditetapkan.');
+      if (!scriptUrl) return Promise.reject('Google Apps Script Web App URL has not been configured.');
       return fetch(`${scriptUrl}?action=list`).then(res => res.json());
     },
 
     sendProgressToCloud: function(topicId, scoreString = '') {
       const profile = getProfile();
       if (!profile || !profile.matric) {
-        showAuthModal('register');
-        return Promise.reject('Profile required');
+        window.location.href = 'login.html';
+        return Promise.reject('Login required');
       }
       const scriptUrl = getScriptUrl();
       const progress = this.getTopicProgress(topicId);
       const payload = {
+        action: 'log_progress',
         course: 'DJJ20263',
         matric: profile.matric,
         name: profile.name,
-        studentClass: profile.studentClass,
+        studentClass: profile.studentClass || 'PMM',
         topic: 'Topic ' + topicId,
         progress: progress,
-        score: scoreString || 'Selesai Belajar'
+        score: scoreString || 'Completed Study'
       };
       if (!scriptUrl) {
-        const newUrl = prompt('Sila masukkan Web App URL Google Apps Script pensyarah:\n(Masukkan sekali sahaja, ia akan disimpan pada pelayar ini)', '');
-        if (newUrl && newUrl.startsWith('http')) {
-          setScriptUrl(newUrl);
-          return this.sendProgressToCloud(topicId, scoreString);
-        }
-        return Promise.resolve({ local: true });
+        return Promise.resolve({ local: true, ok: true });
       }
       return fetch(scriptUrl, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
         body: JSON.stringify(payload)
-      }).then(() => ({ success: true }));
+      })
+        .then(res => res.json())
+        .then(data => ({ ok: !!(data && data.ok), success: !!(data && data.ok), data }))
+        .catch(() => ({ local: true, ok: false }));
     },
 
     updateUI: function(topicId) {
@@ -378,14 +245,6 @@ const EETTracker = (function() {
     init: function(topicId) {
       updateStudentBar();
 
-      // Auto-prompt student login/registration on first visit (matching DJJ40352)
-      const profile = getProfile();
-      if (!profile && !window.location.pathname.endsWith('login.html')) {
-        setTimeout(() => {
-          showAuthModal('register');
-        }, 700);
-      }
-
       const data = getStorageData();
       document.querySelectorAll('input.section-chk').forEach(cb => {
         const tId = cb.getAttribute('data-topic');
@@ -393,6 +252,7 @@ const EETTracker = (function() {
         if (data[tId] && data[tId][sId]) cb.checked = true;
         cb.addEventListener('change', (e) => this.setSectionDone(tId, sId, e.target.checked));
       });
+
       if (topicId) {
         this.updateUI(topicId);
         const syncBtn = document.getElementById(`btn-sync-${topicId}`);
@@ -400,22 +260,22 @@ const EETTracker = (function() {
         if (syncBtn) {
           syncBtn.addEventListener('click', () => {
             syncBtn.disabled = true;
-            syncBtn.textContent = '⏳ Menghantar...';
+            syncBtn.textContent = '⏳ Submitting...';
             this.sendProgressToCloud(topicId)
               .then((res) => {
                 syncBtn.disabled = false;
-                syncBtn.textContent = res.local ? '✓ Disimpan Secara Lokal' : '✓ Rekod Dihantar!';
+                syncBtn.textContent = res.local ? '✓ Saved Locally' : '✓ Progress Submitted!';
                 if (statusMsg) {
                   statusMsg.textContent = res.local
-                    ? '✓ Rekod disimpan pada peranti anda. Tetapkan URL Google Apps Script untuk penghantaran awan.'
-                    : '✓ Rekod kemajuan berjaya dihantar ke Google Sheet pensyarah!';
-                  statusMsg.style.color = '#2E7D32';
+                    ? '✓ Progress saved locally on this device. Connect Google Apps Script URL for cloud sync.'
+                    : '✓ Progress record successfully submitted to your lecturer\'s Google Sheet!';
+                  statusMsg.style.color = '#166534';
                 }
-                setTimeout(() => { syncBtn.textContent = '📤 Hantar Kemajuan ke Pensyarah'; }, 3000);
+                setTimeout(() => { syncBtn.textContent = '📤 Submit Progress to Lecturer'; }, 3000);
               })
               .catch(() => {
                 syncBtn.disabled = false;
-                syncBtn.textContent = '📤 Hantar Kemajuan ke Pensyarah';
+                syncBtn.textContent = '📤 Submit Progress to Lecturer';
               });
           });
         }

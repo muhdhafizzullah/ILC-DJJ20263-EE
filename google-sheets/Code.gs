@@ -1,6 +1,7 @@
 var ADMIN_EMAIL = 'muhdhafizzullah@pmm.edu.my';
 var ADMIN_CODE = 'JMHZ';
 var ADMIN_NAME = 'Muhammad Hafizzullah bin Zakaria';
+var ADMIN_DEPT = 'JKM PMM';
 var ADMIN_DEFAULT_PASS_HASH = 'b2588f381a06d9c79597e85c1a69db54aa839b3762c931461a6ec638462bd277';
 var TAC_EXPIRY_MIN = 10;
 var COURSE_TITLE = 'DJJ20263 - Electrical and Electronic Technology (PMM)';
@@ -72,7 +73,7 @@ function ensureAdmin_(u) {
   }
   u.appendRow([
     ADMIN_EMAIL.toLowerCase(), ADMIN_DEFAULT_PASS_HASH, 'DIRECT_SHA256',
-    'admin,staff', ADMIN_NAME, ADMIN_CODE, 'JKM PMM', 'TRUE', 'active',
+    'admin,staff', ADMIN_NAME, ADMIN_CODE, ADMIN_DEPT, 'TRUE', 'active',
     new Date().toISOString(), '', 'ADMIN'
   ]);
 }
@@ -186,7 +187,7 @@ function doGet(e) {
         });
       }
 
-      return out_({ ok: true, students: students, records: records, codes: codes });
+      return out_({ ok: true, students: students, users: students, records: records, codes: codes });
     }
 
     if (matricParam) {
@@ -225,15 +226,19 @@ function doPost(e) {
     var nowIso = new Date().toISOString();
     var nowMy = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HH:mm:ss');
 
+    if (act === 'verify_code') {
+      return out_(checkCode_(s.c, b.code || b.access_code));
+    }
+
     if (act === 'request_tac') {
       var email = String(b.email || '').trim().toLowerCase();
       var matric = String(b.matric || '').trim().toUpperCase();
-      if (matric.length < 4) return out_({ ok: false, error: 'Enter a valid No. Pendaftaran Pelajar.' });
+      if (matric.length < 4) return out_({ ok: false, error: 'Please enter a valid Student Matric Number.' });
       var cc = checkCode_(s.c, b.access_code);
       if (!cc.ok) return out_(cc);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out_({ ok: false, error: 'Invalid email address.' });
       if (findUser_(s.u, email) || findUser_(s.u, matric)) {
-        return out_({ ok: false, error: 'Email or Matric already registered. Please Login or Reset Password.' });
+        return out_({ ok: false, error: 'Email or Matric Number is already registered. Please Login or Reset Password.' });
       }
       var tac = String(Math.floor(100000 + Math.random() * 900000));
       var expIso = new Date(Date.now() + TAC_EXPIRY_MIN * 60000).toISOString();
@@ -246,14 +251,14 @@ function doPost(e) {
       return out_({ ok: true, message: '6-digit TAC sent to ' + email + ' (valid ' + TAC_EXPIRY_MIN + ' min).' });
     }
 
-    if (act === 'verify_register') {
+    if (act === 'verify_register' || act === 'register') {
       var rEmail = String(b.email || '').trim().toLowerCase();
       var rTac = String(b.tac || '').trim();
       var rPw = String(b.password || '');
       var rName = String(b.name || '').trim();
       var rMatric = String(b.matric || '').trim().toUpperCase();
-      var rCls = String(b.student_class || '').trim().toUpperCase();
-      var rCode = String(b.access_code || '').trim().toUpperCase();
+      var rCls = String(b.student_class || b.studentClass || '').trim().toUpperCase();
+      var rCode = String(b.access_code || b.accessCode || '').trim().toUpperCase();
       if (!rEmail || !rTac || !rName || !rMatric || !rCls || !rCode || rPw.length < 6) {
         return out_({ ok: false, error: 'All fields required (password min 6 characters).' });
       }
@@ -309,10 +314,10 @@ function doPost(e) {
       return out_({ ok: true, message: '6-digit Reset TAC sent to ' + fu.row[0] + '.' });
     }
 
-    if (act === 'verify_reset_password') {
+    if (act === 'verify_reset_password' || act === 'reset_password') {
       var vrEmail = String(b.email || '').trim().toLowerCase();
       var vrTac = String(b.tac || '').trim();
-      var newPw = String(b.new_password || '');
+      var newPw = String(b.new_password || b.password || '');
       if (newPw.length < 6) return out_({ ok: false, error: 'New password must be at least 6 characters.' });
       var fu2 = findUser_(s.u, vrEmail);
       if (!fu2) return out_({ ok: false, error: 'Account not found.' });
@@ -325,7 +330,7 @@ function doPost(e) {
       return out_({ ok: true, message: 'Password reset successful! You may now log in.' });
     }
 
-    if (act === 'create_code') {
+    if (act === 'create_code' || act === 'admin_create_access_code') {
       var newCode = String(b.code || '').trim().toUpperCase();
       var label = String(b.label || 'DJJ20263 Class').trim();
       var expStr = b.expires_at ? new Date(b.expires_at).toISOString() : new Date(Date.now() + Number(b.hours || 24) * 3600000).toISOString();
@@ -343,7 +348,7 @@ function doPost(e) {
       return out_({ ok: true, code: newCode, expires_at: expStr });
     }
 
-    if (act === 'toggle_code') {
+    if (act === 'toggle_code' || act === 'admin_toggle_access_code') {
       var targetCode = String(b.code || '').trim().toUpperCase();
       var newStatus = String(b.status || 'disabled').trim().toLowerCase();
       var tRows = s.c.getDataRange().getValues();
@@ -354,6 +359,43 @@ function doPost(e) {
         }
       }
       return out_({ ok: false, error: 'Access Code not found.' });
+    }
+
+    if (act === 'admin_list_users') {
+      var uRowsA = s.u.getDataRange().getValues();
+      var usersA = [];
+      for (var ua = 1; ua < uRowsA.length; ua++) {
+        usersA.push({
+          email: uRowsA[ua][0], role: uRowsA[ua][3], name: uRowsA[ua][4],
+          matric: uRowsA[ua][5], studentClass: uRowsA[ua][6], status: uRowsA[ua][8],
+          registeredAt: uRowsA[ua][9], lastActive: uRowsA[ua][10], accessCode: uRowsA[ua][11]
+        });
+      }
+      return out_({ ok: true, users: usersA, students: usersA });
+    }
+
+    if (act === 'admin_list_records') {
+      var rRowsA = s.r.getDataRange().getValues();
+      var recsA = [];
+      for (var ra = 1; ra < rRowsA.length; ra++) {
+        recsA.push({
+          timestamp: rRowsA[ra][0], matric: rRowsA[ra][1], name: rRowsA[ra][2],
+          studentClass: rRowsA[ra][3], topic: rRowsA[ra][4], progress: rRowsA[ra][5], score: rRowsA[ra][6]
+        });
+      }
+      return out_({ ok: true, records: recsA });
+    }
+
+    if (act === 'admin_list_access_codes') {
+      var cRowsA = s.c.getDataRange().getValues();
+      var codesA = [];
+      for (var ca = 1; ca < cRowsA.length; ca++) {
+        codesA.push({
+          code: cRowsA[ca][0], label: cRowsA[ca][1], expires_at: cRowsA[ca][2],
+          status: cRowsA[ca][3], created_at: cRowsA[ca][4]
+        });
+      }
+      return out_({ ok: true, codes: codesA });
     }
 
     if (act === 'admin_reset_password') {

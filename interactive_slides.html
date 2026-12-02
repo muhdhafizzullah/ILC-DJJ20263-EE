@@ -4,22 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Classroom Interactive Slide Viewer • DJJ20263</title>
-  <script>
-    (function() {
-      try {
-        var raw = localStorage.getItem('djj20263_student_profile');
-        var p = raw ? JSON.parse(raw) : null;
-        if (!p || (!p.matric && p.role !== 'admin' && p.role !== 'staff')) {
-          document.documentElement.style.display = 'none';
-          var target = (window.location.pathname.split('/').pop() || 'interactive_slides.html') + window.location.search + window.location.hash;
-          window.location.replace('login.html?next=' + encodeURIComponent(target));
-        }
-      } catch (e) {
-        document.documentElement.style.display = 'none';
-        window.location.replace('login.html');
-      }
-    })();
-  </script>
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/auth.js"></script>
   <style>
     :root {
       --bg-dark: #0F172A;
@@ -284,8 +270,8 @@
       <span id="zoomLabel" class="zoom-badge">100%</span>
       <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">➕</button>
       <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">100%</button>
-      <button id="laserBtn" class="tool-btn" title="Shortcut: L (Admin/Staf)">🔴 Laser</button>
-      <button id="penBtn" class="tool-btn" title="Shortcut: P (Admin/Staf)">✏️ Conteng</button>
+      <button id="laserBtn" class="tool-btn" title="Shortcut: L (Admin/Staff)">🔴 Laser</button>
+      <button id="penBtn" class="tool-btn" title="Shortcut: P (Admin/Staff)">✏️ Pen</button>
       <input type="color" id="penColor" class="color-picker" value="#EF4444" title="Pen Color">
       <button id="clearPenBtn" class="tool-btn">🗑️ Clear</button>
       <button id="pushFocusBtn" class="tool-btn hidden-ctrl" style="background:#B7791F; border-color:#E1AB37;" title="Push Page/Note Focus to Student Screens">📌 Push Focus</button>
@@ -296,11 +282,11 @@
   <!-- Live Sync Bar (MQTT over TLS WebSocket wss://broker.emqx.io:8084/mqtt) -->
   <div class="live-sync-bar">
     <div class="toolbar-group">
-      <span id="roleBadge" class="role-pill student">👤 Mod Pelajar</span>
+      <span id="roleBadge" class="role-pill student">👤 Student Mode</span>
       <span style="color:#94A3B8;">Room:</span>
       <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="ROOM CODE">
 
-      <!-- Admin / Staf Host Controls -->
+      <!-- Admin / Staff Host Controls -->
       <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Broadcast Live</button>
       <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Join Link</button>
 
@@ -316,8 +302,8 @@
 
   <!-- Push Focus Alert Banner -->
   <div id="focusBanner" class="focus-banner">
-    <span id="focusText">📌 Pensyarah meminta anda rujuk halaman ini!</span>
-    <a id="focusLink" href="topic1.html" target="_blank" rel="noopener">Buka Halaman &rarr;</a>
+    <span id="focusText">📌 Your lecturer pushed a page focus alert!</span>
+    <a id="focusLink" href="topic1.html" target="_blank" rel="noopener">Open Page &rarr;</a>
     <button type="button" id="focusClose" style="background:none;border:none;color:#FFF;font-size:1.2rem;cursor:pointer;">&times;</button>
   </div>
 
@@ -415,7 +401,7 @@
     function applyRoleUI() {
       if (isAdminOrStaff) {
         roleBadge.className = 'role-pill admin';
-        roleBadge.textContent = `🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAF'}: ${profile.name}`;
+        roleBadge.textContent = `🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAFF'}: ${profile.name}`;
         startLiveBtn.classList.remove('hidden-ctrl');
         pushFocusBtn.classList.remove('hidden-ctrl');
         joinLiveBtn.classList.add('hidden-ctrl');
@@ -501,10 +487,10 @@
     // === HOST: PUSH PAGE / NOTE FOCUS ALERT ===
     pushFocusBtn.addEventListener('click', () => {
       if (!isAdminOrStaff) return;
-      const choice = prompt('Masukkan halaman untuk difokuskan pelajar (contoh: topic1.html#sec-1-3, topic2.html#sec-2-2, circuits_lab.html#sec-3phase):', 'topic1.html#sec-1-3');
+      const choice = prompt('Enter target page/section for students (e.g., topic1.html#sec-1-3, topic2.html#sec-2-2, circuits_lab.html#sec-3phase):', 'topic1.html#sec-1-3');
       if (!choice) return;
-      const note = prompt('Mesej ringkas kepada pelajar:', 'Sila buka & uji Makmal Interaktif pada bahagian ini sekarang!');
-      publishMqtt('focus', { url: choice.trim(), text: (note || 'Sila rujuk halaman ini!').trim() }, false);
+      const note = prompt('Short message to students:', 'Please open and test the interactive lab on this section now!');
+      publishMqtt('focus', { url: choice.trim(), text: (note || 'Please refer to this page!').trim() }, false);
       alert('📌 Focus alert pushed to all connected students!');
     });
 

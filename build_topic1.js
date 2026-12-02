@@ -517,7 +517,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
           <div class="sim-card">
             <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (Live Circuit, Component Values &amp; 4 Stage Waveforms)</span><span>Topic 1.3.5 Design Bench</span></div>
             <div class="sim-body">
-              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Ubah nilai <strong>setiap komponen pada litar di bawah</strong> (<strong>T1, D1–D4, C1, U1, R<sub>L</sub></strong>) untuk melihat bentuk gelombang pada kesemua 4 peringkat serta semakan keselamatan kejuruteraan secara automatik:</p>
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Adjust <strong>every component value in the live circuit below</strong> (<strong>T1, D1–D4, C1, U1, R<sub>L</sub></strong>) to observe all 4 stage waveforms simultaneously with automatic engineering safety diagnostics:</p>
 
               <!-- Live Dynamic Circuit Diagram inside the Lab (100% Closed-Loop Orthogonal Wiring) -->
               <div class="diagram-frame" style="margin:0 0 1rem 0; padding:0.75rem;">
@@ -634,7 +634,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
                 <div class="sim-field"><label for="rect-load">4. Load Resistor R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" step="10"></div>
               </div>
 
-              <!-- Live Engineering Validation & "Kenapa Tak Boleh?" Diagnostics Box -->
+              <!-- Live Engineering Validation & "Why Doesn't This Work?" Diagnostics Box -->
               <div id="lab-rect-diag" style="margin-bottom:0.9rem;"></div>
 
               <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">

@@ -412,14 +412,14 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
               <div id="cl-prob-box" class="we-problem" style="margin-bottom:1rem;"></div>
 
               <div style="background:#FFF8E6; border:1px dashed #E0A526; border-radius:8px; padding:0.9rem 1rem; margin-bottom:1rem;">
-                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Langkah 1: Buat pengiraan lengkap di atas kertas, kemudian tangkap gambar / muat naik di sini:</strong>
+                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Step 1: Complete your full calculation on paper, then capture or upload a photo here:</strong>
                 <input type="file" id="cl-paper-file" accept="image/*" capture="environment" style="font-size:0.88rem;">
                 <div id="cl-paper-prev" style="margin-top:0.65rem;"></div>
               </div>
 
-              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Langkah 2: Masukkan jawapan akhir daripada kertas anda untuk semakan sistem:</strong>
+              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Step 2: Enter your final answers from paper for automated verification:</strong>
               <div id="cl-prob-inputs" class="sim-controls"></div>
-              <button type="button" class="sim-btn" id="cl-check-btn" style="background:#16A34A; color:#FFFFFF;">✅ Semak Jawapan &amp; Bandingkan Jalan Kerja</button>
+              <button type="button" class="sim-btn" id="cl-check-btn" style="background:#16A34A; color:#FFFFFF;">✅ Check Answers &amp; Compare Working</button>
               <div id="cl-prob-result" style="margin-top:1rem;"></div>
             </div>
           </div>
@@ -697,7 +697,7 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
         inputsWrap.innerHTML = activeProb.fields.map(f => \`
           <div class="sim-field">
             <label for="cl-in-\${f.k}">\${f.label}</label>
-            <input type="number" step="any" id="cl-in-\${f.k}" placeholder="Jawapan kertas anda...">
+            <input type="number" step="any" id="cl-in-\${f.k}" placeholder="Your paper answer...">
           </div>\`).join('');
       }
 
@@ -722,18 +722,18 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
           const tol = Math.max(0.08, Math.abs(f.exp) * 0.03);
           const ok = !isNaN(val) && Math.abs(val - f.exp) <= tol;
           if (ok) okCount++;
-          rows += \`<div style="padding:0.45rem 0.7rem; border-radius:6px; margin-bottom:0.4rem; background:\${ok ? '#DCFCE7' : '#FEE2E2'}; color:\${ok ? '#166534' : '#991B1B'}; font-size:0.9rem;">\${ok ? '✅' : '❌'} <strong>\${f.label}:</strong> Anda = <em>\${isNaN(val) ? 'Kosong' : val} \${f.unit}</em> | Tepat = <strong>\${f.exp.toFixed(2)} \${f.unit}</strong></div>\`;
+          rows += \`<div style="padding:0.45rem 0.7rem; border-radius:6px; margin-bottom:0.4rem; background:\${ok ? '#DCFCE7' : '#FEE2E2'}; color:\${ok ? '#166534' : '#991B1B'}; font-size:0.9rem;">\${ok ? '✅' : '❌'} <strong>\${f.label}:</strong> Your answer = <em>\${isNaN(val) ? 'Empty' : val} \${f.unit}</em> | Expected = <strong>\${f.exp.toFixed(2)} \${f.unit}</strong></div>\`;
         });
         resBox.innerHTML = \`
           <div style="border:1.5px solid \${okCount === activeProb.fields.length ? '#16A34A' : '#E0A526'}; border-radius:10px; padding:1rem; background:#F8FBFE;">
-            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Keputusan: \${okCount} / \${activeProb.fields.length} Tepat \${paperImg ? '• 📷 Bukti Foto Kertas Dimuat Naik' : ''}</div>
+            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Check Result: \${okCount} / \${activeProb.fields.length} Correct \${paperImg ? '&bull; 📷 Paper Photo Uploaded' : ''}</div>
             \${rows}
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-top:0.85rem;">
               <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;">
-                <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📘 Jalan Kerja Rasmi:</strong>
+                <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📘 Official Step-by-Step Working:</strong>
                 <div style="font-size:0.9rem; line-height:1.6;">\${activeProb.working}</div>
               </div>
-              \${paperImg ? \`<div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;"><strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Foto Kertas Kerja Anda:</strong><img src="\${paperImg}" style="max-width:100%; max-height:260px; border-radius:6px;"></div>\` : ''}
+              \${paperImg ? \`<div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;"><strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Your Paper Working Photo:</strong><img src="\${paperImg}" style="max-width:100%; max-height:260px; border-radius:6px;"></div>\` : ''}
             </div>
           </div>\`;
       });

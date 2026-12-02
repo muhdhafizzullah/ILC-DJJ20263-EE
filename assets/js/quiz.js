@@ -93,11 +93,11 @@ const EETQuiz = (function() {
         if (score === quizData.length) {
           scoreBanner.style.backgroundColor = '#E6F4EA';
           scoreBanner.style.color = '#137333';
-          scoreBanner.innerHTML = `🎉 <strong>Tahniah! Skor: ${scoreStr}.</strong> Anda telah menguasai Topik ${topicId}.0! Klik <em>Hantar Kemajuan ke Pensyarah</em> di bawah untuk merekodkan skor anda.`;
+          scoreBanner.innerHTML = `🎉 <strong>Congratulations! Score: ${scoreStr}.</strong> You have mastered Topic ${topicId}.0! Click <em>Submit Progress to Lecturer</em> below to record your score.`;
         } else {
           scoreBanner.style.backgroundColor = '#FFF8E6';
           scoreBanner.style.color = '#7A5308';
-          scoreBanner.innerHTML = `<strong>Skor Anda: ${scoreStr}.</strong> Semak jalan kerja di atas dan klik 'Retry Quiz' untuk cuba lagi, atau hantar skor semasa anda.`;
+          scoreBanner.innerHTML = `<strong>Your Score: ${scoreStr}.</strong> Review the explanations above and click 'Retry Quiz' to try again, or submit your current score.`;
         }
 
         submitBtn.style.display = 'none';

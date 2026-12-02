@@ -11,22 +11,8 @@ function getHead(title, extraStyle = '') {
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/eet-extras.css">
-  <script>
-    (function() {
-      try {
-        var raw = localStorage.getItem('djj20263_student_profile');
-        var p = raw ? JSON.parse(raw) : null;
-        if (!p || (!p.matric && p.role !== 'admin' && p.role !== 'staff')) {
-          document.documentElement.style.display = 'none';
-          var target = (window.location.pathname.split('/').pop() || 'index.html') + window.location.search + window.location.hash;
-          window.location.replace('login.html?next=' + encodeURIComponent(target));
-        }
-      } catch (e) {
-        document.documentElement.style.display = 'none';
-        window.location.replace('login.html');
-      }
-    })();
-  </script>
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/auth.js"></script>
   ${extraStyle ? `<style>${extraStyle}</style>` : ''}
 </head>`;
 }
@@ -63,16 +49,16 @@ function getHeader(activePage = '') {
         <li><a href="circuits_lab.html" class="${activePage === 'circuits' ? 'active' : ''}" style="color:#7DD3FC; font-weight:700;">⚡ Circuits &amp; RLC Lab</a></li>
         <li><a href="interactive_slides.html" style="color:#E1AB37; font-weight:700;">📡 Live Slides</a></li>
         <li><a href="glossary.html" class="${activePage === 'glossary' ? 'active' : ''}">Glossary</a></li>
-        <li><a href="login.html" style="color:#93C5FD; font-weight:700;">🔐 Login Pelajar</a></li>
+        <li><a href="login.html" style="color:#93C5FD; font-weight:700;">🔐 Login Portal</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Student Status Bar -->
+  <!-- User Session Status Bar -->
   <div class="student-bar-wrapper">
     <div class="student-bar-container" id="student-status-bar">
       <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
+        <span>👤 Checking user session...</span>
       </div>
     </div>
   </div>`;
@@ -133,12 +119,12 @@ function formatSyncCard(topicId) {
   return `
   <div class="card-sync-progress">
     <div class="sync-info">
-      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
-      <span>Klik untuk menghantar status penyiapan Topik ${topicId}.0 dan markah kuiz anda ke Google Sheet pensyarah.</span>
+      <strong>📤 Submit Progress &amp; Score to Lecturer</strong>
+      <span>Click to submit your Topic ${topicId}.0 completion progress and quiz score to your lecturer's Google Sheet.</span>
       <div id="sync-status-${topicId}" class="sync-status-msg"></div>
     </div>
     <button type="button" class="btn-send-progress" id="btn-sync-${topicId}">
-      <span>📤 Hantar Kemajuan ke Pensyarah</span>
+      <span>📤 Submit Progress to Lecturer</span>
     </button>
   </div>`;
 }
