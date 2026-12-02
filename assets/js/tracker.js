@@ -73,12 +73,37 @@ const EETTracker = (function() {
     googleScriptUrl = url;
   }
 
+  function isStaffOrAdmin() {
+    const p = getProfile();
+    return !!(p && (p.role === 'admin' || p.role === 'staff'));
+  }
+
   function updateStudentBar() {
     const bar = document.getElementById('student-status-bar');
     if (!bar) return;
 
     const profile = getProfile();
-    if (profile && profile.matric) {
+    if (profile && (profile.role === 'admin' || profile.role === 'staff')) {
+      bar.innerHTML = `
+        <div class="student-info">
+          <span style="background:#E0A526; color:#0B2A4A; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAF / PENSYARAH'}</span>
+          <span class="student-badge-logged">${profile.name} (${profile.matric || 'JKM PMM'})</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <a href="interactive_slides.html" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">📡 Buka Live Slides</a>
+          <button type="button" class="btn-auth-action" id="btn-change-student">Log Keluar</button>
+        </div>
+      `;
+      const changeBtn = document.getElementById('btn-change-student');
+      if (changeBtn) {
+        changeBtn.addEventListener('click', () => {
+          if (confirm('Log keluar daripada sesi Admin / Staf?')) {
+            setProfile(null);
+            window.location.href = 'login.html';
+          }
+        });
+      }
+    } else if (profile && profile.matric) {
       bar.innerHTML = `
         <div class="student-info">
           <span>👤 Pelajar:</span>
@@ -101,10 +126,11 @@ const EETTracker = (function() {
     } else {
       bar.innerHTML = `
         <div class="student-info">
-          <span>⚠️ Anda belum mendaftar profil pelajar DJJ20263.</span>
+          <span>⚠️ Anda belum log masuk (Pelajar / Staf DJJ20263).</span>
         </div>
-        <div>
-          <button type="button" class="btn-auth-action" id="btn-open-register">Daftar / Log Masuk Pelajar</button>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <button type="button" class="btn-auth-action" id="btn-open-register">Daftar / Log Masuk</button>
+          <a href="login.html#staff" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">🛡️ Login Staf/Admin</a>
         </div>
       `;
       const regBtn = document.getElementById('btn-open-register');
@@ -235,7 +261,7 @@ const EETTracker = (function() {
   }
 
   return {
-    getProfile, setProfile, getScriptUrl, setScriptUrl, showAuthModal,
+    getProfile, setProfile, isStaffOrAdmin, getScriptUrl, setScriptUrl, showAuthModal,
 
     getStoredTopicPct: function(topicId, totalSections) {
       const data = getStorageData();

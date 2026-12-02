@@ -612,14 +612,19 @@ const html = `<!DOCTYPE html>
     .page-indicator { font-size: 0.88rem; font-weight: 700; color: #CBD5E1; min-width: 98px; text-align: center; }
     .jump-input { width: 48px; background: #0F172A; color: #FFFFFF; border: 1px solid #475569; border-radius: 4px; padding: 5px; text-align: center; font-size: 0.84rem; }
 
-    /* Stage */
+    /* Stage & Zoom Container */
     .presentation-container {
       flex: 1; position: relative; display: flex; justify-content: center; align-items: center;
-      overflow: hidden; background-color: #020617; padding: 14px;
+      overflow: auto; background-color: #020617; padding: 14px;
+    }
+    .zoom-stage {
+      transform-origin: center center;
+      transition: transform 0.18s ease-out;
+      display: flex; justify-content: center; align-items: center;
     }
     .canvas-wrapper {
       position: relative;
-      width: min(1120px, calc((100vh - 96px) * 16 / 9), 96vw);
+      width: min(1120px, calc((100vh - 135px) * 16 / 9), 96vw);
       aspect-ratio: 16 / 9;
       background: #FFFFFF;
       color: #1B2430;
@@ -629,6 +634,41 @@ const html = `<!DOCTYPE html>
       display: flex;
       flex-direction: column;
     }
+
+    /* Live Broadcast / Student Sync Sub-Bar */
+    .live-sync-bar {
+      background: #0B192C;
+      border-bottom: 1px solid #334155;
+      padding: 6px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      z-index: 95;
+    }
+    .role-pill {
+      padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.76rem;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .role-pill.admin { background: #E0A526; color: #0B2A4A; }
+    .role-pill.student { background: #1E3A5F; color: #93C5FD; border: 1px solid #3B82F6; }
+    .room-input {
+      background: #0F172A; color: #FFFFFF; border: 1px solid #475569;
+      border-radius: 6px; padding: 5px 9px; font-size: 0.84rem; width: 155px;
+      text-transform: uppercase; font-weight: 700;
+    }
+    .live-status-pill {
+      padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
+      background: #1E293B; color: #94A3B8; border: 1px solid #475569;
+    }
+    .live-status-pill.online { background: #14532D; color: #86EFAC; border-color: #22C55E; }
+    .live-status-pill.error { background: #7F1D1D; color: #FCA5A5; border-color: #EF4444; }
+    .zoom-badge {
+      font-size: 0.82rem; font-weight: 700; color: #E2E8F0; min-width: 48px; text-align: center;
+    }
+    .hidden-ctrl { display: none !important; }
 
     /* Native 16:9 Slide Layout */
     #slide-stage {
@@ -734,46 +774,338 @@ const html = `<!DOCTYPE html>
     </div>
 
     <div class="toolbar-group">
-      <button id="laserBtn" class="tool-btn" title="Shortcut: L">🔴 Laser Pointer</button>
-      <button id="penBtn" class="tool-btn" title="Shortcut: P">✏️ Pen / Conteng</button>
+      <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">🔍−</button>
+      <span id="zoomLabel" class="zoom-badge">100%</span>
+      <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">🔍+</button>
+      <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">1:1</button>
+    </div>
+
+    <div class="toolbar-group" id="presenterToolsGroup">
+      <button id="laserBtn" class="tool-btn" title="Shortcut: L (Admin/Staf)">🔴 Laser</button>
+      <button id="penBtn" class="tool-btn" title="Shortcut: P (Admin/Staf)">✏️ Conteng</button>
       <input type="color" id="penColor" class="color-picker" value="#EF4444" title="Pen Color">
-      <button id="clearPenBtn" class="tool-btn">🗑️ Clear Ink</button>
-      <button id="fullscreenBtn" class="tool-btn">⛶ Full Screen</button>
+      <button id="clearPenBtn" class="tool-btn">🗑️ Clear</button>
+      <button id="fullscreenBtn" class="tool-btn">⛶ Full</button>
     </div>
   </header>
 
+  <!-- Live Sync Bar (Role-Based: Admin/Staf = Host Broadcast, Pelajar = Live Follower) -->
+  <div class="live-sync-bar">
+    <div class="toolbar-group">
+      <span id="roleBadge" class="role-pill student">👤 Mod Pelajar</span>
+      <span style="color:#94A3B8;">Kod Bilik:</span>
+      <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="KOD BILIK">
+
+      <!-- Admin / Staf Host Controls -->
+      <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Start Live Class</button>
+      <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Link Pelajar</button>
+
+      <!-- Student Join Controls -->
+      <button id="joinLiveBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;">👀 Join Live Class</button>
+      <button id="leaveLiveBtn" class="tool-btn hidden-ctrl" style="background:#991B1B; border-color:#EF4444;">⏹ Keluar Live</button>
+      <a href="login.html#staff" id="staffLoginShortcut" class="tool-btn" style="background:#E0A526; color:#0B2A4A; border-color:#F59E0B;">🛡️ Login Staf / Admin</a>
+    </div>
+    <div class="toolbar-group">
+      <span id="liveStatusPill" class="live-status-pill">⚪ Offline (Paparan Tempatan)</span>
+    </div>
+  </div>
+
   <main class="presentation-container" id="presentationContainer">
-    <div class="canvas-wrapper" id="canvasWrapper">
-      <div id="slide-stage"></div>
-      <canvas id="drawing-canvas"></canvas>
-      <div id="laser-pointer"></div>
+    <div class="zoom-stage" id="zoomStage">
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <div id="slide-stage"></div>
+        <canvas id="drawing-canvas"></canvas>
+        <div id="laser-pointer"></div>
+      </div>
     </div>
   </main>
 
+  <script src="assets/js/tracker.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     const DECKS = ${JSON.stringify(slideDecks)};
     const stage = document.getElementById('slide-stage');
     const wrapper = document.getElementById('canvasWrapper');
+    const zoomStage = document.getElementById('zoomStage');
     const drawCanvas = document.getElementById('drawing-canvas');
     const drawCtx = drawCanvas.getContext('2d');
     const laser = document.getElementById('laser-pointer');
     const topicSelect = document.getElementById('topicSelect');
     const pageIndicator = document.getElementById('pageIndicator');
     const jumpInput = document.getElementById('jumpInput');
+    const zoomLabel = document.getElementById('zoomLabel');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    const laserBtn = document.getElementById('laserBtn');
+    const penBtn = document.getElementById('penBtn');
+    const penColorInput = document.getElementById('penColor');
+    const clearPenBtn = document.getElementById('clearPenBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    const roleBadge = document.getElementById('roleBadge');
+    const roomCodeInput = document.getElementById('roomCodeInput');
+    const startLiveBtn = document.getElementById('startLiveBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const joinLiveBtn = document.getElementById('joinLiveBtn');
+    const leaveLiveBtn = document.getElementById('leaveLiveBtn');
+    const staffLoginShortcut = document.getElementById('staffLoginShortcut');
+    const liveStatusPill = document.getElementById('liveStatusPill');
+
+    const isAdminOrStaff = (typeof EETTracker !== 'undefined') && EETTracker.isStaffOrAdmin();
+    const profile = (typeof EETTracker !== 'undefined') ? EETTracker.getProfile() : null;
 
     let currentDeck = 'topic1';
     let currentSlide = 1;
+    let currentZoom = 1.0;
     let currentMode = 'normal';
     let isDrawing = false;
+    let lastNormPt = null;
     let penColor = '#EF4444';
+    let strokeSegments = []; // [{x1,y1,x2,y2,color}] in normalized 0..1 coords
 
+    // Live WebRTC (PeerJS) State
+    let peer = null;
+    let hostConnections = [];
+    let studentConn = null;
+    let isHostingLive = false;
+    let isFollowingLive = false;
+
+    // Configure UI by Role (Admin/Staf vs Student)
+    function applyRoleUI() {
+      if (isAdminOrStaff) {
+        roleBadge.className = 'role-pill admin';
+        roleBadge.textContent = \`🛡️ \${profile.role === 'admin' ? 'ADMIN' : 'STAF'}: \${profile.name}\`;
+        startLiveBtn.classList.remove('hidden-ctrl');
+        joinLiveBtn.classList.add('hidden-ctrl');
+        staffLoginShortcut.classList.add('hidden-ctrl');
+      } else {
+        roleBadge.className = 'role-pill student';
+        roleBadge.textContent = profile && profile.name ? \`👤 Pelajar: \${profile.name}\` : '👤 Mod Pelajar (Baca Sahaja)';
+        // Lock presenter-only annotation & laser tools for students
+        laserBtn.classList.add('hidden-ctrl');
+        penBtn.classList.add('hidden-ctrl');
+        penColorInput.classList.add('hidden-ctrl');
+        clearPenBtn.classList.add('hidden-ctrl');
+      }
+    }
+    applyRoleUI();
+
+    function setLiveStatus(text, stateClass = '') {
+      liveStatusPill.textContent = text;
+      liveStatusPill.className = 'live-status-pill ' + stateClass;
+    }
+
+    function broadcast(msg) {
+      if (!isHostingLive || hostConnections.length === 0) return;
+      hostConnections = hostConnections.filter(c => c && c.open);
+      hostConnections.forEach(c => {
+        try { c.send(msg); } catch (e) {}
+      });
+    }
+
+    function updateHostCount() {
+      const count = hostConnections.filter(c => c && c.open).length;
+      setLiveStatus(\`🟢 LIVE BROADCAST • 👥 \${count} Pelajar Bersambung\`, 'online');
+    }
+
+    function sanitizeRoomId(code) {
+      return 'djj20263-live-' + (code || 'PMM-EET-2026').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    }
+
+    // === ADMIN / STAF: START LIVE BROADCAST ===
+    startLiveBtn.addEventListener('click', () => {
+      if (!isAdminOrStaff) return;
+      if (isHostingLive) {
+        if (peer) peer.destroy();
+        peer = null; hostConnections = []; isHostingLive = false;
+        startLiveBtn.textContent = '📡 Start Live Class';
+        startLiveBtn.style.background = '#16A34A';
+        copyLinkBtn.classList.add('hidden-ctrl');
+        setLiveStatus('⚪ Live Dihentikan (Paparan Tempatan)');
+        return;
+      }
+      if (typeof Peer === 'undefined') {
+        setLiveStatus('✗ PeerJS tidak dapat dimuat (semak internet)', 'error');
+        return;
+      }
+      const roomId = sanitizeRoomId(roomCodeInput.value);
+      setLiveStatus('⏳ Memulakan bilik Live...');
+      peer = new Peer(roomId);
+      peer.on('open', () => {
+        isHostingLive = true;
+        startLiveBtn.textContent = '⏹ Stop Live';
+        startLiveBtn.style.background = '#991B1B';
+        copyLinkBtn.classList.remove('hidden-ctrl');
+        updateHostCount();
+      });
+      peer.on('connection', (conn) => {
+        hostConnections.push(conn);
+        conn.on('open', () => {
+          updateHostCount();
+          // Immediately sync late-joining student to current slide, zoom & ink
+          conn.send({
+            type: 'full_sync',
+            deck: currentDeck,
+            slide: currentSlide,
+            zoom: currentZoom,
+            strokes: strokeSegments
+          });
+        });
+        conn.on('close', updateHostCount);
+        conn.on('error', updateHostCount);
+      });
+      peer.on('error', (err) => {
+        setLiveStatus('✗ Ralat Live: ' + (err.type || err.message), 'error');
+      });
+    });
+
+    copyLinkBtn.addEventListener('click', () => {
+      const code = roomCodeInput.value.trim().toUpperCase();
+      const url = window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(code);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          copyLinkBtn.textContent = '✓ Link Disalin!';
+          setTimeout(() => { copyLinkBtn.textContent = '🔗 Copy Link Pelajar'; }, 2200);
+        });
+      } else {
+        prompt('Salin pautan ini untuk pelajar:', url);
+      }
+    });
+
+    // === STUDENT: JOIN LIVE CLASS ===
+    function joinLiveRoom(code) {
+      if (typeof Peer === 'undefined') {
+        setLiveStatus('✗ Tiada sambungan internet untuk Live Sync', 'error');
+        return;
+      }
+      const roomId = sanitizeRoomId(code);
+      setLiveStatus('⏳ Menyambung ke pensyarah...');
+      if (peer) peer.destroy();
+      peer = new Peer();
+      peer.on('open', () => {
+        studentConn = peer.connect(roomId, { reliable: true });
+        studentConn.on('open', () => {
+          isFollowingLive = true;
+          joinLiveBtn.classList.add('hidden-ctrl');
+          leaveLiveBtn.classList.remove('hidden-ctrl');
+          setStudentFollowLock(true);
+          setLiveStatus(\`🟢 LIVE: Mengikuti Pensyarah (\${code.toUpperCase()})\`, 'online');
+        });
+        studentConn.on('data', handleLiveMessage);
+        studentConn.on('close', () => {
+          isFollowingLive = false;
+          setStudentFollowLock(false);
+          joinLiveBtn.classList.remove('hidden-ctrl');
+          leaveLiveBtn.classList.add('hidden-ctrl');
+          setLiveStatus('⚪ Sesi Live Pensyarah telah tamat.');
+        });
+      });
+      peer.on('error', () => {
+        setLiveStatus('✗ Bilik Live belum aktif. Pastikan pensyarah telah klik Start Live.', 'error');
+      });
+    }
+
+    function setStudentFollowLock(locked) {
+      topicSelect.disabled = locked;
+      prevBtn.disabled = locked;
+      nextBtn.disabled = locked;
+      jumpInput.disabled = locked;
+      zoomInBtn.disabled = locked;
+      zoomOutBtn.disabled = locked;
+      zoomResetBtn.disabled = locked;
+    }
+
+    joinLiveBtn.addEventListener('click', () => joinLiveRoom(roomCodeInput.value));
+    leaveLiveBtn.addEventListener('click', () => {
+      if (studentConn) studentConn.close();
+      if (peer) peer.destroy();
+      isFollowingLive = false;
+      setStudentFollowLock(false);
+      laser.style.display = 'none';
+      leaveLiveBtn.classList.add('hidden-ctrl');
+      joinLiveBtn.classList.remove('hidden-ctrl');
+      setLiveStatus('⚪ Offline (Paparan Tempatan)');
+    });
+
+    function handleLiveMessage(msg) {
+      if (!msg || !msg.type) return;
+      if (msg.type === 'full_sync') {
+        currentDeck = msg.deck;
+        topicSelect.value = currentDeck;
+        renderSlide(msg.slide, true);
+        applyZoom(msg.zoom || 1.0, true);
+        strokeSegments = msg.strokes || [];
+        redrawAllStrokes();
+      } else if (msg.type === 'slide') {
+        currentDeck = msg.deck;
+        topicSelect.value = currentDeck;
+        renderSlide(msg.slide, true);
+      } else if (msg.type === 'zoom') {
+        applyZoom(msg.zoom, true);
+      } else if (msg.type === 'laser') {
+        if (msg.visible) {
+          laser.style.display = 'block';
+          laser.style.left = (msg.nx * wrapper.clientWidth) + 'px';
+          laser.style.top = (msg.ny * wrapper.clientHeight) + 'px';
+        } else {
+          laser.style.display = 'none';
+        }
+      } else if (msg.type === 'stroke') {
+        strokeSegments.push(msg.seg);
+        drawSegment(msg.seg);
+      } else if (msg.type === 'clear_ink') {
+        strokeSegments = [];
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      }
+    }
+
+    // === CANVAS & DRAWING ===
     function syncCanvas() {
       drawCanvas.width = wrapper.clientWidth;
       drawCanvas.height = wrapper.clientHeight;
+      redrawAllStrokes();
     }
     window.addEventListener('resize', syncCanvas);
 
-    function renderSlide(num) {
+    function drawSegment(seg) {
+      drawCtx.strokeStyle = seg.color || '#EF4444';
+      drawCtx.lineWidth = 4;
+      drawCtx.lineCap = 'round';
+      drawCtx.lineJoin = 'round';
+      drawCtx.beginPath();
+      drawCtx.moveTo(seg.x1 * drawCanvas.width, seg.y1 * drawCanvas.height);
+      drawCtx.lineTo(seg.x2 * drawCanvas.width, seg.y2 * drawCanvas.height);
+      drawCtx.stroke();
+    }
+
+    function redrawAllStrokes() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      strokeSegments.forEach(drawSegment);
+    }
+
+    function clearDrawings(fromRemote = false) {
+      strokeSegments = [];
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      if (!fromRemote && isHostingLive) broadcast({ type: 'clear_ink' });
+    }
+
+    // === ZOOM CONTROLS ===
+    function applyZoom(val, fromRemote = false) {
+      currentZoom = Math.max(0.6, Math.min(2.0, Math.round(val * 10) / 10));
+      zoomStage.style.transform = \`scale(\${currentZoom})\`;
+      zoomLabel.textContent = Math.round(currentZoom * 100) + '%';
+      if (!fromRemote && isHostingLive) broadcast({ type: 'zoom', zoom: currentZoom });
+    }
+    zoomInBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom + 0.1); });
+    zoomOutBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom - 0.1); });
+    zoomResetBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(1.0); });
+
+    // === SLIDE RENDERER ===
+    function renderSlide(num, fromRemote = false) {
       const slides = DECKS[currentDeck].slides;
       const total = slides.length;
       if (num < 1) num = 1;
@@ -823,91 +1155,112 @@ const html = `<!DOCTYPE html>
       pageIndicator.textContent = \`Slide \${num} / \${total}\`;
       jumpInput.max = total;
       jumpInput.value = num;
+      strokeSegments = [];
       syncCanvas();
-      clearDrawings();
+      if (!fromRemote && isHostingLive) {
+        broadcast({ type: 'slide', deck: currentDeck, slide: currentSlide });
+      }
     }
-
-    function clearDrawings() { drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); }
 
     function setMode(mode) {
+      if (!isAdminOrStaff) return;
       currentMode = mode;
-      document.getElementById('laserBtn').classList.toggle('active', mode === 'laser');
-      document.getElementById('penBtn').classList.toggle('active', mode === 'pen');
+      laserBtn.classList.toggle('active', mode === 'laser');
+      penBtn.classList.toggle('active', mode === 'pen');
       laser.style.display = mode === 'laser' ? 'block' : 'none';
       drawCanvas.style.cursor = mode === 'laser' ? 'none' : (mode === 'pen' ? 'crosshair' : 'default');
+      if (mode !== 'laser' && isHostingLive) broadcast({ type: 'laser', visible: false });
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => renderSlide(currentSlide - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => renderSlide(currentSlide + 1));
-    jumpInput.addEventListener('change', (e) => renderSlide(parseInt(e.target.value, 10) || 1));
-    topicSelect.addEventListener('change', (e) => { currentDeck = e.target.value; renderSlide(1); });
-    document.getElementById('laserBtn').addEventListener('click', () => setMode(currentMode === 'laser' ? 'normal' : 'laser'));
-    document.getElementById('penBtn').addEventListener('click', () => setMode(currentMode === 'pen' ? 'normal' : 'pen'));
-    document.getElementById('penColor').addEventListener('input', (e) => penColor = e.target.value);
-    document.getElementById('clearPenBtn').addEventListener('click', clearDrawings);
-    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    prevBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide - 1); });
+    nextBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide + 1); });
+    jumpInput.addEventListener('change', (e) => { if (!isFollowingLive) renderSlide(parseInt(e.target.value, 10) || 1); });
+    topicSelect.addEventListener('change', (e) => { if (!isFollowingLive) { currentDeck = e.target.value; renderSlide(1); } });
+    laserBtn.addEventListener('click', () => setMode(currentMode === 'laser' ? 'normal' : 'laser'));
+    penBtn.addEventListener('click', () => setMode(currentMode === 'pen' ? 'normal' : 'pen'));
+    penColorInput.addEventListener('input', (e) => penColor = e.target.value);
+    clearPenBtn.addEventListener('click', () => clearDrawings(false));
+    fullscreenBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT') return;
+      if (e.target.tagName === 'INPUT' || isFollowingLive) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(currentSlide + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(currentSlide - 1); }
-      else if (e.key === 'l' || e.key === 'L') setMode(currentMode === 'laser' ? 'normal' : 'laser');
-      else if (e.key === 'p' || e.key === 'P') setMode(currentMode === 'pen' ? 'normal' : 'pen');
+      else if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.1);
+      else if (e.key === '-') applyZoom(currentZoom - 0.1);
+      else if (e.key === '0') applyZoom(1.0);
+      else if (isAdminOrStaff && (e.key === 'l' || e.key === 'L')) setMode(currentMode === 'laser' ? 'normal' : 'laser');
+      else if (isAdminOrStaff && (e.key === 'p' || e.key === 'P')) setMode(currentMode === 'pen' ? 'normal' : 'pen');
     });
 
-    function getPos(e) {
+    function getNormPos(e) {
       const rect = drawCanvas.getBoundingClientRect();
       const pt = e.touches ? e.touches[0] : e;
-      return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+      return {
+        nx: Math.max(0, Math.min(1, (pt.clientX - rect.left) / rect.width)),
+        ny: Math.max(0, Math.min(1, (pt.clientY - rect.top) / rect.height))
+      };
     }
 
     drawCanvas.addEventListener('mousedown', (e) => {
-      if (currentMode !== 'pen') return;
+      if (!isAdminOrStaff || currentMode !== 'pen') return;
       isDrawing = true;
-      const p = getPos(e);
-      drawCtx.beginPath();
-      drawCtx.moveTo(p.x, p.y);
+      lastNormPt = getNormPos(e);
     });
     drawCanvas.addEventListener('mousemove', (e) => {
-      const p = getPos(e);
+      if (!isAdminOrStaff) return;
+      const p = getNormPos(e);
       if (currentMode === 'laser') {
-        laser.style.left = p.x + 'px';
-        laser.style.top = p.y + 'px';
-      } else if (currentMode === 'pen' && isDrawing) {
-        drawCtx.strokeStyle = penColor;
-        drawCtx.lineWidth = 4;
-        drawCtx.lineCap = 'round';
-        drawCtx.lineJoin = 'round';
-        drawCtx.lineTo(p.x, p.y);
-        drawCtx.stroke();
+        laser.style.left = (p.nx * wrapper.clientWidth) + 'px';
+        laser.style.top = (p.ny * wrapper.clientHeight) + 'px';
+        if (isHostingLive) broadcast({ type: 'laser', visible: true, nx: p.nx, ny: p.ny });
+      } else if (currentMode === 'pen' && isDrawing && lastNormPt) {
+        const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
+        strokeSegments.push(seg);
+        drawSegment(seg);
+        if (isHostingLive) broadcast({ type: 'stroke', seg });
+        lastNormPt = p;
       }
     });
-    window.addEventListener('mouseup', () => { isDrawing = false; });
+    drawCanvas.addEventListener('mouseleave', () => {
+      if (isAdminOrStaff && currentMode === 'laser' && isHostingLive) {
+        broadcast({ type: 'laser', visible: false });
+      }
+    });
+    window.addEventListener('mouseup', () => { isDrawing = false; lastNormPt = null; });
 
     drawCanvas.addEventListener('touchstart', (e) => {
-      if (currentMode !== 'pen') return;
+      if (!isAdminOrStaff || currentMode !== 'pen') return;
       e.preventDefault();
       isDrawing = true;
-      const p = getPos(e);
-      drawCtx.beginPath();
-      drawCtx.moveTo(p.x, p.y);
+      lastNormPt = getNormPos(e);
     }, { passive: false });
     drawCanvas.addEventListener('touchmove', (e) => {
-      if (currentMode !== 'pen' || !isDrawing) return;
+      if (!isAdminOrStaff || currentMode !== 'pen' || !isDrawing || !lastNormPt) return;
       e.preventDefault();
-      const p = getPos(e);
-      drawCtx.strokeStyle = penColor;
-      drawCtx.lineWidth = 4;
-      drawCtx.lineCap = 'round';
-      drawCtx.lineTo(p.x, p.y);
-      drawCtx.stroke();
+      const p = getNormPos(e);
+      const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
+      strokeSegments.push(seg);
+      drawSegment(seg);
+      if (isHostingLive) broadcast({ type: 'stroke', seg });
+      lastNormPt = p;
     }, { passive: false });
-    drawCanvas.addEventListener('touchend', () => { isDrawing = false; });
+    drawCanvas.addEventListener('touchend', () => { isDrawing = false; lastNormPt = null; });
 
-    renderSlide(1);
+    renderSlide(1, true);
+
+    // Auto-join if student opened shared ?room=CODE link
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedRoom = urlParams.get('room');
+    if (sharedRoom) {
+      roomCodeInput.value = sharedRoom.toUpperCase();
+      if (!isAdminOrStaff) {
+        setTimeout(() => joinLiveRoom(sharedRoom), 500);
+      }
+    }
   </script>
 </body>
 </html>`;
