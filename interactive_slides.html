@@ -31,58 +31,113 @@
       --eet-blue: #1F5FA8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Calibri, system-ui, sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-light); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    body { background-color: var(--bg-dark); color: var(--text-light); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Control Toolbar (Matching DJJ40352 Smart Classroom) */
+    /* Control Toolbar (4" Phone -> 48" TV) */
     .viewer-toolbar {
       background: var(--panel-bg);
       border-bottom: 2px solid #334155;
-      padding: 9px 18px;
+      padding: 8px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       z-index: 100;
     }
-    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .select-topic {
       background: #0F172A; color: #FFFFFF; border: 1px solid #475569;
-      padding: 7px 11px; border-radius: 6px; font-size: 0.88rem; cursor: pointer;
+      padding: 6px 9px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; max-width: 240px;
     }
     .tool-btn {
       background: #334155; color: #FFFFFF; border: 1px solid #475569;
-      padding: 7px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.2s ease; text-decoration: none; user-select: none;
+      padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: background 0.15s ease; text-decoration: none; user-select: none;
     }
     .tool-btn:hover { background: #475569; }
-    .tool-btn.active { background: var(--accent-blue); color: #0F172A; border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(56,189,248,0.45); }
-    .color-picker { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer; padding: 0; background: none; }
-    .page-indicator { font-size: 0.88rem; font-weight: 700; color: #CBD5E1; min-width: 98px; text-align: center; }
-    .jump-input { width: 48px; background: #0F172A; color: #FFFFFF; border: 1px solid #475569; border-radius: 4px; padding: 5px; text-align: center; font-size: 0.84rem; }
+    .tool-btn.active { background: var(--accent-blue); color: #0F172A; border-color: var(--accent-blue); }
+    .color-picker { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer; padding: 0; background: none; }
+    .page-indicator { font-size: 0.84rem; font-weight: 700; color: #CBD5E1; min-width: 82px; text-align: center; }
+    .jump-input { width: 44px; background: #0F172A; color: #FFFFFF; border: 1px solid #475569; border-radius: 4px; padding: 4px; text-align: center; font-size: 0.82rem; }
+    .mobile-drawer-btn { display: none; }
 
-    /* Stage & Zoom Container */
+    /* Stage & Zero-Blur Zoom Container (100%-500%) */
     .presentation-container {
       flex: 1; position: relative; display: flex; justify-content: center; align-items: center;
-      overflow: auto; background-color: #020617; padding: 14px;
+      overflow: hidden; background-color: #020617; padding: 10px; touch-action: none;
     }
     .zoom-stage {
       transform-origin: center center;
-      transition: transform 0.18s ease-out;
       display: flex; justify-content: center; align-items: center;
     }
     .canvas-wrapper {
       position: relative;
-      width: min(1120px, calc((100vh - 135px) * 16 / 9), 96vw);
+      width: min(1280px, calc((100dvh - 130px) * 16 / 9), 96vw);
       aspect-ratio: 16 / 9;
       background: #FFFFFF;
       color: #1B2430;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 14px 40px rgba(0,0,0,0.75);
       display: flex;
       flex-direction: column;
+    }
+
+    /* Immersive Fullscreen (Works on iPhone / iOS Safari + 48" TV) */
+    body.immersive .viewer-toolbar,
+    body.immersive .live-sync-bar { display: none !important; }
+    body.immersive .canvas-wrapper {
+      width: min(1920px, calc((100dvh - 18px) * 16 / 9), 99vw);
+    }
+    .immersive-pill {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 6px 12px;
+      gap: 6px;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    body.immersive .immersive-pill { display: flex; }
+
+    /* Focus Push Alert Banner */
+    .focus-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14304E;
+      color: #FFFFFF;
+      border: 2px solid #E1AB37;
+      border-radius: 10px;
+      padding: 10px 16px;
+      z-index: 1200;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+    }
+    .focus-banner.show { display: flex; }
+    .focus-banner a { background: #E1AB37; color: #14304E; padding: 5px 11px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 0.84rem; }
+
+    /* Compact 4" Phone Toolbar (<= 680px) */
+    @media (max-width: 680px) {
+      .viewer-toolbar { padding: 6px 8px; gap: 5px; }
+      .mobile-drawer-btn { display: inline-flex; }
+      .tools-collapsible { display: none; width: 100%; padding-top: 6px; border-top: 1px solid #334155; }
+      .tools-collapsible.open { display: flex; }
+      .select-topic { max-width: 145px; font-size: 0.78rem; }
+      .jump-input { display: none; }
+      .canvas-wrapper { width: min(98vw, calc((100dvh - 115px) * 16 / 9)); }
     }
 
     /* Live Broadcast / Student Sync Sub-Bar */
@@ -217,47 +272,53 @@
     </div>
 
     <div class="toolbar-group">
-      <button id="prevBtn" class="tool-btn">◀ Prev</button>
-      <span id="pageIndicator" class="page-indicator">Slide 1 / 10</span>
-      <button id="nextBtn" class="tool-btn">Next ▶</button>
+      <button id="prevBtn" class="tool-btn">◀</button>
+      <span id="pageIndicator" class="page-indicator">1 / 10</span>
+      <button id="nextBtn" class="tool-btn">▶</button>
       <input type="number" id="jumpInput" class="jump-input" min="1" max="10" value="1" title="Jump to slide">
+      <button id="mobileToolsBtn" class="tool-btn mobile-drawer-btn">☰ Tools</button>
     </div>
 
-    <div class="toolbar-group">
-      <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">🔍−</button>
+    <div class="toolbar-group tools-collapsible" id="toolsDrawer">
+      <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">➖</button>
       <span id="zoomLabel" class="zoom-badge">100%</span>
-      <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">🔍+</button>
-      <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">1:1</button>
-    </div>
-
-    <div class="toolbar-group" id="presenterToolsGroup">
+      <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">➕</button>
+      <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">100%</button>
       <button id="laserBtn" class="tool-btn" title="Shortcut: L (Admin/Staf)">🔴 Laser</button>
       <button id="penBtn" class="tool-btn" title="Shortcut: P (Admin/Staf)">✏️ Conteng</button>
       <input type="color" id="penColor" class="color-picker" value="#EF4444" title="Pen Color">
       <button id="clearPenBtn" class="tool-btn">🗑️ Clear</button>
-      <button id="fullscreenBtn" class="tool-btn">⛶ Full</button>
+      <button id="pushFocusBtn" class="tool-btn hidden-ctrl" style="background:#B7791F; border-color:#E1AB37;" title="Push Page/Note Focus to Student Screens">📌 Push Focus</button>
+      <button id="fullscreenBtn" class="tool-btn" title="Immersive Fullscreen (F)">⛶</button>
     </div>
   </header>
 
-  <!-- Live Sync Bar (Role-Based: Admin/Staf = Host Broadcast, Pelajar = Live Follower) -->
+  <!-- Live Sync Bar (MQTT over TLS WebSocket wss://broker.emqx.io:8084/mqtt) -->
   <div class="live-sync-bar">
     <div class="toolbar-group">
       <span id="roleBadge" class="role-pill student">👤 Mod Pelajar</span>
-      <span style="color:#94A3B8;">Kod Bilik:</span>
-      <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="KOD BILIK">
+      <span style="color:#94A3B8;">Room:</span>
+      <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="ROOM CODE">
 
       <!-- Admin / Staf Host Controls -->
-      <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Start Live Class</button>
-      <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Link Pelajar</button>
+      <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Broadcast Live</button>
+      <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Join Link</button>
 
-      <!-- Student Join Controls -->
-      <button id="joinLiveBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;">👀 Join Live Class</button>
-      <button id="leaveLiveBtn" class="tool-btn hidden-ctrl" style="background:#991B1B; border-color:#EF4444;">⏹ Keluar Live</button>
-      <a href="login.html#staff" id="staffLoginShortcut" class="tool-btn" style="background:#E0A526; color:#0B2A4A; border-color:#F59E0B;">🛡️ Login Staf / Admin</a>
+      <!-- Student Controls -->
+      <button id="joinLiveBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;">👀 Join Live</button>
+      <button id="followToggleBtn" class="tool-btn hidden-ctrl" style="background:#0F766E; border-color:#14B8A6;">🔒 Following</button>
+      <button id="leaveLiveBtn" class="tool-btn hidden-ctrl" style="background:#991B1B; border-color:#EF4444;">⏹ Leave</button>
     </div>
     <div class="toolbar-group">
-      <span id="liveStatusPill" class="live-status-pill">⚪ Offline (Paparan Tempatan)</span>
+      <span id="liveStatusPill" class="live-status-pill">⚪ Offline (Local View)</span>
     </div>
+  </div>
+
+  <!-- Push Focus Alert Banner -->
+  <div id="focusBanner" class="focus-banner">
+    <span id="focusText">📌 Pensyarah meminta anda rujuk halaman ini!</span>
+    <a id="focusLink" href="topic1.html" target="_blank" rel="noopener">Buka Halaman &rarr;</a>
+    <button type="button" id="focusClose" style="background:none;border:none;color:#FFF;font-size:1.2rem;cursor:pointer;">&times;</button>
   </div>
 
   <main class="presentation-container" id="presentationContainer">
@@ -270,10 +331,21 @@
     </div>
   </main>
 
+  <!-- Immersive Fullscreen Floating Bottom Pill (Works on iPhone / iOS Safari & 48" TV) -->
+  <div class="immersive-pill" id="immersivePill">
+    <button type="button" class="tool-btn" id="immPrev">◀</button>
+    <button type="button" class="tool-btn" id="immNext">▶</button>
+    <button type="button" class="tool-btn" id="immZoomOut">➖</button>
+    <button type="button" class="tool-btn" id="immZoomReset">100%</button>
+    <button type="button" class="tool-btn" id="immZoomIn">➕</button>
+    <button type="button" class="tool-btn" id="immExit" style="background:#991B1B; border-color:#EF4444;">✖ Exit</button>
+  </div>
+
   <script src="assets/js/tracker.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script>
     const DECKS = {"outline":{"name":"Course Outline (6 slides)","slides":[{"type":"cover","badge":"OFFICIAL COURSE OUTLINE • SIGNED 04.08.2025","title":"DJJ20263 – Electrical and Electronic Technology","subtitle":"Department of Mechanical Engineering • Politeknik Merlimau Melaka (PMM)","meta":"Credit Value: 3  |  Prerequisite: None  |  CA 50% + FE 50%"},{"title":"Course Synopsis","tag":"Official Syllabus","bullets":["Exposes Diploma Mechanical Engineering students to basic electrical circuit concepts and electronic components.","Covers application of electromagnetism in electrical machines, transformers, and usage of renewable energy.","Focuses on types of electrical circuits, voltage–current–resistance relationships, and electronic component functions.","Develops hands-on laboratory skills through practical demonstrations and SOP-compliant group experiments."]},{"title":"Course Learning Outcomes (CLO) & PLO Mapping","tag":"Official Syllabus","table":{"headers":["CLO","Official Statement","Domain / PLO"],"rows":[["CLO1","Apply fundamental knowledge in electricity, electronic, electromagnetisms and Electrostatics in motor and generator control systems to solve related problems.","C3, PLO1 (DK1–DK4)"],["CLO2","Organize appropriate experiments in groups according to Standard Operating Procedure.","P4, PLO5 (DK2, DK6)"],["CLO3","Demonstrate continuous learning and information management skills while engaging in independent acquisition of new knowledge and skills in laboratory report.","A3, PLO11 (DK8)"]]}},{"title":"Official Teaching Schedule & Assessment","tag":"Official Syllabus","table":{"headers":["Topic","Title","Contact Hours","Assessment","Weeks"],"rows":[["1.0","Introduction to Electrical & Electronic","6h Lec, 3h Tut","Test 1","W1–W3"],["2.0","Electromagnetisms & Electrostatic","5.5h Lec, 3h Tut","Quiz 1, Test 1","W4–W6"],["3.0","Motor & Generator","7h Lec, 3h Tut","Test 2","W7–W10"],["4.0","Automation Control System","7h Lec, 5h Tut","Test 2","W10–W14"],["5.0","Practical","10h Practical","Task 1(P), 2(P), 3(P), 3(A)","W3, W6–9, W11"]]}},{"title":"Assessment Breakdown & Totals","tag":"Official Course Outline","cards":[{"head":"Continuous Assessment (CA)","val":"50%","desc":"Quiz 1, Test 1, Test 2, Practical Tasks 1(P), 2(P), 3(P) & 3(A)."},{"head":"Final Examination (FE)","val":"50%","desc":"Comprehensive written assessment covering CLO1 across Topics 1.0–4.0."},{"head":"Total Contact Hours","val":"49.5 h","desc":"25.5 h Lecture • 14 h Tutorial • 10 h Practical."}]},{"title":"Official References (APA 7th Edition)","tag":"Official Course Outline","bullets":["Main: Bird, J. (2022). Bird's Electrical Circuit Theory and Technology (7th ed.). Taylor & Francis.","Additional: Floyd, T. L., & Buchla, D. M. (2021). Principles of Electric Circuits: Conventional Current (10th ed.). Pearson.","Additional: Bird, J. (2021/2022). Bird's Electrical and Electronic Principles and Technology (7th ed.). Routledge.","Additional: Hambley, A. R. (2019). Electrical Engineering: Principles & Applications (7th ed.). Pearson.","Additional: Wang, M. (2019). Understandable Electric Circuits: Key concepts (2nd ed.). IET."]}]},"topic1":{"name":"Topic 1.0: Intro to Electrical & Electronic (10 slides)","slides":[{"type":"cover","badge":"TOPIC 1.0 • W1–W3 • 6h LEC / 3h TUT • TEST 1","title":"Introduction to Electrical and Electronic","subtitle":"Components • Energy Sources & Grid • DC vs AC • Ohm's Law, Power & Resistor Circuits","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"1.1 Passive & Protective Components","tag":"Official Syllabus 1.1","table":{"headers":["Component","Symbol / Unit","Primary Function"],"rows":[["Resistor (R)","Rectangle / Ω","Limits current and divides voltage in a circuit."],["Inductor (L)","Coil loops / H","Stores energy in a magnetic field; opposes current change."],["Capacitor (C)","Parallel plates / F","Stores energy in an electric field; smooths voltage."],["Switch (SW)","Break contact","Opens or closes an electrical circuit manually/mechanically."],["Fuse & MCB","Box / Breaker","Overcurrent protection (Fuse melts; MCB trips & resets)."]]}},{"title":"1.1 Active, Switching & Magnetic Components","tag":"Official Syllabus 1.1","table":{"headers":["Component","Key Characteristic","Typical Application"],"rows":[["Diode (D)","One-way current flow (Anode → Cathode)","AC-to-DC bridge rectifiers, flyback protection."],["Transistor (BJT)","Small base current controls large collector current","Digital electronic switch, signal amplifier."],["Relay (RL)","Electromagnetic coil isolates & switches load","Motor starters, PLC outputs, automotive circuits."],["Transformer (T)","Steps AC voltage up/down via mutual induction","National Grid substations, 230 V → 12 V adapters."]]}},{"title":"1.2.1 Electric Energy Source Technologies","tag":"Official Syllabus 1.2.1","bullets":["Electromagnetic Induction: Hydro, wind, biomass (renewable); coal, gas, diesel turbines (non-renewable).","Photoelectric Effect: Solar PV panels convert sunlight photons directly into DC electricity.","Electrochemistry: Batteries (Li-ion, lead-acid) and hydrogen fuel cells.","Thermoelectric (Seebeck): Temperature gradient across dissimilar metals (thermocouples).","Piezoelectricity: Mechanical stress on crystals produces voltage (igniters, vibration sensors).","Static Electricity & Nuclear ('nucleus transformation'): Triboelectric charge; uranium fission plants."]},{"title":"1.2.2–1.2.3 Transmission, National Grid & Cable Colours","tag":"Updated Malaysian Info","bullets":["Conductor Resistance: R = ρl / A (increases with length l and temperature; decreases with larger area A).","Peninsular Malaysia National Grid (TNB): 500 kV / 275 kV / 132 kV transmission → 33 / 22 / 11 kV distribution → 400 V (3-phase) & 230 V (1-phase) at 50 Hz ±1%.","High transmission voltage lowers current I, drastically reducing I²R heat losses.","Cable Colour Code (IEC 60445 transition): Live = Brown (was Red) | 3-Phase = Brown/Black/Grey (was Red/Yellow/Blue) | Neutral = Blue (was Black) | Earth = Green-Yellow."]},{"title":"1.3 Direct Current (DC) vs Alternate Current (AC)","tag":"Official Syllabus 1.3","formula":"V(t) = V sin(ωt ± θ)   |   ω = 2πf   |   V_rms = V_m / √2","bullets":["DC flows in one constant polarity (batteries, solar PV, regulated bench supplies).","AC reverses direction periodically: Malaysia mains f = 50 Hz, Period T = 1/f = 20 ms, V_rms = 230 V, Peak V_m ≈ 325 V.","Linear AC-to-DC Power Supply stages: Step-Down Transformer → Bridge Rectifier → Filter Capacitor → Voltage Regulator."]},{"title":"1.4 Fundamental Electrical Quantities & Ohm's Law","tag":"Official Syllabus 1.4","formula":"V = I × R   |   P = VI = I²R = V²/R   |   E = P × t","cards":[{"head":"Voltage (V) & EMF (E)","val":"Volt (V)","desc":"Energy per unit charge (1 V = 1 J/C)."},{"head":"Current (I)","val":"Ampere (A)","desc":"Rate of charge flow (1 A = 1 C/s)."},{"head":"Resistance (R)","val":"Ohm (Ω)","desc":"Opposition to current flow."},{"head":"Energy Units","val":"J, kWh, cal","desc":"1 kWh = 3.6 MJ | 1 cal = 4.184 J."}]},{"title":"1.4.4 Series, Parallel & Combination Resistors","tag":"Official Syllabus 1.4.4","formula":"Series: R_S = R₁ + R₂   |   Parallel: 1/R_P = 1/R₁ + 1/R₂","bullets":["Series Circuit: Same current I through all resistors; voltages divide (V_T = V₁ + V₂); R_T > largest resistor.","Parallel Circuit: Same voltage V across all branches; currents divide (I_T = I₁ + I₂); R_P < smallest resistor.","Two-Resistor Shortcut: R_P = (R₁ × R₂) / (R₁ + R₂)."]},{"title":"Worked Example: Series-Parallel DC Circuit","tag":"Lecturer-Created Example","bullets":["Problem: A 24 V DC source supplies R₁ = 4 Ω in series with (R₂ = 6 Ω || R₃ = 12 Ω). Find R_T, I_T, and I₂.","Step 1 (Parallel pair): R_P = (6 × 12) / (6 + 12) = 72 / 18 = 4 Ω.","Step 2 (Total resistance): R_T = R₁ + R_P = 4 + 4 = 8 Ω.","Step 3 (Total current): I_T = V / R_T = 24 / 8 = 3.0 A.","Step 4 (Branch current): V_P = 3.0 × 4 = 12 V  →  I₂ = 12 / 6 = 2.0 A (and I₃ = 1.0 A)."]},{"title":"Topic 1.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["Never add parallel resistors directly — always verify R_P is smaller than the smallest branch.","Match units for energy: Watts × seconds = Joules; kW × hours = kWh.","Complete the 10-question Topic 1 Quiz and Ohm's Law Simulator on topic1.html!"]}]},"topic2":{"name":"Topic 2.0: Electromagnetisms & Electrostatic (10 slides)","slides":[{"type":"cover","badge":"TOPIC 2.0 • W4–W6 • 5.5h LEC / 3h TUT • QUIZ 1 & TEST 1","title":"Electromagnetisms and Electrostatic","subtitle":"Magnets & Electrostatics • Magnetic Quantities • Flux • Inductance, Capacitors & Transformers","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"2.1 Permanent vs Temporary Magnets & Materials","tag":"Official Syllabus 2.1","bullets":["Permanent Magnets (hardened steel, NdFeB): Retain magnetism continuously without electrical power.","Temporary Magnets (soft iron core electromagnets): Magnetise strongly when current flows and release immediately when OFF.","Ferromagnetic (iron, silicon steel): μ_r >> 1, strongly concentrates magnetic flux.","Paramagnetic (aluminium): Weakly attracted. Diamagnetic (copper, water): Weakly repelled.","Electrostatics: Like charges repel, unlike charges attract (Coulomb's Law: F = k q₁q₂ / r²)."]},{"title":"2.2.1–2.2.3 Polarity, Faraday's & Lenz's Law","tag":"Official Syllabus 2.2","formula":"Faraday's & Lenz's Law:  e = −N (dΦ / dt)","bullets":["Flux lines form closed loops: North → South outside the magnet, South → North inside.","Faraday's Law: Induced EMF magnitude is proportional to rate of change of flux linkage.","Lenz's Law (minus sign): Induced current always OPPOSES the flux change producing it.","Electromagnet strength increases with: higher current I, more turns N, higher core permeability μ, shorter length l."]},{"title":"2.2.4 Magnetic Quantities, Formulas & Units","tag":"Official Syllabus 2.2.4","table":{"headers":["Quantity","Symbol","Formula","SI Unit"],"rows":[["Magnetomotive Force (MMF)","F_m","F_m = N × I","A-t (or A)"],["Magnetic Field Strength","H","H = NI / l","A/m"],["Magnetic Flux","Φ","Φ = B × A = F_m / S","Weber (Wb)"],["Flux Density","B","B = Φ / A = μH","Tesla (T)"],["Permeability","μ","μ = μ₀ μ_r (μ₀ = 4π×10⁻⁷)","H/m"],["Reluctance","S","S = l / (μA) = F_m / Φ","A/Wb"]]}},{"title":"2.3 Magnetic Flux from Electric Current","tag":"Official Syllabus 2.3","cards":[{"head":"2.3.1 Single Conductor","val":"Grip Rule","desc":"Thumb = Current (+ to −); curled fingers = circular flux direction."},{"head":"2.3.2 Two Conductors","val":"Attract / Repel","desc":"Same current direction → ATTRACT. Opposite directions → REPEL."},{"head":"2.3.3 Solenoid","val":"Bar Magnet","desc":"Helical coil concentrates uniform internal flux (fingers = I, thumb = N pole)."}]},{"title":"2.4.1–2.4.5 Inductance & Construction","tag":"Official Syllabus 2.4","bullets":["Self-Inductance (L): Coil opposes its own current changes (e = −L dI/dt, unit: Henry).","Mutual Inductance (M): Changing current in Coil 1 induces EMF in Coil 2 (M = k√(L₁L₂)).","Transformer Core: Thin insulated silicon-steel laminations reduce circulating eddy-current heat losses.","Capacitor: Two plates separated by a dielectric insulator (C = ε₀ ε_r A / d, unit: Farad)."]},{"title":"2.4.6–2.4.7 Stored Energy & Series/Parallel L and C","tag":"Official Syllabus 2.4","formula":"W_L = ½ L I²   |   W_C = ½ C V²","bullets":["Inductors combine LIKE resistors: Series L_S = L₁ + L₂ | Parallel 1/L_P = 1/L₁ + 1/L₂.","Capacitors combine OPPOSITE to resistors: Parallel C_P = C₁ + C₂ | Series 1/C_S = 1/C₁ + 1/C₂.","Always convert prefixes (mH = 10⁻³, μF = 10⁻⁶) to SI base units before finding energy in Joules."]},{"title":"2.4.8 Ideal Transformer Equations","tag":"Official Syllabus 2.4.8","formula":"V₁ / V₂ = N₁ / N₂ = I₂ / I₁   |   E = 4.44 f N Φ_m","bullets":["Step-Up Transformer: N₂ > N₁ → V₂ > V₁ and I₂ < I₁.","Step-Down Transformer: N₂ < N₁ → V₂ < V₁ and I₂ > I₁.","Transformers operate ONLY on AC (constant DC produces dΦ/dt = 0 and zero secondary EMF)."]},{"title":"Worked Example: 230 V / 23 V Ideal Transformer","tag":"Lecturer-Created Example","bullets":["Given: V₁ = 230 V, V₂ = 23 V, f = 50 Hz, N₁ = 800 turns, I₂ = 5.0 A.","(a) Secondary turns: N₂ = N₁ × (V₂ / V₁) = 800 × (23 / 230) = 80 turns.","(b) Primary current: I₁ = I₂ × (V₂ / V₁) = 5.0 × (23 / 230) = 0.50 A.","(c) Peak flux: Φ_m = 230 / (4.44 × 50 × 800) = 0.001295 Wb = 1.30 mWb."]},{"title":"Topic 2.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["Capacitors in parallel ADD; capacitors in series use reciprocal formula.","Transformer current ratio is INVERSE to voltage/turns ratio (I₁/I₂ = N₂/N₁).","Test different turns ratios in the Interactive Transformer Simulator on topic2.html!"]}]},"topic3":{"name":"Topic 3.0: Motor & Generator (9 slides)","slides":[{"type":"cover","badge":"TOPIC 3.0 • W7–W10 • 7h LEC / 3h TUT • TEST 2","title":"Motor & Generator","subtitle":"Machine Types • 8 Basic Components • Fleming's Rules • Induction Motor Speed & Slip","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"3.1 Definitions of Generators & Motors","tag":"Official Syllabus 3.1","table":{"headers":["Machine","Core Principle / Distinguishing Feature"],"rows":[["Generator","Converts mechanical rotation into electrical energy (induction)."],["DC / AC Motor","Converts DC or AC electrical energy into mechanical shaft torque."],["Induction Motor","Asynchronous AC motor; rotor current induced magnetically (runs below N_s)."],["Synchronous Motor","Rotor locks onto exact synchronous speed (N_r = N_s, zero slip)."],["Stepper / BLDC / Servo","Stepper: discrete pulses | BLDC: electronic commutation | Servo: closed-loop encoder."]]}},{"title":"3.2 Eight Basic Components of an Electrical Motor","tag":"Official Syllabus 3.2","bullets":["Stator (stationary magnetic frame) & Rotor (rotating inner core).","Coil / Winding (insulated copper turns creating magnetic fields / carrying current).","Shaft (transmits mechanical torque to load) & Bearings (low-friction support maintaining air gap).","Brushes (sliding carbon contacts), Commutator (split-ring reversing DC current), Slip Ring (continuous AC contact without reversing polarity)."]},{"title":"3.3.1 Fleming's Right-Hand & Left-Hand Rules","tag":"Official Syllabus 3.3.1","table":{"headers":["Rule","Used For","Thumb","First Finger","Second Finger"],"rows":[["Right-Hand Rule","GENERATOR","Motion (Force)","Magnetic Field (N→S)","Induced Current"],["Left-Hand Rule","MOTOR","Force / Motion","Magnetic Field (N→S)","Supplied Current"]]}},{"title":"3.3.2 Torque, Speed & Motor Efficiency","tag":"Official Syllabus 3.3.2","formula":"P_out = (2π N T) / 60   |   η = (P_out / P_in) × 100%","bullets":["Torque T (N·m) is rotational turning effort at the motor shaft.","Efficiency η compares useful mechanical shaft output power P_out against electrical input power P_in.","Losses = P_in − P_out (copper I²R loss, iron core loss, bearing friction & windage)."]},{"title":"3.3.3–3.3.4 DC Motor vs AC Induction Motor","tag":"Official Syllabus 3.3","table":{"headers":["Criteria","Brushed DC Motor","3-Phase AC Induction Motor"],"rows":[["Commutation","Mechanical brushes + commutator","No brushes (rotating stator field)"],["Speed Control","Simple voltage / PWM control","Variable Frequency Drive (VFD)"],["Maintenance","Higher (brush wear)","Very low, rugged industrial life"],["Applications","EVs, hoists, battery drills","Pumps, lathes, conveyors, HVAC"]]}},{"title":"3.4 Induction Motor Speed, Slip & Rotor Frequency","tag":"Official Syllabus 3.4","formula":"N_s = 120f / P   |   s = (N_s − N_r)/N_s   |   N_r = N_s(1 − s)   |   f_r = s × f","bullets":["At 50 Hz: 2 poles → 3000 rpm | 4 poles → 1500 rpm | 6 poles → 1000 rpm | 8 poles → 750 rpm.","An induction motor MUST have slip (N_r < N_s) to induce rotor EMF and torque.","Typical full-load slip is 2% to 6% (s = 0.02 to 0.06)."]},{"title":"Worked Example: 4-Pole 50 Hz Induction Motor","tag":"Lecturer-Created Example","bullets":["Given: P = 4 poles, f = 50 Hz, measured rotor speed N_r = 1425 rpm.","(a) Synchronous speed: N_s = (120 × 50) / 4 = 1500 rpm.","(b) Slip: s = (1500 − 1425) / 1500 = 75 / 1500 = 0.05 (5.0%).","(c) Rotor frequency: f_r = s × f = 0.05 × 50 Hz = 2.5 Hz."]},{"title":"Topic 3.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["P in N_s = 120f/P is TOTAL poles (e.g., 4), NOT pole pairs!","Convert % slip to decimal before computing f_r = s × f or N_r = N_s(1 − s).","Explore live slip curves using the Induction Motor Simulator on topic3.html!"]}]},"topic4":{"name":"Topic 4.0: Automation Control System (10 slides)","slides":[{"type":"cover","badge":"TOPIC 4.0 • W10–W14 • 7h LEC / 5h TUT • TEST 2","title":"Automation Control System","subtitle":"Control Loops & Diagrams • Logic Gates & Boolean Algebra • I/O & H-Bridge • PLC/MCU/MPU","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"4.1.1–4.1.3 Control Loops, Diagrams & Signals","tag":"Official Syllabus 4.1","bullets":["Open-Loop: No feedback sensor (e.g., timed toaster). Closed-Loop: Uses feedback to compare actual output with setpoint and correct error (e.g., air-con thermostat, CNC servo).","6 Engineering Diagrams: Block, Schematic, Terminal, Layout/Wiring, Ladder (PLC), and Flowchart.","Analogue Signals: Continuous values (0–10 V, 4–20 mA). Digital Signals: Discrete binary 0 (LOW) and 1 (HIGH)."]},{"title":"4.1.4 Seven Standard Logic Gates","tag":"Official Syllabus 4.1.4","table":{"headers":["Gate","Expression","Rule (Inputs A, B)","(00, 01, 10, 11)"],"rows":[["AND / NAND","A·B  /  (A·B)̄","AND: 1 if all 1 | NAND: inverse","0,0,0,1  /  1,1,1,0"],["OR / NOR","A+B  /  (A+B)̄","OR: 1 if any 1 | NOR: inverse","0,1,1,1  /  1,0,0,0"],["NOT","Ā","Inverts single input","0→1, 1→0"],["XOR / XNOR","A⊕B  /  (A⊕B)̄","XOR: 1 if different | XNOR: 1 if equal","0,1,1,0  /  1,0,0,1"]]}},{"title":"4.1.5 Binary System & Laws of Boolean Algebra","tag":"Official Syllabus 4.1.5","formula":"De Morgan's Laws:  (A · B)̄ = Ā + B̄   |   (A + B)̄ = Ā · B̄","bullets":["4-bit Binary Weights: 8 – 4 – 2 – 1 (Example: 1011₂ = 8 + 0 + 2 + 1 = 11₁₀).","Identity: A + 0 = A, A · 1 = A  |  Null: A + 1 = 1, A · 0 = 0.","Complement: A + Ā = 1, A · Ā = 0  |  Idempotent: A + A = A, A · A = A."]},{"title":"4.2.1–4.2.2 Input Switches, Sensors & Transducers","tag":"Official Syllabus 4.2","bullets":["Switches: Push-button (NO for Start, NC for E-Stop), Toggle (SPST/SPDT), Limit Switch, Selector.","Sensors & Transducers convert physical quantities into electrical signals:","Temperature (LM35, Thermocouple) • Proximity (Inductive for metal, Capacitive) • Ultrasonic (distance/level) • Optical/LDR."]},{"title":"4.2.3 Interfacing: Transistor Switch, Active-High/Low & H-Bridge","tag":"Official Syllabus 4.2.3","bullets":["(a) Transistor Digital Switch: MCU pin drives NPN base into saturation (ON) or cut-off (OFF) to switch 12 V relays/motors; always add a reverse flyback diode across coils.","(b) Active-High (pull-down resistor, 1 when pressed) vs Active-Low (pull-up resistor, 0 when pressed).","(c) H-Bridge (Q1–Q4): Q1+Q4 ON = Forward | Q2+Q3 ON = Reverse | NEVER turn on Q1+Q3 or Q2+Q4 (shoot-through short circuit!)."]},{"title":"4.3 Programming Levels, Memory & Controllers","tag":"Official Syllabus 4.3","table":{"headers":["Controller / Memory","Key Characteristic & Role"],"rows":[["ROM vs RAM vs Register","ROM: non-volatile firmware | RAM: volatile runtime data | Register: ultra-fast inside CPU."],["PLC","Rugged industrial 24 V I/O controller programmed in Ladder Diagram (LD)."],["Microcontroller (MCU)","Single chip (CPU + Flash + RAM + ADC/PWM/GPIO) for embedded C control."],["Microprocessor (MPU)","High-speed CPU core requiring external RAM/ROM/I/O (PCs, HMIs)."]]}},{"title":"4.4 Digital Gate Logic Design (Max 3 Inputs)","tag":"Official Syllabus 4.4","bullets":["Step 1: Identify inputs (A, B, C) and output (Y) with active states (0 or 1).","Step 2: Build Truth Table (4 rows for 2 inputs; 8 rows for 3 inputs).","Step 3: Write Boolean equation from rows where Y = 1 (or directly from logic statement).","Step 4: Draw clean Logic Gate Schematic (NOT → AND → OR)."]},{"title":"Case Study: 3-Input Boiler Over-Temp Alarm","tag":"Lecturer-Created Example","formula":"Y = A · (B + C)","bullets":["Condition: Alarm (Y = 1) triggers when System Enabled (A = 1) AND (High Temp B = 1 OR High Pressure C = 1).","Active Truth Table Rows (A, B, C): (1, 0, 1), (1, 1, 0), and (1, 1, 1).","Hardware: 1 two-input OR gate (inputs B, C) feeding 1 two-input AND gate (with input A)."]},{"title":"Topic 4.0 Live Classroom Demo","tag":"Interactive Lab","bullets":["Use the Interactive Logic Gate & Truth Table Simulator on topic4.html to toggle A & B live in class!","Complete all 10 reinforcement quiz questions to prepare for Test 2."]}]},"topic5":{"name":"Topic 5.0: Practical & Laboratory Skills (7 slides)","slides":[{"type":"cover","badge":"TOPIC 5.0 • 10h PRACTICAL • CLO2 (P4) & CLO3 (A3)","title":"Practical & Laboratory Skills","subtitle":"Lab Safety & SOP • Equipment Mastery • Data & Graph Analysis • CLO3 Lab Reports","meta":"Tasks 1(P) W3 • 2(P) W6–W7 • 3(P) W8–W9 • 3(A) W11"},{"title":"Official Scope Notice","tag":"Honesty & Authority Rule","bullets":["Official Practical Task 1(P), 2(P), 3(P), and 3(A) sheets were not attached to the Course Outline.","This deck covers official syllabus competencies 5.1–5.3: safety, SOP, equipment, data analysis, and CLO3 reporting.","Any sample experiment shown is strictly Supplementary — always follow the official Practical Task sheets issued in lab."]},{"title":"5.1 Mandatory Electrical Lab Safety & SOP","tag":"Official Syllabus 5.1","bullets":["Wear covered insulated shoes; remove metal jewellery; keep liquids away from benches.","ALWAYS switch OFF power before wiring, modifying, or dismantling any circuit.","Verify component polarity, multimeter socket selection (V/Ω vs mA/10A), and set PSU current limit before power-on.","Group SOP Roles (CLO2): Circuit Builder, Instrument Operator, Data Recorder, Safety Checker."]},{"title":"5.3 Core Laboratory Equipment Rules","tag":"Official Syllabus 5.3","table":{"headers":["Instrument","Critical Operating Rule"],"rows":[["Digital Multimeter (DMM)","Voltage = PARALLEL | Current = SERIES (break loop) | Resistance = POWER OFF."],["DC Power Supply","Set voltage and safe current limit BEFORE connecting load."],["Oscilloscope (DSO)","Measure V_pp = div × (V/div) and T = div × (s/div); mind earth ground clip."],["Breadboard","Inner 5-hole strips connect horizontally; outer power rails run vertically."]]}},{"title":"5.2 Data Analysis, Graphs & Percentage Error","tag":"Official Syllabus 5.2","formula":"% Error = (|Measured − Theoretical| / |Theoretical|) × 100%","bullets":["Tabulate raw data clearly with SI units in column headers (e.g., V [V], I [mA]).","Plot V (y-axis) vs I (x-axis) with numbered ticks, grid, best-fit straight line, and large gradient triangle (R = ΔV / ΔI).","Discuss realistic physical error sources: ±5% resistor tolerance, breadboard contact resistance, meter loading."]},{"title":"CLO3 (A3, PLO11): Independent Lab Report Structure","tag":"CLO3 Assessment Guide","bullets":["1. Title & Objectives  •  2. Theory with independent APA 7th citations (textbooks, datasheets, IEC/MS standards).","3. Apparatus & Schematic  •  4. Procedure (past passive voice)  •  5. Tables, V–I Graphs & Sample Calculations.","6. Discussion & Error Analysis (compare theoretical vs experimental)  •  7. Conclusion & References."]},{"title":"Topic 5.0 Lab Readiness Checklist","tag":"Revision","bullets":["Before entering lab: review circuit schematic, calculate theoretical expected values, and know DMM modes.","Complete the 10-question Lab Safety & Equipment Quiz on topic5.html!"]}]}};
+    const container = document.getElementById('presentationContainer');
     const stage = document.getElementById('slide-stage');
     const wrapper = document.getElementById('canvasWrapper');
     const zoomStage = document.getElementById('zoomStage');
@@ -294,16 +366,24 @@
     const penBtn = document.getElementById('penBtn');
     const penColorInput = document.getElementById('penColor');
     const clearPenBtn = document.getElementById('clearPenBtn');
+    const pushFocusBtn = document.getElementById('pushFocusBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const mobileToolsBtn = document.getElementById('mobileToolsBtn');
+    const toolsDrawer = document.getElementById('toolsDrawer');
 
     const roleBadge = document.getElementById('roleBadge');
     const roomCodeInput = document.getElementById('roomCodeInput');
     const startLiveBtn = document.getElementById('startLiveBtn');
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     const joinLiveBtn = document.getElementById('joinLiveBtn');
+    const followToggleBtn = document.getElementById('followToggleBtn');
     const leaveLiveBtn = document.getElementById('leaveLiveBtn');
-    const staffLoginShortcut = document.getElementById('staffLoginShortcut');
     const liveStatusPill = document.getElementById('liveStatusPill');
+
+    const focusBanner = document.getElementById('focusBanner');
+    const focusText = document.getElementById('focusText');
+    const focusLink = document.getElementById('focusLink');
+    document.getElementById('focusClose').addEventListener('click', () => focusBanner.classList.remove('show'));
 
     const isAdminOrStaff = (typeof EETTracker !== 'undefined') && EETTracker.isStaffOrAdmin();
     const profile = (typeof EETTracker !== 'undefined') ? EETTracker.getProfile() : null;
@@ -311,31 +391,37 @@
     let currentDeck = 'topic1';
     let currentSlide = 1;
     let currentZoom = 1.0;
+    let panX = 0, panY = 0;
     let currentMode = 'normal';
     let isDrawing = false;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, px: 0, py: 0 };
     let lastNormPt = null;
     let penColor = '#EF4444';
-    let strokeSegments = []; // [{x1,y1,x2,y2,color}] in normalized 0..1 coords
+    let strokeSegments = [];
 
-    // Live WebRTC (PeerJS) State
-    let peer = null;
-    let hostConnections = [];
-    let studentConn = null;
+    // MQTT Real-Time Sync State (wss://broker.emqx.io:8084/mqtt)
+    let mqttClient = null;
+    let roomBase = '';
     let isHostingLive = false;
-    let isFollowingLive = false;
+    let isJoinedLive = false;
+    let followLocked = true;
+    let viewerMap = {};
+    let viewerTimer = null;
+    const clientId = 'djj20263_' + Math.random().toString(16).slice(2, 10);
 
-    // Configure UI by Role (Admin/Staf vs Student)
+    mobileToolsBtn.addEventListener('click', () => toolsDrawer.classList.toggle('open'));
+
     function applyRoleUI() {
       if (isAdminOrStaff) {
         roleBadge.className = 'role-pill admin';
         roleBadge.textContent = `🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAF'}: ${profile.name}`;
         startLiveBtn.classList.remove('hidden-ctrl');
+        pushFocusBtn.classList.remove('hidden-ctrl');
         joinLiveBtn.classList.add('hidden-ctrl');
-        staffLoginShortcut.classList.add('hidden-ctrl');
       } else {
         roleBadge.className = 'role-pill student';
-        roleBadge.textContent = profile && profile.name ? `👤 Pelajar: ${profile.name}` : '👤 Mod Pelajar (Baca Sahaja)';
-        // Lock presenter-only annotation & laser tools for students
+        roleBadge.textContent = profile && profile.name ? `👤 ${profile.name}` : '👤 Student';
         laserBtn.classList.add('hidden-ctrl');
         penBtn.classList.add('hidden-ctrl');
         penColorInput.classList.add('hidden-ctrl');
@@ -344,73 +430,61 @@
     }
     applyRoleUI();
 
-    function setLiveStatus(text, stateClass = '') {
+    function setLiveStatus(text, cls = '') {
       liveStatusPill.textContent = text;
-      liveStatusPill.className = 'live-status-pill ' + stateClass;
+      liveStatusPill.className = 'live-status-pill ' + cls;
     }
 
-    function broadcast(msg) {
-      if (!isHostingLive || hostConnections.length === 0) return;
-      hostConnections = hostConnections.filter(c => c && c.open);
-      hostConnections.forEach(c => {
-        try { c.send(msg); } catch (e) {}
-      });
+    function getRoomBase(code) {
+      return 'pmm/djj20263/live/' + (code || 'PMM-EET-2026').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
     }
 
-    function updateHostCount() {
-      const count = hostConnections.filter(c => c && c.open).length;
-      setLiveStatus(`🟢 LIVE BROADCAST • 👥 ${count} Pelajar Bersambung`, 'online');
+    function publishMqtt(subtopic, payload, retain = false) {
+      if (!mqttClient || !mqttClient.connected || !isHostingLive) return;
+      mqttClient.publish(roomBase + '/' + subtopic, JSON.stringify(payload), { qos: 0, retain });
     }
 
-    function sanitizeRoomId(code) {
-      return 'djj20263-live-' + (code || 'PMM-EET-2026').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    function updateViewerCount() {
+      const now = Date.now();
+      Object.keys(viewerMap).forEach(k => { if (now - viewerMap[k] > 20000) delete viewerMap[k]; });
+      const cnt = Object.keys(viewerMap).length;
+      if (isHostingLive) setLiveStatus(`🟢 LIVE MQTT • 👥 ${cnt} watching`, 'online');
     }
 
-    // === ADMIN / STAF: START LIVE BROADCAST ===
+    // === HOST: START / STOP MQTT LIVE BROADCAST ===
     startLiveBtn.addEventListener('click', () => {
       if (!isAdminOrStaff) return;
       if (isHostingLive) {
-        if (peer) peer.destroy();
-        peer = null; hostConnections = []; isHostingLive = false;
-        startLiveBtn.textContent = '📡 Start Live Class';
+        if (mqttClient) mqttClient.end(true);
+        if (viewerTimer) clearInterval(viewerTimer);
+        mqttClient = null; isHostingLive = false; viewerMap = {};
+        startLiveBtn.textContent = '📡 Broadcast Live';
         startLiveBtn.style.background = '#16A34A';
         copyLinkBtn.classList.add('hidden-ctrl');
-        setLiveStatus('⚪ Live Dihentikan (Paparan Tempatan)');
+        setLiveStatus('⚪ Broadcast Stopped');
         return;
       }
-      if (typeof Peer === 'undefined') {
-        setLiveStatus('✗ PeerJS tidak dapat dimuat (semak internet)', 'error');
-        return;
-      }
-      const roomId = sanitizeRoomId(roomCodeInput.value);
-      setLiveStatus('⏳ Memulakan bilik Live...');
-      peer = new Peer(roomId);
-      peer.on('open', () => {
+      if (typeof mqtt === 'undefined') { setLiveStatus('✗ MQTT library failed to load', 'error'); return; }
+      roomBase = getRoomBase(roomCodeInput.value);
+      setLiveStatus('⏳ Connecting to MQTT TLS...');
+      mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId, clean: true, reconnectPeriod: 3000 });
+      mqttClient.on('connect', () => {
         isHostingLive = true;
         startLiveBtn.textContent = '⏹ Stop Live';
         startLiveBtn.style.background = '#991B1B';
         copyLinkBtn.classList.remove('hidden-ctrl');
-        updateHostCount();
+        mqttClient.subscribe(roomBase + '/presence');
+        // Publish retained state so late-joining students jump straight to current slide
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
+        updateViewerCount();
+        viewerTimer = setInterval(updateViewerCount, 5000);
       });
-      peer.on('connection', (conn) => {
-        hostConnections.push(conn);
-        conn.on('open', () => {
-          updateHostCount();
-          // Immediately sync late-joining student to current slide, zoom & ink
-          conn.send({
-            type: 'full_sync',
-            deck: currentDeck,
-            slide: currentSlide,
-            zoom: currentZoom,
-            strokes: strokeSegments
-          });
-        });
-        conn.on('close', updateHostCount);
-        conn.on('error', updateHostCount);
+      mqttClient.on('message', (topic, buf) => {
+        if (topic === roomBase + '/presence') {
+          try { const d = JSON.parse(buf.toString()); if (d.id) { viewerMap[d.id] = Date.now(); updateViewerCount(); } } catch (e) {}
+        }
       });
-      peer.on('error', (err) => {
-        setLiveStatus('✗ Ralat Live: ' + (err.type || err.message), 'error');
-      });
+      mqttClient.on('error', () => setLiveStatus('✗ MQTT connection error', 'error'));
     });
 
     copyLinkBtn.addEventListener('click', () => {
@@ -418,102 +492,148 @@
       const url = window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(code);
       if (navigator.clipboard) {
         navigator.clipboard.writeText(url).then(() => {
-          copyLinkBtn.textContent = '✓ Link Disalin!';
-          setTimeout(() => { copyLinkBtn.textContent = '🔗 Copy Link Pelajar'; }, 2200);
+          copyLinkBtn.textContent = '✓ Copied!';
+          setTimeout(() => { copyLinkBtn.textContent = '🔗 Copy Join Link'; }, 2000);
         });
-      } else {
-        prompt('Salin pautan ini untuk pelajar:', url);
-      }
+      } else prompt('Copy Student Join Link:', url);
     });
 
-    // === STUDENT: JOIN LIVE CLASS ===
+    // === HOST: PUSH PAGE / NOTE FOCUS ALERT ===
+    pushFocusBtn.addEventListener('click', () => {
+      if (!isAdminOrStaff) return;
+      const choice = prompt('Masukkan halaman untuk difokuskan pelajar (contoh: topic1.html#sec-1-3, topic2.html#sec-2-2, circuits_lab.html#sec-3phase):', 'topic1.html#sec-1-3');
+      if (!choice) return;
+      const note = prompt('Mesej ringkas kepada pelajar:', 'Sila buka & uji Makmal Interaktif pada bahagian ini sekarang!');
+      publishMqtt('focus', { url: choice.trim(), text: (note || 'Sila rujuk halaman ini!').trim() }, false);
+      alert('📌 Focus alert pushed to all connected students!');
+    });
+
+    // === STUDENT: JOIN LIVE MQTT ROOM ===
     function joinLiveRoom(code) {
-      if (typeof Peer === 'undefined') {
-        setLiveStatus('✗ Tiada sambungan internet untuk Live Sync', 'error');
-        return;
-      }
-      const roomId = sanitizeRoomId(code);
-      setLiveStatus('⏳ Menyambung ke pensyarah...');
-      if (peer) peer.destroy();
-      peer = new Peer();
-      peer.on('open', () => {
-        studentConn = peer.connect(roomId, { reliable: true });
-        studentConn.on('open', () => {
-          isFollowingLive = true;
-          joinLiveBtn.classList.add('hidden-ctrl');
-          leaveLiveBtn.classList.remove('hidden-ctrl');
-          setStudentFollowLock(true);
-          setLiveStatus(`🟢 LIVE: Mengikuti Pensyarah (${code.toUpperCase()})`, 'online');
-        });
-        studentConn.on('data', handleLiveMessage);
-        studentConn.on('close', () => {
-          isFollowingLive = false;
-          setStudentFollowLock(false);
-          joinLiveBtn.classList.remove('hidden-ctrl');
-          leaveLiveBtn.classList.add('hidden-ctrl');
-          setLiveStatus('⚪ Sesi Live Pensyarah telah tamat.');
-        });
+      if (typeof mqtt === 'undefined') { setLiveStatus('✗ No MQTT connection', 'error'); return; }
+      roomBase = getRoomBase(code);
+      setLiveStatus('⏳ Joining Live Class...');
+      if (mqttClient) mqttClient.end(true);
+      mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId, clean: true, reconnectPeriod: 3000 });
+      mqttClient.on('connect', () => {
+        isJoinedLive = true;
+        followLocked = true;
+        joinLiveBtn.classList.add('hidden-ctrl');
+        followToggleBtn.classList.remove('hidden-ctrl');
+        leaveLiveBtn.classList.remove('hidden-ctrl');
+        updateFollowBtnUI();
+        mqttClient.subscribe([roomBase + '/state', roomBase + '/laser', roomBase + '/stroke', roomBase + '/clear', roomBase + '/focus']);
+        setLiveStatus(`🟢 LIVE (${code.toUpperCase()})`, 'online');
+        const sendPing = () => { if (mqttClient && mqttClient.connected) mqttClient.publish(roomBase + '/presence', JSON.stringify({ id: clientId })); };
+        sendPing();
+        viewerTimer = setInterval(sendPing, 8000);
       });
-      peer.on('error', () => {
-        setLiveStatus('✗ Bilik Live belum aktif. Pastikan pensyarah telah klik Start Live.', 'error');
+      mqttClient.on('message', (topic, buf) => {
+        let msg = null;
+        try { msg = JSON.parse(buf.toString()); } catch (e) { return; }
+        if (topic === roomBase + '/focus' && msg.url) {
+          focusText.textContent = '📌 ' + (msg.text || 'Focus alert from lecturer');
+          focusLink.href = msg.url;
+          focusBanner.classList.add('show');
+          return;
+        }
+        if (!followLocked) return;
+        if (topic === roomBase + '/state') {
+          currentDeck = msg.deck || currentDeck;
+          topicSelect.value = currentDeck;
+          renderSlide(msg.slide || 1, true);
+          applyZoom(msg.zoom || 1.0, 0, 0, true);
+          strokeSegments = msg.strokes || [];
+          redrawAllStrokes();
+        } else if (topic === roomBase + '/laser') {
+          if (msg.visible) {
+            laser.style.display = 'block';
+            laser.style.left = (msg.nx * wrapper.clientWidth) + 'px';
+            laser.style.top = (msg.ny * wrapper.clientHeight) + 'px';
+          } else laser.style.display = 'none';
+        } else if (topic === roomBase + '/stroke' && msg.seg) {
+          strokeSegments.push(msg.seg);
+          drawSegment(msg.seg);
+        } else if (topic === roomBase + '/clear') {
+          strokeSegments = [];
+          drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        }
       });
     }
 
-    function setStudentFollowLock(locked) {
-      topicSelect.disabled = locked;
-      prevBtn.disabled = locked;
-      nextBtn.disabled = locked;
-      jumpInput.disabled = locked;
-      zoomInBtn.disabled = locked;
-      zoomOutBtn.disabled = locked;
-      zoomResetBtn.disabled = locked;
+    function updateFollowBtnUI() {
+      followToggleBtn.textContent = followLocked ? '🔒 Following' : '🔓 Free Browse';
+      followToggleBtn.style.background = followLocked ? '#0F766E' : '#475569';
     }
-
+    followToggleBtn.addEventListener('click', () => { followLocked = !followLocked; updateFollowBtnUI(); });
     joinLiveBtn.addEventListener('click', () => joinLiveRoom(roomCodeInput.value));
     leaveLiveBtn.addEventListener('click', () => {
-      if (studentConn) studentConn.close();
-      if (peer) peer.destroy();
-      isFollowingLive = false;
-      setStudentFollowLock(false);
-      laser.style.display = 'none';
+      if (mqttClient) mqttClient.end(true);
+      if (viewerTimer) clearInterval(viewerTimer);
+      isJoinedLive = false; followLocked = false; laser.style.display = 'none';
+      followToggleBtn.classList.add('hidden-ctrl');
       leaveLiveBtn.classList.add('hidden-ctrl');
       joinLiveBtn.classList.remove('hidden-ctrl');
-      setLiveStatus('⚪ Offline (Paparan Tempatan)');
+      setLiveStatus('⚪ Offline (Local View)');
     });
 
-    function handleLiveMessage(msg) {
-      if (!msg || !msg.type) return;
-      if (msg.type === 'full_sync') {
-        currentDeck = msg.deck;
-        topicSelect.value = currentDeck;
-        renderSlide(msg.slide, true);
-        applyZoom(msg.zoom || 1.0, true);
-        strokeSegments = msg.strokes || [];
-        redrawAllStrokes();
-      } else if (msg.type === 'slide') {
-        currentDeck = msg.deck;
-        topicSelect.value = currentDeck;
-        renderSlide(msg.slide, true);
-      } else if (msg.type === 'zoom') {
-        applyZoom(msg.zoom, true);
-      } else if (msg.type === 'laser') {
-        if (msg.visible) {
-          laser.style.display = 'block';
-          laser.style.left = (msg.nx * wrapper.clientWidth) + 'px';
-          laser.style.top = (msg.ny * wrapper.clientHeight) + 'px';
-        } else {
-          laser.style.display = 'none';
-        }
-      } else if (msg.type === 'stroke') {
-        strokeSegments.push(msg.seg);
-        drawSegment(msg.seg);
-      } else if (msg.type === 'clear_ink') {
-        strokeSegments = [];
-        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    // === ZERO-BLUR ZOOM (100% - 500%) & PAN ===
+    function applyZoom(val, newPanX = panX, newPanY = panY, fromRemote = false) {
+      currentZoom = Math.max(1.0, Math.min(5.0, Math.round(val * 20) / 20));
+      if (currentZoom <= 1.001) {
+        currentZoom = 1.0; panX = 0; panY = 0;
+        zoomStage.style.transform = 'none'; // ZERO BLUR AT 100%
+      } else {
+        panX = Math.round(newPanX);
+        panY = Math.round(newPanY);
+        zoomStage.style.transform = `translate(${panX}px, ${panY}px) scale(${currentZoom})`;
+      }
+      const pct = Math.round(currentZoom * 100) + '%';
+      zoomLabel.textContent = pct;
+      document.getElementById('immZoomReset').textContent = pct;
+      if (!fromRemote && isHostingLive) {
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
       }
     }
 
-    // === CANVAS & DRAWING ===
+    zoomInBtn.addEventListener('click', () => applyZoom(currentZoom + 0.25));
+    zoomOutBtn.addEventListener('click', () => applyZoom(currentZoom - 0.25));
+    zoomResetBtn.addEventListener('click', () => applyZoom(1.0, 0, 0));
+
+    // Wheel zoom anchored at cursor
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      applyZoom(currentZoom + delta);
+    }, { passive: false });
+
+    // Double-click / Double-tap zoom (220% <-> 100%)
+    let lastTap = 0;
+    wrapper.addEventListener('dblclick', () => {
+      if (currentMode === 'pen') return;
+      applyZoom(currentZoom > 1.05 ? 1.0 : 2.2, 0, 0);
+    });
+
+    // Immersive Fullscreen (F / button) — works on iOS Safari too
+    function toggleImmersive() {
+      const entering = !document.body.classList.contains('immersive');
+      document.body.classList.toggle('immersive', entering);
+      if (entering && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!entering && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      setTimeout(syncCanvas, 120);
+    }
+    fullscreenBtn.addEventListener('click', toggleImmersive);
+    document.getElementById('immExit').addEventListener('click', toggleImmersive);
+    document.getElementById('immPrev').addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide - 1); });
+    document.getElementById('immNext').addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide + 1); });
+    document.getElementById('immZoomIn').addEventListener('click', () => applyZoom(currentZoom + 0.25));
+    document.getElementById('immZoomOut').addEventListener('click', () => applyZoom(currentZoom - 0.25));
+    document.getElementById('immZoomReset').addEventListener('click', () => applyZoom(1.0, 0, 0));
+
+    // === CANVAS DRAWING & SLIDE RENDER ===
     function syncCanvas() {
       drawCanvas.width = wrapper.clientWidth;
       drawCanvas.height = wrapper.clientHeight;
@@ -531,30 +651,16 @@
       drawCtx.lineTo(seg.x2 * drawCanvas.width, seg.y2 * drawCanvas.height);
       drawCtx.stroke();
     }
-
-    function redrawAllStrokes() {
-      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      strokeSegments.forEach(drawSegment);
-    }
-
+    function redrawAllStrokes() { drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); strokeSegments.forEach(drawSegment); }
     function clearDrawings(fromRemote = false) {
       strokeSegments = [];
       drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      if (!fromRemote && isHostingLive) broadcast({ type: 'clear_ink' });
+      if (!fromRemote && isHostingLive) {
+        publishMqtt('clear', {}, false);
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
+      }
     }
 
-    // === ZOOM CONTROLS ===
-    function applyZoom(val, fromRemote = false) {
-      currentZoom = Math.max(0.6, Math.min(2.0, Math.round(val * 10) / 10));
-      zoomStage.style.transform = `scale(${currentZoom})`;
-      zoomLabel.textContent = Math.round(currentZoom * 100) + '%';
-      if (!fromRemote && isHostingLive) broadcast({ type: 'zoom', zoom: currentZoom });
-    }
-    zoomInBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom + 0.1); });
-    zoomOutBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom - 0.1); });
-    zoomResetBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(1.0); });
-
-    // === SLIDE RENDERER ===
     function renderSlide(num, fromRemote = false) {
       const slides = DECKS[currentDeck].slides;
       const total = slides.length;
@@ -579,17 +685,13 @@
       } else {
         let body = '';
         if (s.formula) body += `<div class="slide-formula">${s.formula}</div>`;
-        if (s.cards) {
-          body += '<div class="slide-cards">' + s.cards.map(c => `<div class="slide-card"><h4>${c.head}</h4><div class="val">${c.val}</div><p>${c.desc}</p></div>`).join('') + '</div>';
-        }
+        if (s.cards) body += '<div class="slide-cards">' + s.cards.map(c => `<div class="slide-card"><h4>${c.head}</h4><div class="val">${c.val}</div><p>${c.desc}</p></div>`).join('') + '</div>';
         if (s.table) {
           const th = s.table.headers.map(h => `<th>${h}</th>`).join('');
           const tr = s.table.rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
           body += `<table class="slide-table"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
         }
-        if (s.bullets) {
-          body += '<ul class="slide-bullets">' + s.bullets.map(b => `<li>${b}</li>`).join('') + '</ul>';
-        }
+        if (s.bullets) body += '<ul class="slide-bullets">' + s.bullets.map(b => `<li>${b}</li>`).join('') + '</ul>';
         stage.innerHTML = `
           <div class="slide-header-bar">
             <div class="slide-h-title">${s.title} ${s.tag ? `<span class="slide-tag">${s.tag}</span>` : ''}</div>
@@ -602,13 +704,13 @@
           </div>`;
       }
 
-      pageIndicator.textContent = `Slide ${num} / ${total}`;
+      pageIndicator.textContent = `${num} / ${total}`;
       jumpInput.max = total;
       jumpInput.value = num;
       strokeSegments = [];
       syncCanvas();
       if (!fromRemote && isHostingLive) {
-        broadcast({ type: 'slide', deck: currentDeck, slide: currentSlide });
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
       }
     }
 
@@ -618,32 +720,32 @@
       laserBtn.classList.toggle('active', mode === 'laser');
       penBtn.classList.toggle('active', mode === 'pen');
       laser.style.display = mode === 'laser' ? 'block' : 'none';
-      drawCanvas.style.cursor = mode === 'laser' ? 'none' : (mode === 'pen' ? 'crosshair' : 'default');
-      if (mode !== 'laser' && isHostingLive) broadcast({ type: 'laser', visible: false });
+      drawCanvas.style.cursor = mode === 'laser' ? 'none' : (mode === 'pen' ? 'crosshair' : (currentZoom > 1 ? 'grab' : 'default'));
+      if (mode !== 'laser' && isHostingLive) publishMqtt('laser', { visible: false }, false);
     }
 
-    prevBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide - 1); });
-    nextBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide + 1); });
-    jumpInput.addEventListener('change', (e) => { if (!isFollowingLive) renderSlide(parseInt(e.target.value, 10) || 1); });
-    topicSelect.addEventListener('change', (e) => { if (!isFollowingLive) { currentDeck = e.target.value; renderSlide(1); } });
+    prevBtn.addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide - 1); });
+    nextBtn.addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide + 1); });
+    jumpInput.addEventListener('change', (e) => { if (!isJoinedLive || !followLocked) renderSlide(parseInt(e.target.value, 10) || 1); });
+    topicSelect.addEventListener('change', (e) => { if (!isJoinedLive || !followLocked) { currentDeck = e.target.value; renderSlide(1); } });
     laserBtn.addEventListener('click', () => setMode(currentMode === 'laser' ? 'normal' : 'laser'));
     penBtn.addEventListener('click', () => setMode(currentMode === 'pen' ? 'normal' : 'pen'));
     penColorInput.addEventListener('input', (e) => penColor = e.target.value);
     clearPenBtn.addEventListener('click', () => clearDrawings(false));
-    fullscreenBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-      else document.exitFullscreen().catch(() => {});
-    });
 
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT' || isFollowingLive) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(currentSlide + 1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(currentSlide - 1); }
-      else if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.1);
-      else if (e.key === '-') applyZoom(currentZoom - 0.1);
-      else if (e.key === '0') applyZoom(1.0);
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleImmersive(); return; }
+      if (e.key === 'Escape' && document.body.classList.contains('immersive')) { toggleImmersive(); return; }
+      if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.25);
+      else if (e.key === '-') applyZoom(currentZoom - 0.25);
+      else if (e.key === '0') applyZoom(1.0, 0, 0);
       else if (isAdminOrStaff && (e.key === 'l' || e.key === 'L')) setMode(currentMode === 'laser' ? 'normal' : 'laser');
       else if (isAdminOrStaff && (e.key === 'p' || e.key === 'P')) setMode(currentMode === 'pen' ? 'normal' : 'pen');
+      else if (!isJoinedLive || !followLocked) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(currentSlide + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(currentSlide - 1); }
+      }
     });
 
     function getNormPos(e) {
@@ -655,61 +757,90 @@
       };
     }
 
+    // Mouse: Pen, Laser, or Drag-to-Pan when zoomed
     drawCanvas.addEventListener('mousedown', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen') return;
-      isDrawing = true;
-      lastNormPt = getNormPos(e);
+      if (isAdminOrStaff && currentMode === 'pen') {
+        isDrawing = true; lastNormPt = getNormPos(e);
+      } else if (currentZoom > 1.0) {
+        isPanning = true; panStart = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+      }
     });
     drawCanvas.addEventListener('mousemove', (e) => {
-      if (!isAdminOrStaff) return;
-      const p = getNormPos(e);
-      if (currentMode === 'laser') {
+      if (isAdminOrStaff && currentMode === 'laser') {
+        const p = getNormPos(e);
         laser.style.left = (p.nx * wrapper.clientWidth) + 'px';
         laser.style.top = (p.ny * wrapper.clientHeight) + 'px';
-        if (isHostingLive) broadcast({ type: 'laser', visible: true, nx: p.nx, ny: p.ny });
-      } else if (currentMode === 'pen' && isDrawing && lastNormPt) {
+        if (isHostingLive) publishMqtt('laser', { visible: true, nx: p.nx, ny: p.ny }, false);
+      } else if (isAdminOrStaff && currentMode === 'pen' && isDrawing && lastNormPt) {
+        const p = getNormPos(e);
         const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
-        strokeSegments.push(seg);
-        drawSegment(seg);
-        if (isHostingLive) broadcast({ type: 'stroke', seg });
+        strokeSegments.push(seg); drawSegment(seg);
+        if (isHostingLive) publishMqtt('stroke', { seg }, false);
         lastNormPt = p;
+      } else if (isPanning && currentZoom > 1.0) {
+        applyZoom(currentZoom, panStart.px + (e.clientX - panStart.x), panStart.py + (e.clientY - panStart.y), true);
       }
     });
-    drawCanvas.addEventListener('mouseleave', () => {
-      if (isAdminOrStaff && currentMode === 'laser' && isHostingLive) {
-        broadcast({ type: 'laser', visible: false });
-      }
-    });
-    window.addEventListener('mouseup', () => { isDrawing = false; lastNormPt = null; });
+    window.addEventListener('mouseup', () => { isDrawing = false; isPanning = false; lastNormPt = null; });
 
+    // Touch: 2-finger pinch zoom, 1-finger pan (zoomed) / swipe (100%) / double-tap / pen
+    let touchStartX = 0, pinchDist0 = 0, pinchZoom0 = 1;
     drawCanvas.addEventListener('touchstart', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen') return;
-      e.preventDefault();
-      isDrawing = true;
-      lastNormPt = getNormPos(e);
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        pinchDist0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        pinchZoom0 = currentZoom;
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTap < 300 && currentMode !== 'pen') {
+        applyZoom(currentZoom > 1.05 ? 1.0 : 2.2, 0, 0);
+        lastTap = 0; return;
+      }
+      lastTap = now;
+      if (isAdminOrStaff && currentMode === 'pen') {
+        e.preventDefault(); isDrawing = true; lastNormPt = getNormPos(e);
+      } else if (currentZoom > 1.0) {
+        isPanning = true; panStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, px: panX, py: panY };
+      } else {
+        touchStartX = e.touches[0].clientX;
+      }
     }, { passive: false });
+
     drawCanvas.addEventListener('touchmove', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen' || !isDrawing || !lastNormPt) return;
-      e.preventDefault();
-      const p = getNormPos(e);
-      const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
-      strokeSegments.push(seg);
-      drawSegment(seg);
-      if (isHostingLive) broadcast({ type: 'stroke', seg });
-      lastNormPt = p;
+      if (e.touches.length === 2 && pinchDist0 > 0) {
+        e.preventDefault();
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        applyZoom(pinchZoom0 * (dist / pinchDist0), panX, panY, true);
+        return;
+      }
+      if (isAdminOrStaff && currentMode === 'pen' && isDrawing && lastNormPt) {
+        e.preventDefault();
+        const p = getNormPos(e);
+        const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
+        strokeSegments.push(seg); drawSegment(seg);
+        if (isHostingLive) publishMqtt('stroke', { seg }, false);
+        lastNormPt = p;
+      } else if (isPanning && currentZoom > 1.0) {
+        e.preventDefault();
+        applyZoom(currentZoom, panStart.px + (e.touches[0].clientX - panStart.x), panStart.py + (e.touches[0].clientY - panStart.y), true);
+      }
     }, { passive: false });
-    drawCanvas.addEventListener('touchend', () => { isDrawing = false; lastNormPt = null; });
+
+    drawCanvas.addEventListener('touchend', (e) => {
+      if (!isDrawing && !isPanning && currentZoom <= 1.0 && e.changedTouches.length === 1 && (!isJoinedLive || !followLocked)) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 55) renderSlide(currentSlide + (dx < 0 ? 1 : -1));
+      }
+      isDrawing = false; isPanning = false; lastNormPt = null; pinchDist0 = 0;
+    });
 
     renderSlide(1, true);
 
-    // Auto-join if student opened shared ?room=CODE link
-    const urlParams = new URLSearchParams(window.location.search);
-    const sharedRoom = urlParams.get('room');
+    const sharedRoom = new URLSearchParams(window.location.search).get('room');
     if (sharedRoom) {
       roomCodeInput.value = sharedRoom.toUpperCase();
-      if (!isAdminOrStaff) {
-        setTimeout(() => joinLiveRoom(sharedRoom), 500);
-      }
+      if (!isAdminOrStaff) setTimeout(() => joinLiveRoom(sharedRoom), 450);
     }
   </script>
 </body>

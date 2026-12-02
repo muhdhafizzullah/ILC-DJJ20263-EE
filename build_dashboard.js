@@ -82,14 +82,8 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
         <div class="sim-field"><label for="ac-code">Kod Akses Pilihan Anda</label><input type="text" id="ac-code" placeholder="Contoh: EET-DKM2A" style="text-transform:uppercase; font-weight:700;"></div>
         <div class="sim-field"><label for="ac-label">Label / Kelas</label><input type="text" id="ac-label" placeholder="Contoh: DKM2A Sesi I 2026/2027"></div>
         <div class="sim-field">
-          <label for="ac-hours">Tempoh Sah Laku</label>
-          <select id="ac-hours">
-            <option value="2">2 Jam (Sesi Kelas)</option>
-            <option value="24" selected>24 Jam (1 Hari)</option>
-            <option value="168">7 Hari (1 Minggu)</option>
-            <option value="720">30 Hari (1 Bulan)</option>
-            <option value="4320">180 Hari (1 Semester)</option>
-          </select>
+          <label for="ac-exp">Tarikh &amp; Masa Luput (Custom Expiry)</label>
+          <input type="datetime-local" id="ac-exp">
         </div>
       </div>
       <button type="button" class="sim-btn" id="btn-create-code" style="background:#E0A526; color:#0B2A4A; margin-bottom:0.75rem;">➕ Cipta / Kemas Kini Kod Akses</button>
@@ -119,7 +113,7 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       <div class="eet-table-wrap">
         <table class="eet-table">
           <thead>
-            <tr><th>#</th><th>Tarikh Daftar</th><th>No. Matrik</th><th>Nama Penuh</th><th>Kelas</th><th>Kod Akses</th><th>Aktiviti Terakhir</th></tr>
+            <tr><th>#</th><th>No. Matrik</th><th>Nama Penuh</th><th>Emel</th><th>Kelas</th><th>Kod Akses</th><th>Tindakan Admin</th></tr>
           </thead>
           <tbody id="tb-students">
             <tr><td colspan="7" style="text-align:center; color:#5B6675;">Masukkan Web App URL Google Apps Script di atas untuk memuatkan senarai pelajar.</td></tr>
@@ -221,16 +215,24 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
             acMsg.textContent = '⏳ Mengemas kini status kod ' + code + '...';
             fetch(url, {
               method: 'POST',
-              mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain; charset=utf-8' },
               body: JSON.stringify({ action: 'toggle_code', code, status })
-            }).then(() => {
+            }).then(r => r.json()).then(res => {
+              if (!res || !res.ok) { acMsg.style.color = '#991B1B'; acMsg.textContent = '✗ Gagal kemas kini kod.'; return; }
               acMsg.style.color = '#166534';
               acMsg.textContent = '✓ Status kod ' + code + ' ditukar kepada ' + status.toUpperCase() + '!';
-              setTimeout(loadDashboard, 900);
+              loadDashboard();
             });
           });
         });
+      }
+
+      // Set default expiry picker to +24 hours
+      const expInput = document.getElementById('ac-exp');
+      if (expInput) {
+        const d = new Date(Date.now() + 24 * 3600000);
+        const pad = n => String(n).padStart(2, '0');
+        expInput.value = \`\${d.getFullYear()}-\${pad(d.getMonth() + 1)}-\${pad(d.getDate())}T\${pad(d.getHours())}:\${pad(d.getMinutes())}\`;
       }
 
       document.getElementById('btn-create-code').addEventListener('click', () => {
@@ -243,18 +245,19 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
         EETTracker.setScriptUrl(url);
         const code = document.getElementById('ac-code').value.trim().toUpperCase();
         const label = document.getElementById('ac-label').value.trim() || 'Kelas DJJ20263';
-        const hours = parseInt(document.getElementById('ac-hours').value, 10) || 24;
+        const expVal = expInput ? expInput.value : '';
         if (!code) {
           acMsg.style.color = '#991B1B';
           acMsg.textContent = '✗ Sila masukkan Kod Akses pilihan anda (contoh: EET-DKM2A).';
           return;
         }
+        const expires_at = expVal ? new Date(expVal).toISOString() : new Date(Date.now() + 24 * 3600000).toISOString();
         acMsg.style.color = '#1F5FA8';
         acMsg.textContent = '⏳ Mencipta kod akses ' + code + ' di Google Sheet...';
         fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-          body: JSON.stringify({ action: 'create_code', code, label, hours })
+          body: JSON.stringify({ action: 'create_code', code, label, expires_at })
         })
           .then(r => r.json())
           .then(res => {
@@ -286,11 +289,32 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
         } else {
           tbStudents.innerHTML = filtered.map((s, idx) => \`
             <tr>
-              <td>\${idx + 1}</td><td>\${s.registeredAt || '-'}</td>
+              <td>\${idx + 1}</td>
               <td><strong>\${s.matric}</strong></td><td>\${s.name}</td>
-              <td>\${s.studentClass}</td><td>\${s.accessCode || 'EET2026'}</td>
-              <td>\${s.lastActive || '-'}</td>
+              <td>\${s.email || '-'}</td><td>\${s.studentClass}</td><td>\${s.accessCode || '-'}</td>
+              <td><button type="button" class="sim-btn btn-admin-reset" data-email="\${s.email || ''}" data-matric="\${s.matric}" style="padding:4px 9px; font-size:0.78rem; background:#0B2A4A; color:#FFF;">🔑 Reset Password</button></td>
             </tr>\`).join('');
+
+          document.querySelectorAll('.btn-admin-reset').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const email = btn.getAttribute('data-email');
+              const matric = btn.getAttribute('data-matric');
+              const sendMail = confirm(\`Reset kata laluan untuk \${matric} (\${email})?\\n\\nKlik OK untuk hantar kata laluan sementara terus ke e-mel pelajar (atau Cancel untuk batal).\`);
+              if (!sendMail) return;
+              const url = EETTracker.getScriptUrl();
+              fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                body: JSON.stringify({ action: 'admin_reset_password', email, matric, send_email: true })
+              }).then(r => r.json()).then(res => {
+                if (res && res.ok) {
+                  alert(\`✓ Kata laluan \${matric} berjaya direset!\\nKata laluan sementara: \${res.temp_password}\\n(Notifikasi e-mel telah dihantar jika alamat e-mel sah.)\`);
+                } else {
+                  alert('✗ Gagal reset: ' + ((res && res.error) || 'Ralat pelayan.'));
+                }
+              });
+            });
+          });
         }
 
         if (allRecords.length === 0) {

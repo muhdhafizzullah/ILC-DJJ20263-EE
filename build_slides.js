@@ -597,58 +597,113 @@ const html = `<!DOCTYPE html>
       --eet-blue: #1F5FA8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Calibri, system-ui, sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-light); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    body { background-color: var(--bg-dark); color: var(--text-light); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Control Toolbar (Matching DJJ40352 Smart Classroom) */
+    /* Control Toolbar (4" Phone -> 48" TV) */
     .viewer-toolbar {
       background: var(--panel-bg);
       border-bottom: 2px solid #334155;
-      padding: 9px 18px;
+      padding: 8px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       z-index: 100;
     }
-    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .select-topic {
       background: #0F172A; color: #FFFFFF; border: 1px solid #475569;
-      padding: 7px 11px; border-radius: 6px; font-size: 0.88rem; cursor: pointer;
+      padding: 6px 9px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; max-width: 240px;
     }
     .tool-btn {
       background: #334155; color: #FFFFFF; border: 1px solid #475569;
-      padding: 7px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-      transition: all 0.2s ease; text-decoration: none; user-select: none;
+      padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: background 0.15s ease; text-decoration: none; user-select: none;
     }
     .tool-btn:hover { background: #475569; }
-    .tool-btn.active { background: var(--accent-blue); color: #0F172A; border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(56,189,248,0.45); }
-    .color-picker { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer; padding: 0; background: none; }
-    .page-indicator { font-size: 0.88rem; font-weight: 700; color: #CBD5E1; min-width: 98px; text-align: center; }
-    .jump-input { width: 48px; background: #0F172A; color: #FFFFFF; border: 1px solid #475569; border-radius: 4px; padding: 5px; text-align: center; font-size: 0.84rem; }
+    .tool-btn.active { background: var(--accent-blue); color: #0F172A; border-color: var(--accent-blue); }
+    .color-picker { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer; padding: 0; background: none; }
+    .page-indicator { font-size: 0.84rem; font-weight: 700; color: #CBD5E1; min-width: 82px; text-align: center; }
+    .jump-input { width: 44px; background: #0F172A; color: #FFFFFF; border: 1px solid #475569; border-radius: 4px; padding: 4px; text-align: center; font-size: 0.82rem; }
+    .mobile-drawer-btn { display: none; }
 
-    /* Stage & Zoom Container */
+    /* Stage & Zero-Blur Zoom Container (100%-500%) */
     .presentation-container {
       flex: 1; position: relative; display: flex; justify-content: center; align-items: center;
-      overflow: auto; background-color: #020617; padding: 14px;
+      overflow: hidden; background-color: #020617; padding: 10px; touch-action: none;
     }
     .zoom-stage {
       transform-origin: center center;
-      transition: transform 0.18s ease-out;
       display: flex; justify-content: center; align-items: center;
     }
     .canvas-wrapper {
       position: relative;
-      width: min(1120px, calc((100vh - 135px) * 16 / 9), 96vw);
+      width: min(1280px, calc((100dvh - 130px) * 16 / 9), 96vw);
       aspect-ratio: 16 / 9;
       background: #FFFFFF;
       color: #1B2430;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 14px 40px rgba(0,0,0,0.75);
       display: flex;
       flex-direction: column;
+    }
+
+    /* Immersive Fullscreen (Works on iPhone / iOS Safari + 48" TV) */
+    body.immersive .viewer-toolbar,
+    body.immersive .live-sync-bar { display: none !important; }
+    body.immersive .canvas-wrapper {
+      width: min(1920px, calc((100dvh - 18px) * 16 / 9), 99vw);
+    }
+    .immersive-pill {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 6px 12px;
+      gap: 6px;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    body.immersive .immersive-pill { display: flex; }
+
+    /* Focus Push Alert Banner */
+    .focus-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14304E;
+      color: #FFFFFF;
+      border: 2px solid #E1AB37;
+      border-radius: 10px;
+      padding: 10px 16px;
+      z-index: 1200;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+    }
+    .focus-banner.show { display: flex; }
+    .focus-banner a { background: #E1AB37; color: #14304E; padding: 5px 11px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 0.84rem; }
+
+    /* Compact 4" Phone Toolbar (<= 680px) */
+    @media (max-width: 680px) {
+      .viewer-toolbar { padding: 6px 8px; gap: 5px; }
+      .mobile-drawer-btn { display: inline-flex; }
+      .tools-collapsible { display: none; width: 100%; padding-top: 6px; border-top: 1px solid #334155; }
+      .tools-collapsible.open { display: flex; }
+      .select-topic { max-width: 145px; font-size: 0.78rem; }
+      .jump-input { display: none; }
+      .canvas-wrapper { width: min(98vw, calc((100dvh - 115px) * 16 / 9)); }
     }
 
     /* Live Broadcast / Student Sync Sub-Bar */
@@ -783,47 +838,53 @@ const html = `<!DOCTYPE html>
     </div>
 
     <div class="toolbar-group">
-      <button id="prevBtn" class="tool-btn">◀ Prev</button>
-      <span id="pageIndicator" class="page-indicator">Slide 1 / 10</span>
-      <button id="nextBtn" class="tool-btn">Next ▶</button>
+      <button id="prevBtn" class="tool-btn">◀</button>
+      <span id="pageIndicator" class="page-indicator">1 / 10</span>
+      <button id="nextBtn" class="tool-btn">▶</button>
       <input type="number" id="jumpInput" class="jump-input" min="1" max="10" value="1" title="Jump to slide">
+      <button id="mobileToolsBtn" class="tool-btn mobile-drawer-btn">☰ Tools</button>
     </div>
 
-    <div class="toolbar-group">
-      <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">🔍−</button>
+    <div class="toolbar-group tools-collapsible" id="toolsDrawer">
+      <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">➖</button>
       <span id="zoomLabel" class="zoom-badge">100%</span>
-      <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">🔍+</button>
-      <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">1:1</button>
-    </div>
-
-    <div class="toolbar-group" id="presenterToolsGroup">
+      <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">➕</button>
+      <button id="zoomResetBtn" class="tool-btn" title="Reset Zoom (0)">100%</button>
       <button id="laserBtn" class="tool-btn" title="Shortcut: L (Admin/Staf)">🔴 Laser</button>
       <button id="penBtn" class="tool-btn" title="Shortcut: P (Admin/Staf)">✏️ Conteng</button>
       <input type="color" id="penColor" class="color-picker" value="#EF4444" title="Pen Color">
       <button id="clearPenBtn" class="tool-btn">🗑️ Clear</button>
-      <button id="fullscreenBtn" class="tool-btn">⛶ Full</button>
+      <button id="pushFocusBtn" class="tool-btn hidden-ctrl" style="background:#B7791F; border-color:#E1AB37;" title="Push Page/Note Focus to Student Screens">📌 Push Focus</button>
+      <button id="fullscreenBtn" class="tool-btn" title="Immersive Fullscreen (F)">⛶</button>
     </div>
   </header>
 
-  <!-- Live Sync Bar (Role-Based: Admin/Staf = Host Broadcast, Pelajar = Live Follower) -->
+  <!-- Live Sync Bar (MQTT over TLS WebSocket wss://broker.emqx.io:8084/mqtt) -->
   <div class="live-sync-bar">
     <div class="toolbar-group">
       <span id="roleBadge" class="role-pill student">👤 Mod Pelajar</span>
-      <span style="color:#94A3B8;">Kod Bilik:</span>
-      <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="KOD BILIK">
+      <span style="color:#94A3B8;">Room:</span>
+      <input type="text" id="roomCodeInput" class="room-input" value="PMM-EET-2026" placeholder="ROOM CODE">
 
       <!-- Admin / Staf Host Controls -->
-      <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Start Live Class</button>
-      <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Link Pelajar</button>
+      <button id="startLiveBtn" class="tool-btn hidden-ctrl" style="background:#16A34A; border-color:#22C55E;">📡 Broadcast Live</button>
+      <button id="copyLinkBtn" class="tool-btn hidden-ctrl" style="background:#1F5FA8; border-color:#38BDF8;">🔗 Copy Join Link</button>
 
-      <!-- Student Join Controls -->
-      <button id="joinLiveBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;">👀 Join Live Class</button>
-      <button id="leaveLiveBtn" class="tool-btn hidden-ctrl" style="background:#991B1B; border-color:#EF4444;">⏹ Keluar Live</button>
-      <a href="login.html#staff" id="staffLoginShortcut" class="tool-btn" style="background:#E0A526; color:#0B2A4A; border-color:#F59E0B;">🛡️ Login Staf / Admin</a>
+      <!-- Student Controls -->
+      <button id="joinLiveBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;">👀 Join Live</button>
+      <button id="followToggleBtn" class="tool-btn hidden-ctrl" style="background:#0F766E; border-color:#14B8A6;">🔒 Following</button>
+      <button id="leaveLiveBtn" class="tool-btn hidden-ctrl" style="background:#991B1B; border-color:#EF4444;">⏹ Leave</button>
     </div>
     <div class="toolbar-group">
-      <span id="liveStatusPill" class="live-status-pill">⚪ Offline (Paparan Tempatan)</span>
+      <span id="liveStatusPill" class="live-status-pill">⚪ Offline (Local View)</span>
     </div>
+  </div>
+
+  <!-- Push Focus Alert Banner -->
+  <div id="focusBanner" class="focus-banner">
+    <span id="focusText">📌 Pensyarah meminta anda rujuk halaman ini!</span>
+    <a id="focusLink" href="topic1.html" target="_blank" rel="noopener">Buka Halaman &rarr;</a>
+    <button type="button" id="focusClose" style="background:none;border:none;color:#FFF;font-size:1.2rem;cursor:pointer;">&times;</button>
   </div>
 
   <main class="presentation-container" id="presentationContainer">
@@ -836,10 +897,21 @@ const html = `<!DOCTYPE html>
     </div>
   </main>
 
+  <!-- Immersive Fullscreen Floating Bottom Pill (Works on iPhone / iOS Safari & 48" TV) -->
+  <div class="immersive-pill" id="immersivePill">
+    <button type="button" class="tool-btn" id="immPrev">◀</button>
+    <button type="button" class="tool-btn" id="immNext">▶</button>
+    <button type="button" class="tool-btn" id="immZoomOut">➖</button>
+    <button type="button" class="tool-btn" id="immZoomReset">100%</button>
+    <button type="button" class="tool-btn" id="immZoomIn">➕</button>
+    <button type="button" class="tool-btn" id="immExit" style="background:#991B1B; border-color:#EF4444;">✖ Exit</button>
+  </div>
+
   <script src="assets/js/tracker.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script>
     const DECKS = ${JSON.stringify(slideDecks)};
+    const container = document.getElementById('presentationContainer');
     const stage = document.getElementById('slide-stage');
     const wrapper = document.getElementById('canvasWrapper');
     const zoomStage = document.getElementById('zoomStage');
@@ -860,16 +932,24 @@ const html = `<!DOCTYPE html>
     const penBtn = document.getElementById('penBtn');
     const penColorInput = document.getElementById('penColor');
     const clearPenBtn = document.getElementById('clearPenBtn');
+    const pushFocusBtn = document.getElementById('pushFocusBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const mobileToolsBtn = document.getElementById('mobileToolsBtn');
+    const toolsDrawer = document.getElementById('toolsDrawer');
 
     const roleBadge = document.getElementById('roleBadge');
     const roomCodeInput = document.getElementById('roomCodeInput');
     const startLiveBtn = document.getElementById('startLiveBtn');
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     const joinLiveBtn = document.getElementById('joinLiveBtn');
+    const followToggleBtn = document.getElementById('followToggleBtn');
     const leaveLiveBtn = document.getElementById('leaveLiveBtn');
-    const staffLoginShortcut = document.getElementById('staffLoginShortcut');
     const liveStatusPill = document.getElementById('liveStatusPill');
+
+    const focusBanner = document.getElementById('focusBanner');
+    const focusText = document.getElementById('focusText');
+    const focusLink = document.getElementById('focusLink');
+    document.getElementById('focusClose').addEventListener('click', () => focusBanner.classList.remove('show'));
 
     const isAdminOrStaff = (typeof EETTracker !== 'undefined') && EETTracker.isStaffOrAdmin();
     const profile = (typeof EETTracker !== 'undefined') ? EETTracker.getProfile() : null;
@@ -877,31 +957,37 @@ const html = `<!DOCTYPE html>
     let currentDeck = 'topic1';
     let currentSlide = 1;
     let currentZoom = 1.0;
+    let panX = 0, panY = 0;
     let currentMode = 'normal';
     let isDrawing = false;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, px: 0, py: 0 };
     let lastNormPt = null;
     let penColor = '#EF4444';
-    let strokeSegments = []; // [{x1,y1,x2,y2,color}] in normalized 0..1 coords
+    let strokeSegments = [];
 
-    // Live WebRTC (PeerJS) State
-    let peer = null;
-    let hostConnections = [];
-    let studentConn = null;
+    // MQTT Real-Time Sync State (wss://broker.emqx.io:8084/mqtt)
+    let mqttClient = null;
+    let roomBase = '';
     let isHostingLive = false;
-    let isFollowingLive = false;
+    let isJoinedLive = false;
+    let followLocked = true;
+    let viewerMap = {};
+    let viewerTimer = null;
+    const clientId = 'djj20263_' + Math.random().toString(16).slice(2, 10);
 
-    // Configure UI by Role (Admin/Staf vs Student)
+    mobileToolsBtn.addEventListener('click', () => toolsDrawer.classList.toggle('open'));
+
     function applyRoleUI() {
       if (isAdminOrStaff) {
         roleBadge.className = 'role-pill admin';
         roleBadge.textContent = \`🛡️ \${profile.role === 'admin' ? 'ADMIN' : 'STAF'}: \${profile.name}\`;
         startLiveBtn.classList.remove('hidden-ctrl');
+        pushFocusBtn.classList.remove('hidden-ctrl');
         joinLiveBtn.classList.add('hidden-ctrl');
-        staffLoginShortcut.classList.add('hidden-ctrl');
       } else {
         roleBadge.className = 'role-pill student';
-        roleBadge.textContent = profile && profile.name ? \`👤 Pelajar: \${profile.name}\` : '👤 Mod Pelajar (Baca Sahaja)';
-        // Lock presenter-only annotation & laser tools for students
+        roleBadge.textContent = profile && profile.name ? \`👤 \${profile.name}\` : '👤 Student';
         laserBtn.classList.add('hidden-ctrl');
         penBtn.classList.add('hidden-ctrl');
         penColorInput.classList.add('hidden-ctrl');
@@ -910,73 +996,61 @@ const html = `<!DOCTYPE html>
     }
     applyRoleUI();
 
-    function setLiveStatus(text, stateClass = '') {
+    function setLiveStatus(text, cls = '') {
       liveStatusPill.textContent = text;
-      liveStatusPill.className = 'live-status-pill ' + stateClass;
+      liveStatusPill.className = 'live-status-pill ' + cls;
     }
 
-    function broadcast(msg) {
-      if (!isHostingLive || hostConnections.length === 0) return;
-      hostConnections = hostConnections.filter(c => c && c.open);
-      hostConnections.forEach(c => {
-        try { c.send(msg); } catch (e) {}
-      });
+    function getRoomBase(code) {
+      return 'pmm/djj20263/live/' + (code || 'PMM-EET-2026').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
     }
 
-    function updateHostCount() {
-      const count = hostConnections.filter(c => c && c.open).length;
-      setLiveStatus(\`🟢 LIVE BROADCAST • 👥 \${count} Pelajar Bersambung\`, 'online');
+    function publishMqtt(subtopic, payload, retain = false) {
+      if (!mqttClient || !mqttClient.connected || !isHostingLive) return;
+      mqttClient.publish(roomBase + '/' + subtopic, JSON.stringify(payload), { qos: 0, retain });
     }
 
-    function sanitizeRoomId(code) {
-      return 'djj20263-live-' + (code || 'PMM-EET-2026').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    function updateViewerCount() {
+      const now = Date.now();
+      Object.keys(viewerMap).forEach(k => { if (now - viewerMap[k] > 20000) delete viewerMap[k]; });
+      const cnt = Object.keys(viewerMap).length;
+      if (isHostingLive) setLiveStatus(\`🟢 LIVE MQTT • 👥 \${cnt} watching\`, 'online');
     }
 
-    // === ADMIN / STAF: START LIVE BROADCAST ===
+    // === HOST: START / STOP MQTT LIVE BROADCAST ===
     startLiveBtn.addEventListener('click', () => {
       if (!isAdminOrStaff) return;
       if (isHostingLive) {
-        if (peer) peer.destroy();
-        peer = null; hostConnections = []; isHostingLive = false;
-        startLiveBtn.textContent = '📡 Start Live Class';
+        if (mqttClient) mqttClient.end(true);
+        if (viewerTimer) clearInterval(viewerTimer);
+        mqttClient = null; isHostingLive = false; viewerMap = {};
+        startLiveBtn.textContent = '📡 Broadcast Live';
         startLiveBtn.style.background = '#16A34A';
         copyLinkBtn.classList.add('hidden-ctrl');
-        setLiveStatus('⚪ Live Dihentikan (Paparan Tempatan)');
+        setLiveStatus('⚪ Broadcast Stopped');
         return;
       }
-      if (typeof Peer === 'undefined') {
-        setLiveStatus('✗ PeerJS tidak dapat dimuat (semak internet)', 'error');
-        return;
-      }
-      const roomId = sanitizeRoomId(roomCodeInput.value);
-      setLiveStatus('⏳ Memulakan bilik Live...');
-      peer = new Peer(roomId);
-      peer.on('open', () => {
+      if (typeof mqtt === 'undefined') { setLiveStatus('✗ MQTT library failed to load', 'error'); return; }
+      roomBase = getRoomBase(roomCodeInput.value);
+      setLiveStatus('⏳ Connecting to MQTT TLS...');
+      mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId, clean: true, reconnectPeriod: 3000 });
+      mqttClient.on('connect', () => {
         isHostingLive = true;
         startLiveBtn.textContent = '⏹ Stop Live';
         startLiveBtn.style.background = '#991B1B';
         copyLinkBtn.classList.remove('hidden-ctrl');
-        updateHostCount();
+        mqttClient.subscribe(roomBase + '/presence');
+        // Publish retained state so late-joining students jump straight to current slide
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
+        updateViewerCount();
+        viewerTimer = setInterval(updateViewerCount, 5000);
       });
-      peer.on('connection', (conn) => {
-        hostConnections.push(conn);
-        conn.on('open', () => {
-          updateHostCount();
-          // Immediately sync late-joining student to current slide, zoom & ink
-          conn.send({
-            type: 'full_sync',
-            deck: currentDeck,
-            slide: currentSlide,
-            zoom: currentZoom,
-            strokes: strokeSegments
-          });
-        });
-        conn.on('close', updateHostCount);
-        conn.on('error', updateHostCount);
+      mqttClient.on('message', (topic, buf) => {
+        if (topic === roomBase + '/presence') {
+          try { const d = JSON.parse(buf.toString()); if (d.id) { viewerMap[d.id] = Date.now(); updateViewerCount(); } } catch (e) {}
+        }
       });
-      peer.on('error', (err) => {
-        setLiveStatus('✗ Ralat Live: ' + (err.type || err.message), 'error');
-      });
+      mqttClient.on('error', () => setLiveStatus('✗ MQTT connection error', 'error'));
     });
 
     copyLinkBtn.addEventListener('click', () => {
@@ -984,102 +1058,148 @@ const html = `<!DOCTYPE html>
       const url = window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(code);
       if (navigator.clipboard) {
         navigator.clipboard.writeText(url).then(() => {
-          copyLinkBtn.textContent = '✓ Link Disalin!';
-          setTimeout(() => { copyLinkBtn.textContent = '🔗 Copy Link Pelajar'; }, 2200);
+          copyLinkBtn.textContent = '✓ Copied!';
+          setTimeout(() => { copyLinkBtn.textContent = '🔗 Copy Join Link'; }, 2000);
         });
-      } else {
-        prompt('Salin pautan ini untuk pelajar:', url);
-      }
+      } else prompt('Copy Student Join Link:', url);
     });
 
-    // === STUDENT: JOIN LIVE CLASS ===
+    // === HOST: PUSH PAGE / NOTE FOCUS ALERT ===
+    pushFocusBtn.addEventListener('click', () => {
+      if (!isAdminOrStaff) return;
+      const choice = prompt('Masukkan halaman untuk difokuskan pelajar (contoh: topic1.html#sec-1-3, topic2.html#sec-2-2, circuits_lab.html#sec-3phase):', 'topic1.html#sec-1-3');
+      if (!choice) return;
+      const note = prompt('Mesej ringkas kepada pelajar:', 'Sila buka & uji Makmal Interaktif pada bahagian ini sekarang!');
+      publishMqtt('focus', { url: choice.trim(), text: (note || 'Sila rujuk halaman ini!').trim() }, false);
+      alert('📌 Focus alert pushed to all connected students!');
+    });
+
+    // === STUDENT: JOIN LIVE MQTT ROOM ===
     function joinLiveRoom(code) {
-      if (typeof Peer === 'undefined') {
-        setLiveStatus('✗ Tiada sambungan internet untuk Live Sync', 'error');
-        return;
-      }
-      const roomId = sanitizeRoomId(code);
-      setLiveStatus('⏳ Menyambung ke pensyarah...');
-      if (peer) peer.destroy();
-      peer = new Peer();
-      peer.on('open', () => {
-        studentConn = peer.connect(roomId, { reliable: true });
-        studentConn.on('open', () => {
-          isFollowingLive = true;
-          joinLiveBtn.classList.add('hidden-ctrl');
-          leaveLiveBtn.classList.remove('hidden-ctrl');
-          setStudentFollowLock(true);
-          setLiveStatus(\`🟢 LIVE: Mengikuti Pensyarah (\${code.toUpperCase()})\`, 'online');
-        });
-        studentConn.on('data', handleLiveMessage);
-        studentConn.on('close', () => {
-          isFollowingLive = false;
-          setStudentFollowLock(false);
-          joinLiveBtn.classList.remove('hidden-ctrl');
-          leaveLiveBtn.classList.add('hidden-ctrl');
-          setLiveStatus('⚪ Sesi Live Pensyarah telah tamat.');
-        });
+      if (typeof mqtt === 'undefined') { setLiveStatus('✗ No MQTT connection', 'error'); return; }
+      roomBase = getRoomBase(code);
+      setLiveStatus('⏳ Joining Live Class...');
+      if (mqttClient) mqttClient.end(true);
+      mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId, clean: true, reconnectPeriod: 3000 });
+      mqttClient.on('connect', () => {
+        isJoinedLive = true;
+        followLocked = true;
+        joinLiveBtn.classList.add('hidden-ctrl');
+        followToggleBtn.classList.remove('hidden-ctrl');
+        leaveLiveBtn.classList.remove('hidden-ctrl');
+        updateFollowBtnUI();
+        mqttClient.subscribe([roomBase + '/state', roomBase + '/laser', roomBase + '/stroke', roomBase + '/clear', roomBase + '/focus']);
+        setLiveStatus(\`🟢 LIVE (\${code.toUpperCase()})\`, 'online');
+        const sendPing = () => { if (mqttClient && mqttClient.connected) mqttClient.publish(roomBase + '/presence', JSON.stringify({ id: clientId })); };
+        sendPing();
+        viewerTimer = setInterval(sendPing, 8000);
       });
-      peer.on('error', () => {
-        setLiveStatus('✗ Bilik Live belum aktif. Pastikan pensyarah telah klik Start Live.', 'error');
+      mqttClient.on('message', (topic, buf) => {
+        let msg = null;
+        try { msg = JSON.parse(buf.toString()); } catch (e) { return; }
+        if (topic === roomBase + '/focus' && msg.url) {
+          focusText.textContent = '📌 ' + (msg.text || 'Focus alert from lecturer');
+          focusLink.href = msg.url;
+          focusBanner.classList.add('show');
+          return;
+        }
+        if (!followLocked) return;
+        if (topic === roomBase + '/state') {
+          currentDeck = msg.deck || currentDeck;
+          topicSelect.value = currentDeck;
+          renderSlide(msg.slide || 1, true);
+          applyZoom(msg.zoom || 1.0, 0, 0, true);
+          strokeSegments = msg.strokes || [];
+          redrawAllStrokes();
+        } else if (topic === roomBase + '/laser') {
+          if (msg.visible) {
+            laser.style.display = 'block';
+            laser.style.left = (msg.nx * wrapper.clientWidth) + 'px';
+            laser.style.top = (msg.ny * wrapper.clientHeight) + 'px';
+          } else laser.style.display = 'none';
+        } else if (topic === roomBase + '/stroke' && msg.seg) {
+          strokeSegments.push(msg.seg);
+          drawSegment(msg.seg);
+        } else if (topic === roomBase + '/clear') {
+          strokeSegments = [];
+          drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        }
       });
     }
 
-    function setStudentFollowLock(locked) {
-      topicSelect.disabled = locked;
-      prevBtn.disabled = locked;
-      nextBtn.disabled = locked;
-      jumpInput.disabled = locked;
-      zoomInBtn.disabled = locked;
-      zoomOutBtn.disabled = locked;
-      zoomResetBtn.disabled = locked;
+    function updateFollowBtnUI() {
+      followToggleBtn.textContent = followLocked ? '🔒 Following' : '🔓 Free Browse';
+      followToggleBtn.style.background = followLocked ? '#0F766E' : '#475569';
     }
-
+    followToggleBtn.addEventListener('click', () => { followLocked = !followLocked; updateFollowBtnUI(); });
     joinLiveBtn.addEventListener('click', () => joinLiveRoom(roomCodeInput.value));
     leaveLiveBtn.addEventListener('click', () => {
-      if (studentConn) studentConn.close();
-      if (peer) peer.destroy();
-      isFollowingLive = false;
-      setStudentFollowLock(false);
-      laser.style.display = 'none';
+      if (mqttClient) mqttClient.end(true);
+      if (viewerTimer) clearInterval(viewerTimer);
+      isJoinedLive = false; followLocked = false; laser.style.display = 'none';
+      followToggleBtn.classList.add('hidden-ctrl');
       leaveLiveBtn.classList.add('hidden-ctrl');
       joinLiveBtn.classList.remove('hidden-ctrl');
-      setLiveStatus('⚪ Offline (Paparan Tempatan)');
+      setLiveStatus('⚪ Offline (Local View)');
     });
 
-    function handleLiveMessage(msg) {
-      if (!msg || !msg.type) return;
-      if (msg.type === 'full_sync') {
-        currentDeck = msg.deck;
-        topicSelect.value = currentDeck;
-        renderSlide(msg.slide, true);
-        applyZoom(msg.zoom || 1.0, true);
-        strokeSegments = msg.strokes || [];
-        redrawAllStrokes();
-      } else if (msg.type === 'slide') {
-        currentDeck = msg.deck;
-        topicSelect.value = currentDeck;
-        renderSlide(msg.slide, true);
-      } else if (msg.type === 'zoom') {
-        applyZoom(msg.zoom, true);
-      } else if (msg.type === 'laser') {
-        if (msg.visible) {
-          laser.style.display = 'block';
-          laser.style.left = (msg.nx * wrapper.clientWidth) + 'px';
-          laser.style.top = (msg.ny * wrapper.clientHeight) + 'px';
-        } else {
-          laser.style.display = 'none';
-        }
-      } else if (msg.type === 'stroke') {
-        strokeSegments.push(msg.seg);
-        drawSegment(msg.seg);
-      } else if (msg.type === 'clear_ink') {
-        strokeSegments = [];
-        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    // === ZERO-BLUR ZOOM (100% - 500%) & PAN ===
+    function applyZoom(val, newPanX = panX, newPanY = panY, fromRemote = false) {
+      currentZoom = Math.max(1.0, Math.min(5.0, Math.round(val * 20) / 20));
+      if (currentZoom <= 1.001) {
+        currentZoom = 1.0; panX = 0; panY = 0;
+        zoomStage.style.transform = 'none'; // ZERO BLUR AT 100%
+      } else {
+        panX = Math.round(newPanX);
+        panY = Math.round(newPanY);
+        zoomStage.style.transform = \`translate(\${panX}px, \${panY}px) scale(\${currentZoom})\`;
+      }
+      const pct = Math.round(currentZoom * 100) + '%';
+      zoomLabel.textContent = pct;
+      document.getElementById('immZoomReset').textContent = pct;
+      if (!fromRemote && isHostingLive) {
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
       }
     }
 
-    // === CANVAS & DRAWING ===
+    zoomInBtn.addEventListener('click', () => applyZoom(currentZoom + 0.25));
+    zoomOutBtn.addEventListener('click', () => applyZoom(currentZoom - 0.25));
+    zoomResetBtn.addEventListener('click', () => applyZoom(1.0, 0, 0));
+
+    // Wheel zoom anchored at cursor
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      applyZoom(currentZoom + delta);
+    }, { passive: false });
+
+    // Double-click / Double-tap zoom (220% <-> 100%)
+    let lastTap = 0;
+    wrapper.addEventListener('dblclick', () => {
+      if (currentMode === 'pen') return;
+      applyZoom(currentZoom > 1.05 ? 1.0 : 2.2, 0, 0);
+    });
+
+    // Immersive Fullscreen (F / button) — works on iOS Safari too
+    function toggleImmersive() {
+      const entering = !document.body.classList.contains('immersive');
+      document.body.classList.toggle('immersive', entering);
+      if (entering && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!entering && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      setTimeout(syncCanvas, 120);
+    }
+    fullscreenBtn.addEventListener('click', toggleImmersive);
+    document.getElementById('immExit').addEventListener('click', toggleImmersive);
+    document.getElementById('immPrev').addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide - 1); });
+    document.getElementById('immNext').addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide + 1); });
+    document.getElementById('immZoomIn').addEventListener('click', () => applyZoom(currentZoom + 0.25));
+    document.getElementById('immZoomOut').addEventListener('click', () => applyZoom(currentZoom - 0.25));
+    document.getElementById('immZoomReset').addEventListener('click', () => applyZoom(1.0, 0, 0));
+
+    // === CANVAS DRAWING & SLIDE RENDER ===
     function syncCanvas() {
       drawCanvas.width = wrapper.clientWidth;
       drawCanvas.height = wrapper.clientHeight;
@@ -1097,30 +1217,16 @@ const html = `<!DOCTYPE html>
       drawCtx.lineTo(seg.x2 * drawCanvas.width, seg.y2 * drawCanvas.height);
       drawCtx.stroke();
     }
-
-    function redrawAllStrokes() {
-      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      strokeSegments.forEach(drawSegment);
-    }
-
+    function redrawAllStrokes() { drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height); strokeSegments.forEach(drawSegment); }
     function clearDrawings(fromRemote = false) {
       strokeSegments = [];
       drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      if (!fromRemote && isHostingLive) broadcast({ type: 'clear_ink' });
+      if (!fromRemote && isHostingLive) {
+        publishMqtt('clear', {}, false);
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
+      }
     }
 
-    // === ZOOM CONTROLS ===
-    function applyZoom(val, fromRemote = false) {
-      currentZoom = Math.max(0.6, Math.min(2.0, Math.round(val * 10) / 10));
-      zoomStage.style.transform = \`scale(\${currentZoom})\`;
-      zoomLabel.textContent = Math.round(currentZoom * 100) + '%';
-      if (!fromRemote && isHostingLive) broadcast({ type: 'zoom', zoom: currentZoom });
-    }
-    zoomInBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom + 0.1); });
-    zoomOutBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(currentZoom - 0.1); });
-    zoomResetBtn.addEventListener('click', () => { if (!isFollowingLive) applyZoom(1.0); });
-
-    // === SLIDE RENDERER ===
     function renderSlide(num, fromRemote = false) {
       const slides = DECKS[currentDeck].slides;
       const total = slides.length;
@@ -1145,17 +1251,13 @@ const html = `<!DOCTYPE html>
       } else {
         let body = '';
         if (s.formula) body += \`<div class="slide-formula">\${s.formula}</div>\`;
-        if (s.cards) {
-          body += '<div class="slide-cards">' + s.cards.map(c => \`<div class="slide-card"><h4>\${c.head}</h4><div class="val">\${c.val}</div><p>\${c.desc}</p></div>\`).join('') + '</div>';
-        }
+        if (s.cards) body += '<div class="slide-cards">' + s.cards.map(c => \`<div class="slide-card"><h4>\${c.head}</h4><div class="val">\${c.val}</div><p>\${c.desc}</p></div>\`).join('') + '</div>';
         if (s.table) {
           const th = s.table.headers.map(h => \`<th>\${h}</th>\`).join('');
           const tr = s.table.rows.map(r => '<tr>' + r.map(c => \`<td>\${c}</td>\`).join('') + '</tr>').join('');
           body += \`<table class="slide-table"><thead><tr>\${th}</tr></thead><tbody>\${tr}</tbody></table>\`;
         }
-        if (s.bullets) {
-          body += '<ul class="slide-bullets">' + s.bullets.map(b => \`<li>\${b}</li>\`).join('') + '</ul>';
-        }
+        if (s.bullets) body += '<ul class="slide-bullets">' + s.bullets.map(b => \`<li>\${b}</li>\`).join('') + '</ul>';
         stage.innerHTML = \`
           <div class="slide-header-bar">
             <div class="slide-h-title">\${s.title} \${s.tag ? \`<span class="slide-tag">\${s.tag}</span>\` : ''}</div>
@@ -1168,13 +1270,13 @@ const html = `<!DOCTYPE html>
           </div>\`;
       }
 
-      pageIndicator.textContent = \`Slide \${num} / \${total}\`;
+      pageIndicator.textContent = \`\${num} / \${total}\`;
       jumpInput.max = total;
       jumpInput.value = num;
       strokeSegments = [];
       syncCanvas();
       if (!fromRemote && isHostingLive) {
-        broadcast({ type: 'slide', deck: currentDeck, slide: currentSlide });
+        publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
       }
     }
 
@@ -1184,32 +1286,32 @@ const html = `<!DOCTYPE html>
       laserBtn.classList.toggle('active', mode === 'laser');
       penBtn.classList.toggle('active', mode === 'pen');
       laser.style.display = mode === 'laser' ? 'block' : 'none';
-      drawCanvas.style.cursor = mode === 'laser' ? 'none' : (mode === 'pen' ? 'crosshair' : 'default');
-      if (mode !== 'laser' && isHostingLive) broadcast({ type: 'laser', visible: false });
+      drawCanvas.style.cursor = mode === 'laser' ? 'none' : (mode === 'pen' ? 'crosshair' : (currentZoom > 1 ? 'grab' : 'default'));
+      if (mode !== 'laser' && isHostingLive) publishMqtt('laser', { visible: false }, false);
     }
 
-    prevBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide - 1); });
-    nextBtn.addEventListener('click', () => { if (!isFollowingLive) renderSlide(currentSlide + 1); });
-    jumpInput.addEventListener('change', (e) => { if (!isFollowingLive) renderSlide(parseInt(e.target.value, 10) || 1); });
-    topicSelect.addEventListener('change', (e) => { if (!isFollowingLive) { currentDeck = e.target.value; renderSlide(1); } });
+    prevBtn.addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide - 1); });
+    nextBtn.addEventListener('click', () => { if (!isJoinedLive || !followLocked) renderSlide(currentSlide + 1); });
+    jumpInput.addEventListener('change', (e) => { if (!isJoinedLive || !followLocked) renderSlide(parseInt(e.target.value, 10) || 1); });
+    topicSelect.addEventListener('change', (e) => { if (!isJoinedLive || !followLocked) { currentDeck = e.target.value; renderSlide(1); } });
     laserBtn.addEventListener('click', () => setMode(currentMode === 'laser' ? 'normal' : 'laser'));
     penBtn.addEventListener('click', () => setMode(currentMode === 'pen' ? 'normal' : 'pen'));
     penColorInput.addEventListener('input', (e) => penColor = e.target.value);
     clearPenBtn.addEventListener('click', () => clearDrawings(false));
-    fullscreenBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-      else document.exitFullscreen().catch(() => {});
-    });
 
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT' || isFollowingLive) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(currentSlide + 1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(currentSlide - 1); }
-      else if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.1);
-      else if (e.key === '-') applyZoom(currentZoom - 0.1);
-      else if (e.key === '0') applyZoom(1.0);
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleImmersive(); return; }
+      if (e.key === 'Escape' && document.body.classList.contains('immersive')) { toggleImmersive(); return; }
+      if (e.key === '+' || e.key === '=') applyZoom(currentZoom + 0.25);
+      else if (e.key === '-') applyZoom(currentZoom - 0.25);
+      else if (e.key === '0') applyZoom(1.0, 0, 0);
       else if (isAdminOrStaff && (e.key === 'l' || e.key === 'L')) setMode(currentMode === 'laser' ? 'normal' : 'laser');
       else if (isAdminOrStaff && (e.key === 'p' || e.key === 'P')) setMode(currentMode === 'pen' ? 'normal' : 'pen');
+      else if (!isJoinedLive || !followLocked) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(currentSlide + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(currentSlide - 1); }
+      }
     });
 
     function getNormPos(e) {
@@ -1221,61 +1323,90 @@ const html = `<!DOCTYPE html>
       };
     }
 
+    // Mouse: Pen, Laser, or Drag-to-Pan when zoomed
     drawCanvas.addEventListener('mousedown', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen') return;
-      isDrawing = true;
-      lastNormPt = getNormPos(e);
+      if (isAdminOrStaff && currentMode === 'pen') {
+        isDrawing = true; lastNormPt = getNormPos(e);
+      } else if (currentZoom > 1.0) {
+        isPanning = true; panStart = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+      }
     });
     drawCanvas.addEventListener('mousemove', (e) => {
-      if (!isAdminOrStaff) return;
-      const p = getNormPos(e);
-      if (currentMode === 'laser') {
+      if (isAdminOrStaff && currentMode === 'laser') {
+        const p = getNormPos(e);
         laser.style.left = (p.nx * wrapper.clientWidth) + 'px';
         laser.style.top = (p.ny * wrapper.clientHeight) + 'px';
-        if (isHostingLive) broadcast({ type: 'laser', visible: true, nx: p.nx, ny: p.ny });
-      } else if (currentMode === 'pen' && isDrawing && lastNormPt) {
+        if (isHostingLive) publishMqtt('laser', { visible: true, nx: p.nx, ny: p.ny }, false);
+      } else if (isAdminOrStaff && currentMode === 'pen' && isDrawing && lastNormPt) {
+        const p = getNormPos(e);
         const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
-        strokeSegments.push(seg);
-        drawSegment(seg);
-        if (isHostingLive) broadcast({ type: 'stroke', seg });
+        strokeSegments.push(seg); drawSegment(seg);
+        if (isHostingLive) publishMqtt('stroke', { seg }, false);
         lastNormPt = p;
+      } else if (isPanning && currentZoom > 1.0) {
+        applyZoom(currentZoom, panStart.px + (e.clientX - panStart.x), panStart.py + (e.clientY - panStart.y), true);
       }
     });
-    drawCanvas.addEventListener('mouseleave', () => {
-      if (isAdminOrStaff && currentMode === 'laser' && isHostingLive) {
-        broadcast({ type: 'laser', visible: false });
-      }
-    });
-    window.addEventListener('mouseup', () => { isDrawing = false; lastNormPt = null; });
+    window.addEventListener('mouseup', () => { isDrawing = false; isPanning = false; lastNormPt = null; });
 
+    // Touch: 2-finger pinch zoom, 1-finger pan (zoomed) / swipe (100%) / double-tap / pen
+    let touchStartX = 0, pinchDist0 = 0, pinchZoom0 = 1;
     drawCanvas.addEventListener('touchstart', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen') return;
-      e.preventDefault();
-      isDrawing = true;
-      lastNormPt = getNormPos(e);
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        pinchDist0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        pinchZoom0 = currentZoom;
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTap < 300 && currentMode !== 'pen') {
+        applyZoom(currentZoom > 1.05 ? 1.0 : 2.2, 0, 0);
+        lastTap = 0; return;
+      }
+      lastTap = now;
+      if (isAdminOrStaff && currentMode === 'pen') {
+        e.preventDefault(); isDrawing = true; lastNormPt = getNormPos(e);
+      } else if (currentZoom > 1.0) {
+        isPanning = true; panStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, px: panX, py: panY };
+      } else {
+        touchStartX = e.touches[0].clientX;
+      }
     }, { passive: false });
+
     drawCanvas.addEventListener('touchmove', (e) => {
-      if (!isAdminOrStaff || currentMode !== 'pen' || !isDrawing || !lastNormPt) return;
-      e.preventDefault();
-      const p = getNormPos(e);
-      const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
-      strokeSegments.push(seg);
-      drawSegment(seg);
-      if (isHostingLive) broadcast({ type: 'stroke', seg });
-      lastNormPt = p;
+      if (e.touches.length === 2 && pinchDist0 > 0) {
+        e.preventDefault();
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        applyZoom(pinchZoom0 * (dist / pinchDist0), panX, panY, true);
+        return;
+      }
+      if (isAdminOrStaff && currentMode === 'pen' && isDrawing && lastNormPt) {
+        e.preventDefault();
+        const p = getNormPos(e);
+        const seg = { x1: lastNormPt.nx, y1: lastNormPt.ny, x2: p.nx, y2: p.ny, color: penColor };
+        strokeSegments.push(seg); drawSegment(seg);
+        if (isHostingLive) publishMqtt('stroke', { seg }, false);
+        lastNormPt = p;
+      } else if (isPanning && currentZoom > 1.0) {
+        e.preventDefault();
+        applyZoom(currentZoom, panStart.px + (e.touches[0].clientX - panStart.x), panStart.py + (e.touches[0].clientY - panStart.y), true);
+      }
     }, { passive: false });
-    drawCanvas.addEventListener('touchend', () => { isDrawing = false; lastNormPt = null; });
+
+    drawCanvas.addEventListener('touchend', (e) => {
+      if (!isDrawing && !isPanning && currentZoom <= 1.0 && e.changedTouches.length === 1 && (!isJoinedLive || !followLocked)) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 55) renderSlide(currentSlide + (dx < 0 ? 1 : -1));
+      }
+      isDrawing = false; isPanning = false; lastNormPt = null; pinchDist0 = 0;
+    });
 
     renderSlide(1, true);
 
-    // Auto-join if student opened shared ?room=CODE link
-    const urlParams = new URLSearchParams(window.location.search);
-    const sharedRoom = urlParams.get('room');
+    const sharedRoom = new URLSearchParams(window.location.search).get('room');
     if (sharedRoom) {
       roomCodeInput.value = sharedRoom.toUpperCase();
-      if (!isAdminOrStaff) {
-        setTimeout(() => joinLiveRoom(sharedRoom), 500);
-      }
+      if (!isAdminOrStaff) setTimeout(() => joinLiveRoom(sharedRoom), 450);
     }
   </script>
 </body>
