@@ -283,10 +283,22 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <div class="formula-units"><em>Note:</em> Standard textbooks write peak voltage as <em>V<sub>m</sub></em>. Angular frequency <em>&omega; = 2&pi;f</em> (rad/s); <em>&theta;</em> = phase angle.</div>
             </div>
             <div class="formula-card">
-              <div class="formula-label">Frequency, Period &amp; RMS Value</div>
-              <div class="formula-math"><var>f</var> = <span class="frac"><span>1</span><span><var>T</var></span></span> &nbsp;|&nbsp; <var>V</var><sub>rms</sub> = <span class="frac"><span><var>V</var><sub>m</sub></span><span>&radic;2</span></span></div>
-              <div class="formula-units">For Malaysia 50 Hz: <em>T</em> = 20 ms, <em>&omega;</em> = 314.16 rad/s, <em>V<sub>m</sub></em> = 230&radic;2 &approx; 325.3 V.</div>
+              <div class="formula-label">Frequency, Period &amp; RMS / Avg Values</div>
+              <div class="formula-math"><var>f</var> = <span class="frac"><span>1</span><span><var>T</var></span></span> &nbsp;|&nbsp; <var>V</var><sub>rms</sub> = <span class="frac"><span><var>V</var><sub>m</sub></span><span>&radic;2</span></span> &nbsp;|&nbsp; <var>V</var><sub>avg</sub> = <span class="frac"><span>2<var>V</var><sub>m</sub></span><span>&pi;</span></span></div>
+              <div class="formula-units">For Malaysia 230 V, 50 Hz: <em>T</em> = 20 ms, <em>V<sub>peak</sub></em> = 325.3 V, <em>V<sub>pp</sub></em> = 650.5 V, <em>V<sub>rms</sub></em> = 230 V, <em>V<sub>avg</sub></em> = 207.1 V.</div>
             </div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>AC Parameter</th><th>Formula (Sine Wave)</th><th>Meaning &amp; Where You See It</th><th>Malaysia Mains (230 V)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>V<sub>peak</sub> (V<sub>m</sub>)</strong></td><td><em>V<sub>m</sub> = &radic;2 &times; V<sub>rms</sub></em></td><td>Maximum height from 0 V to positive peak (important for insulation rating).</td><td><strong>325.3 V</strong></td></tr>
+                <tr><td><strong>V<sub>peak-to-peak</sub> (V<sub>pp</sub>)</strong></td><td><em>V<sub>pp</sub> = 2 &times; V<sub>m</sub></em></td><td>Full vertical span from negative peak (&minus;V<sub>m</sub>) to positive peak (+V<sub>m</sub>) on an oscilloscope.</td><td><strong>650.5 V</strong></td></tr>
+                <tr><td><strong>V<sub>rms</sub> (Effective)</strong></td><td><em>V<sub>rms</sub> = V<sub>m</sub> / &radic;2 &approx; 0.707 V<sub>m</sub></em></td><td>Equivalent DC voltage producing the exact same heating power in a resistor (read by AC multimeters).</td><td><strong>230.0 V</strong></td></tr>
+                <tr><td><strong>V<sub>avg</sub> (Half-Cycle)</strong></td><td><em>V<sub>avg</sub> = 2V<sub>m</sub> / &pi; &approx; 0.637 V<sub>m</sub></em></td><td>Average value over one half-cycle (or full-wave rectified DC); full-cycle average of pure AC is 0 V.</td><td><strong>207.1 V</strong></td></tr>
+              </tbody>
+            </table>
           </div>
 
           <!-- Plotted DC vs AC Waveform SVG -->

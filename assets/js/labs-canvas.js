@@ -148,16 +148,76 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.stroke();
       ctx.restore();
 
-      // KPIs
+      // Compute Vpeak, Vpp, Vrms, Vavg (half-cycle / rectified average for AC)
       const Tms = 1000 / f;
       const omega = 2 * Math.PI * f;
-      let vrms = 0;
-      if (type === 'dc') vrms = Math.abs(Vm + offset);
-      else if (type === 'sine') vrms = Math.sqrt(offset * offset + (Vm * Vm) / 2);
-      else if (type === 'square') vrms = Math.sqrt(offset * offset + Vm * Vm);
-      else if (type === 'sawtooth') vrms = Math.sqrt(offset * offset + (Vm * Vm) / 3);
+      const absVm = Math.abs(Vm);
+      let vrms = 0, vavg = 0, vavgFormula = '';
+      if (type === 'dc') {
+        vrms = Math.abs(Vm + offset);
+        vavg = Vm + offset;
+        vavgFormula = 'V_avg = V_DC';
+      } else if (type === 'sine') {
+        vrms = Math.sqrt(offset * offset + (Vm * Vm) / 2);
+        vavg = (2 * absVm) / Math.PI; // 0.637 Vm (half-cycle average)
+        vavgFormula = 'V_avg = 2V_m / π ≈ 0.637 V_m';
+      } else if (type === 'square') {
+        vrms = Math.sqrt(offset * offset + Vm * Vm);
+        vavg = absVm;
+        vavgFormula = 'V_avg = V_m (half-cycle)';
+      } else if (type === 'sawtooth') {
+        vrms = Math.sqrt(offset * offset + (Vm * Vm) / 3);
+        vavg = 0.5 * absVm;
+        vavgFormula = 'V_avg = 0.5 V_m (half-cycle)';
+      }
+      const vpp = type === 'dc' ? 0 : 2 * absVm;
 
-      const vpp = type === 'dc' ? 0 : 2 * Math.abs(Vm);
+      // Draw Visual Reference Overlays directly on Oscilloscope for AC waveforms
+      if (type !== 'dc' && absVm > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.l, pad.t, g.plotW, g.plotH);
+        ctx.clip();
+
+        // 1. +Vpeak line (Red)
+        const yPk = g.mapY(offset + absVm);
+        const yNegPk = g.mapY(offset - absVm);
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#EF4444';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(pad.l, yPk); ctx.lineTo(pad.l + g.plotW, yPk); ctx.stroke();
+
+        // 2. Vrms line (Green)
+        const yRms = g.mapY(offset + (type === 'sine' ? absVm / Math.SQRT2 : (type === 'square' ? absVm : absVm / Math.sqrt(3))));
+        ctx.strokeStyle = '#22C55E';
+        ctx.beginPath(); ctx.moveTo(pad.l, yRms); ctx.lineTo(pad.l + g.plotW, yRms); ctx.stroke();
+
+        // 3. Vavg (half-cycle) line (Gold)
+        const yAvg = g.mapY(offset + vavg);
+        ctx.strokeStyle = '#E0A526';
+        ctx.beginPath(); ctx.moveTo(pad.l, yAvg); ctx.lineTo(pad.l + g.plotW, yAvg); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 4. Vpp vertical double-arrow on right side (Purple)
+        const xVpp = pad.l + g.plotW - 26;
+        ctx.strokeStyle = '#C084FC';
+        ctx.fillStyle = '#C084FC';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xVpp, yPk); ctx.lineTo(xVpp, yNegPk); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xVpp - 5, yPk + 7); ctx.lineTo(xVpp, yPk); ctx.lineTo(xVpp + 5, yPk + 7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xVpp - 5, yNegPk - 7); ctx.lineTo(xVpp, yNegPk); ctx.lineTo(xVpp + 5, yNegPk - 7); ctx.stroke();
+
+        // Inline Crisp Labels
+        ctx.font = 'bold 11px "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FCA5A5'; ctx.fillText(`Vpeak = ${absVm.toFixed(1)} V`, pad.l + 8, Math.max(pad.t + 12, yPk - 4));
+        ctx.fillStyle = '#86EFAC'; ctx.fillText(`Vrms = ${vrms.toFixed(1)} V`, pad.l + 145, Math.max(pad.t + 12, yRms - 4));
+        ctx.fillStyle = '#FDE047'; ctx.fillText(`Vavg = ${vavg.toFixed(1)} V`, pad.l + 280, Math.min(pad.t + g.plotH - 6, yAvg + 13));
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#D8B4FE'; ctx.fillText(`Vpp = ${vpp.toFixed(0)} V`, xVpp - 6, (yPk + yNegPk) / 2 + 4);
+        ctx.restore();
+      }
+
       const eqMap = {
         dc: `V(t) = ${(Vm + offset).toFixed(1)} V (Constant DC)`,
         sine: `V(t) = ${offset ? offset + ' + ' : ''}${Vm} sin(${omega.toFixed(1)}t ${phaseDeg >= 0 ? '+' : '−'} ${Math.abs(phaseDeg)}°) V`,
@@ -166,12 +226,20 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       elInfo.innerHTML = `
-        <div style="font-weight:700; color:#0B2A4A; margin-bottom:0.5rem;">Equation: ${eqMap[type]}</div>
+        <div style="font-weight:700; color:#0B2A4A; margin-bottom:0.55rem;">Equation: ${eqMap[type]}</div>
         <div class="sim-kpi-grid">
-          <div class="sim-kpi"><div class="sim-kpi-val">${Vm.toFixed(1)} V</div><div class="sim-kpi-lbl">Peak Amplitude (V<sub>m</sub>)</div></div>
-          <div class="sim-kpi"><div class="sim-kpi-val">${vpp.toFixed(1)} V</div><div class="sim-kpi-lbl">Peak-to-Peak (V<sub>pp</sub>)</div></div>
-          <div class="sim-kpi"><div class="sim-kpi-val">${vrms.toFixed(2)} V</div><div class="sim-kpi-lbl">RMS Value (V<sub>rms</sub>)</div></div>
+          <div class="sim-kpi" style="border-top-color:#EF4444;"><div class="sim-kpi-val">${absVm.toFixed(1)} V</div><div class="sim-kpi-lbl">V<sub>peak</sub> (V<sub>m</sub>) — 0 to Peak</div></div>
+          <div class="sim-kpi" style="border-top-color:#A855F7;"><div class="sim-kpi-val">${vpp.toFixed(1)} V</div><div class="sim-kpi-lbl">V<sub>peak-to-peak</sub> (2V<sub>m</sub>)</div></div>
+          <div class="sim-kpi" style="border-top-color:#16A34A;"><div class="sim-kpi-val">${vrms.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>rms</sub> (Effective DC Eq.)</div></div>
+          <div class="sim-kpi" style="border-top-color:#E0A526;"><div class="sim-kpi-val">${vavg.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>avg</sub> (Half-Cycle Avg)</div></div>
           <div class="sim-kpi"><div class="sim-kpi-val">${type === 'dc' ? '∞' : Tms.toFixed(2) + ' ms'}</div><div class="sim-kpi-lbl">Period T = 1/f</div></div>
+        </div>
+        <div style="margin-top:0.75rem; font-size:0.86rem; color:#334155; background:#FFFFFF; border:1px solid #DCE6F2; border-radius:6px; padding:0.65rem 0.85rem; line-height:1.55;">
+          <strong>Ringkasan 4 Parameter Penting AC:</strong>
+          <span style="color:#B91C1C; font-weight:700;">V<sub>peak</sub> (V<sub>m</sub>)</span> = amplitud maksimum dari 0 V ke puncak;
+          <span style="color:#7E22CE; font-weight:700;">V<sub>pp</sub></span> = jarak penuh puncak negatif ke puncak positif (<em>2V<sub>m</sub></em>);
+          <span style="color:#15803D; font-weight:700;">V<sub>rms</sub></span> = nilai berkesan setara kuasa haba DC (bacaan multimeter AC: <em>0.707 V<sub>m</sub></em> bagi sinus);
+          <span style="color:#B45309; font-weight:700;">V<sub>avg</sub></span> = purata separuh kitaran / rektifikasi (<em>${vavgFormula}</em>; purata 1 kitaran penuh AC simetri = 0 V).
         </div>
       `;
     }
