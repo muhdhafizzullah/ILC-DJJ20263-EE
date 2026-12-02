@@ -306,6 +306,35 @@
             <div class="diagram-caption">Figure 1.1: Plotted 50 Hz AC sinusoidal waveform (T = 20 ms, V<sub>m</sub> = 325 V) compared with a constant DC voltage level.</div>
           </div>
 
+          <!-- INTERACTIVE LAB 1: CUSTOM DC & AC WAVEFORM OSCILLOSCOPE -->
+          <div class="sim-card">
+            <div class="sim-header"><span>📈 Interactive DC &amp; AC Waveform Lab (Custom X &amp; Y Axes)</span><span>Sine • Square • Sawtooth • DC</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Change the waveform shape, amplitude, frequency, phase, or custom X-axis (time) &amp; Y-axis (voltage) scale to observe the live oscilloscope response:</p>
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="wf-type">Waveform Type</label>
+                  <select id="wf-type">
+                    <option value="sine">AC Sinusoidal (Gelombang Sinus)</option>
+                    <option value="square">Square Wave (Segi Empat)</option>
+                    <option value="sawtooth">Sawtooth Wave (Gigi Gergaji)</option>
+                    <option value="dc">Direct Current (DC Constant)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="wf-vm">Peak Voltage V<sub>m</sub> (V)</label><input type="number" id="wf-vm" value="325" step="5"></div>
+                <div class="sim-field"><label for="wf-freq">Frequency f (Hz)</label><input type="number" id="wf-freq" value="50" min="1" step="5"></div>
+                <div class="sim-field"><label for="wf-phase">Phase Shift &theta; (&deg;)</label><input type="number" id="wf-phase" value="0" step="15"></div>
+                <div class="sim-field"><label for="wf-offset">DC Offset (V)</label><input type="number" id="wf-offset" value="0" step="10"></div>
+                <div class="sim-field"><label for="wf-xmax">X-Axis Max Time (ms)</label><input type="number" id="wf-xmax" value="40" min="2" step="5"></div>
+                <div class="sim-field"><label for="wf-ymax">Y-Axis Scale (&plusmn;V)</label><input type="number" id="wf-ymax" value="400" min="5" step="25"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-wf-canvas" width="760" height="290" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-wf-info" class="sim-output"></div>
+            </div>
+          </div>
+
           <h3 style="color:#0B2A4A; margin:1.1rem 0 0.5rem;">1.3.5 AC-to-DC Converter (Regulated DC Power Supply)</h3>
           <div class="diagram-frame">
             <svg viewBox="0 0 680 95" width="680" height="95" role="img" aria-label="AC to DC Power Supply Block Diagram">
@@ -530,6 +559,31 @@
               <div id="sim-t1-out" class="sim-output"></div>
             </div>
           </div>
+
+          <!-- INTERACTIVE LAB 2: DC BEHAVIOUR OF R, L, AND C -->
+          <div class="sim-card">
+            <div class="sim-header"><span>⚡ DC Circuit Component Lab: R, L &amp; C Response (Voltage, Current &amp; Power)</span><span>Interactive Visual Lab</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Compare how a <strong>Resistor (R)</strong>, <strong>Inductor (L)</strong>, and <strong>Capacitor (C)</strong> behave when a DC voltage is switched ON — watch Voltage v(t), Current i(t), and Power p(t) over time:</p>
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="rlc-comp">Component in DC Circuit</label>
+                  <select id="rlc-comp">
+                    <option value="R">Resistor (R) — Constant Current &amp; Power</option>
+                    <option value="L">Inductor (L) — Opposes Current Change</option>
+                    <option value="C">Capacitor (C) — Opposes Voltage Change</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="rlc-vdc">DC Supply V<sub>DC</sub> (V)</label><input type="number" id="rlc-vdc" value="12" min="1" step="1"></div>
+                <div class="sim-field"><label for="rlc-r">Series Resistance R (&Omega;)</label><input type="number" id="rlc-r" value="100" min="1" step="10"></div>
+                <div class="sim-field"><label for="rlc-val" id="rlc-val-label">Inductance / Capacitance</label><input type="number" id="rlc-val" value="100" min="1" step="10"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-rlc-canvas" width="760" height="290" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-rlc-info" class="sim-output"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -594,6 +648,7 @@
   <script src="assets/js/tracker.js"></script>
   <script src="assets/js/quiz.js"></script>
   <script src="assets/js/simulators.js"></script>
+  <script src="assets/js/labs-canvas.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
     const topic1QuizData = [{"tag":"1.1","question":"Which electronic component allows current to flow easily in one direction (forward bias) and blocks it in the reverse direction?","options":["Resistor","Diode","Inductor","Relay"],"correct":1,"explanation":"A PN-junction diode conducts in forward bias (above ~0.7 V for silicon) and blocks current in reverse bias, making it essential for AC-to-DC rectification."},{"tag":"1.1","question":"What is the primary difference between a fuse and a Miniature Circuit Breaker (MCB)?","options":["A fuse protects against overvoltage while an MCB protects against undervoltage","A fuse must be replaced after blowing, whereas an MCB can be reset after tripping","An MCB only works on DC circuits","A fuse stores electrical energy like a capacitor"],"correct":1,"explanation":"Both protect circuits against overcurrent, but a fuse melts a sacrificial wire (one-time use) while an MCB trips mechanically/magnetically and can be reset."},{"tag":"1.2","question":"Which electrical generation principle is used directly by solar photovoltaic (PV) panels?","options":["Thermoelectric effect","Piezoelectric effect","Photoelectric (photovoltaic) effect","Electrochemistry"],"correct":2,"explanation":"Solar PV cells convert sunlight photons directly into DC electricity via the photoelectric/photovoltaic effect in semiconductor junctions."},{"tag":"1.2","question":"According to R = &rho;l / A, what happens to the resistance of a copper transmission cable if its cross-sectional area A is doubled (same length and temperature)?","options":["Resistance doubles","Resistance is halved","Resistance stays the same","Resistance quadruples"],"correct":1,"explanation":"Resistance is inversely proportional to cross-sectional area A. Doubling A cuts R to half (R_new = R/2), reducing I²R line losses."},{"tag":"1.2","question":"Under Malaysia's current nominal low-voltage standard (MS IEC 60038), what are the standard single-phase and three-phase supply voltages at 50 Hz?","options":["110 V / 220 V","230 V / 400 V","12 V / 24 V","500 kV / 275 kV"],"correct":1,"explanation":"MS IEC 60038 specifies nominal LV supply in Malaysia as 230 V single-phase and 400 V three-phase at 50 Hz ±1% (older texts quoted 240 V / 415 V)."},{"tag":"1.3","question":"An AC sinusoidal waveform is given by v(t) = 325 sin(314.16t) V. What is its frequency f?","options":["25 Hz","50 Hz","60 Hz","314.16 Hz"],"correct":1,"explanation":"From ω = 2πf = 314.16 rad/s, f = 314.16 / (2π) = 50.0 Hz. Note that V_rms = 325 / √2 ≈ 230 V."},{"tag":"1.3","question":"What is the correct block sequence inside a linear AC-to-DC regulated power supply?","options":["Rectifier → Transformer → Regulator → Filter","Transformer → Rectifier → Filter → Voltage Regulator","Filter → Regulator → Transformer → Rectifier","Regulator → Filter → Rectifier → Transformer"],"correct":1,"explanation":"Step-down transformer lowers AC voltage → Bridge rectifier converts AC to pulsating DC → Filter capacitor smooths ripple → Regulator maintains constant DC output."},{"tag":"1.4","question":"A 24 V DC supply drives a 120 &Omega; resistor. Calculate the current I and power P dissipated.","options":["I = 0.20 A, P = 4.8 W","I = 5.0 A, P = 120 W","I = 0.20 A, P = 24 W","I = 2.0 A, P = 48 W"],"correct":0,"explanation":"Using Ohm's Law: I = V / R = 24 / 120 = 0.20 A. Power: P = V × I = 24 × 0.20 = 4.8 W."},{"tag":"1.4","question":"Two resistors of 30 &Omega; and 60 &Omega; are connected in parallel. What is their equivalent resistance R_p?","options":["90 &Omega;","45 &Omega;","20 &Omega;","18 &Omega;"],"correct":2,"explanation":"For two parallel resistors: R_p = (R1 × R2) / (R1 + R2) = (30 × 60) / (30 + 60) = 1800 / 90 = 20 &Omega;."},{"tag":"1.4","question":"A 1.5 kW workshop heater operates continuously for 4 hours. How much electrical energy is consumed in kWh and MJ?","options":["6.0 kWh (21.6 MJ)","3.75 kWh (13.5 MJ)","6.0 kWh (6.0 MJ)","0.375 kWh (1.35 MJ)"],"correct":0,"explanation":"E = P × t = 1.5 kW × 4 h = 6.0 kWh. Since 1 kWh = 3.6 MJ, E = 6.0 × 3.6 = 21.6 MJ."}];

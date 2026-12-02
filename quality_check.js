@@ -22,7 +22,7 @@ pages.forEach(p => {
 
 console.log('\n=== 2. VERIFYING ASSETS & OPTION B FALLBACKS ===');
 ['assets/css/style.css', 'assets/css/components.css', 'assets/css/eet-extras.css',
- 'assets/js/app.js', 'assets/js/quiz.js', 'assets/js/tracker.js', 'assets/js/simulators.js',
+ 'assets/js/app.js', 'assets/js/quiz.js', 'assets/js/tracker.js', 'assets/js/simulators.js', 'assets/js/labs-canvas.js',
  'assets/js/search-data.js', 'assets/img/pmm-logo.png', 'vercel.json', '_headers'].forEach(f => {
   check(fs.existsSync(path.join(__dirname, f)), `Asset ${f} exists`);
 });

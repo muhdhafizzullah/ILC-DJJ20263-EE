@@ -363,6 +363,26 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
               <div id="sim-t2-out" class="sim-output"></div>
             </div>
           </div>
+
+          <!-- INTERACTIVE LAB 3: TRANSFORMER STEP-UP / STEP-DOWN INPUT & OUTPUT WAVEFORMS -->
+          <div class="sim-card">
+            <div class="sim-header"><span>📈 Transformer Input vs Output Waveform Lab (Step-Up / Step-Down)</span><span>Dual-Trace Oscilloscope</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Adjust primary turns (N<sub>1</sub>) and secondary turns (N<sub>2</sub>) to compare the <strong>Input Primary Waveform v<sub>1</sub>(t) (Red)</strong> and <strong>Output Secondary Waveform v<sub>2</sub>(t) (Blue)</strong> in real time. Notice how amplitude scales with N<sub>2</sub>/N<sub>1</sub> while frequency stays unchanged!</p>
+              <div class="sim-controls">
+                <div class="sim-field"><label for="tf-v1">Input V<sub>1</sub> (V RMS)</label><input type="number" id="tf-v1" value="230" min="10" step="10"></div>
+                <div class="sim-field"><label for="tf-freq">Frequency f (Hz)</label><input type="number" id="tf-freq" value="50" min="10" step="10"></div>
+                <div class="sim-field"><label for="tf-n1">Primary Turns N<sub>1</sub></label><input type="number" id="tf-n1" value="800" min="10" step="50"></div>
+                <div class="sim-field"><label for="tf-n2">Secondary Turns N<sub>2</sub></label><input type="number" id="tf-n2" value="200" min="10" step="50"></div>
+                <div class="sim-field"><label for="tf-rl">Load Resistance R<sub>L</sub> (&Omega;)</label><input type="number" id="tf-rl" value="50" min="1" step="5"></div>
+                <div class="sim-field"><label for="tf-ymax">Y-Axis Scale (&plusmn;V, 0 = Auto)</label><input type="number" id="tf-ymax" value="0" min="0" step="50"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-tf-canvas" width="760" height="290" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-tf-info" class="sim-output"></div>
+            </div>
+          </div>
         </div>
       </section>
 

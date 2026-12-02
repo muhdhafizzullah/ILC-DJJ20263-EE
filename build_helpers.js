@@ -147,6 +147,7 @@ function getCommonScripts() {
   <script src="assets/js/tracker.js"></script>
   <script src="assets/js/quiz.js"></script>
   <script src="assets/js/simulators.js"></script>
+  <script src="assets/js/labs-canvas.js"></script>
   <script src="assets/js/app.js"></script>`;
 }
 

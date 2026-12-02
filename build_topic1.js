@@ -326,6 +326,35 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
             <div class="diagram-caption">Figure 1.1: Plotted 50 Hz AC sinusoidal waveform (T = 20 ms, V<sub>m</sub> = 325 V) compared with a constant DC voltage level.</div>
           </div>
 
+          <!-- INTERACTIVE LAB 1: CUSTOM DC & AC WAVEFORM OSCILLOSCOPE -->
+          <div class="sim-card">
+            <div class="sim-header"><span>📈 Interactive DC &amp; AC Waveform Lab (Custom X &amp; Y Axes)</span><span>Sine • Square • Sawtooth • DC</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Change the waveform shape, amplitude, frequency, phase, or custom X-axis (time) &amp; Y-axis (voltage) scale to observe the live oscilloscope response:</p>
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="wf-type">Waveform Type</label>
+                  <select id="wf-type">
+                    <option value="sine">AC Sinusoidal (Gelombang Sinus)</option>
+                    <option value="square">Square Wave (Segi Empat)</option>
+                    <option value="sawtooth">Sawtooth Wave (Gigi Gergaji)</option>
+                    <option value="dc">Direct Current (DC Constant)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="wf-vm">Peak Voltage V<sub>m</sub> (V)</label><input type="number" id="wf-vm" value="325" step="5"></div>
+                <div class="sim-field"><label for="wf-freq">Frequency f (Hz)</label><input type="number" id="wf-freq" value="50" min="1" step="5"></div>
+                <div class="sim-field"><label for="wf-phase">Phase Shift &theta; (&deg;)</label><input type="number" id="wf-phase" value="0" step="15"></div>
+                <div class="sim-field"><label for="wf-offset">DC Offset (V)</label><input type="number" id="wf-offset" value="0" step="10"></div>
+                <div class="sim-field"><label for="wf-xmax">X-Axis Max Time (ms)</label><input type="number" id="wf-xmax" value="40" min="2" step="5"></div>
+                <div class="sim-field"><label for="wf-ymax">Y-Axis Scale (&plusmn;V)</label><input type="number" id="wf-ymax" value="400" min="5" step="25"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-wf-canvas" width="760" height="290" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-wf-info" class="sim-output"></div>
+            </div>
+          </div>
+
           <h3 style="color:#0B2A4A; margin:1.1rem 0 0.5rem;">1.3.5 AC-to-DC Converter (Regulated DC Power Supply)</h3>
           <div class="diagram-frame">
             <svg viewBox="0 0 680 95" width="680" height="95" role="img" aria-label="AC to DC Power Supply Block Diagram">
@@ -512,6 +541,31 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               </div>
               <button type="button" class="sim-btn" id="sim-t1-calc">Calculate Circuit Values</button>
               <div id="sim-t1-out" class="sim-output"></div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE LAB 2: DC BEHAVIOUR OF R, L, AND C -->
+          <div class="sim-card">
+            <div class="sim-header"><span>⚡ DC Circuit Component Lab: R, L &amp; C Response (Voltage, Current &amp; Power)</span><span>Interactive Visual Lab</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Compare how a <strong>Resistor (R)</strong>, <strong>Inductor (L)</strong>, and <strong>Capacitor (C)</strong> behave when a DC voltage is switched ON — watch Voltage v(t), Current i(t), and Power p(t) over time:</p>
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="rlc-comp">Component in DC Circuit</label>
+                  <select id="rlc-comp">
+                    <option value="R">Resistor (R) — Constant Current &amp; Power</option>
+                    <option value="L">Inductor (L) — Opposes Current Change</option>
+                    <option value="C">Capacitor (C) — Opposes Voltage Change</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="rlc-vdc">DC Supply V<sub>DC</sub> (V)</label><input type="number" id="rlc-vdc" value="12" min="1" step="1"></div>
+                <div class="sim-field"><label for="rlc-r">Series Resistance R (&Omega;)</label><input type="number" id="rlc-r" value="100" min="1" step="10"></div>
+                <div class="sim-field"><label for="rlc-val" id="rlc-val-label">Inductance / Capacitance</label><input type="number" id="rlc-val" value="100" min="1" step="10"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-rlc-canvas" width="760" height="290" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-rlc-info" class="sim-output"></div>
             </div>
           </div>
         </div>
