@@ -713,10 +713,13 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- Panel 1: SERIES R -->
               <rect x="6" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (R)</text>
-              <line x1="26" y1="62" x2="26" y2="148" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="18" y1="98" x2="34" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="21" y1="108" x2="31" y2="108" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="16" y="109" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">V</text>
+              <line x1="26" y1="62" x2="26" y2="97" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="17" y1="97" x2="35" y2="97" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="21" y1="109" x2="31" y2="109" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="26" y1="109" x2="26" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="16" y="95" text-anchor="end" font-size="9" font-weight="800" fill="#C92A2A">+</text>
+              <text x="16" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#0B2A4A">&minus;</text>
+              <text x="38" y="106" font-size="8.5" font-weight="700" fill="#0B2A4A">V</text>
               <polyline points="26,62 48,62" fill="none" stroke="#0B2A4A" stroke-width="2"/>
               <rect x="48" y="54" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <text x="65" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R1</text>
@@ -735,9 +738,12 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- Panel 2: PARALLEL R -->
               <rect x="190" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (R)</text>
-              <line x1="210" y1="62" x2="210" y2="148" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="202" y1="98" x2="218" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="205" y1="108" x2="215" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="210" y1="62" x2="210" y2="97" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="201" y1="97" x2="219" y2="97" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="205" y1="109" x2="215" y2="109" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="210" y1="109" x2="210" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="200" y="95" text-anchor="end" font-size="9" font-weight="800" fill="#C92A2A">+</text>
+              <text x="200" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#0B2A4A">&minus;</text>
               <line x1="210" y1="62" x2="344" y2="62" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="210" y1="148" x2="344" y2="148" stroke="#0B2A4A" stroke-width="2"/>
               <!-- Branch 1 -->
@@ -765,9 +771,12 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- Panel 3: SERIES-PARALLEL R -->
               <rect x="374" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL</text>
-              <line x1="392" y1="62" x2="392" y2="148" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="384" y1="98" x2="400" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="387" y1="108" x2="397" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="392" y1="62" x2="392" y2="97" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="383" y1="97" x2="401" y2="97" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="387" y1="109" x2="397" y2="109" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="392" y1="109" x2="392" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="383" y="95" text-anchor="end" font-size="9" font-weight="800" fill="#C92A2A">+</text>
+              <text x="383" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#0B2A4A">&minus;</text>
               <line x1="392" y1="62" x2="410" y2="62" stroke="#0B2A4A" stroke-width="2"/>
               <rect x="410" y="54" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <text x="426" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R1</text>
@@ -790,9 +799,12 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- Panel 4: PARALLEL-SERIES R -->
               <rect x="558" y="8" width="176" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES</text>
-              <line x1="574" y1="62" x2="574" y2="148" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="566" y1="98" x2="582" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="569" y1="108" x2="579" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="574" y1="62" x2="574" y2="97" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="565" y1="97" x2="583" y2="97" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="569" y1="109" x2="579" y2="109" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="574" y1="109" x2="574" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="565" y="95" text-anchor="end" font-size="9" font-weight="800" fill="#C92A2A">+</text>
+              <text x="565" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#0B2A4A">&minus;</text>
               <line x1="574" y1="62" x2="710" y2="62" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="574" y1="148" x2="710" y2="148" stroke="#0B2A4A" stroke-width="2"/>
               <!-- Branch A: R1 + R2 -->
@@ -877,10 +889,11 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- STEP 0: ORIGINAL -->
               <rect x="6" y="8" width="222" height="174" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="117" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">ORIGINAL CIRCUIT</text>
-              <line x1="24" y1="56" x2="24" y2="146" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="16" y1="95" x2="32" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="19" y1="105" x2="29" y2="105" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="16" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="24" y1="56" x2="24" y2="94" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="15" y1="94" x2="33" y2="94" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="19" y1="106" x2="29" y2="106" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="24" y1="106" x2="24" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="36" y="104" font-size="8.5" font-weight="700" fill="#0B2A4A">24V</text>
               <line x1="24" y1="56" x2="54" y2="56" stroke="#0B2A4A" stroke-width="2"/>
               <rect x="54" y="48" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <text x="71" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1=4&Omega;</text>
@@ -904,10 +917,11 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- STEP 1: COLLAPSE PARALLEL -->
               <rect x="266" y="8" width="206" height="174" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
               <text x="369" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">STEP 1: COLLAPSE PARALLEL</text>
-              <line x1="286" y1="56" x2="286" y2="146" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="278" y1="95" x2="294" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="281" y1="105" x2="291" y2="105" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="278" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="286" y1="56" x2="286" y2="94" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="277" y1="94" x2="295" y2="94" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="281" y1="106" x2="291" y2="106" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="286" y1="106" x2="286" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="298" y="104" font-size="8.5" font-weight="700" fill="#0B2A4A">24V</text>
               <line x1="286" y1="56" x2="322" y2="56" stroke="#0B2A4A" stroke-width="2"/>
               <rect x="322" y="48" width="38" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
               <text x="341" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1=4&Omega;</text>
@@ -925,10 +939,11 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <!-- STEP 2: SINGLE EQUIVALENT -->
               <rect x="510" y="8" width="224" height="174" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
               <text x="622" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">STEP 2: SINGLE EQUIVALENT</text>
-              <line x1="538" y1="56" x2="538" y2="146" stroke="#0B2A4A" stroke-width="2"/>
-              <line x1="530" y1="95" x2="546" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
-              <line x1="533" y1="105" x2="543" y2="105" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="530" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="538" y1="56" x2="538" y2="94" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="529" y1="94" x2="547" y2="94" stroke="#C92A2A" stroke-width="2.4"/>
+              <line x1="533" y1="106" x2="543" y2="106" stroke="#0B2A4A" stroke-width="3.2"/>
+              <line x1="538" y1="106" x2="538" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="550" y="104" font-size="8.5" font-weight="700" fill="#0B2A4A">24V</text>
               <line x1="538" y1="56" x2="668" y2="56" stroke="#0B2A4A" stroke-width="2"/>
               <line x1="668" y1="56" x2="668" y2="146" stroke="#0B2A4A" stroke-width="2"/>
               <rect x="658" y="78" width="20" height="44" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>

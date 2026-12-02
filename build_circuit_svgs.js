@@ -44,16 +44,14 @@ function drawSource(source, x, yTop, yBot) {
 
   if (source.type === 'dc') {
     return `
-      <line x1="${x}" y1="${yTop}" x2="${x}" y2="${ym - 9}" stroke="#0B2A4A" stroke-width="2.2"/>
-      <line x1="${x - 16}" y1="${ym - 9}" x2="${x + 16}" y2="${ym - 9}" stroke="#C92A2A" stroke-width="3"/>
-      <line x1="${x - 9}" y1="${ym + 3}" x2="${x + 9}" y2="${ym + 3}" stroke="#0B2A4A" stroke-width="2.4"/>
-      <line x1="${x - 16}" y1="${ym + 13}" x2="${x + 16}" y2="${ym + 13}" stroke="#0B2A4A" stroke-width="2"/>
-      <line x1="${x - 9}" y1="${ym + 21}" x2="${x + 9}" y2="${ym + 21}" stroke="#0B2A4A" stroke-width="2.4"/>
-      <line x1="${x}" y1="${ym + 21}" x2="${x}" y2="${yBot}" stroke="#0B2A4A" stroke-width="2.2"/>
-      <text x="${x - 21}" y="${ym - 7}" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
-      <text x="${x - 21}" y="${ym + 24}" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
-      <text x="${x - 24}" y="${ym + 4}" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">${label}</text>
-      ${sub ? `<text x="${x - 24}" y="${ym + 17}" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">${sub}</text>` : ''}`;
+      <line x1="${x}" y1="${yTop}" x2="${x}" y2="${ym - 8}" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="${x - 16}" y1="${ym - 8}" x2="${x + 16}" y2="${ym - 8}" stroke="#C92A2A" stroke-width="2.6"/>
+      <line x1="${x - 9}" y1="${ym + 8}" x2="${x + 9}" y2="${ym + 8}" stroke="#0B2A4A" stroke-width="3.6"/>
+      <line x1="${x}" y1="${ym + 8}" x2="${x}" y2="${yBot}" stroke="#0B2A4A" stroke-width="2.2"/>
+      <text x="${x - 20}" y="${ym - 7}" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
+      <text x="${x - 20}" y="${ym + 14}" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
+      <text x="${x - 28}" y="${ym - 2}" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">${label}</text>
+      ${sub ? `<text x="${x - 28}" y="${ym + 11}" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">${sub}</text>` : ''}`;
   }
 
   if (source.type === 'ac') {
