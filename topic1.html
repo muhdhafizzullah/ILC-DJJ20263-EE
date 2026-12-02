@@ -513,55 +513,85 @@
             <div class="sim-body">
               <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Ubah nilai <strong>setiap komponen pada litar di bawah</strong> (<strong>T1, D1–D4, C1, U1, R<sub>L</sub></strong>) untuk melihat bentuk gelombang pada kesemua 4 peringkat serta semakan keselamatan kejuruteraan secara automatik:</p>
 
-              <!-- Live Dynamic Circuit Diagram inside the Lab -->
+              <!-- Live Dynamic Circuit Diagram inside the Lab (100% Closed-Loop Orthogonal Wiring) -->
               <div class="diagram-frame" style="margin:0 0 1rem 0; padding:0.75rem;">
-                <svg viewBox="0 0 740 195" width="740" height="195" role="img" aria-label="Interactive Live AC-to-DC Converter Circuit">
-                  <rect id="live-blk-1" x="8" y="8" width="166" height="178" rx="8" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="2" stroke-dasharray="5,3"/>
-                  <text x="91" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F5FA8">1. TRANSFORMER (T1)</text>
-                  <circle cx="34" cy="98" r="14" fill="#FFF" stroke="#0B2A4A" stroke-width="1.8"/>
-                  <path d="M26 98 Q30 90 34 98 T42 98" fill="none" stroke="#1F5FA8" stroke-width="1.8"/>
-                  <text x="34" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">230 V AC</text>
-                  <text id="lbl-live-freq" x="34" y="140" text-anchor="middle" font-size="9.5" fill="#1F5FA8">50 Hz</text>
-                  <path d="M78 64 C88 64 88 82 78 82 C88 82 88 100 78 100 C88 100 88 118 78 118 C88 118 88 136 78 136" fill="none" stroke="#0B2A4A" stroke-width="2"/>
-                  <line x1="94" y1="62" x2="94" y2="138" stroke="#0B2A4A" stroke-width="1.8"/>
-                  <line x1="99" y1="62" x2="99" y2="138" stroke="#0B2A4A" stroke-width="1.8"/>
-                  <path d="M115 70 C105 70 105 92 115 92 C105 92 105 114 115 114 C105 114 105 134 115 134" fill="none" stroke="#1F5FA8" stroke-width="2"/>
-                  <text id="lbl-live-vs" x="112" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">T1: 12 V RMS</text>
-                  <text id="lbl-live-vpsec" x="112" y="176" text-anchor="middle" font-size="9.5" fill="#1F5FA8">Vp = 17.0 V</text>
+                <svg viewBox="0 0 740 205" width="740" height="205" role="img" aria-label="Interactive Live AC-to-DC Converter Circuit">
+                  <!-- Stage Containers -->
+                  <rect id="live-blk-1" x="8" y="8" width="168" height="188" rx="8" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="92" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F5FA8">1. TRANSFORMER (T1)</text>
 
-                  <rect id="live-blk-2" x="184" y="8" width="174" height="178" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" stroke-dasharray="5,3"/>
-                  <text x="271" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2410C">2. BRIDGE (D1–D4)</text>
-                  <polygon points="271,48 326,98 271,148 216,98" fill="#FFF" stroke="#EA580C" stroke-width="2.2"/>
-                  <text x="271" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#0B2A4A">D1–D4</text>
-                  <text id="lbl-live-diode" x="271" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#C2410C">1N4007 (Si 0.7V)</text>
-                  <text id="lbl-live-vprect" x="271" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">Vp(rect) = 15.6 V</text>
+                  <rect id="live-blk-2" x="184" y="8" width="176" height="188" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="272" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2410C">2. BRIDGE (D1–D4)</text>
 
-                  <rect id="live-blk-3" x="368" y="8" width="146" height="178" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" stroke-dasharray="5,3"/>
+                  <rect id="live-blk-3" x="368" y="8" width="146" height="188" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" stroke-dasharray="5,3"/>
                   <text x="441" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A16207">3. FILTER (C1)</text>
-                  <line x1="441" y1="62" x2="441" y2="92" stroke="#0B2A4A" stroke-width="2"/>
-                  <line x1="422" y1="92" x2="460" y2="92" stroke="#0B2A4A" stroke-width="3"/>
-                  <path d="M422 104 Q441 96 460 104" fill="none" stroke="#0B2A4A" stroke-width="2.4"/>
-                  <line x1="441" y1="101" x2="441" y2="146" stroke="#0B2A4A" stroke-width="2"/>
-                  <text id="lbl-live-c1" x="441" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A16207">C1: 1000 &mu;F / 25V</text>
-                  <text id="lbl-live-vrpp" x="441" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">Vr(pp) = 1.20 V</text>
 
-                  <rect id="live-blk-4" x="524" y="8" width="208" height="178" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="5,3"/>
+                  <rect id="live-blk-4" x="524" y="8" width="208" height="188" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="5,3"/>
                   <text x="628" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">4. REGULATOR (U1) &amp; LOAD</text>
-                  <rect x="546" y="66" width="66" height="40" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
-                  <text id="lbl-live-u1" x="579" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">LM7812</text>
-                  <rect x="658" y="68" width="22" height="54" fill="#FFF" stroke="#0B2A4A" stroke-width="2"/>
-                  <text id="lbl-live-rl" x="669" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#0B2A4A">RL = 100 &Omega;</text>
-                  <text id="lbl-live-vout" x="628" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Vout = 12.00 V DC</text>
-                  <text id="lbl-live-il" x="628" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">IL = 120 mA</text>
 
-                  <!-- Connecting bus lines -->
-                  <line x1="115" y1="70" x2="216" y2="98" stroke="#0B2A4A" stroke-width="1.6"/>
-                  <line x1="115" y1="134" x2="271" y2="148" stroke="#0B2A4A" stroke-width="1.6"/>
-                  <line x1="326" y1="98" x2="352" y2="98" stroke="#C92A2A" stroke-width="2"/>
-                  <line x1="352" y1="98" x2="352" y2="62" stroke="#C92A2A" stroke-width="2"/>
-                  <line x1="352" y1="62" x2="546" y2="62" stroke="#C92A2A" stroke-width="2"/>
-                  <line x1="612" y1="78" x2="669" y2="78" stroke="#16A34A" stroke-width="2"/>
-                  <line x1="352" y1="146" x2="669" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+                  <!-- BLOCK 1: AC Source Connected Cleanly to Primary & Secondary of T1 -->
+                  <circle cx="34" cy="96" r="14" fill="#FFF" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <path d="M26 96 Q30 88 34 96 T42 96" fill="none" stroke="#1F5FA8" stroke-width="1.8"/>
+                  <polyline points="34,82 34,64 76,64" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+                  <polyline points="34,110 34,132 76,132" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+                  <text x="34" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">230 V AC</text>
+                  <text id="lbl-live-freq" x="34" y="160" text-anchor="middle" font-size="9.5" fill="#1F5FA8">50 Hz</text>
+                  <path d="M76 64 C86 64 86 81 76 81 C86 81 86 98 76 98 C86 98 86 115 76 115 C86 115 86 132 76 132" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+                  <line x1="92" y1="62" x2="92" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <line x1="97" y1="62" x2="97" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <path d="M113 70 C103 70 103 89 113 89 C103 89 103 108 113 108 C103 108 103 126 113 126" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+                  <text id="lbl-live-vs" x="112" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">T1: 12 V RMS</text>
+                  <text id="lbl-live-vpsec" x="112" y="186" text-anchor="middle" font-size="9.5" fill="#1F5FA8">Vp = 17.0 V</text>
+
+                  <!-- Orthogonal AC Wires: T1 Secondary -> Bridge Top (AC1) & Bottom (AC2) -->
+                  <polyline points="113,70 198,70 198,54 272,54" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+                  <polyline points="113,126 198,126 198,136 272,136" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+
+                  <!-- BLOCK 2: Bridge Rectifier Diamond (Top=AC1, Bottom=AC2, Left=-GND, Right=+DC) -->
+                  <polygon points="272,54 322,95 272,136 222,95" fill="#FFF" stroke="#EA580C" stroke-width="2.2"/>
+                  <circle cx="272" cy="54" r="3" fill="#1F5FA8"/>
+                  <circle cx="272" cy="136" r="3" fill="#1F5FA8"/>
+                  <circle cx="322" cy="95" r="3.5" fill="#C92A2A"/>
+                  <circle cx="222" cy="95" r="3.5" fill="#0B2A4A"/>
+                  <text x="272" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#0B2A4A">D1–D4</text>
+                  <text x="331" y="90" font-size="11" font-weight="800" fill="#C92A2A">+</text>
+                  <text x="210" y="90" font-size="12" font-weight="800" fill="#0B2A4A">&minus;</text>
+                  <text id="lbl-live-diode" x="272" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#C2410C">1N4007 (Si 0.7V)</text>
+                  <text id="lbl-live-vprect" x="272" y="186" text-anchor="middle" font-size="9.5" fill="#5B6675">Vp(rect) = 15.6 V</text>
+
+                  <!-- Positive Rail (+): Bridge Right -> Filter C1 Top -> Regulator U1 IN Pin -->
+                  <polyline points="322,95 350,95 350,86 546,86" fill="none" stroke="#C92A2A" stroke-width="2.2"/>
+
+                  <!-- Continuous 0 V Common GND Rail: Bridge Left (-) -> C1 Bottom -> U1 GND -> RL Bottom -->
+                  <polyline points="222,95 208,95 208,150 670,150" fill="none" stroke="#0B2A4A" stroke-width="2.2"/>
+
+                  <!-- BLOCK 3: Filter Capacitor C1 Connected Strictly Between + Rail (y=86) and GND (y=150) -->
+                  <line x1="441" y1="86" x2="441" y2="112" stroke="#0B2A4A" stroke-width="2"/>
+                  <line x1="423" y1="112" x2="459" y2="112" stroke="#0B2A4A" stroke-width="3"/>
+                  <path d="M423 123 Q441 116 459 123" fill="none" stroke="#0B2A4A" stroke-width="2.4"/>
+                  <line x1="441" y1="120" x2="441" y2="150" stroke="#0B2A4A" stroke-width="2"/>
+                  <circle cx="441" cy="86" r="3.5" fill="#C92A2A"/>
+                  <circle cx="441" cy="150" r="3.5" fill="#0B2A4A"/>
+                  <text x="454" y="106" font-size="10" font-weight="800" fill="#C92A2A">+</text>
+                  <text id="lbl-live-c1" x="441" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A16207">C1: 1000 &mu;F / 25V</text>
+                  <text id="lbl-live-vrpp" x="441" y="186" text-anchor="middle" font-size="9.5" fill="#5B6675">Vr(pp) = 1.20 V</text>
+
+                  <!-- BLOCK 4: Regulator U1 (IN=546,86 | GND=579,106->150 | OUT=612,86->670,86) & Load RL -->
+                  <rect x="546" y="66" width="66" height="40" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+                  <text id="lbl-live-u1" x="579" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">LM7812</text>
+                  <!-- U1 GND wire down to 0 V rail -->
+                  <line x1="579" y1="106" x2="579" y2="150" stroke="#0B2A4A" stroke-width="2"/>
+                  <circle cx="579" cy="150" r="3.5" fill="#0B2A4A"/>
+                  <text x="585" y="132" font-size="9" font-weight="700" fill="#5B6675">GND</text>
+                  <!-- U1 OUT wire cleanly into top of RL -->
+                  <polyline points="612,86 670,86 670,96" fill="none" stroke="#16A34A" stroke-width="2.2"/>
+                  <!-- Load Resistor RL connected cleanly between top lead (y=96) and bottom GND rail (y=150) -->
+                  <rect x="660" y="96" width="20" height="40" fill="#FFF" stroke="#0B2A4A" stroke-width="2"/>
+                  <line x1="670" y1="136" x2="670" y2="150" stroke="#0B2A4A" stroke-width="2"/>
+                  <circle cx="670" cy="150" r="3.5" fill="#0B2A4A"/>
+                  <text id="lbl-live-rl" x="698" y="120" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0B2A4A">RL</text>
+                  <text id="lbl-live-vout" x="628" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Vout = 12.00 V DC</text>
+                  <text id="lbl-live-il" x="628" y="186" text-anchor="middle" font-size="9.5" fill="#5B6675">IL = 120 mA</text>
                 </svg>
               </div>
 
