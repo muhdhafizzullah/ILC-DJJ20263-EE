@@ -101,10 +101,10 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       </div>
     </section>
 
-    <!-- Registered Students Table -->
+    <!-- Registered Students Table (Students Only) -->
     <section class="dash-card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
-        <h2 style="margin:0; border:none; padding:0;">2. Senarai Pelajar Berdaftar (Tab: Pelajar_Berdaftar)</h2>
+        <h2 style="margin:0; border:none; padding:0;">2. Senarai Pelajar Berdaftar (Pelajar Sahaja)</h2>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <input type="text" id="filter-student" placeholder="Cari nama / matrik / kelas..." style="padding:0.45rem 0.75rem; border:1px solid #C9D3E0; border-radius:6px; font-size:0.88rem;">
           <button type="button" class="sim-btn" id="btn-export-csv" style="background:#0B2A4A; color:#FFF;">📥 Export CSV</button>
@@ -122,9 +122,24 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       </div>
     </section>
 
+    <!-- Registered Admin & Staff Table (Separate from Students) -->
+    <section class="dash-card" style="border-left:5px solid #1F5FA8;">
+      <h2>3. 🛡️ Senarai Admin &amp; Staf Berdaftar</h2>
+      <div class="eet-table-wrap">
+        <table class="eet-table">
+          <thead>
+            <tr><th>#</th><th>Kod Staf</th><th>Nama Penuh</th><th>Emel</th><th>Jabatan / Unit</th><th>Peranan (Role)</th><th>Tindakan Admin</th></tr>
+          </thead>
+          <tbody id="tb-staff">
+            <tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada rekod admin/staf dimuatkan lagi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Quiz & Progress Records Table -->
     <section class="dash-card">
-      <h2>3. Rekod Kemajuan Topik &amp; Markah Kuiz (Tab: Rekod_Kemajuan_Kuiz)</h2>
+      <h2>4. Rekod Kemajuan Topik &amp; Markah Kuiz (Tab: Rekod_Kemajuan_Kuiz)</h2>
       <div class="eet-table-wrap">
         <table class="eet-table">
           <thead>
@@ -139,7 +154,7 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
 
     <!-- 2-Minute Setup Guide with 1-Click Copy Code.gs -->
     <section class="dash-card">
-      <h2>4. Panduan Setup Google Sheet (2 Minit) + Skrip <code>Code.gs</code></h2>
+      <h2>5. Panduan Setup Google Sheet (2 Minit) + Skrip <code>Code.gs</code></h2>
       <ol style="margin-left:1.25rem; font-size:0.92rem; line-height:1.65; margin-bottom:1rem;">
         <li>Buka <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets (sheets.new)</a> dan namakan fail <strong>DJJ20263_Rekod_Pelajar_PMM</strong>.</li>
         <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>.</li>
@@ -163,14 +178,22 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       const urlInput = document.getElementById('gs-url-input');
       const statusEl = document.getElementById('gs-status');
       const tbStudents = document.getElementById('tb-students');
+      const tbStaff = document.getElementById('tb-staff');
       const tbRecords = document.getElementById('tb-records');
       const tbCodes = document.getElementById('tb-codes');
       const acMsg = document.getElementById('ac-msg');
       const filterInput = document.getElementById('filter-student');
 
       let allStudents = [];
+      let allStaff = [];
       let allRecords = [];
       let allCodes = [];
+
+      function isStaffUser(u) {
+        const roleStr = String((u && u.role) || '').toLowerCase();
+        const codeStr = String((u && u.accessCode) || '').trim().toUpperCase();
+        return /\b(admin|staff)\b/.test(roleStr) || codeStr === 'ADMIN' || codeStr === 'STAFF';
+      }
 
       const savedUrl = EETTracker.getScriptUrl();
       if (savedUrl) urlInput.value = savedUrl;
@@ -277,6 +300,30 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
           });
       });
 
+      function bindResetButtons(containerEl) {
+        if (!containerEl) return;
+        containerEl.querySelectorAll('.btn-admin-reset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const email = btn.getAttribute('data-email');
+            const matric = btn.getAttribute('data-matric');
+            const sendMail = confirm(\`Reset kata laluan untuk \${matric} (\${email})?\\n\\nKlik OK untuk hantar kata laluan sementara terus ke e-mel pengguna (atau Cancel untuk batal).\`);
+            if (!sendMail) return;
+            const url = EETTracker.getScriptUrl();
+            fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+              body: JSON.stringify({ action: 'admin_reset_password', email, matric, send_email: true })
+            }).then(r => r.json()).then(res => {
+              if (res && res.ok) {
+                alert(\`✓ Kata laluan \${matric} berjaya direset!\\nKata laluan sementara: \${res.temp_password}\\n(Notifikasi e-mel telah dihantar jika alamat e-mel sah.)\`);
+              } else {
+                alert('✗ Gagal reset: ' + ((res && res.error) || 'Ralat pelayan.'));
+              }
+            });
+          });
+        });
+      }
+
       function renderTables(query = '') {
         const q = query.trim().toLowerCase();
         const filtered = allStudents.filter(s =>
@@ -284,37 +331,39 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
           String(s.matric).toLowerCase().includes(q) ||
           String(s.studentClass).toLowerCase().includes(q)
         );
-        if (filtered.length === 0) {
-          tbStudents.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada pelajar dijumpai.</td></tr>';
+        if (allStudents.length === 0) {
+          tbStudents.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Belum ada pelajar berdaftar.</td></tr>';
+        } else if (filtered.length === 0) {
+          tbStudents.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada pelajar dijumpai untuk carian tersebut.</td></tr>';
         } else {
           tbStudents.innerHTML = filtered.map((s, idx) => \`
             <tr>
               <td>\${idx + 1}</td>
               <td><strong>\${s.matric}</strong></td><td>\${s.name}</td>
-              <td>\${s.email || '-'}</td><td>\${s.studentClass}</td><td>\${s.accessCode || '-'}</td>
+              <td>\${s.email || '-'}</td><td>\${s.studentClass || '-'}</td><td>\${s.accessCode || '-'}</td>
               <td><button type="button" class="sim-btn btn-admin-reset" data-email="\${s.email || ''}" data-matric="\${s.matric}" style="padding:4px 9px; font-size:0.78rem; background:#0B2A4A; color:#FFF;">🔑 Reset Password</button></td>
             </tr>\`).join('');
+          bindResetButtons(tbStudents);
+        }
 
-          document.querySelectorAll('.btn-admin-reset').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const email = btn.getAttribute('data-email');
-              const matric = btn.getAttribute('data-matric');
-              const sendMail = confirm(\`Reset kata laluan untuk \${matric} (\${email})?\\n\\nKlik OK untuk hantar kata laluan sementara terus ke e-mel pelajar (atau Cancel untuk batal).\`);
-              if (!sendMail) return;
-              const url = EETTracker.getScriptUrl();
-              fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                body: JSON.stringify({ action: 'admin_reset_password', email, matric, send_email: true })
-              }).then(r => r.json()).then(res => {
-                if (res && res.ok) {
-                  alert(\`✓ Kata laluan \${matric} berjaya direset!\\nKata laluan sementara: \${res.temp_password}\\n(Notifikasi e-mel telah dihantar jika alamat e-mel sah.)\`);
-                } else {
-                  alert('✗ Gagal reset: ' + ((res && res.error) || 'Ralat pelayan.'));
-                }
-              });
-            });
-          });
+        if (allStaff.length === 0) {
+          tbStaff.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada akaun admin atau staf berdaftar.</td></tr>';
+        } else {
+          tbStaff.innerHTML = allStaff.map((u, idx) => {
+            const roleBadges = String(u.role || 'staff').split(',').map(r => r.trim().toUpperCase()).filter(Boolean).map(r => {
+              const bg = r === 'ADMIN' ? '#FEF3C7' : '#DBEAFE';
+              const fg = r === 'ADMIN' ? '#92400E' : '#1E40AF';
+              return \`<span style="background:\${bg}; color:\${fg}; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.75rem; margin-right:4px;">\${r}</span>\`;
+            }).join('');
+            return \`
+            <tr>
+              <td>\${idx + 1}</td>
+              <td><strong>\${u.matric}</strong></td><td>\${u.name}</td>
+              <td>\${u.email || '-'}</td><td>\${u.studentClass || 'JKM PMM'}</td><td>\${roleBadges}</td>
+              <td><button type="button" class="sim-btn btn-admin-reset" data-email="\${u.email || ''}" data-matric="\${u.matric}" style="padding:4px 9px; font-size:0.78rem; background:#0B2A4A; color:#FFF;">🔑 Reset Password</button></td>
+            </tr>\`;
+          }).join('');
+          bindResetButtons(tbStaff);
         }
 
         if (allRecords.length === 0) {
@@ -343,11 +392,13 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
         EETTracker.fetchDashboardData()
           .then(data => {
             if (!data || !data.ok) throw new Error((data && data.error) || 'Format respons tidak sah');
-            allStudents = data.students || [];
+            const rawUsers = data.students || [];
+            allStaff = rawUsers.filter(isStaffUser);
+            allStudents = rawUsers.filter(u => !isStaffUser(u));
             allRecords = data.records || [];
             if (typeof data.codes === 'undefined') {
               acMsg.style.color = '#B45309';
-              acMsg.textContent = '⚠️ Apps Script anda masih menggunakan versi lama (tiada tab Access_Codes). Klik "Copy Code.gs" di Bahagian 4, tampal di Apps Script, kemudian Deploy → Manage deployments → Edit → New version!';
+              acMsg.textContent = '⚠️ Apps Script anda masih menggunakan versi lama (tiada tab Access_Codes). Klik "Copy Code.gs" di Bahagian 5, tampal di Apps Script, kemudian Deploy → Manage deployments → Edit → New version!';
               allCodes = [];
             } else {
               allCodes = data.codes || [];
@@ -359,7 +410,7 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
             renderCodesTable();
             renderTables(filterInput.value);
             statusEl.style.color = '#166534';
-            statusEl.textContent = \`✓ Berjaya disegerakkan! (\${allStudents.length} pelajar berdaftar, \${allRecords.length} rekod kuiz/kemajuan)\`;
+            statusEl.textContent = \`✓ Berjaya disegerakkan! (\${allStudents.length} pelajar berdaftar, \${allStaff.length} admin/staf, \${allRecords.length} rekod kuiz/kemajuan)\`;
           })
           .catch(err => {
             statusEl.style.color = '#991B1B';
