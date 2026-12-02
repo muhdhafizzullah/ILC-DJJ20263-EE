@@ -55,7 +55,7 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       <div class="kpi-box"><div class="kpi-val" id="kpi-students">0</div><div class="kpi-lbl">Pelajar Berdaftar</div></div>
       <div class="kpi-box"><div class="kpi-val" id="kpi-records">0</div><div class="kpi-lbl">Rekod Kuiz &amp; Latihan</div></div>
       <div class="kpi-box"><div class="kpi-val" id="kpi-classes">0</div><div class="kpi-lbl">Bilangan Kelas Aktif</div></div>
-      <div class="kpi-box"><div class="kpi-val" style="font-size:1.15rem; padding-top:0.35rem;" id="kpi-code">EET2026</div><div class="kpi-lbl">Kod Akses Kelas Pelajar</div></div>
+      <div class="kpi-box"><div class="kpi-val" id="kpi-active-codes">0</div><div class="kpi-lbl">Kod Akses Aktif</div></div>
     </div>
 
     <!-- Google Sheets Endpoint Configuration -->
@@ -70,6 +70,41 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
         <button type="button" class="sim-btn" id="btn-copy-invite" style="background:#1F5FA8; color:#FFF;">🔗 Salin Pautan Pendaftaran Pelajar</button>
       </div>
       <div id="gs-status" style="margin-top:0.65rem; font-size:0.88rem; font-weight:700;"></div>
+    </section>
+
+    <!-- Dynamic Access Code Manager (DJJ40352 Concept) -->
+    <section class="dash-card" style="border-left:5px solid #E0A526;">
+      <h2>🔑 Pengurusan Kod Akses Pelajar (Kawalan Pensyarah — Tab: Access_Codes)</h2>
+      <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">
+        Anda tentukan sendiri Kod Akses, label kelas, dan tempoh sah laku. Pelajar <strong>hanya boleh mendaftar</strong> menggunakan kod yang berstatus <strong>ACTIVE</strong> dan belum tamat tempoh.
+      </p>
+      <div class="sim-controls" style="margin-bottom:0.85rem;">
+        <div class="sim-field"><label for="ac-code">Kod Akses Pilihan Anda</label><input type="text" id="ac-code" placeholder="Contoh: EET-DKM2A" style="text-transform:uppercase; font-weight:700;"></div>
+        <div class="sim-field"><label for="ac-label">Label / Kelas</label><input type="text" id="ac-label" placeholder="Contoh: DKM2A Sesi I 2026/2027"></div>
+        <div class="sim-field">
+          <label for="ac-hours">Tempoh Sah Laku</label>
+          <select id="ac-hours">
+            <option value="2">2 Jam (Sesi Kelas)</option>
+            <option value="24" selected>24 Jam (1 Hari)</option>
+            <option value="168">7 Hari (1 Minggu)</option>
+            <option value="720">30 Hari (1 Bulan)</option>
+            <option value="4320">180 Hari (1 Semester)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="sim-btn" id="btn-create-code" style="background:#E0A526; color:#0B2A4A; margin-bottom:0.75rem;">➕ Cipta / Kemas Kini Kod Akses</button>
+      <div id="ac-msg" style="font-size:0.86rem; font-weight:700; margin-bottom:0.85rem;"></div>
+
+      <div class="eet-table-wrap">
+        <table class="eet-table">
+          <thead>
+            <tr><th>Kod Akses</th><th>Label / Kelas</th><th>Tarikh Luput</th><th>Status</th><th>Tindakan</th></tr>
+          </thead>
+          <tbody id="tb-codes">
+            <tr><td colspan="5" style="text-align:center; color:#5B6675;">Sambungkan Web App URL untuk melihat &amp; mengurus Kod Akses anda.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Registered Students Table -->
@@ -135,13 +170,99 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
       const statusEl = document.getElementById('gs-status');
       const tbStudents = document.getElementById('tb-students');
       const tbRecords = document.getElementById('tb-records');
+      const tbCodes = document.getElementById('tb-codes');
+      const acMsg = document.getElementById('ac-msg');
       const filterInput = document.getElementById('filter-student');
 
       let allStudents = [];
       let allRecords = [];
+      let allCodes = [];
 
       const savedUrl = EETTracker.getScriptUrl();
       if (savedUrl) urlInput.value = savedUrl;
+
+      function renderCodesTable() {
+        if (!allCodes || allCodes.length === 0) {
+          tbCodes.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#5B6675;">Belum ada Kod Akses dicipta. Cipta kod pertama anda di atas!</td></tr>';
+          document.getElementById('kpi-active-codes').textContent = '0';
+          return;
+        }
+        let activeCount = 0;
+        tbCodes.innerHTML = allCodes.slice().reverse().map(c => {
+          const expMs = Date.parse(String(c.expires_at));
+          const isExp = isNaN(expMs) || Date.now() > expMs;
+          const isActive = String(c.status).toLowerCase() === 'active' && !isExp;
+          if (isActive) activeCount++;
+          const badge = isActive
+            ? '<span style="background:#DCFCE7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.78rem;">ACTIVE</span>'
+            : (isExp
+              ? '<span style="background:#FEF3C7; color:#92400E; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.78rem;">EXPIRED</span>'
+              : '<span style="background:#FEE2E2; color:#991B1B; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.78rem;">DISABLED</span>');
+          const nextState = String(c.status).toLowerCase() === 'active' ? 'disabled' : 'active';
+          const btnLbl = nextState === 'disabled' ? '🚫 Nyahaktif' : '✅ Aktifkan';
+          const expStr = isNaN(expMs) ? c.expires_at : new Date(expMs).toLocaleString('ms-MY');
+          return \`<tr>
+            <td><strong>\${c.code}</strong></td>
+            <td>\${c.label || '-'}</td>
+            <td>\${expStr}</td>
+            <td>\${badge}</td>
+            <td><button type="button" class="sim-btn btn-toggle-code" data-code="\${c.code}" data-next="\${nextState}" style="padding:4px 10px; font-size:0.78rem;">\${btnLbl}</button></td>
+          </tr>\`;
+        }).join('');
+        document.getElementById('kpi-active-codes').textContent = activeCount;
+
+        document.querySelectorAll('.btn-toggle-code').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const url = EETTracker.getScriptUrl();
+            if (!url) return;
+            const code = btn.getAttribute('data-code');
+            const status = btn.getAttribute('data-next');
+            acMsg.style.color = '#1F5FA8';
+            acMsg.textContent = '⏳ Mengemas kini status kod ' + code + '...';
+            fetch(url, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+              body: JSON.stringify({ action: 'toggle_code', code, status })
+            }).then(() => {
+              acMsg.style.color = '#166534';
+              acMsg.textContent = '✓ Status kod ' + code + ' ditukar kepada ' + status.toUpperCase() + '!';
+              setTimeout(loadDashboard, 900);
+            });
+          });
+        });
+      }
+
+      document.getElementById('btn-create-code').addEventListener('click', () => {
+        const url = urlInput.value.trim();
+        if (!url || !url.startsWith('https://script.google.com/')) {
+          acMsg.style.color = '#991B1B';
+          acMsg.textContent = '✗ Sila masukkan dan simpan Web App URL Google Apps Script di Bahagian 1 dahulu.';
+          return;
+        }
+        EETTracker.setScriptUrl(url);
+        const code = document.getElementById('ac-code').value.trim().toUpperCase();
+        const label = document.getElementById('ac-label').value.trim() || 'Kelas DJJ20263';
+        const hours = parseInt(document.getElementById('ac-hours').value, 10) || 24;
+        if (!code) {
+          acMsg.style.color = '#991B1B';
+          acMsg.textContent = '✗ Sila masukkan Kod Akses pilihan anda (contoh: EET-DKM2A).';
+          return;
+        }
+        acMsg.style.color = '#1F5FA8';
+        acMsg.textContent = '⏳ Mencipta kod akses ' + code + ' di Google Sheet...';
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify({ action: 'create_code', code, label, hours })
+        }).then(() => {
+          acMsg.style.color = '#166534';
+          acMsg.textContent = '✓ Kod Akses "' + code + '" berjaya dicipta & diaktifkan! Memuat semula senarai...';
+          document.getElementById('ac-code').value = '';
+          setTimeout(loadDashboard, 1000);
+        });
+      });
 
       function renderTables(query = '') {
         const q = query.trim().toLowerCase();
@@ -190,10 +311,12 @@ const html = `${getHead('Dashboard Pensyarah (Admin / Staf)', extraCss)}
             if (!data || !data.ok) throw new Error((data && data.error) || 'Format respons tidak sah');
             allStudents = data.students || [];
             allRecords = data.records || [];
+            allCodes = data.codes || [];
             const classes = new Set(allStudents.map(s => s.studentClass).filter(Boolean));
             document.getElementById('kpi-students').textContent = allStudents.length;
             document.getElementById('kpi-records').textContent = allRecords.length;
             document.getElementById('kpi-classes').textContent = classes.size;
+            renderCodesTable();
             renderTables(filterInput.value);
             statusEl.style.color = '#166534';
             statusEl.textContent = \`✓ Berjaya disegerakkan! (\${allStudents.length} pelajar berdaftar, \${allRecords.length} rekod kuiz/kemajuan)\`;

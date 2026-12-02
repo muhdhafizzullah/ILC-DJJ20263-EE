@@ -327,7 +327,7 @@ const loginHtml = `<!DOCTYPE html>
         return fallback;
       }
 
-      const VALID_CLASS_CODES = ['EET2026', 'DJJ20263'];
+      const FALLBACK_CODES = ['EET2026', 'DJJ20263'];
 
       formReg.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -336,11 +336,27 @@ const loginHtml = `<!DOCTYPE html>
         const studentClass = document.getElementById('p-reg-class').value.trim().toUpperCase();
         const accessCode = document.getElementById('p-reg-access').value.trim().toUpperCase();
         const errBox = document.getElementById('reg-error-msg');
-        if (!name || !matric) return;
+        if (!name || !matric || !accessCode) return;
 
-        if (!VALID_CLASS_CODES.includes(accessCode)) {
+        const scriptUrl = EETTracker.getScriptUrl();
+        if (scriptUrl) {
+          errBox.style.color = '#1F5FA8';
+          errBox.textContent = '⏳ Mengesahkan Kod Akses dengan sistem pensyarah...';
+          try {
+            const check = await fetch(\`\${scriptUrl}?action=verify_code&code=\${encodeURIComponent(accessCode)}\`).then(r => r.json());
+            if (!check || !check.ok) {
+              errBox.style.color = '#991B1B';
+              errBox.textContent = '✗ ' + ((check && check.error) || 'Kod Akses tidak sah atau telah tamat tempoh.');
+              return;
+            }
+          } catch (err) {
+            errBox.style.color = '#991B1B';
+            errBox.textContent = '✗ Gagal menyambung ke pelayan Kod Akses. Sila semak sambungan internet.';
+            return;
+          }
+        } else if (!FALLBACK_CODES.includes(accessCode)) {
           errBox.style.color = '#991B1B';
-          errBox.textContent = '✗ Kod Akses Kelas tidak sah. Sila dapatkan kod akses daripada pensyarah DJJ20263 anda.';
+          errBox.textContent = '✗ Kod Akses Kelas tidak sah. Sila dapatkan pautan & kod akses daripada pensyarah DJJ20263 anda.';
           return;
         }
 
