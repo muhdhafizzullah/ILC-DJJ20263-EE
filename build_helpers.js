@@ -11,6 +11,22 @@ function getHead(title, extraStyle = '') {
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/eet-extras.css">
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem('djj20263_student_profile');
+        var p = raw ? JSON.parse(raw) : null;
+        if (!p || (!p.matric && p.role !== 'admin' && p.role !== 'staff')) {
+          document.documentElement.style.display = 'none';
+          var target = (window.location.pathname.split('/').pop() || 'index.html') + window.location.search + window.location.hash;
+          window.location.replace('login.html?next=' + encodeURIComponent(target));
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
   ${extraStyle ? `<style>${extraStyle}</style>` : ''}
 </head>`;
 }

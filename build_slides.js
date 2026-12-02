@@ -570,6 +570,22 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Classroom Interactive Slide Viewer • DJJ20263</title>
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem('djj20263_student_profile');
+        var p = raw ? JSON.parse(raw) : null;
+        if (!p || (!p.matric && p.role !== 'admin' && p.role !== 'staff')) {
+          document.documentElement.style.display = 'none';
+          var target = (window.location.pathname.split('/').pop() || 'interactive_slides.html') + window.location.search + window.location.hash;
+          window.location.replace('login.html?next=' + encodeURIComponent(target));
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg-dark: #0F172A;

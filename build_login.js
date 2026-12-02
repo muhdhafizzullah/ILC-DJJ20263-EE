@@ -208,9 +208,8 @@ const loginHtml = `<!DOCTYPE html>
         </form>
       </div>
 
-      <div class="login-footer-links">
-        <a href="index.html">&larr; Terus ke Nota (Tetamu)</a>
-        <a href="interactive_slides.html">🖥️ Classroom Slides &rarr;</a>
+      <div class="login-footer-links" style="justify-content:center; color:#5B6675;">
+        <span>🔒 Sila log masuk (Pelajar atau Staf/Admin) untuk mengakses kandungan kursus DJJ20263.</span>
       </div>
     </div>
   </div>
@@ -244,6 +243,17 @@ const loginHtml = `<!DOCTYPE html>
         banner.innerHTML = \`✓ Log masuk aktif sebagai <strong>\${existing.name} (\${existing.matric})</strong> — \${existing.studentClass}. <a href="index.html" style="font-weight:700; color:#0B2A4A;">Masuk Course Hub &rarr;</a>\`;
       }
 
+      const params = new URLSearchParams(window.location.search);
+      const nextParam = params.get('next');
+      function getSafeNext(fallback) {
+        if (!nextParam) return fallback;
+        // Allow only local relative html pages (prevent open redirect)
+        if (/^[a-zA-Z0-9_.-]+\\.html(\\?[^\\s]*)?(#[^\\s]*)?$/.test(nextParam) && !nextParam.startsWith('login.html')) {
+          return nextParam;
+        }
+        return fallback;
+      }
+
       document.getElementById('page-register-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('p-reg-name').value.trim();
@@ -251,7 +261,7 @@ const loginHtml = `<!DOCTYPE html>
         const studentClass = document.getElementById('p-reg-class').value.trim().toUpperCase();
         if (!name || !matric) return;
         EETTracker.setProfile({ role: 'student', name, matric, studentClass });
-        window.location.href = 'index.html';
+        window.location.replace(getSafeNext('index.html'));
       });
 
       document.getElementById('page-login-form').addEventListener('submit', (e) => {
@@ -260,13 +270,10 @@ const loginHtml = `<!DOCTYPE html>
         const name = document.getElementById('p-log-name').value.trim() || 'Pelajar';
         if (!matric) return;
         EETTracker.setProfile({ role: 'student', name, matric, studentClass: 'PMM' });
-        window.location.href = 'index.html';
+        window.location.replace(getSafeNext('index.html'));
       });
 
-      // Staff / Admin login verification (Accepted access codes: PMM2026 or JKMADMIN)
-      const VALID_HASHES = [
-        'c2d6e5e99b5292d1767335578f25f313e14685402026', // fallback token
-      ];
+      // Staff / Admin login verification (Accepted access codes: PMM2026 or JKM2026)
       async function verifyStaffPin(pin) {
         const clean = pin.trim().toUpperCase();
         if (clean === 'PMM2026' || clean === 'JKM2026') return true;
@@ -288,8 +295,8 @@ const loginHtml = `<!DOCTYPE html>
         }
         EETTracker.setProfile({ role, name, matric: role.toUpperCase() + '-PMM', studentClass: 'JKM' });
         msg.style.color = '#166534';
-        msg.textContent = '✓ Pengesahan berjaya! Membuka Smart Classroom Live Slides...';
-        setTimeout(() => { window.location.href = 'interactive_slides.html'; }, 500);
+        msg.textContent = '✓ Pengesahan berjaya! Membuka Smart Classroom...';
+        setTimeout(() => { window.location.replace(getSafeNext('interactive_slides.html')); }, 450);
       });
     });
   </script>

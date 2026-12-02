@@ -117,9 +117,9 @@ const EETTracker = (function() {
       const changeBtn = document.getElementById('btn-change-student');
       if (changeBtn) {
         changeBtn.addEventListener('click', () => {
-          if (confirm('Adakah anda ingin menukar profil pelajar pada peranti ini?')) {
+          if (confirm('Adakah anda ingin menukar profil / log keluar pada peranti ini?')) {
             setProfile(null);
-            showAuthModal('login');
+            window.location.replace('login.html');
           }
         });
       }
