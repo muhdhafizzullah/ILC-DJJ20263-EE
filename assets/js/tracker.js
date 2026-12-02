@@ -9,7 +9,7 @@ const EETTracker = (function() {
   const PROFILE_KEY = 'djj20263_student_profile';
   const ENDPOINT_KEY = 'djj20263_google_script_url';
 
-  let googleScriptUrl = '';
+  let googleScriptUrl = 'https://script.google.com/macros/s/AKfycbzyqMinna8Q8riamGqnuskBXo4JR-19wZFWuN_zg6l734vY0aA67VH_0cldyS2kOUjA/exec';
 
   // Auto-save Google Apps Script Web App URL if passed via ?api=https://script.google.com/...
   try {
