@@ -517,7 +517,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
           <div class="sim-card">
             <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (Live Circuit, Component Values &amp; 4 Stage Waveforms)</span><span>Topic 1.3.5 Design Bench</span></div>
             <div class="sim-body">
-              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Ubah nilai <strong>setiap komponen pada litar di bawah</strong> (`T1`, `D1–D4`, `C1`, `U1`, `R_L`) untuk melihat bentuk gelombang pada kesemua 4 peringkat serta semakan keselamatan kejuruteraan secara automatik:</p>
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Ubah nilai <strong>setiap komponen pada litar di bawah</strong> (<strong>T1, D1–D4, C1, U1, R<sub>L</sub></strong>) untuk melihat bentuk gelombang pada kesemua 4 peringkat serta semakan keselamatan kejuruteraan secara automatik:</p>
 
               <!-- Live Dynamic Circuit Diagram inside the Lab -->
               <div class="diagram-frame" style="margin:0 0 1rem 0; padding:0.75rem;">
