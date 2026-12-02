@@ -318,27 +318,13 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
             </div>
           </div>
 
-          <!-- Transformer Construction SVG -->
+          <!-- Figure 2.2: How Single-Phase Transformer Works Video -->
           <div class="diagram-frame">
-            <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="Single-Phase Ideal Transformer Diagram">
-              <!-- Core -->
-              <rect x="165" y="25" width="210" height="140" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="2.5"/>
-              <rect x="205" y="60" width="130" height="70" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="270" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#0B2A4A">Laminated Silicon-Steel Core (&Phi;_m)</text>
-              <!-- Primary Winding -->
-              <path d="M90 50 L165 50 M90 140 L165 140" stroke="#0B2A4A" stroke-width="2"/>
-              <path d="M165 55 C148 55, 148 72, 165 72 C148 72, 148 89, 165 89 C148 89, 148 106, 165 106 C148 106, 148 123, 165 123 C148 123, 148 140, 165 140" fill="none" stroke="#C92A2A" stroke-width="3"/>
-              <text x="45" y="98" font-size="13" font-weight="700" fill="#C92A2A">V1 (AC)</text>
-              <text x="115" y="42" font-size="12" font-weight="700" fill="#C92A2A">I1 &rarr;</text>
-              <text x="122" y="160" font-size="11" font-weight="700" fill="#0B2A4A">Primary (N1)</text>
-              <!-- Secondary Winding -->
-              <path d="M375 55 L455 55 M375 135 L455 135" stroke="#0B2A4A" stroke-width="2"/>
-              <path d="M375 55 C392 55, 392 80, 375 80 C392 80, 392 105, 375 105 C392 105, 392 135, 375 135" fill="none" stroke="#1F5FA8" stroke-width="3"/>
-              <text x="462" y="98" font-size="13" font-weight="700" fill="#1F5FA8">V2 (Load)</text>
-              <text x="400" y="47" font-size="12" font-weight="700" fill="#1F5FA8">I2 &rarr;</text>
-              <text x="385" y="160" font-size="11" font-weight="700" fill="#0B2A4A">Secondary (N2)</text>
-            </svg>
-            <div class="diagram-caption">Figure 2.2: Single-phase transformer linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
+            <video controls playsinline preload="metadata" style="width:100%; max-width:760px; border-radius:8px; background:#0F172A; display:block; margin:0 auto; box-shadow:0 4px 14px rgba(11,42,74,0.18);">
+              <source src="assets/video/001-how-single-phase-transformer-works.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback. <a href="assets/video/001-how-single-phase-transformer-works.mp4" download>Download video (MP4)</a>.
+            </video>
+            <div class="diagram-caption">Figure 2.2: Video explanation — How a single-phase transformer works, linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
           </div>
 
           ${formatWorkedExample({
