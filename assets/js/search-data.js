@@ -168,6 +168,13 @@ const EET_SEARCH_INDEX = [
     "keywords": "lab report clo3 plo11 apa references discussion"
   },
   {
+    "topic": "Circuits Lab",
+    "title": "Fundamental Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "circuits_lab.html#sec-topo",
+    "snippet": "Visual schematics and formulas for Pure R, Pure L, Pure C, R-L, R-C, and R-L-C circuits with paper-work upload checker.",
+    "keywords": "series parallel series-parallel parallel-series rl rc rlc impedance reactance xl xc"
+  },
+  {
     "topic": "Glossary",
     "title": "DJJ20263 Course Glossary (32 Terms)",
     "url": "glossary.html",

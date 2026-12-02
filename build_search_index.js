@@ -30,6 +30,7 @@ const searchIndex = [
   { topic: "Topic 5", title: "5.2 Data Gathering, V–I Graph Plotting & Percentage Error", url: "topic5.html#sec-5-2", snippet: "Percentage error calculation, V-I best-fit line gradient triangle, resistor tolerance analysis.", keywords: "percentage error graph gradient uncertainty data analysis" },
   { topic: "Topic 5", title: "5.3 Lab Equipment: Multimeter, Power Supply, Oscilloscope, Breadboard", url: "topic5.html#sec-5-3", snippet: "DMM voltage/current/resistance rules, DC current limit, oscilloscope V/div, function generator, breadboard.", keywords: "multimeter dmm oscilloscope function generator power supply breadboard" },
   { topic: "Topic 5", title: "CLO3 Laboratory Report Structure & Information Management", url: "topic5.html#sec-5-report", snippet: "Report sections, APA 7th references, error discussion aligned to CLO3 (A3, PLO11).", keywords: "lab report clo3 plo11 apa references discussion" },
+  { topic: "Circuits Lab", title: "Fundamental Circuits: Series, Parallel, Series-Parallel & Parallel-Series", url: "circuits_lab.html#sec-topo", snippet: "Visual schematics and formulas for Pure R, Pure L, Pure C, R-L, R-C, and R-L-C circuits with paper-work upload checker.", keywords: "series parallel series-parallel parallel-series rl rc rlc impedance reactance xl xc" },
   { topic: "Glossary", title: "DJJ20263 Course Glossary (32 Terms)", url: "glossary.html", snippet: "Searchable A–Z glossary of Electrical & Electronic Technology terms, units, and formulas.", keywords: "glossary dictionary definitions units symbols" }
 ];
 
