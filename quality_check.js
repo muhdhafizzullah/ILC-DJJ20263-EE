@@ -8,7 +8,7 @@ function check(cond, msg) {
 }
 
 console.log('=== 1. VERIFYING GENERATED HTML PAGES ===');
-const pages = ['index.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'circuits_lab.html', 'glossary.html', 'login.html', 'interactive_slides.html'];
+const pages = ['index.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'circuits_lab.html', 'glossary.html', 'login.html', 'lecturer_dashboard.html', 'interactive_slides.html'];
 pages.forEach(p => {
   const full = path.join(__dirname, p);
   if (!fs.existsSync(full)) { check(false, `${p} missing`); return; }
@@ -23,7 +23,7 @@ pages.forEach(p => {
 console.log('\n=== 2. VERIFYING ASSETS & OPTION B FALLBACKS ===');
 ['assets/css/style.css', 'assets/css/components.css', 'assets/css/eet-extras.css',
  'assets/js/app.js', 'assets/js/quiz.js', 'assets/js/tracker.js', 'assets/js/simulators.js', 'assets/js/labs-canvas.js', 'assets/js/calc-checker.js',
- 'assets/js/search-data.js', 'assets/img/pmm-logo.png', 'vercel.json', '_headers'].forEach(f => {
+ 'assets/js/search-data.js', 'assets/img/pmm-logo.png', 'google-sheets/Code.gs', 'vercel.json', '_headers'].forEach(f => {
   check(fs.existsSync(path.join(__dirname, f)), `Asset ${f} exists`);
 });
 for (let t = 1; t <= 5; t++) {

@@ -11,6 +11,17 @@ const EETTracker = (function() {
 
   let googleScriptUrl = '';
 
+  // Auto-save Google Apps Script Web App URL if passed via ?api=https://script.google.com/...
+  try {
+    if (typeof window !== 'undefined' && window.location && window.location.search) {
+      const apiParam = new URLSearchParams(window.location.search).get('api');
+      if (apiParam && apiParam.startsWith('https://script.google.com/')) {
+        localStorage.setItem(ENDPOINT_KEY, apiParam);
+        googleScriptUrl = apiParam;
+      }
+    }
+  } catch (e) {}
+
   function getStorageData() {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
@@ -89,8 +100,9 @@ const EETTracker = (function() {
           <span style="background:#E0A526; color:#0B2A4A; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">🛡️ ${profile.role === 'admin' ? 'ADMIN' : 'STAF / PENSYARAH'}</span>
           <span class="student-badge-logged">${profile.name} (${profile.matric || 'JKM PMM'})</span>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <a href="interactive_slides.html" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">📡 Buka Live Slides</a>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <a href="lecturer_dashboard.html" class="btn-auth-action" style="background:#16A34A; color:#FFFFFF; text-decoration:none; font-weight:700;">📊 Dashboard Staf</a>
+          <a href="interactive_slides.html" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">📡 Live Slides</a>
           <button type="button" class="btn-auth-action" id="btn-change-student">Log Keluar</button>
         </div>
       `;
@@ -290,6 +302,31 @@ const EETTracker = (function() {
       let doneCount = 0;
       uniqueSections.forEach(secId => { if (topicData[secId]) doneCount++; });
       return Math.round((doneCount / uniqueSections.size) * 100);
+    },
+
+    registerStudentToCloud: function(profile, accessCode = 'EET2026') {
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl || !profile || !profile.matric) return Promise.resolve({ local: true });
+      const payload = {
+        action: 'register',
+        course: 'DJJ20263',
+        matric: profile.matric,
+        name: profile.name,
+        studentClass: profile.studentClass,
+        accessCode: accessCode
+      };
+      return fetch(scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => ({ success: true })).catch(() => ({ local: true }));
+    },
+
+    fetchDashboardData: function() {
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) return Promise.reject('Google Apps Script URL belum ditetapkan.');
+      return fetch(`${scriptUrl}?action=list`).then(res => res.json());
     },
 
     sendProgressToCloud: function(topicId, scoreString = '') {

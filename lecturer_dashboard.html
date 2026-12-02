@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pensyarah (Admin / Staf) | DJJ20263 – Electrical &amp; Electronic Technology</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/eet-extras.css">
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem('djj20263_student_profile');
+        var p = raw ? JSON.parse(raw) : null;
+        if (!p || (!p.matric && p.role !== 'admin' && p.role !== 'staff')) {
+          document.documentElement.style.display = 'none';
+          var target = (window.location.pathname.split('/').pop() || 'index.html') + window.location.search + window.location.hash;
+          window.location.replace('login.html?next=' + encodeURIComponent(target));
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <style>
+  .dash-wrap { max-width: 1260px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; flex: 1; }
+  .dash-card {
+    background: #FFFFFF; border: 1px solid #C9D3E0; border-radius: 12px;
+    padding: 1.35rem 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+  }
+  .dash-card h2 { color: #0B2A4A; font-size: 1.2rem; margin-bottom: 0.75rem; border-bottom: 2px solid #E0A526; padding-bottom: 0.35rem; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .kpi-box {
+    background: linear-gradient(135deg, #0B2A4A, #1F5FA8); color: #FFFFFF;
+    border-radius: 10px; padding: 1rem 1.2rem; border-bottom: 4px solid #E0A526;
+  }
+  .kpi-val { font-size: 1.75rem; font-weight: 800; color: #FFE6A8; }
+  .kpi-lbl { font-size: 0.82rem; color: #DCE9F7; }
+  .url-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+  .url-input { flex: 1; min-width: 260px; padding: 0.65rem 0.85rem; border: 1.5px solid #C9D3E0; border-radius: 8px; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+  <script>
+    // Strict Admin / Staff Role Guard (Zero-Flash)
+    (function() {
+      try {
+        var raw = localStorage.getItem('djj20263_student_profile');
+        var p = raw ? JSON.parse(raw) : null;
+        if (!p || (p.role !== 'admin' && p.role !== 'staff')) {
+          document.documentElement.style.display = 'none';
+          window.location.replace('index.html');
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('login.html#staff');
+      }
+    })();
+  </script>
+
+  
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="header-title-box">
+          <h1>DJJ20263 – Electrical &amp; Electronic Technology</h1>
+          <div class="header-subtitle">Interactive Learning Course • Department of Mechanical Engineering • Politeknik Merlimau Melaka</div>
+        </div>
+      </a>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
+          <span class="search-icon">🔍</span>
+        </div>
+        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+      </div>
+    </div>
+  </header>
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Overview</a></li>
+        <li><a href="topic1.html" class="">Topic 1: Intro E&amp;E</a></li>
+        <li><a href="topic2.html" class="">Topic 2: Electromagnetism</a></li>
+        <li><a href="topic3.html" class="">Topic 3: Motor &amp; Gen</a></li>
+        <li><a href="topic4.html" class="">Topic 4: Automation</a></li>
+        <li><a href="topic5.html" class="">Topic 5: Practical</a></li>
+        <li><a href="circuits_lab.html" class="" style="color:#7DD3FC; font-weight:700;">⚡ Circuits &amp; RLC Lab</a></li>
+        <li><a href="interactive_slides.html" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
+        <li><a href="glossary.html" class="">Glossary</a></li>
+        <li><a href="login.html" style="color:#93C5FD; font-weight:700;">🔐 Login Pelajar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Student Status Bar -->
+  <div class="student-bar-wrapper">
+    <div class="student-bar-container" id="student-status-bar">
+      <div class="student-info">
+        <span>👤 Menyemak profil pelajar...</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="dash-wrap">
+    <div class="topic-header">
+      <span class="topic-badge">🛡️ AKSES KHUSUS ADMIN &amp; STAF • DJJ20263</span>
+      <h1 class="topic-title">📊 Dashboard Pensyarah &amp; Senarai Pelajar Berdaftar</h1>
+      <p class="topic-meta">Pantau pendaftaran pelajar (Kod Akses Kelas: <strong>EET2026</strong> / <strong>DJJ20263</strong>), kemajuan topik, dan skor kuiz secara langsung daripada Google Sheets.</p>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-val" id="kpi-students">0</div><div class="kpi-lbl">Pelajar Berdaftar</div></div>
+      <div class="kpi-box"><div class="kpi-val" id="kpi-records">0</div><div class="kpi-lbl">Rekod Kuiz &amp; Latihan</div></div>
+      <div class="kpi-box"><div class="kpi-val" id="kpi-classes">0</div><div class="kpi-lbl">Bilangan Kelas Aktif</div></div>
+      <div class="kpi-box"><div class="kpi-val" style="font-size:1.15rem; padding-top:0.35rem;" id="kpi-code">EET2026</div><div class="kpi-lbl">Kod Akses Kelas Pelajar</div></div>
+    </div>
+
+    <!-- Google Sheets Endpoint Configuration -->
+    <section class="dash-card">
+      <h2>1. Sambungan Google Sheets (Apps Script Web App URL)</h2>
+      <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.75rem;">
+        Tampal <strong>Web App URL</strong> Google Apps Script anda di bawah, kemudian klik <strong>Simpan &amp; Muat Data</strong>. Selepas itu, klik <strong>🔗 Salin Pautan Pendaftaran Pelajar</strong> untuk dikongsi ke kumpulan WhatsApp kelas (pelajar akan terus tersambung ke Google Sheet anda secara automatik!).
+      </p>
+      <div class="url-row">
+        <input type="url" id="gs-url-input" class="url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+        <button type="button" class="sim-btn" id="btn-save-gs" style="background:#16A34A; color:#FFF;">💾 Simpan &amp; Muat Data</button>
+        <button type="button" class="sim-btn" id="btn-copy-invite" style="background:#1F5FA8; color:#FFF;">🔗 Salin Pautan Pendaftaran Pelajar</button>
+      </div>
+      <div id="gs-status" style="margin-top:0.65rem; font-size:0.88rem; font-weight:700;"></div>
+    </section>
+
+    <!-- Registered Students Table -->
+    <section class="dash-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+        <h2 style="margin:0; border:none; padding:0;">2. Senarai Pelajar Berdaftar (Tab: Pelajar_Berdaftar)</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input type="text" id="filter-student" placeholder="Cari nama / matrik / kelas..." style="padding:0.45rem 0.75rem; border:1px solid #C9D3E0; border-radius:6px; font-size:0.88rem;">
+          <button type="button" class="sim-btn" id="btn-export-csv" style="background:#0B2A4A; color:#FFF;">📥 Export CSV</button>
+        </div>
+      </div>
+      <div class="eet-table-wrap">
+        <table class="eet-table">
+          <thead>
+            <tr><th>#</th><th>Tarikh Daftar</th><th>No. Matrik</th><th>Nama Penuh</th><th>Kelas</th><th>Kod Akses</th><th>Aktiviti Terakhir</th></tr>
+          </thead>
+          <tbody id="tb-students">
+            <tr><td colspan="7" style="text-align:center; color:#5B6675;">Masukkan Web App URL Google Apps Script di atas untuk memuatkan senarai pelajar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quiz & Progress Records Table -->
+    <section class="dash-card">
+      <h2>3. Rekod Kemajuan Topik &amp; Markah Kuiz (Tab: Rekod_Kemajuan_Kuiz)</h2>
+      <div class="eet-table-wrap">
+        <table class="eet-table">
+          <thead>
+            <tr><th>Masa Hantar</th><th>No. Matrik</th><th>Nama Pelajar</th><th>Kelas</th><th>Topik</th><th>Kemajuan (%)</th><th>Skor Kuiz / Latihan</th></tr>
+          </thead>
+          <tbody id="tb-records">
+            <tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada rekod dimuatkan lagi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2-Minute Setup Guide with 1-Click Copy Code.gs -->
+    <section class="dash-card">
+      <h2>4. Panduan Setup Google Sheet (2 Minit) + Skrip <code>Code.gs</code></h2>
+      <ol style="margin-left:1.25rem; font-size:0.92rem; line-height:1.65; margin-bottom:1rem;">
+        <li>Buka <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets (sheets.new)</a> dan namakan fail <strong>DJJ20263_Rekod_Pelajar_PMM</strong>.</li>
+        <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>.</li>
+        <li>Padam kod sedia ada, klik butang <strong>📋 Copy Code.gs</strong> di bawah dan tampal ke dalam editor, kemudian tekan <strong>Save (Ctrl+S)</strong>.</li>
+        <li>Klik <strong>Deploy &rarr; New deployment &rarr; Select type: Web app</strong> &rarr; <em>Execute as: Me</em> &rarr; <em>Who has access: <strong>Anyone</strong></em> &rarr; klik <strong>Deploy</strong>.</li>
+        <li>Salin <strong>Web App URL</strong> yang diberikan dan tampal di Bahagian 1 di atas!</li>
+      </ol>
+      <button type="button" class="sim-btn" id="btn-copy-codegs" style="margin-bottom:0.75rem;">📋 Copy Code.gs</button>
+      <pre id="codegs-pre" style="background:#0F172A; color:#E2E8F0; padding:1rem; border-radius:8px; max-height:260px; overflow:auto; font-size:0.8rem; line-height:1.45;"></pre>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-code">DJJ20263 – Electrical and Electronic Technology | Politeknik Merlimau Melaka</div>
+      <div>Department of Mechanical Engineering (JKM) • Signed Course Outline Dated 04.08.2025 • Credit Value: 3</div>
+      <div class="footer-sub">Interactive Learning Course • Mobile-First • Google Sites Embed Ready</div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <span>🔍</span>
+        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search topics, formulas, symbols, and glossary...">
+        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <ul id="modal-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+  
+  <script src="assets/js/search-data.js"></script>
+  <script src="assets/js/tracker.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/simulators.js"></script>
+  <script src="assets/js/labs-canvas.js"></script>
+  <script src="assets/js/calc-checker.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const CODE_GS_SOURCE = "/**\n * Google Apps Script Backend for DJJ20263 – Electrical & Electronic Technology (PMM)\n * Stores registered students & quiz/topic progress directly in Google Sheets.\n *\n * SETUP (2 minutes):\n * 1. Create a new Google Sheet (e.g. \"DJJ20263_Rekod_Pelajar_PMM\").\n * 2. Click Extensions -> Apps Script.\n * 3. Paste this entire file into Code.gs and click Save.\n * 4. Click Deploy -> New deployment -> Web app:\n *    - Execute as: Me\n *    - Who has access: Anyone\n * 5. Copy the Web App URL (https://script.google.com/macros/s/.../exec)\n *    and paste it into your DJJ20263 Lecturer Dashboard (or share it to hardcode).\n */\n\nconst SHEET_STUDENTS = 'Pelajar_Berdaftar';\nconst SHEET_RECORDS  = 'Rekod_Kemajuan_Kuiz';\n\nfunction getOrCreateSheets() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n  let shStudents = ss.getSheetByName(SHEET_STUDENTS);\n  if (!shStudents) {\n    shStudents = ss.insertSheet(SHEET_STUDENTS);\n    shStudents.appendRow(['Tarikh Daftar', 'No. Matrik', 'Nama Penuh', 'Kelas', 'Kod Akses', 'Aktiviti Terakhir']);\n    shStudents.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#0B2A4A').setFontColor('#FFFFFF');\n    shStudents.setFrozenRows(1);\n  }\n\n  let shRecords = ss.getSheetByName(SHEET_RECORDS);\n  if (!shRecords) {\n    shRecords = ss.insertSheet(SHEET_RECORDS);\n    shRecords.appendRow(['Masa Hantar', 'No. Matrik', 'Nama Penuh', 'Kelas', 'Topik', 'Kemajuan (%)', 'Skor Kuiz / Latihan']);\n    shRecords.getRange(1, 1, 1, 7).setFontWeight('bold').setBackground('#1F5FA8').setFontColor('#FFFFFF');\n    shRecords.setFrozenRows(1);\n  }\n\n  return { shStudents, shRecords };\n}\n\nfunction doPost(e) {\n  try {\n    const data = JSON.parse(e.postData.contents);\n    const { shStudents, shRecords } = getOrCreateSheets();\n    const now = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HH:mm:ss');\n    const matric = String(data.matric || '').trim().toUpperCase();\n    const name = String(data.name || '').trim();\n    const studentClass = String(data.studentClass || '').trim().toUpperCase();\n\n    if (!matric) {\n      return jsonResponse({ ok: false, error: 'Missing matric' });\n    }\n\n    // Upsert student in Pelajar_Berdaftar\n    const rows = shStudents.getDataRange().getValues();\n    let foundRow = -1;\n    for (let i = 1; i < rows.length; i++) {\n      if (String(rows[i][1]).trim().toUpperCase() === matric) {\n        foundRow = i + 1;\n        break;\n      }\n    }\n\n    if (foundRow === -1) {\n      shStudents.appendRow([now, matric, name, studentClass, data.accessCode || 'EET2026', now]);\n    } else {\n      if (name) shStudents.getRange(foundRow, 3).setValue(name);\n      if (studentClass) shStudents.getRange(foundRow, 4).setValue(studentClass);\n      shStudents.getRange(foundRow, 6).setValue(now);\n    }\n\n    // If this is a progress/quiz submission, append to Rekod_Kemajuan_Kuiz\n    if (data.action !== 'register' && data.topic) {\n      shRecords.appendRow([\n        now,\n        matric,\n        name,\n        studentClass,\n        String(data.topic),\n        Number(data.progress || 0),\n        String(data.score || 'Selesai Belajar')\n      ]);\n    }\n\n    return jsonResponse({ ok: true, matric: matric, timestamp: now });\n  } catch (err) {\n    return jsonResponse({ ok: false, error: String(err) });\n  }\n}\n\nfunction doGet(e) {\n  try {\n    const { shStudents, shRecords } = getOrCreateSheets();\n    const action = (e.parameter && e.parameter.action) ? e.parameter.action : '';\n    const matricParam = (e.parameter && e.parameter.matric) ? String(e.parameter.matric).trim().toUpperCase() : '';\n\n    // Lecturer Dashboard: return all registered students & quiz records\n    if (action === 'list') {\n      const sRows = shStudents.getDataRange().getValues();\n      const rRows = shRecords.getDataRange().getValues();\n\n      const students = sRows.slice(1).map(r => ({\n        registeredAt: r[0], matric: r[1], name: r[2], studentClass: r[3], accessCode: r[4], lastActive: r[5]\n      }));\n      const records = rRows.slice(1).map(r => ({\n        timestamp: r[0], matric: r[1], name: r[2], studentClass: r[3], topic: r[4], progress: r[5], score: r[6]\n      }));\n\n      return jsonResponse({ ok: true, students: students, records: records });\n    }\n\n    // Student Resume Lookup by Matric\n    if (matricParam) {\n      const sRows = shStudents.getDataRange().getValues();\n      let student = null;\n      for (let i = 1; i < sRows.length; i++) {\n        if (String(sRows[i][1]).trim().toUpperCase() === matricParam) {\n          student = { matric: sRows[i][1], name: sRows[i][2], studentClass: sRows[i][3] };\n          break;\n        }\n      }\n      const rRows = shRecords.getDataRange().getValues();\n      const myRecords = rRows.slice(1)\n        .filter(r => String(r[1]).trim().toUpperCase() === matricParam)\n        .map(r => ({ timestamp: r[0], topic: r[4], progress: r[5], score: r[6] }));\n\n      return jsonResponse({ ok: true, found: !!student, student: student, records: myRecords });\n    }\n\n    return jsonResponse({ ok: true, service: 'DJJ20263 Google Sheets API Ready' });\n  } catch (err) {\n    return jsonResponse({ ok: false, error: String(err) });\n  }\n}\n\nfunction jsonResponse(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n";
+    document.addEventListener('DOMContentLoaded', () => {
+      EETTracker.init();
+      document.getElementById('codegs-pre').textContent = CODE_GS_SOURCE;
+
+      const urlInput = document.getElementById('gs-url-input');
+      const statusEl = document.getElementById('gs-status');
+      const tbStudents = document.getElementById('tb-students');
+      const tbRecords = document.getElementById('tb-records');
+      const filterInput = document.getElementById('filter-student');
+
+      let allStudents = [];
+      let allRecords = [];
+
+      const savedUrl = EETTracker.getScriptUrl();
+      if (savedUrl) urlInput.value = savedUrl;
+
+      function renderTables(query = '') {
+        const q = query.trim().toLowerCase();
+        const filtered = allStudents.filter(s =>
+          String(s.name).toLowerCase().includes(q) ||
+          String(s.matric).toLowerCase().includes(q) ||
+          String(s.studentClass).toLowerCase().includes(q)
+        );
+        if (filtered.length === 0) {
+          tbStudents.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Tiada pelajar dijumpai.</td></tr>';
+        } else {
+          tbStudents.innerHTML = filtered.map((s, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td>${s.registeredAt || '-'}</td>
+              <td><strong>${s.matric}</strong></td><td>${s.name}</td>
+              <td>${s.studentClass}</td><td>${s.accessCode || 'EET2026'}</td>
+              <td>${s.lastActive || '-'}</td>
+            </tr>`).join('');
+        }
+
+        if (allRecords.length === 0) {
+          tbRecords.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">Belum ada penghantaran kuiz atau kemajuan.</td></tr>';
+        } else {
+          tbRecords.innerHTML = allRecords.slice().reverse().map(r => `
+            <tr>
+              <td>${r.timestamp || '-'}</td><td><strong>${r.matric}</strong></td>
+              <td>${r.name}</td><td>${r.studentClass}</td>
+              <td>${r.topic}</td><td>${r.progress}%</td><td><strong>${r.score}</strong></td>
+            </tr>`).join('');
+        }
+      }
+
+      function loadDashboard() {
+        const url = urlInput.value.trim();
+        if (!url || !url.startsWith('http')) {
+          statusEl.style.color = '#991B1B';
+          statusEl.textContent = '✗ Sila masukkan Web App URL Google Apps Script yang sah.';
+          return;
+        }
+        EETTracker.setScriptUrl(url);
+        statusEl.style.color = '#1F5FA8';
+        statusEl.textContent = '⏳ Memuatkan data daripada Google Sheets...';
+
+        EETTracker.fetchDashboardData()
+          .then(data => {
+            if (!data || !data.ok) throw new Error((data && data.error) || 'Format respons tidak sah');
+            allStudents = data.students || [];
+            allRecords = data.records || [];
+            const classes = new Set(allStudents.map(s => s.studentClass).filter(Boolean));
+            document.getElementById('kpi-students').textContent = allStudents.length;
+            document.getElementById('kpi-records').textContent = allRecords.length;
+            document.getElementById('kpi-classes').textContent = classes.size;
+            renderTables(filterInput.value);
+            statusEl.style.color = '#166534';
+            statusEl.textContent = `✓ Berjaya disegerakkan! (${allStudents.length} pelajar berdaftar, ${allRecords.length} rekod kuiz/kemajuan)`;
+          })
+          .catch(err => {
+            statusEl.style.color = '#991B1B';
+            statusEl.textContent = '✗ Gagal memuatkan data: ' + err;
+          });
+      }
+
+      document.getElementById('btn-save-gs').addEventListener('click', loadDashboard);
+      filterInput.addEventListener('input', (e) => renderTables(e.target.value));
+
+      document.getElementById('btn-copy-invite').addEventListener('click', () => {
+        const url = urlInput.value.trim();
+        if (!url || !url.startsWith('https://script.google.com/')) {
+          alert('Sila tampal dan simpan Web App URL Google Apps Script dahulu!');
+          return;
+        }
+        const base = window.location.origin + window.location.pathname.replace('lecturer_dashboard.html', 'login.html');
+        const invite = base + '?api=' + encodeURIComponent(url);
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(invite).then(() => {
+            statusEl.style.color = '#166534';
+            statusEl.textContent = '✓ Pautan pendaftaran pelajar (Auto-Sync Google Sheet) telah disalin! Kongsi ke WhatsApp kelas (Kod Akses: EET2026).';
+          });
+        } else {
+          prompt('Salin pautan ini untuk pelajar:', invite);
+        }
+      });
+
+      document.getElementById('btn-copy-codegs').addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(CODE_GS_SOURCE).then(() => {
+            const b = document.getElementById('btn-copy-codegs');
+            b.textContent = '✓ Code.gs Disalin!';
+            setTimeout(() => { b.textContent = '📋 Copy Code.gs'; }, 2200);
+          });
+        }
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        if (allStudents.length === 0) { alert('Tiada data pelajar untuk dieksport.'); return; }
+        const header = 'Tarikh Daftar,No. Matrik,Nama Penuh,Kelas,Kod Akses,Aktiviti Terakhir';
+        const lines = allStudents.map(s => [s.registeredAt, s.matric, '"' + String(s.name).replace(/"/g, '""') + '"', s.studentClass, s.accessCode, s.lastActive].join(','));
+        const blob = new Blob([header + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'DJJ20263_Pelajar_Berdaftar.csv';
+        a.click();
+      });
+
+      if (savedUrl) loadDashboard();
+    });
+  </script>
+</body>
+</html>

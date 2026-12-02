@@ -10,6 +10,7 @@ const scripts = [
   'build_circuits_lab.js',
   'build_glossary.js',
   'build_login.js',
+  'build_dashboard.js',
   'build_slides.js',
   'build_search_index.js',
   'build_fallback_files.js'

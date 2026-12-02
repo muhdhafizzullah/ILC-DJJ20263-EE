@@ -213,7 +213,12 @@ const loginHtml = `<!DOCTYPE html>
             <label for="p-reg-class">Kelas / Seksyen</label>
             <input type="text" id="p-reg-class" class="form-input" placeholder="Contoh: DKM2A / DKM2B" style="text-transform:uppercase;" required>
           </div>
+          <div class="form-group">
+            <label for="p-reg-access">Kod Akses Kelas (Diberikan Pensyarah)</label>
+            <input type="text" id="p-reg-access" class="form-input" placeholder="Contoh: EET2026" style="text-transform:uppercase;" required>
+          </div>
           <button type="submit" class="btn-primary-login">Daftar &amp; Masuk Kursus &rarr;</button>
+          <div id="reg-error-msg" style="margin-top:0.65rem; font-size:0.84rem; font-weight:700;"></div>
         </form>
 
         <form id="page-login-form" style="display:none;">
@@ -322,22 +327,49 @@ const loginHtml = `<!DOCTYPE html>
         return fallback;
       }
 
-      formReg.addEventListener('submit', (e) => {
+      const VALID_CLASS_CODES = ['EET2026', 'DJJ20263'];
+
+      formReg.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('p-reg-name').value.trim();
         const matric = document.getElementById('p-reg-matric').value.trim().toUpperCase();
         const studentClass = document.getElementById('p-reg-class').value.trim().toUpperCase();
+        const accessCode = document.getElementById('p-reg-access').value.trim().toUpperCase();
+        const errBox = document.getElementById('reg-error-msg');
         if (!name || !matric) return;
-        EETTracker.setProfile({ role: 'student', name, matric, studentClass });
-        window.location.replace(getSafeNext('index.html'));
+
+        if (!VALID_CLASS_CODES.includes(accessCode)) {
+          errBox.style.color = '#991B1B';
+          errBox.textContent = '✗ Kod Akses Kelas tidak sah. Sila dapatkan kod akses daripada pensyarah DJJ20263 anda.';
+          return;
+        }
+
+        errBox.style.color = '#166534';
+        errBox.textContent = '✓ Kod Akses disahkan! Menyimpan profil pelajar...';
+        const profile = { role: 'student', name, matric, studentClass };
+        EETTracker.setProfile(profile);
+        try { await EETTracker.registerStudentToCloud(profile, accessCode); } catch (err) {}
+        setTimeout(() => { window.location.replace(getSafeNext('index.html')); }, 350);
       });
 
-      formLog.addEventListener('submit', (e) => {
+      formLog.addEventListener('submit', async (e) => {
         e.preventDefault();
         const matric = document.getElementById('p-log-matric').value.trim().toUpperCase();
-        const name = document.getElementById('p-log-name').value.trim() || 'Pelajar';
+        const nameFallback = document.getElementById('p-log-name').value.trim() || 'Pelajar';
         if (!matric) return;
-        EETTracker.setProfile({ role: 'student', name, matric, studentClass: 'PMM' });
+
+        const scriptUrl = EETTracker.getScriptUrl();
+        if (scriptUrl) {
+          try {
+            const res = await fetch(\`\${scriptUrl}?matric=\${encodeURIComponent(matric)}\`).then(r => r.json());
+            if (res && res.found && res.student) {
+              EETTracker.setProfile({ role: 'student', name: res.student.name, matric: res.student.matric, studentClass: res.student.studentClass });
+              window.location.replace(getSafeNext('index.html'));
+              return;
+            }
+          } catch (err) {}
+        }
+        EETTracker.setProfile({ role: 'student', name: nameFallback, matric, studentClass: 'PMM' });
         window.location.replace(getSafeNext('index.html'));
       });
 
