@@ -366,6 +366,36 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
               </div>
             </div>
           </div>
+
+          <!-- INTERACTIVE LAB 7: H-BRIDGE FORWARD / REVERSE / SHOOT-THROUGH SIMULATOR -->
+          <div class="sim-card">
+            <div class="sim-header"><span>🤖 Interactive H-Bridge DC Motor Driver Lab (Q1–Q4)</span><span>Topic 4.2.3(c) Simulator</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Toggle transistors <strong>Q1, Q2, Q3, Q4</strong> individually or use the quick presets to test Forward, Reverse, Stop, and Shoot-Through Short Circuit protection:</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+                <button type="button" class="sim-btn hb-preset" data-preset="fwd" style="background:#16A34A; color:#FFF;">▶️ Preset: Forward (Q1+Q4)</button>
+                <button type="button" class="sim-btn hb-preset" data-preset="rev" style="background:#1F5FA8; color:#FFF;">◀️ Preset: Reverse (Q2+Q3)</button>
+                <button type="button" class="sim-btn hb-preset" data-preset="stop" style="background:#64748B; color:#FFF;">⏸️ Stop All</button>
+                <button type="button" class="sim-btn hb-preset" data-preset="short" style="background:#DC2626; color:#FFF;">⚠️ Test Shoot-Through (Q1+Q3)</button>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:center; max-width:460px; margin:0 auto 1rem auto; text-align:center;">
+                <div style="display:flex; flex-direction:column; gap:1.25rem;">
+                  <button type="button" class="gate-toggle-btn hb-sw-btn" id="btn-Q1" data-q="Q1">Q1: OFF</button>
+                  <button type="button" class="gate-toggle-btn hb-sw-btn" id="btn-Q3" data-q="Q3">Q3: OFF</button>
+                </div>
+                <div style="font-size:3rem; width:76px; height:76px; border-radius:50%; background:#FFF4D6; border:3px solid #0B2A4A; display:flex; align-items:center; justify-content:center;">
+                  <span id="hb-motor-icon" style="display:inline-block;">⏸️</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:1.25rem;">
+                  <button type="button" class="gate-toggle-btn hb-sw-btn" id="btn-Q2" data-q="Q2">Q2: OFF</button>
+                  <button type="button" class="gate-toggle-btn hb-sw-btn" id="btn-Q4" data-q="Q4">Q4: OFF</button>
+                </div>
+              </div>
+              <div id="hb-status" class="sim-output" style="font-weight:600;"></div>
+            </div>
+          </div>
+
+          <div id="calc-checker-4"></div>
         </div>
       </section>
 
@@ -401,6 +431,7 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
     document.addEventListener('DOMContentLoaded', () => {
       EETTracker.init('4');
       EETQuiz.init('4', topic4QuizData);
+      EETCalcChecker.init(4);
     });
   </script>
 </body>

@@ -359,6 +359,32 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
               <div id="sim-t3-out" class="sim-output"></div>
             </div>
           </div>
+
+          <!-- INTERACTIVE LAB 6: ANIMATED 3-PHASE INDUCTION MOTOR (Ns vs Nr) -->
+          <div class="sim-card">
+            <div class="sim-header"><span>⚙️ Live Animated 3-Phase Induction Motor (Stator N<sub>s</sub> vs Rotor N<sub>r</sub>)</span><span>Topic 3.3 &amp; 3.4 Visual Lab</span></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="sim-field"><label for="mot-freq">VFD Frequency f (Hz)</label><input type="number" id="mot-freq" value="50" min="5" max="100" step="5"></div>
+                <div class="sim-field">
+                  <label for="mot-poles">Stator Poles (P)</label>
+                  <select id="mot-poles">
+                    <option value="2">2 Poles (3000 rpm @ 50Hz)</option>
+                    <option value="4" selected>4 Poles (1500 rpm @ 50Hz)</option>
+                    <option value="6">6 Poles (1000 rpm @ 50Hz)</option>
+                    <option value="8">8 Poles (750 rpm @ 50Hz)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="mot-slip">Mechanical Load Slip (%)</label><input type="number" id="mot-slip" value="5" min="0" max="30" step="1"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-motor-canvas" width="760" height="260" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-motor-info" class="sim-output"></div>
+            </div>
+          </div>
+
+          <div id="calc-checker-3"></div>
         </div>
       </section>
 
@@ -394,6 +420,7 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
     document.addEventListener('DOMContentLoaded', () => {
       EETTracker.init('3');
       EETQuiz.init('3', topic3QuizData);
+      EETCalcChecker.init(3);
     });
   </script>
 </body>

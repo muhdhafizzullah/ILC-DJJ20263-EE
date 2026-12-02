@@ -388,4 +388,447 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     renderTransformerLab();
   }
+
+  // =========================================================================
+  // LAB 4 (TOPIC 1.3.5): AC-TO-DC RECTIFIER & SMOOTHING FILTER OSCILLOSCOPE
+  // =========================================================================
+  const rectCanvas = document.getElementById('lab-rect-canvas');
+  if (rectCanvas) {
+    const ctx = rectCanvas.getContext('2d');
+    const elStage = document.getElementById('rect-stage');
+    const elCap = document.getElementById('rect-cap');
+    const elLoad = document.getElementById('rect-load');
+    const elInfo = document.getElementById('lab-rect-info');
+
+    function renderRectLab() {
+      const stage = elStage.value; // 'ac', 'bridge', 'filter', 'reg'
+      const C_uF = Math.max(10, parseFloat(elCap.value) || 470);
+      const R_load = Math.max(10, parseFloat(elLoad.value) || 100);
+      const Vpeak = 16.97; // 12 V RMS stepped down
+      const f = 50;
+      const xMaxMs = 40; // 2 cycles of 50 Hz
+      const pad = { l: 54, r: 20, t: 24, b: 36 };
+      const g = drawGrid(ctx, rectCanvas.width, rectCanvas.height, pad, 0, xMaxMs, -20, 20, 'Time t (ms)', 'Voltage v(t) [V]');
+
+      const samples = 400;
+      const Vd = 1.4; // 2 diode drops in bridge
+      const VrectPeak = Vpeak - Vd; // ~15.57 V
+      const RC_sec = R_load * (C_uF * 1e-6);
+      const Vripple = Math.min(VrectPeak, VrectPeak / (2 * f * RC_sec)); // Full-wave 100 Hz ripple approx
+
+      // Faint AC reference
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const tMs = (xMaxMs * i) / samples;
+        const v = Vpeak * Math.sin(2 * Math.PI * f * (tMs / 1000));
+        if (i === 0) ctx.moveTo(g.mapX(tMs), g.mapY(v));
+        else ctx.lineTo(g.mapX(tMs), g.mapY(v));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Active stage curve
+      ctx.strokeStyle = stage === 'reg' ? '#22C55E' : (stage === 'filter' ? '#E0A526' : '#38BDF8');
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      let vCap = 0;
+      const dt = (xMaxMs / 1000) / samples;
+      for (let i = 0; i <= samples; i++) {
+        const tMs = (xMaxMs * i) / samples;
+        const tSec = tMs / 1000;
+        const vAc = Vpeak * Math.sin(2 * Math.PI * f * tSec);
+        const vBridge = Math.max(0, Math.abs(vAc) - Vd);
+        let yVal = vAc;
+        if (stage === 'bridge') {
+          yVal = vBridge;
+        } else if (stage === 'filter') {
+          if (i === 0) vCap = VrectPeak;
+          const decay = vCap * Math.exp(-dt / RC_sec);
+          vCap = Math.max(vBridge, decay);
+          yVal = vCap;
+        } else if (stage === 'reg') {
+          yVal = 12.0; // Regulated 12 V DC (7812)
+        }
+        if (i === 0) ctx.moveTo(g.mapX(tMs), g.mapY(yVal));
+        else ctx.lineTo(g.mapX(tMs), g.mapY(yVal));
+      }
+      ctx.stroke();
+
+      const descMap = {
+        ac: '<strong>Stage 1 (Step-Down AC):</strong> 230 V AC stepped down to 12 V RMS (17.0 V peak), 50 Hz sine wave.',
+        bridge: '<strong>Stage 2 (Bridge Rectifier):</strong> 4 diodes flip the negative half-cycles upward → pulsating 100 Hz DC (peak ≈ 15.6 V after 1.4 V diode drop).',
+        filter: `<strong>Stage 3 (Filter Capacitor C = ${C_uF} μF):</strong> Capacitor charges at peaks and discharges slowly through R<sub>L</sub> = ${R_load} Ω. Estimated ripple V<sub>r(pp)</sub> ≈ <strong>${Vripple.toFixed(2)} V</strong>. Try increasing C to 2200 μF to flatten the ripple!`,
+        reg: '<strong>Stage 4 (Voltage Regulator e.g. LM7812):</strong> Removes remaining ripple and holds a rock-steady <strong>12.00 V DC</strong> output.'
+      };
+      elInfo.innerHTML = descMap[stage];
+    }
+
+    [elStage, elCap, elLoad].forEach(el => {
+      if (el) el.addEventListener('input', renderRectLab);
+      if (el) el.addEventListener('change', renderRectLab);
+    });
+    renderRectLab();
+  }
+
+  // =========================================================================
+  // LAB 5 (TOPIC 2.2 & 2.3): SOLENOID & TWO-CONDUCTOR MAGNETIC FLUX LAB
+  // =========================================================================
+  const magCanvas = document.getElementById('lab-mag-canvas');
+  if (magCanvas) {
+    const ctx = magCanvas.getContext('2d');
+    const elMode = document.getElementById('mag-mode');
+    const elTurns = document.getElementById('mag-turns');
+    const elCurr = document.getElementById('mag-curr');
+    const elCore = document.getElementById('mag-core');
+    const elInfo = document.getElementById('lab-mag-info');
+
+    function renderMagLab() {
+      const mode = elMode.value; // 'solenoid', 'same', 'opp'
+      const N = parseInt(elTurns.value, 10) || 200;
+      const I = parseFloat(elCurr.value) || 2;
+      const muR = parseFloat(elCore.value) || 1;
+      const W = magCanvas.width, H = magCanvas.height;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, W, H);
+
+      if (mode === 'solenoid') {
+        const rev = I < 0;
+        const absI = Math.abs(I);
+        const mmf = N * absI;
+        const B_mT = (4 * Math.PI * 1e-7 * muR * mmf / 0.20) * 1000; // l = 0.20 m
+        const lineCount = Math.max(2, Math.min(10, Math.round(2 + Math.log10(1 + B_mT) * 2.4)));
+
+        // Draw external flux loops
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1.8;
+        for (let k = 1; k <= Math.ceil(lineCount / 2); k++) {
+          const ry = 38 + k * 24;
+          ctx.beginPath();
+          ctx.ellipse(W / 2, H / 2, 165 + k * 26, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Core
+        ctx.fillStyle = muR > 1 ? '#64748B' : '#1E293B';
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.fillRect(W / 2 - 120, H / 2 - 34, 240, 68);
+        ctx.strokeRect(W / 2 - 120, H / 2 - 34, 240, 68);
+
+        // Coils
+        const coils = Math.max(5, Math.min(18, Math.round(N / 30)));
+        ctx.strokeStyle = '#E0A526';
+        ctx.lineWidth = 4;
+        for (let c = 0; c < coils; c++) {
+          const x = W / 2 - 108 + (216 * c) / (coils - 1);
+          ctx.beginPath();
+          ctx.moveTo(x, H / 2 - 40);
+          ctx.lineTo(x, H / 2 + 40);
+          ctx.stroke();
+        }
+
+        // Poles (flip if current is negative!)
+        const leftPole = rev ? 'N' : 'S';
+        const rightPole = rev ? 'S' : 'N';
+        ctx.font = 'bold 26px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = leftPole === 'N' ? '#EF4444' : '#38BDF8';
+        ctx.fillText(leftPole, W / 2 - 146, H / 2 + 9);
+        ctx.fillStyle = rightPole === 'N' ? '#EF4444' : '#38BDF8';
+        ctx.fillText(rightPole, W / 2 + 146, H / 2 + 9);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '13px "Segoe UI", sans-serif';
+        ctx.fillText(`Internal Flux Direction: ${rev ? '← (Right to Left)' : '→ (Left to Right)'} | Core: ${muR > 1 ? 'Soft Iron (μr=' + muR + ')' : 'Air (μr=1)'}`, W / 2, H - 16);
+
+        elInfo.innerHTML = `<strong>Solenoid Electromagnet:</strong> MMF = <em>N × |I|</em> = <strong>${mmf.toFixed(0)} A-t</strong> | Estimated Flux Density <em>B</em> ≈ <strong>${B_mT.toFixed(2)} mT</strong>. ${rev ? 'Reversing current flipped N & S poles!' : 'Try entering a negative current (e.g. -2 A) to flip the North & South poles!'}`;
+      } else {
+        const attract = mode === 'same';
+        const x1 = W / 2 - 90, x2 = W / 2 + 90, cy = H / 2;
+
+        // Flux rings
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2;
+        if (attract) {
+          ctx.beginPath(); ctx.ellipse(W / 2, cy, 155, 76, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(W / 2, cy, 130, 56, 0, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          [x1, x2].forEach(cx => {
+            ctx.beginPath(); ctx.arc(cx, cy, 38, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(cx, cy, 60, 0, Math.PI * 2); ctx.stroke();
+          });
+        }
+
+        // Conductors
+        [[x1, '×'], [x2, attract ? '×' : '•']].forEach(([cx, sym]) => {
+          ctx.fillStyle = '#FFF4D6';
+          ctx.strokeStyle = '#E0A526';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0B2A4A';
+          ctx.font = 'bold 22px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sym, cx, cy + 7);
+        });
+
+        // Force arrows
+        ctx.fillStyle = attract ? '#22C55E' : '#EF4444';
+        ctx.font = 'bold 16px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(attract ? 'FORCE: ATTRACT (→  ←)' : 'FORCE: REPEL (←  →)', W / 2, 34);
+        elInfo.innerHTML = attract
+          ? '<strong>Same Current Direction (× and ×):</strong> Flux between the two conductors cancels out, creating a weaker center field → conductors <strong>ATTRACT</strong>.'
+          : '<strong>Opposite Current Direction (× and •):</strong> Flux between the two conductors reinforces, creating a dense center field → conductors <strong>REPEL</strong>.';
+      }
+    }
+
+    [elMode, elTurns, elCurr, elCore].forEach(el => {
+      if (el) el.addEventListener('input', renderMagLab);
+      if (el) el.addEventListener('change', renderMagLab);
+    });
+    renderMagLab();
+  }
+
+  // =========================================================================
+  // LAB 6 (TOPIC 3.3 & 3.4): ANIMATED 3-PHASE INDUCTION MOTOR (Ns vs Nr)
+  // =========================================================================
+  const motorCanvas = document.getElementById('lab-motor-canvas');
+  if (motorCanvas) {
+    const ctx = motorCanvas.getContext('2d');
+    const elFreq = document.getElementById('mot-freq');
+    const elPoles = document.getElementById('mot-poles');
+    const elSlip = document.getElementById('mot-slip');
+    const elInfo = document.getElementById('lab-motor-info');
+
+    let statorAngle = 0;
+    let rotorAngle = 0;
+    let lastTs = performance.now();
+
+    function animateMotor(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const f = Math.max(5, parseFloat(elFreq.value) || 50);
+      const P = parseInt(elPoles.value, 10) || 4;
+      const slipPct = Math.max(0, Math.min(30, parseFloat(elSlip.value) || 5));
+      const s = slipPct / 100;
+
+      const Ns = (120 * f) / P;
+      const Nr = Ns * (1 - s);
+      const fr = s * f;
+
+      // Visual angular speed scaled comfortably for human eye
+      const omegaVis = (Ns / 1500) * 2.6; // rad/s visual
+      statorAngle = (statorAngle + omegaVis * dt) % (Math.PI * 2);
+      rotorAngle = (rotorAngle + omegaVis * (1 - s) * dt) % (Math.PI * 2);
+
+      const W = motorCanvas.width, H = motorCanvas.height;
+      const cx = W / 2, cy = H / 2;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Stator
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cy, 108, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Rotating Stator Field Vector (Blue)
+      const sx = cx + Math.cos(statorAngle) * 95;
+      const sy = cy + Math.sin(statorAngle) * 95;
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(sx, sy); ctx.stroke();
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.fill();
+
+      // Inner Rotor (Squirrel Cage)
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#E0A526';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 64, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Rotor bars rotating at Nr
+      for (let b = 0; b < 8; b++) {
+        const a = rotorAngle + (b * Math.PI) / 4;
+        ctx.fillStyle = b === 0 ? '#EF4444' : '#E0A526';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a) * 52, cy + Math.sin(a) * 52, b === 0 ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Shaft center
+      ctx.fillStyle = '#CBD5E1';
+      ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+
+      // Labels
+      ctx.font = 'bold 13px "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#38BDF8'; ctx.fillText(`● Stator Rotating Field: Ns = ${Ns.toFixed(0)} rpm`, 18, 28);
+      ctx.fillStyle = '#EF4444'; ctx.fillText(`● Rotor Bar Marker: Nr = ${Nr.toFixed(0)} rpm`, 18, 50);
+      ctx.fillStyle = '#E0A526'; ctx.fillText(`Slip = ${slipPct.toFixed(1)}%  |  fr = ${fr.toFixed(2)} Hz`, 18, H - 16);
+
+      elInfo.innerHTML = `<strong>Live Speed Observation:</strong> Watch the <span style="color:#1F5FA8;font-weight:700;">Blue Stator Field (${Ns.toFixed(0)} rpm)</span> continuously overtake the <span style="color:#C92A2A;font-weight:700;">Red Rotor Marker (${Nr.toFixed(0)} rpm)</span>. Increasing slip increases relative cutting speed & rotor frequency (<em>f<sub>r</sub></em> = ${fr.toFixed(2)} Hz).`;
+
+      requestAnimationFrame(animateMotor);
+    }
+    requestAnimationFrame(animateMotor);
+  }
+
+  // =========================================================================
+  // LAB 7 (TOPIC 4.2.3c): INTERACTIVE H-BRIDGE FORWARD/REVERSE/SHORT LAB
+  // =========================================================================
+  const hbBtns = document.querySelectorAll('.hb-sw-btn');
+  if (hbBtns.length === 4) {
+    const state = { Q1: false, Q2: false, Q3: false, Q4: false };
+    const statusBox = document.getElementById('hb-status');
+    const motorGlyph = document.getElementById('hb-motor-icon');
+
+    function updateHBridge() {
+      ['Q1', 'Q2', 'Q3', 'Q4'].forEach(q => {
+        const b = document.getElementById('btn-' + q);
+        if (b) {
+          b.textContent = `${q}: ${state[q] ? 'ON' : 'OFF'}`;
+          b.classList.toggle('high', state[q]);
+        }
+      });
+
+      const shortLeft = state.Q1 && state.Q3;
+      const shortRight = state.Q2 && state.Q4;
+
+      if (shortLeft || shortRight) {
+        motorGlyph.style.animation = 'none';
+        motorGlyph.textContent = '💥';
+        statusBox.style.background = '#FEE2E2';
+        statusBox.style.color = '#991B1B';
+        statusBox.innerHTML = '⚠️ <strong>DANGER: SHOOT-THROUGH SHORT CIRCUIT!</strong> Turning on same-side transistors (Q1+Q3 or Q2+Q4) shorts +V<sub>cc</sub> directly to GND and destroys the MOSFETs/BJTs!';
+      } else if (state.Q1 && state.Q4) {
+        motorGlyph.textContent = '⚙️';
+        motorGlyph.style.animation = 'spinCW 1s linear infinite';
+        statusBox.style.background = '#DCFCE7';
+        statusBox.style.color = '#166534';
+        statusBox.innerHTML = '🟢 <strong>FORWARD ROTATION (Clockwise):</strong> Diagonal pair <strong>Q1 + Q4 ON</strong> drives current Left &rarr; Right through the DC motor.';
+      } else if (state.Q2 && state.Q3) {
+        motorGlyph.textContent = '⚙️';
+        motorGlyph.style.animation = 'spinCCW 1s linear infinite';
+        statusBox.style.background = '#DBEAFE';
+        statusBox.style.color = '#1E40AF';
+        statusBox.innerHTML = '🔵 <strong>REVERSE ROTATION (Counter-Clockwise):</strong> Diagonal pair <strong>Q2 + Q3 ON</strong> drives current Right &rarr; Left through the DC motor.';
+      } else if ((state.Q1 && state.Q2) || (state.Q3 && state.Q4)) {
+        motorGlyph.style.animation = 'none';
+        motorGlyph.textContent = '🛑';
+        statusBox.style.background = '#FEF3C7';
+        statusBox.style.color = '#92400E';
+        statusBox.innerHTML = '🟡 <strong>DYNAMIC BRAKING:</strong> Both motor terminals are tied to the same rail, dissipating back-EMF to brake the rotor quickly.';
+      } else {
+        motorGlyph.style.animation = 'none';
+        motorGlyph.textContent = '⏸️';
+        statusBox.style.background = '#F1F5F9';
+        statusBox.style.color = '#334155';
+        statusBox.innerHTML = '⚪ <strong>COAST / STOP:</strong> No complete current path through the motor. Click <em>Forward (Q1+Q4)</em> or <em>Reverse (Q2+Q3)</em>.';
+      }
+    }
+
+    hbBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        const q = b.getAttribute('data-q');
+        state[q] = !state[q];
+        updateHBridge();
+      });
+    });
+
+    document.querySelectorAll('.hb-preset').forEach(p => {
+      p.addEventListener('click', () => {
+        const mode = p.getAttribute('data-preset');
+        state.Q1 = mode === 'fwd' || mode === 'short';
+        state.Q4 = mode === 'fwd';
+        state.Q2 = mode === 'rev';
+        state.Q3 = mode === 'rev' || mode === 'short';
+        updateHBridge();
+      });
+    });
+
+    // Inject spin keyframes once
+    if (!document.getElementById('hb-spin-style')) {
+      const st = document.createElement('style');
+      st.id = 'hb-spin-style';
+      st.textContent = '@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }';
+      document.head.appendChild(st);
+    }
+    updateHBridge();
+  }
+
+  // =========================================================================
+  // LAB 8 (TOPIC 5.2 & 5.3): RESISTOR COLOUR CODE DECODER & DMM TRAINER
+  // =========================================================================
+  const b1 = document.getElementById('res-b1');
+  if (b1) {
+    const b2 = document.getElementById('res-b2');
+    const b3 = document.getElementById('res-b3');
+    const b4 = document.getElementById('res-b4');
+    const resOut = document.getElementById('res-code-out');
+    const colors = {
+      0: '#111827', 1: '#78350F', 2: '#DC2626', 3: '#EA580C', 4: '#EAB308',
+      5: '#16A34A', 6: '#2563EB', 7: '#7C3AED', 8: '#6B7280', 9: '#F8FAFC',
+      gold: '#D97706', silver: '#94A3B8'
+    };
+
+    function updateResistor() {
+      const d1 = parseInt(b1.value, 10);
+      const d2 = parseInt(b2.value, 10);
+      const mult = Math.pow(10, parseInt(b3.value, 10));
+      const tol = b4.value;
+      const ohms = (d1 * 10 + d2) * mult;
+
+      document.getElementById('svg-band-1').setAttribute('fill', colors[d1]);
+      document.getElementById('svg-band-2').setAttribute('fill', colors[d2]);
+      document.getElementById('svg-band-3').setAttribute('fill', colors[parseInt(b3.value, 10)]);
+      document.getElementById('svg-band-4').setAttribute('fill', tol === '5' ? colors.gold : colors.silver);
+
+      const fmt = ohms >= 1e6 ? (ohms / 1e6).toFixed(2) + ' MΩ' : (ohms >= 1e3 ? (ohms / 1e3).toFixed(2) + ' kΩ' : ohms + ' Ω');
+      const tolPct = parseFloat(tol) / 100;
+      const minV = ohms * (1 - tolPct), maxV = ohms * (1 + tolPct);
+      resOut.innerHTML = `<strong>Nominal Value: ${fmt} &plusmn;${tol}%</strong> &nbsp;|&nbsp; Acceptable Lab Range: ${minV.toFixed(1)} &Omega; to ${maxV.toFixed(1)} &Omega;`;
+    }
+    [b1, b2, b3, b4].forEach(el => el.addEventListener('change', updateResistor));
+    updateResistor();
+
+    // DMM Connection Trainer
+    const dmmBtn = document.getElementById('dmm-check-btn');
+    if (dmmBtn) {
+      dmmBtn.addEventListener('click', () => {
+        const meas = document.getElementById('dmm-meas').value;
+        const conn = document.getElementById('dmm-conn').value;
+        const pwr = document.getElementById('dmm-pwr').value;
+        const out = document.getElementById('dmm-out');
+
+        if (meas === 'V' && conn === 'parallel' && pwr === 'on') {
+          out.style.background = '#DCFCE7'; out.style.color = '#166534';
+          out.innerHTML = '✅ <strong>CORRECT!</strong> Voltmeter is connected in <strong>PARALLEL</strong> across the component with circuit power <strong>ON</strong>.';
+        } else if (meas === 'I' && conn === 'series' && pwr === 'on') {
+          out.style.background = '#DCFCE7'; out.style.color = '#166534';
+          out.innerHTML = '✅ <strong>CORRECT!</strong> Ammeter is connected in <strong>SERIES</strong> (breaking the loop) with circuit power <strong>ON</strong>.';
+        } else if (meas === 'R' && conn === 'parallel' && pwr === 'off') {
+          out.style.background = '#DCFCE7'; out.style.color = '#166534';
+          out.innerHTML = '✅ <strong>CORRECT!</strong> Ohmmeter probes go across the isolated resistor with circuit power <strong>OFF</strong>.';
+        } else if (meas === 'I' && conn === 'parallel') {
+          out.style.background = '#FEE2E2'; out.style.color = '#991B1B';
+          out.innerHTML = '💥 <strong>DANGER — METER FUSE BLOWN!</strong> Never connect an Ammeter in PARALLEL across a voltage source/load; its near-zero resistance creates a short circuit!';
+        } else if (meas === 'R' && pwr === 'on') {
+          out.style.background = '#FEE2E2'; out.style.color = '#991B1B';
+          out.innerHTML = '⚠️ <strong>WRONG — POWER MUST BE OFF!</strong> Measuring resistance on an energized circuit gives false readings and can damage the multimeter.';
+        } else {
+          out.style.background = '#FEF3C7'; out.style.color = '#92400E';
+          out.innerHTML = '⚠️ <strong>Incorrect Setup.</strong> Remember: Voltage = Parallel (Power ON) | Current = Series (Power ON) | Resistance = Across Isolated Component (Power OFF).';
+        }
+      });
+    }
+  }
 });
+

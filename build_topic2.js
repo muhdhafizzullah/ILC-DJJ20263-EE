@@ -224,6 +224,36 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
             </svg>
             <div class="diagram-caption">Figure 2.1: Magnetic flux patterns around a single conductor, two parallel conductors carrying same-direction current, and a solenoid.</div>
           </div>
+
+          <!-- INTERACTIVE LAB 5: SOLENOID & TWO-CONDUCTOR FLUX LAB -->
+          <div class="sim-card">
+            <div class="sim-header"><span>🧲 Interactive Solenoid &amp; Two-Conductor Magnetic Flux Lab</span><span>Topic 2.2 &amp; 2.3 Visual Lab</span></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="mag-mode">Experiment Mode</label>
+                  <select id="mag-mode">
+                    <option value="solenoid">Solenoid Electromagnet (N–S Polarity)</option>
+                    <option value="same">Two Wires: Same Current Direction (Attract)</option>
+                    <option value="opp">Two Wires: Opposite Current Direction (Repel)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="mag-turns">Coil Turns N</label><input type="number" id="mag-turns" value="200" min="50" max="1000" step="50"></div>
+                <div class="sim-field"><label for="mag-curr">Current I (A, negative flips poles)</label><input type="number" id="mag-curr" value="2" min="-10" max="10" step="1"></div>
+                <div class="sim-field">
+                  <label for="mag-core">Core Material (&mu;<sub>r</sub>)</label>
+                  <select id="mag-core">
+                    <option value="1">Air Core (&mu;r = 1)</option>
+                    <option value="500" selected>Soft Iron Core (&mu;r = 500)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-mag-canvas" width="760" height="250" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-mag-info" class="sim-output"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -383,6 +413,8 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
               <div id="lab-tf-info" class="sim-output"></div>
             </div>
           </div>
+
+          <div id="calc-checker-2"></div>
         </div>
       </section>
 
@@ -418,6 +450,7 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
     document.addEventListener('DOMContentLoaded', () => {
       EETTracker.init('2');
       EETQuiz.init('2', topic2QuizData);
+      EETCalcChecker.init(2);
     });
   </script>
 </body>

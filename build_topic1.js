@@ -381,6 +381,30 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
             </svg>
             <div class="diagram-caption">Figure 1.2: Four stages of a linear AC-to-DC regulated power supply.</div>
           </div>
+
+          <!-- INTERACTIVE LAB 4: AC-TO-DC RECTIFIER & FILTER OSCILLOSCOPE -->
+          <div class="sim-card">
+            <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (Rectifier &amp; Filter Ripple)</span><span>Topic 1.3.5 Live Oscilloscope</span></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="rect-stage">Select Converter Stage</label>
+                  <select id="rect-stage">
+                    <option value="ac">Stage 1: Step-Down AC (12 V RMS)</option>
+                    <option value="bridge">Stage 2: Bridge Rectifier (Pulsating DC)</option>
+                    <option value="filter" selected>Stage 3: Capacitor Filter (Smoothed DC)</option>
+                    <option value="reg">Stage 4: Voltage Regulator (Flat 12 V DC)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="rect-cap">Filter Capacitor C (&mu;F)</label><input type="number" id="rect-cap" value="470" min="10" step="100"></div>
+                <div class="sim-field"><label for="rect-load">Load Resistance R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" min="10" step="20"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-rect-canvas" width="760" height="260" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-rect-info" class="sim-output"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -568,6 +592,8 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <div id="lab-rlc-info" class="sim-output"></div>
             </div>
           </div>
+
+          <div id="calc-checker-1"></div>
         </div>
       </section>
 
@@ -604,6 +630,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
     document.addEventListener('DOMContentLoaded', () => {
       EETTracker.init('1');
       EETQuiz.init('1', topic1QuizData);
+      EETCalcChecker.init(1);
     });
   </script>
 </body>
