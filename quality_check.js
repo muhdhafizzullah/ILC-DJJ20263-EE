@@ -30,6 +30,17 @@ pages.forEach(p => {
   check(!html.includes('\\frac{') && !html.includes('\\(') && !html.includes('\\)') && !html.includes('$$'), `${p} contains zero raw LaTeX delimiters`);
   const foundMalay = forbiddenMalayUI.filter(w => html.includes(w));
   check(foundMalay.length === 0, `${p} is 100% English UI${foundMalay.length ? ' (found: ' + foundMalay.join(', ') + ')' : ''}`);
+  const inlineScriptRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+  let sMatch, sIdx = 0;
+  while ((sMatch = inlineScriptRe.exec(html))) {
+    sIdx++;
+    try {
+      new vm.Script(sMatch[1], { filename: `${p}#inline-script-${sIdx}` });
+      check(true, `${p} inline <script> #${sIdx} passes vm.Script syntax check`);
+    } catch (err) {
+      check(false, `${p} inline <script> #${sIdx} syntax error: ${err.message}`);
+    }
+  }
 });
 
 console.log('\n=== 2. VERIFYING JS SYNTAX (vm.Script), ASSETS & OPTION B FALLBACKS ===');

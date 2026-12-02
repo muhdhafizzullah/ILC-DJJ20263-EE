@@ -259,7 +259,7 @@ const loginHtml = `<!DOCTYPE html>
       if (window.__eet_api_synced) {
         const apiBanner = document.getElementById('api-sync-banner');
         apiBanner.style.display = 'block';
-        apiBanner.textContent = '✓ Cloud connection synced automatically from your lecturer\'s registration link!';
+        apiBanner.textContent = "✓ Cloud connection synced automatically from your lecturer's registration link!";
       }
 
       const roleDropdown = document.getElementById('role-dropdown');
@@ -308,8 +308,9 @@ const loginHtml = `<!DOCTYPE html>
         }
       }
       roleDropdown.addEventListener('change', updateRoleView);
-      if (window.location.hash === '#staff') { roleDropdown.value = 'staff'; updateRoleView(); }
-      if (window.location.hash === '#admin') { roleDropdown.value = 'admin'; updateRoleView(); }
+      if (window.location.hash === '#staff') { roleDropdown.value = 'staff'; }
+      if (window.location.hash === '#admin') { roleDropdown.value = 'admin'; }
+      updateRoleView();
 
       const banner = document.getElementById('already-logged');
       const existing = EETTracker.getProfile();
