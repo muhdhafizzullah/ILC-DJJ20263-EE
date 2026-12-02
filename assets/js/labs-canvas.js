@@ -458,83 +458,147 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // LAB 4 (TOPIC 1.3.5): AC-TO-DC RECTIFIER & SMOOTHING FILTER OSCILLOSCOPE
+  // LAB 4 (TOPIC 1.3.5): AC-TO-DC CONVERTER 4-STAGE SIMULTANEOUS OSCILLOSCOPE
   // =========================================================================
   const rectCanvas = document.getElementById('lab-rect-canvas');
   if (rectCanvas) {
     const ctx = rectCanvas.getContext('2d');
-    const elStage = document.getElementById('rect-stage');
+    const elVs = document.getElementById('rect-vs');
+    const elFreq = document.getElementById('rect-freq');
     const elCap = document.getElementById('rect-cap');
+    const elReg = document.getElementById('rect-reg');
     const elLoad = document.getElementById('rect-load');
     const elInfo = document.getElementById('lab-rect-info');
 
-    function renderRectLab() {
-      const stage = elStage.value; // 'ac', 'bridge', 'filter', 'reg'
-      const C_uF = Math.max(10, parseFloat(elCap.value) || 470);
-      const R_load = Math.max(10, parseFloat(elLoad.value) || 100);
-      const Vpeak = 16.97; // 12 V RMS stepped down
-      const f = 50;
-      const xMaxMs = 40; // 2 cycles of 50 Hz
-      const pad = { l: 54, r: 20, t: 24, b: 36 };
-      const g = drawGrid(ctx, rectCanvas.width, rectCanvas.height, pad, 0, xMaxMs, -20, 20, 'Time t (ms)', 'Voltage v(t) [V]');
+    function drawMiniScope(x0, y0, w, h, title, color, yMin, yMax, samplesFn) {
+      ctx.fillStyle = '#0B1324';
+      ctx.fillRect(x0, y0, w, h);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(x0, y0, w, h);
 
-      const samples = 400;
-      const Vd = 1.4; // 2 diode drops in bridge
-      const VrectPeak = Vpeak - Vd; // ~15.57 V
-      const RC_sec = R_load * (C_uF * 1e-6);
-      const Vripple = Math.min(VrectPeak, VrectPeak / (2 * f * RC_sec)); // Full-wave 100 Hz ripple approx
+      const padL = 36, padR = 10, padT = 24, padB = 14;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const mapX = (u) => x0 + padL + u * pw;
+      const mapY = (v) => y0 + padT + ((yMax - v) / (yMax - yMin)) * ph;
 
-      // Faint AC reference
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([4, 4]);
+      // Zero line
+      if (yMin <= 0 && yMax >= 0) {
+        const yZero = mapY(0);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x0 + padL, yZero); ctx.lineTo(x0 + padL + pw, yZero); ctx.stroke();
+      }
+
+      // Title & Y-axis min/max labels
+      ctx.fillStyle = color;
+      ctx.font = 'bold 11.5px "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, x0 + 8, y0 + 15);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px "Segoe UI", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(yMax.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + 4);
+      ctx.fillText(yMin.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + ph);
+
+      // Plot curve
+      ctx.save();
       ctx.beginPath();
-      for (let i = 0; i <= samples; i++) {
-        const tMs = (xMaxMs * i) / samples;
-        const v = Vpeak * Math.sin(2 * Math.PI * f * (tMs / 1000));
-        if (i === 0) ctx.moveTo(g.mapX(tMs), g.mapY(v));
-        else ctx.lineTo(g.mapX(tMs), g.mapY(v));
+      ctx.rect(x0 + padL, y0 + padT, pw, ph);
+      ctx.clip();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      const N = 220;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const v = samplesFn(u);
+        const px = mapX(u), py = mapY(v);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Active stage curve
-      ctx.strokeStyle = stage === 'reg' ? '#22C55E' : (stage === 'filter' ? '#E0A526' : '#38BDF8');
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      let vCap = 0;
-      const dt = (xMaxMs / 1000) / samples;
-      for (let i = 0; i <= samples; i++) {
-        const tMs = (xMaxMs * i) / samples;
-        const tSec = tMs / 1000;
-        const vAc = Vpeak * Math.sin(2 * Math.PI * f * tSec);
-        const vBridge = Math.max(0, Math.abs(vAc) - Vd);
-        let yVal = vAc;
-        if (stage === 'bridge') {
-          yVal = vBridge;
-        } else if (stage === 'filter') {
-          if (i === 0) vCap = VrectPeak;
-          const decay = vCap * Math.exp(-dt / RC_sec);
-          vCap = Math.max(vBridge, decay);
-          yVal = vCap;
-        } else if (stage === 'reg') {
-          yVal = 12.0; // Regulated 12 V DC (7812)
-        }
-        if (i === 0) ctx.moveTo(g.mapX(tMs), g.mapY(yVal));
-        else ctx.lineTo(g.mapX(tMs), g.mapY(yVal));
-      }
-      ctx.stroke();
-
-      const descMap = {
-        ac: '<strong>Stage 1 (Step-Down AC):</strong> 230 V AC stepped down to 12 V RMS (17.0 V peak), 50 Hz sine wave.',
-        bridge: '<strong>Stage 2 (Bridge Rectifier):</strong> 4 diodes flip the negative half-cycles upward → pulsating 100 Hz DC (peak ≈ 15.6 V after 1.4 V diode drop).',
-        filter: `<strong>Stage 3 (Filter Capacitor C = ${C_uF} μF):</strong> Capacitor charges at peaks and discharges slowly through R<sub>L</sub> = ${R_load} Ω. Estimated ripple V<sub>r(pp)</sub> ≈ <strong>${Vripple.toFixed(2)} V</strong>. Try increasing C to 2200 μF to flatten the ripple!`,
-        reg: '<strong>Stage 4 (Voltage Regulator e.g. LM7812):</strong> Removes remaining ripple and holds a rock-steady <strong>12.00 V DC</strong> output.'
-      };
-      elInfo.innerHTML = descMap[stage];
+      ctx.restore();
     }
 
-    [elStage, elCap, elLoad].forEach(el => {
+    function renderRectLab() {
+      const Vs = Math.max(5, parseFloat(elVs ? elVs.value : 12) || 12);
+      const f = Math.max(25, parseFloat(elFreq ? elFreq.value : 50) || 50);
+      const C_uF = Math.max(10, parseFloat(elCap ? elCap.value : 1000) || 1000);
+      const Vreg = parseFloat(elReg ? elReg.value : 12) || 12;
+      const RL = Math.max(10, parseFloat(elLoad ? elLoad.value : 100) || 100);
+
+      const VpSec = Vs * Math.SQRT2;
+      const Vd = 1.4; // 2 silicon diodes conducting per half-cycle
+      const VpRect = Math.max(0, VpSec - Vd);
+      const IL = Vreg / RL;
+      const C_F = C_uF * 1e-6;
+      const Vrpp = Math.min(VpRect, IL / (2 * f * C_F));
+      const VdcUnreg = Math.max(0, VpRect - Vrpp / 2);
+      const VminFilter = Math.max(0, VpRect - Vrpp);
+      const headroomOk = VminFilter >= (Vreg + 2.0);
+
+      const W = rectCanvas.width, H = rectCanvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, W, H);
+
+      const gap = 10;
+      const cw = (W - gap * 3) / 2;
+      const ch = (H - gap * 3) / 2;
+      const yScale = Math.ceil((VpSec * 1.2) / 5) * 5;
+      const tSpan = 2 / f; // 2 cycles
+      const RC = (VpRect / Math.max(0.001, IL)) * C_F;
+
+      // Precompute filter capacitor curve cleanly over 2 cycles
+      const N = 220;
+      const filterArr = [];
+      let vCap = VpRect;
+      const dt = tSpan / N;
+      for (let i = 0; i <= N; i++) {
+        const t = (i / N) * tSpan;
+        const vBr = Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * f * t)) - Vd);
+        vCap = Math.max(vBr, vCap * Math.exp(-dt / Math.max(1e-5, RC)));
+        filterArr.push(vCap);
+      }
+
+      // 1. Top-Left: Stage 1 Transformer Secondary AC
+      drawMiniScope(gap, gap, cw, ch, `1. Transformer (T1): ${Vs} V RMS (${VpSec.toFixed(1)} V Peak)`, '#38BDF8', -yScale, yScale,
+        (u) => VpSec * Math.sin(2 * Math.PI * f * (u * tSpan)));
+
+      // 2. Top-Right: Stage 2 Bridge Rectifier (D1–D4)
+      drawMiniScope(gap * 2 + cw, gap, cw, ch, `2. Bridge Rectifier (D1–D4): ${VpRect.toFixed(1)} V Peak (${2 * f} Hz)`, '#F97316', 0, yScale,
+        (u) => Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * f * (u * tSpan))) - Vd));
+
+      // 3. Bottom-Left: Stage 3 Filter Capacitor (C1)
+      drawMiniScope(gap, gap * 2 + ch, cw, ch, `3. Filter Capacitor (C1 = ${C_uF} μF): Ripple Vr(pp) = ${Vrpp.toFixed(2)} V`, '#E0A526', 0, yScale,
+        (u) => filterArr[Math.min(N, Math.round(u * N))]);
+
+      // 4. Bottom-Right: Stage 4 Voltage Regulator (U1)
+      drawMiniScope(gap * 2 + cw, gap * 2 + ch, cw, ch, `4. Regulator (LM78${String(Vreg).padStart(2, '0')}): ${headroomOk ? Vreg.toFixed(2) + ' V Steady DC' : '⚠️ DROPOUT (Input Too Low!)'}`, headroomOk ? '#22C55E' : '#EF4444', 0, yScale,
+        (u) => {
+          const vin = filterArr[Math.min(N, Math.round(u * N))];
+          return Math.min(Vreg, Math.max(0, vin - 2.0));
+        });
+
+      elInfo.innerHTML = `
+        <div style="margin-bottom:0.55rem; font-weight:700; color:${headroomOk ? '#166534' : '#991B1B'};">
+          ${headroomOk
+            ? `✅ Regulation Stable: Minimum filter voltage (${VminFilter.toFixed(2)} V) &ge; V<sub>reg</sub> + 2 V (${(Vreg + 2).toFixed(1)} V) &rarr; Clean <strong>${Vreg}.00 V DC</strong> output!`
+            : `⚠️ Regulator Dropout! Minimum filter voltage (${VminFilter.toFixed(2)} V) is below ${(Vreg + 2).toFixed(1)} V — increase V<sub>s</sub> or Capacitor C<sub>1</sub>!`}
+        </div>
+        <div class="sim-kpi-grid">
+          <div class="sim-kpi"><div class="sim-kpi-val">${VpSec.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>p(sec)</sub> = &radic;2 &times; V<sub>s</sub></div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${VpRect.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>p(rect)</sub> = V<sub>p(sec)</sub> &minus; 1.4 V</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${Vrpp.toFixed(2)} V</div><div class="sim-kpi-lbl">Ripple V<sub>r(pp)</sub> = I<sub>L</sub>/(2fC)</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${VdcUnreg.toFixed(2)} V</div><div class="sim-kpi-lbl">Unreg. V<sub>DC</sub> (Avg)</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${(IL * 1000).toFixed(0)} mA</div><div class="sim-kpi-lbl">Load Current I<sub>L</sub></div></div>
+        </div>
+      `;
+    }
+
+    [elVs, elFreq, elCap, elReg, elLoad].forEach(el => {
       if (el) el.addEventListener('input', renderRectLab);
       if (el) el.addEventListener('change', renderRectLab);
     });

@@ -348,52 +348,185 @@
             </div>
           </div>
 
-          <h3 style="color:#0B2A4A; margin:1.1rem 0 0.5rem;">1.3.5 AC-to-DC Converter (Regulated DC Power Supply)</h3>
+          <h3 style="color:#0B2A4A; margin:1.25rem 0 0.5rem;">1.3.5 AC-to-DC Converter (Regulated DC Power Supply) <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>A linear regulated DC power supply converts 230 V, 50 Hz AC mains into a smooth, constant low-voltage DC output (e.g., 5 V, 9 V, or 12 V) using <strong>four distinct circuit blocks</strong>:</p>
+
+          <!-- FULL LABELLED SCHEMATIC CIRCUIT DIAGRAM (4 BLOCKS + EVERY COMPONENT NAMED) -->
           <div class="diagram-frame">
-            <svg viewBox="0 0 680 95" width="680" height="95" role="img" aria-label="AC to DC Power Supply Block Diagram">
-              <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0B2A4A"/></marker></defs>
-              <rect x="10" y="20" width="115" height="54" rx="6" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="2"/>
-              <text x="67" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">AC Mains</text>
-              <text x="67" y="60" text-anchor="middle" font-size="11" fill="#1F5FA8">230 V, 50 Hz</text>
-              <line x1="125" y1="47" x2="152" y2="47" stroke="#0B2A4A" stroke-width="2" marker-end="url(#arr1)"/>
-              <rect x="155" y="20" width="115" height="54" rx="6" fill="#F4F7FB" stroke="#1F5FA8" stroke-width="2"/>
-              <text x="212" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Transformer</text>
-              <text x="212" y="60" text-anchor="middle" font-size="11" fill="#5B6675">Step-down AC</text>
-              <line x1="270" y1="47" x2="297" y2="47" stroke="#0B2A4A" stroke-width="2" marker-end="url(#arr1)"/>
-              <rect x="300" y="20" width="115" height="54" rx="6" fill="#F4F7FB" stroke="#1F5FA8" stroke-width="2"/>
-              <text x="357" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Bridge Rectifier</text>
-              <text x="357" y="60" text-anchor="middle" font-size="11" fill="#5B6675">Pulsating DC</text>
-              <line x1="415" y1="47" x2="442" y2="47" stroke="#0B2A4A" stroke-width="2" marker-end="url(#arr1)"/>
-              <rect x="445" y="20" width="95" height="54" rx="6" fill="#F4F7FB" stroke="#1F5FA8" stroke-width="2"/>
-              <text x="492" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Filter (C)</text>
-              <text x="492" y="60" text-anchor="middle" font-size="11" fill="#5B6675">Smooth DC</text>
-              <line x1="540" y1="47" x2="562" y2="47" stroke="#0B2A4A" stroke-width="2" marker-end="url(#arr1)"/>
-              <rect x="565" y="20" width="105" height="54" rx="6" fill="#FFF4D6" stroke="#E0A526" stroke-width="2"/>
-              <text x="617" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Regulator</text>
-              <text x="617" y="60" text-anchor="middle" font-size="11" fill="#7A5308">Steady DC Out</text>
+            <svg viewBox="0 0 740 260" width="740" height="260" role="img" aria-label="Complete Labelled AC-to-DC Regulated DC Power Supply Circuit Diagram">
+              <!-- Dashed Stage Blocks -->
+              <rect x="10" y="14" width="165" height="232" rx="8" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="92" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">BLOCK 1: TRANSFORMER</text>
+
+              <rect x="186" y="14" width="190" height="232" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="281" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#C2410C">BLOCK 2: BRIDGE RECTIFIER</text>
+
+              <rect x="387" y="14" width="128" height="232" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="451" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#A16207">BLOCK 3: FILTER</text>
+
+              <rect x="526" y="14" width="204" height="232" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="628" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">BLOCK 4: REGULATOR &amp; LOAD</text>
+
+              <!-- BLOCK 1: AC Source + Step-Down Transformer T1 -->
+              <circle cx="38" cy="130" r="18" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M28 130 Q33 120 38 130 T48 130" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <text x="38" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#0B2A4A">230 V AC</text>
+              <text x="38" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">50 Hz</text>
+              <!-- Primary coil -->
+              <line x1="38" y1="112" x2="38" y2="85" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="38" y1="85" x2="88" y2="85" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="38" y1="148" x2="38" y2="188" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="38" y1="188" x2="88" y2="188" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M88 85 C100 85 100 105 88 105 C100 105 100 125 88 125 C100 125 100 145 88 145 C100 145 100 165 88 165 C100 165 100 188 88 188" fill="none" stroke="#0B2A4A" stroke-width="2.2"/>
+              <!-- Core lines -->
+              <line x1="108" y1="82" x2="108" y2="190" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="114" y1="82" x2="114" y2="190" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Secondary coil -->
+              <path d="M134 95 C122 95 122 120 134 120 C122 120 122 145 134 145 C122 145 122 175 134 175" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="111" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B2A4A">T1 (Step-Down)</text>
+              <text x="111" y="224" text-anchor="middle" font-size="9.5" fill="#1F5FA8">e.g. 230 V &rarr; 12 V</text>
+
+              <!-- Wires T1 to Bridge -->
+              <line x1="134" y1="95" x2="215" y2="95" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="215" y1="95" x2="215" y2="132" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="134" y1="175" x2="281" y2="175" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="281" y1="175" x2="281" y2="190" stroke="#0B2A4A" stroke-width="2"/>
+
+              <!-- BLOCK 2: Bridge Rectifier Diamond (D1, D2, D3, D4) -->
+              <polygon points="281,74 345,132 281,190 215,132" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.4"/>
+              <circle cx="281" cy="74" r="3.5" fill="#C92A2A"/>
+              <circle cx="345" cy="132" r="3.5" fill="#C92A2A"/>
+              <circle cx="281" cy="190" r="3.5" fill="#0B2A4A"/>
+              <circle cx="215" cy="132" r="3.5" fill="#0B2A4A"/>
+              <text x="242" y="96" font-size="10" font-weight="700" fill="#C2410C">D1</text>
+              <text x="312" y="96" font-size="10" font-weight="700" fill="#C2410C">D2</text>
+              <text x="242" y="174" font-size="10" font-weight="700" fill="#C2410C">D4</text>
+              <text x="312" y="174" font-size="10" font-weight="700" fill="#C2410C">D3</text>
+              <text x="281" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#0B2A4A">4&times; 1N4007</text>
+              <text x="281" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#C2410C">Full-Wave Bridge</text>
+              <text x="281" y="230" text-anchor="middle" font-size="9.5" fill="#5B6675">V_drop = 1.4 V (2 diodes)</text>
+
+              <!-- Positive Rail (+) from Right Node of Bridge & Negative Rail (GND) from Top/Bottom -->
+              <line x1="345" y1="132" x2="365" y2="132" stroke="#C92A2A" stroke-width="2.2"/>
+              <line x1="365" y1="132" x2="365" y2="85" stroke="#C92A2A" stroke-width="2.2"/>
+              <line x1="365" y1="85" x2="555" y2="85" stroke="#C92A2A" stroke-width="2.2"/>
+              <text x="376" y="79" font-size="10" font-weight="700" fill="#C92A2A">+V_in (Pulsating)</text>
+
+              <line x1="281" y1="74" x2="281" y2="54" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="281" y1="54" x2="375" y2="54" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="375" y1="54" x2="375" y2="198" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="375" y1="198" x2="705" y2="198" stroke="#0B2A4A" stroke-width="2.2"/>
+              <text x="415" y="214" font-size="10" font-weight="700" fill="#0B2A4A">0 V Common GND Rail</text>
+
+              <!-- BLOCK 3: Filter Capacitor C1 -->
+              <line x1="451" y1="85" x2="451" y2="132" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="432" y1="132" x2="470" y2="132" stroke="#0B2A4A" stroke-width="3.2"/>
+              <path d="M432 146 Q451 138 470 146" fill="none" stroke="#0B2A4A" stroke-width="2.6"/>
+              <line x1="451" y1="143" x2="451" y2="198" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="451" cy="85" r="3.5" fill="#C92A2A"/>
+              <circle cx="451" cy="198" r="3.5" fill="#0B2A4A"/>
+              <text x="466" y="124" font-size="11" font-weight="700" fill="#C92A2A">+</text>
+              <text x="451" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#A16207">C1 (Electrolytic)</text>
+
+              <!-- BLOCK 4: Voltage Regulator IC U1 (LM78xx) + C2 + Load RL -->
+              <rect x="555" y="64" width="68" height="44" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+              <text x="589" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">U1</text>
+              <text x="589" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">LM7812</text>
+              <line x1="589" y1="108" x2="589" y2="198" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="589" cy="198" r="3.5" fill="#0B2A4A"/>
+              <text x="595" y="124" font-size="9" fill="#5B6675">GND</text>
+
+              <!-- Regulated Output Rail -->
+              <line x1="623" y1="85" x2="705" y2="85" stroke="#16A34A" stroke-width="2.4"/>
+              <text x="666" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">+V_out DC</text>
+
+              <!-- Output Capacitor C2 -->
+              <line x1="648" y1="85" x2="648" y2="132" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="636" y1="132" x2="660" y2="132" stroke="#0B2A4A" stroke-width="2.5"/>
+              <line x1="636" y1="142" x2="660" y2="142" stroke="#0B2A4A" stroke-width="2.5"/>
+              <line x1="648" y1="142" x2="648" y2="198" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="648" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">C2</text>
+
+              <!-- Load Resistor RL -->
+              <line x1="705" y1="85" x2="705" y2="112" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="695" y="112" width="20" height="54" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="705" y1="166" x2="705" y2="198" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="705" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#0B2A4A">R_L (Load)</text>
+              <circle cx="648" cy="85" r="3" fill="#16A34A"/><circle cx="648" cy="198" r="3" fill="#0B2A4A"/>
             </svg>
-            <div class="diagram-caption">Figure 1.2: Four stages of a linear AC-to-DC regulated power supply.</div>
+            <div class="diagram-caption">Figure 1.2: Complete labelled linear AC-to-DC Regulated Power Supply circuit showing all 4 blocks and components: T1, D1–D4 (1N4007), C1 (Filter), U1 (LM78xx Regulator), C2 (Decoupling), and R<sub>L</sub> (Load).</div>
           </div>
 
-          <!-- INTERACTIVE LAB 4: AC-TO-DC RECTIFIER & FILTER OSCILLOSCOPE -->
+          <h4 style="color:#0B2A4A; margin:1rem 0 0.5rem;">Key AC-to-DC Converter Formulas <span class="auth-badge badge-supp">Supplementary</span></h4>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">1. Transformer Secondary Peak</div>
+              <div class="formula-math"><var>V</var><sub>p(sec)</sub> = &radic;2 &times; <var>V</var><sub>s(rms)</sub></div>
+              <div class="formula-units">Converts secondary RMS rating to peak AC amplitude.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">2. Bridge Rectifier Peak Output</div>
+              <div class="formula-math"><var>V</var><sub>p(rect)</sub> = <var>V</var><sub>p(sec)</sub> &minus; 1.4 V</div>
+              <div class="formula-units">2 silicon diodes conduct in series each half-cycle (2 &times; 0.7 V = 1.4 V). Ripple frequency <em>f<sub>r</sub> = 2f</em>.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">3. Filter Ripple &amp; Avg DC</div>
+              <div class="formula-math"><var>V</var><sub>r(pp)</sub> &approx; <span class="frac"><span><var>I</var><sub>L</sub></span><span>2<var>fC</var><sub>1</sub></span></span></div>
+              <div class="formula-units">Average DC before regulator: <em>V<sub>DC</sub> &approx; V<sub>p(rect)</sub> &minus; V<sub>r(pp)</sub>/2</em>.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">4. Regulator Headroom Rule</div>
+              <div class="formula-math"><var>V</var><sub>min</sub> = <var>V</var><sub>p(rect)</sub> &minus; <var>V</var><sub>r(pp)</sub> &ge; <var>V</var><sub>reg</sub> + 2 V</div>
+              <div class="formula-units">LM78xx needs at least ~2 V dropout headroom to hold steady output.</div>
+            </div>
+          </div>
+
+          
+  <div class="worked-example" id="we-1-acdc">
+    <div class="we-header">
+      <span class="we-title">Worked Example: AC-to-DC Regulated Power Supply Calculation (230 V AC → 12 V DC) <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">A 230 V / 12 V (50 Hz) step-down transformer feeds a silicon full-wave bridge rectifier (D1–D4), a filter capacitor C<sub>1</sub> = 1000 &mu;F, and an LM7812 regulator supplying a load R<sub>L</sub> = 100 &Omega; (I<sub>L</sub> = 0.12 A). Calculate: (a) Secondary peak voltage V<sub>p(sec)</sub>, (b) Rectified peak V<sub>p(rect)</sub>, (c) Peak-to-peak ripple V<sub>r(pp)</sub>, (d) Average unregulated V<sub>DC</sub>, and (e) Verify if the LM7812 regulates properly.</div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>s(rms)</sub></em> = 12 V, <em>f</em> = 50 Hz, <em>C<sub>1</sub></em> = 1000 &mu;F = 1.0 &times; 10<sup>&minus;3</sup> F, <em>I<sub>L</sub></em> = 0.12 A, <em>V<sub>reg</sub></em> = 12 V</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>V<sub>p(sec)</sub></em>, (b) <em>V<sub>p(rect)</sub></em>, (c) <em>V<sub>r(pp)</sub></em>, (d) <em>V<sub>DC</sub></em>, (e) Regulation check</div>
+          <div class="we-box"><strong>Formula</strong><em>V<sub>p(sec)</sub> = &radic;2 V<sub>s</sub></em> | <em>V<sub>p(rect)</sub> = V<sub>p(sec)</sub> &minus; 1.4</em> | <em>V<sub>r(pp)</sub> = I<sub>L</sub>/(2fC<sub>1</sub>)</em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) <em>V<sub>p(sec)</sub></em> = 1.4142 &times; 12 V = <strong>16.97 V</strong><br>(b) <em>V<sub>p(rect)</sub></em> = 16.97 &minus; 1.4 = <strong>15.57 V</strong><br>(c) <em>V<sub>r(pp)</sub></em> = 0.12 / (2 &times; 50 &times; 1.0 &times; 10<sup>&minus;3</sup>) = 0.12 / 0.10 = <strong>1.20 V</strong><br>(d) <em>V<sub>DC</sub></em> = 15.57 &minus; (1.20 / 2) = <strong>14.97 V</strong><br>(e) <em>V<sub>min</sub></em> = 15.57 &minus; 1.20 = <strong>14.37 V</strong>. Since 14.37 V &ge; 12 V + 2 V (14.0 V), regulation is <strong>STABLE</strong>!
+        </div>
+        <div class="we-ans">Final Answer: V<sub>p(sec)</sub> = 16.97 V | V<sub>p(rect)</sub> = 15.57 V | V<sub>r(pp)</sub> = 1.20 V | V<sub>DC</sub> = 14.97 V | Output = 12.00 V DC (Stable)</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> If a smaller capacitor (e.g., 220 &mu;F) were used, ripple would jump to 5.45 V and V_min would drop below 14 V, causing ripple to leak into the 12 V regulated output!</div>
+      </div>
+    </div>
+  </div>
+
+          <!-- INTERACTIVE LAB 4: 4-STAGE SIMULTANEOUS AC-TO-DC CONVERTER OSCILLOSCOPE -->
           <div class="sim-card">
-            <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (Rectifier &amp; Filter Ripple)</span><span>Topic 1.3.5 Live Oscilloscope</span></div>
+            <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (All 4 Stage Waveforms Simultaneously)</span><span>Topic 1.3.5 Live Circuit</span></div>
             <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Set the transformer secondary voltage, filter capacitor C<sub>1</sub>, regulator IC, and load R<sub>L</sub> to watch all <strong>4 stage waveforms</strong> update simultaneously:</p>
               <div class="sim-controls">
+                <div class="sim-field"><label for="rect-vs">Transformer V<sub>s</sub> (V RMS)</label><input type="number" id="rect-vs" value="12" min="5" max="30" step="1"></div>
+                <div class="sim-field"><label for="rect-freq">AC Frequency f (Hz)</label><input type="number" id="rect-freq" value="50" min="25" max="100" step="10"></div>
+                <div class="sim-field"><label for="rect-cap">Filter Capacitor C<sub>1</sub> (&mu;F)</label><input type="number" id="rect-cap" value="1000" min="10" step="100"></div>
                 <div class="sim-field">
-                  <label for="rect-stage">Select Converter Stage</label>
-                  <select id="rect-stage">
-                    <option value="ac">Stage 1: Step-Down AC (12 V RMS)</option>
-                    <option value="bridge">Stage 2: Bridge Rectifier (Pulsating DC)</option>
-                    <option value="filter" selected>Stage 3: Capacitor Filter (Smoothed DC)</option>
-                    <option value="reg">Stage 4: Voltage Regulator (Flat 12 V DC)</option>
+                  <label for="rect-reg">Regulator IC (U1)</label>
+                  <select id="rect-reg">
+                    <option value="5">LM7805 (5 V DC)</option>
+                    <option value="9">LM7809 (9 V DC)</option>
+                    <option value="12" selected>LM7812 (12 V DC)</option>
                   </select>
                 </div>
-                <div class="sim-field"><label for="rect-cap">Filter Capacitor C (&mu;F)</label><input type="number" id="rect-cap" value="470" min="10" step="100"></div>
-                <div class="sim-field"><label for="rect-load">Load Resistance R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" min="10" step="20"></div>
+                <div class="sim-field"><label for="rect-load">Load Resistor R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" min="10" step="10"></div>
               </div>
               <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
-                <canvas id="lab-rect-canvas" width="760" height="260" style="width:100%; height:auto; display:block;"></canvas>
+                <canvas id="lab-rect-canvas" width="760" height="360" style="width:100%; height:auto; display:block;"></canvas>
               </div>
               <div id="lab-rect-info" class="sim-output"></div>
             </div>

@@ -38,6 +38,8 @@ const rp1 = (6 * 12) / (6 + 12), rt1 = 4 + rp1, it1 = 24 / rt1, vp1 = it1 * rp1,
 check(Math.abs(rt1 - 8) < 1e-9 && Math.abs(it1 - 3) < 1e-9 && Math.abs(i2_1 - 2) < 1e-9, 'T1 WE2: RT=8 ohm, IT=3.0 A, I2=2.0 A');
 const e1_kwh = 3 * 2.0 * 5 * 22, e1_mj = e1_kwh * 3.6, cost1 = e1_kwh * 0.509;
 check(Math.abs(e1_kwh - 660) < 1e-9 && Math.abs(e1_mj - 2376) < 1e-9 && Math.abs(cost1 - 335.94) < 1e-6, 'T1 WE3: 660 kWh, 2376 MJ, RM 335.94');
+const vpSec = 12 * Math.SQRT2, vpRect = vpSec - 1.4, vrpp = 0.12 / (2 * 50 * 1e-3), vdc = vpRect - vrpp / 2;
+check(Math.abs(vpSec - 16.9706) < 0.01 && Math.abs(vpRect - 15.5706) < 0.01 && Math.abs(vrpp - 1.20) < 1e-9 && Math.abs(vdc - 14.9706) < 0.01, 'T1 WE-ACDC: VpSec=16.97V, VpRect=15.57V, Vrpp=1.20V, Vdc=14.97V');
 
 // Topic 2
 check(Math.abs(0.5 * 0.05 * 16 - 0.40) < 1e-9 && Math.abs(0.5 * 1e-3 * 576 - 0.288) < 1e-9, 'T2 WE1: WL=0.40 J, WC=0.288 J');
