@@ -3,13 +3,13 @@ const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, getCommonScripts } = require('./build_helpers');
 const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
 
-const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
+const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Reference')}
 <body>
   ${getHeader('circuits')}
 
   <div class="page-wrapper">
     <aside class="sidebar">
-      <div class="sidebar-title"><span>Circuits Lab Contents</span></div>
+      <div class="sidebar-title"><span>Extra Notes Contents</span></div>
       <ul class="toc-list">
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-topo" class="toc-link">1. Series, Parallel &amp; Combination Topologies</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-examples" class="toc-link">2. Pure R, L &amp; C Quick Worked Examples</a></div></li>
@@ -26,9 +26,14 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
 
     <main class="content-area">
       <div class="topic-header">
-        <span class="topic-badge">Fundamental Circuits &amp; AC Impedance Lab • CLO1 (C3, PLO1)</span>
-        <h1 class="topic-title">Fundamental Circuits: R, L, R–L, R–C &amp; R–L–C</h1>
-        <p class="topic-meta">Series, Parallel, Series–Parallel, and Parallel–Series topologies with complete formulas, worked examples, interactive explorer, and paper-work photo upload checker.</p>
+        <span class="topic-badge">Extra Notes &amp; Applied Field Reference • Beyond Core Syllabus</span>
+        <h1 class="topic-title">Extra Notes: Applied Circuits &amp; Industrial Power</h1>
+        <p class="topic-meta">Supplementary engineering notes covering important real-world electrical topics not deeply covered in the core DJJ20263 syllabus — designed for mechanical engineering students preparing for industrial workshops, plant maintenance, and academic reference.</p>
+      </div>
+
+      <div class="callout-box callout-info" style="margin-bottom:1.4rem;">
+        <strong>📘 Academic Purpose of Extra Notes:</strong>
+        Core examination outcomes are covered in <strong>Topics 1.0–5.0</strong>. This <strong>Extra Notes</strong> hub collects practical, field-essential topics — starting with <em>Combination Circuits (R, L, C)</em>, <em>DC vs AC Behaviour</em>, <em>AC R–C / R–L / R–L–C Impedance</em>, and <em>Single-Phase vs Three-Phase (Star Y / Delta &Delta;) Systems</em> — and serves as an expandable reference for additional industrial topics (such as Power Factor Correction, Protective Devices, and Motor Starters).
       </div>
 
       <!-- SECTION 1: TOPOLOGIES -->
@@ -1317,7 +1322,7 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
                 <div class="sim-field"><label for="ph-pf">Power Factor (cos&phi;)</label><input type="number" id="ph-pf" value="0.85" min="0.1" max="1" step="0.05"></div>
               </div>
               <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A; margin-bottom:0.85rem;">
-                <canvas id="lab-3ph-canvas" width="760" height="240" style="width:100%; height:auto; display:block;"></canvas>
+                <canvas id="lab-3ph-canvas" width="760" height="320" style="width:100%; height:auto; display:block;"></canvas>
               </div>
               <div id="lab-3ph-out" class="sim-output"></div>
             </div>
@@ -1459,45 +1464,7 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
           const Zp = Math.max(1, parseFloat(elPhZp.value) || 20);
           const pf = Math.max(0.1, Math.min(1, parseFloat(elPhPf.value) || 0.85));
 
-          const W = phCanvas.width, H = phCanvas.height;
-          pCtx.clearRect(0, 0, W, H);
-          pCtx.fillStyle = '#0F172A';
-          pCtx.fillRect(0, 0, W, H);
-
-          const padL = 52, padR = 20, padT = 26, padB = 28;
-          const plotW = W - padL - padR, plotH = H - padT - padB;
-          const cy = padT + plotH / 2;
-
-          // Zero axis & grid
-          pCtx.strokeStyle = '#334155'; pCtx.lineWidth = 1.2;
-          pCtx.beginPath(); pCtx.moveTo(padL, cy); pCtx.lineTo(W - padR, cy); pCtx.stroke();
-          pCtx.strokeRect(padL, padT, plotW, plotH);
-
-          const ampPx = plotH * 0.42;
-          const phases = mode === '1ph'
-            ? [{ deg: 0, color: '#EF4444', label: 'L1 (Single-Phase)' }]
-            : [
-                { deg: 0, color: '#EF4444', label: 'L1 (0°)' },
-                { deg: -120, color: '#E0A526', label: 'L2 (-120°)' },
-                { deg: -240, color: '#38BDF8', label: 'L3 (-240°)' }
-              ];
-
-          phases.forEach((ph, idx) => {
-            pCtx.strokeStyle = ph.color;
-            pCtx.lineWidth = 2.8;
-            pCtx.beginPath();
-            for (let i = 0; i <= 360; i++) {
-              const x = padL + (plotW * i) / 360;
-              const rad = ((i * 1.5) + ph.deg) * Math.PI / 180; // 1.5 cycles
-              const y = cy - ampPx * Math.sin(rad);
-              if (i === 0) pCtx.moveTo(x, y); else pCtx.lineTo(x, y);
-            }
-            pCtx.stroke();
-            pCtx.fillStyle = ph.color;
-            pCtx.font = 'bold 12px "Segoe UI", sans-serif';
-            pCtx.fillText('━ ' + ph.label, padL + 10 + idx * 135, padT - 8);
-          });
-
+          // Compute electrical quantities first so Y-axis reflects true physical voltage
           let Vp = VL, Ip = 0, IL = 0, P = 0;
           if (mode === '1ph') {
             Vp = VL; Ip = VL / Zp; IL = Ip; P = VL * IL * pf;
@@ -1506,10 +1473,215 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
           } else {
             Vp = VL; Ip = Vp / Zp; IL = Math.sqrt(3) * Ip; P = Math.sqrt(3) * VL * IL * pf;
           }
+          const VpPeak = Vp * Math.SQRT2;
+
+          // Neat symmetric engineering Y-axis scale (4 divisions above & below 0 V)
+          const stepOpts = [5, 10, 20, 25, 50, 100, 150, 200, 250, 500, 1000, 2000, 5000];
+          const targetPeak = Math.max(10, VpPeak * 1.18);
+          let yStep = Math.ceil(targetPeak / 400) * 100;
+          for (let s = 0; s < stepOpts.length; s++) {
+            if (stepOpts[s] * 4 >= targetPeak) { yStep = stepOpts[s]; break; }
+          }
+          const yMax = yStep * 4;
+
+          const W = phCanvas.width, H = phCanvas.height;
+          pCtx.clearRect(0, 0, W, H);
+          pCtx.fillStyle = '#0F172A';
+          pCtx.fillRect(0, 0, W, H);
+
+          const padL = 74, padR = 24, padT = 36, padB = 56;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const cy = padT + plotH / 2;
+
+          const mapX = (deg) => padL + (deg / 540) * plotW;
+          const mapY = (v) => cy - (v / yMax) * (plotH / 2);
+
+          // Plot area background
+          pCtx.fillStyle = '#0B1324';
+          pCtx.fillRect(padL, padT, plotW, plotH);
+
+          // Horizontal gridlines & Y-axis ticks (-yMax to +yMax)
+          pCtx.font = '11px "Segoe UI", sans-serif';
+          for (let j = -4; j <= 4; j++) {
+            const val = j * yStep;
+            const y = mapY(val);
+            pCtx.strokeStyle = j === 0 ? '#64748B' : '#1E293B';
+            pCtx.lineWidth = j === 0 ? 1.8 : 1;
+            pCtx.beginPath();
+            pCtx.moveTo(padL, y);
+            pCtx.lineTo(padL + plotW, y);
+            pCtx.stroke();
+
+            // Left tick mark
+            pCtx.strokeStyle = '#94A3B8';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(padL - 5, y);
+            pCtx.lineTo(padL, y);
+            pCtx.stroke();
+
+            // Numeric Y tick label
+            pCtx.fillStyle = j === 0 ? '#E2E8F0' : '#94A3B8';
+            pCtx.textAlign = 'right';
+            const lbl = val > 0 ? '+' + val : String(val);
+            pCtx.fillText(lbl, padL - 9, y + 4);
+          }
+
+          // Vertical gridlines & X-axis ticks (0° to 540° = 0 ms to 30 ms at 50 Hz)
+          for (let deg = 0; deg <= 540; deg += 60) {
+            const x = mapX(deg);
+            pCtx.save();
+            if (deg === 360) {
+              pCtx.strokeStyle = '#475569';
+              pCtx.lineWidth = 1.4;
+              pCtx.setLineDash([5, 4]);
+            } else {
+              pCtx.strokeStyle = '#1E293B';
+              pCtx.lineWidth = 1;
+            }
+            pCtx.beginPath();
+            pCtx.moveTo(x, padT);
+            pCtx.lineTo(x, padT + plotH);
+            pCtx.stroke();
+            pCtx.restore();
+
+            // Bottom tick mark
+            pCtx.strokeStyle = '#94A3B8';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(x, padT + plotH);
+            pCtx.lineTo(x, padT + plotH + 5);
+            pCtx.stroke();
+
+            // Electrical angle tick label
+            pCtx.fillStyle = deg === 360 ? '#FDE047' : '#CBD5E1';
+            pCtx.font = deg === 360 ? 'bold 11px "Segoe UI", sans-serif' : '11px "Segoe UI", sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText(deg + '°', x, padT + plotH + 17);
+
+            // Time tick label (ms at 50 Hz: 360° = 20 ms)
+            if (deg % 180 === 0) {
+              const tMs = (deg / 360) * 20;
+              pCtx.fillStyle = '#94A3B8';
+              pCtx.font = '10px "Segoe UI", sans-serif';
+              pCtx.fillText(deg === 360 ? '20 ms (T)' : tMs + ' ms', x, padT + plotH + 31);
+            }
+          }
+
+          // Peak voltage dashed reference lines (+Vp and -Vp)
+          const yPosPk = mapY(VpPeak);
+          const yNegPk = mapY(-VpPeak);
+          pCtx.save();
+          pCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+          pCtx.lineWidth = 1;
+          pCtx.setLineDash([5, 4]);
+          pCtx.beginPath(); pCtx.moveTo(padL, yPosPk); pCtx.lineTo(padL + plotW, yPosPk); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL, yNegPk); pCtx.lineTo(padL + plotW, yNegPk); pCtx.stroke();
+          pCtx.restore();
+
+          pCtx.font = 'bold 10px "Segoe UI", sans-serif';
+          pCtx.textAlign = 'right';
+          pCtx.fillStyle = '#CBD5E1';
+          pCtx.fillText('+Vp = +' + VpPeak.toFixed(0) + ' V', padL + plotW - 6, yPosPk - 4);
+          pCtx.fillText('-Vp = -' + VpPeak.toFixed(0) + ' V', padL + plotW - 6, yNegPk + 12);
+
+          // Plot outer frame & bold X/Y axis lines with arrowheads
+          pCtx.strokeStyle = '#334155';
+          pCtx.lineWidth = 1.2;
+          pCtx.strokeRect(padL, padT, plotW, plotH);
+
+          pCtx.strokeStyle = '#94A3B8';
+          pCtx.lineWidth = 1.6;
+          // Y-axis line + top arrow
+          pCtx.beginPath(); pCtx.moveTo(padL, padT + plotH); pCtx.lineTo(padL, padT); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL - 4, padT + 7); pCtx.lineTo(padL, padT); pCtx.lineTo(padL + 4, padT + 7); pCtx.stroke();
+          // X-axis bottom line & 0 V right arrow
+          pCtx.beginPath(); pCtx.moveTo(padL, padT + plotH); pCtx.lineTo(padL + plotW, padT + plotH); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL + plotW - 7, cy - 4); pCtx.lineTo(padL + plotW, cy); pCtx.lineTo(padL + plotW - 7, cy + 4); pCtx.stroke();
+
+          // Waveforms (clipped to plot region)
+          const phases = mode === '1ph'
+            ? [{ deg: 0, peakAt: 90, color: '#EF4444', label: 'L1 (Single-Phase, 0°)' }]
+            : [
+                { deg: 0, peakAt: 90, color: '#EF4444', label: 'L1 (0°)' },
+                { deg: -120, peakAt: 210, color: '#E0A526', label: 'L2 (-120°)' },
+                { deg: -240, peakAt: 330, color: '#38BDF8', label: 'L3 (-240°)' }
+              ];
+
+          pCtx.save();
+          pCtx.beginPath();
+          pCtx.rect(padL, padT, plotW, plotH);
+          pCtx.clip();
+
+          phases.forEach((ph) => {
+            pCtx.strokeStyle = ph.color;
+            pCtx.lineWidth = 2.6;
+            pCtx.beginPath();
+            for (let deg = 0; deg <= 540; deg += 1) {
+              const x = mapX(deg);
+              const v = VpPeak * Math.sin(((deg + ph.deg) * Math.PI) / 180);
+              const y = mapY(v);
+              if (deg === 0) pCtx.moveTo(x, y); else pCtx.lineTo(x, y);
+            }
+            pCtx.stroke();
+
+            // Peak marker dot
+            const px = mapX(ph.peakAt);
+            const py = mapY(VpPeak);
+            pCtx.fillStyle = ph.color;
+            pCtx.beginPath();
+            pCtx.arc(px, py, 4, 0, Math.PI * 2);
+            pCtx.fill();
+          });
+
+          // 120° Phase-displacement annotation between L1 peak (90°) and L2 peak (210°)
+          if (mode !== '1ph') {
+            const x1 = mapX(90);
+            const x2 = mapX(210);
+            const yArr = Math.max(padT + 14, yPosPk - 11);
+            pCtx.strokeStyle = '#FDE047';
+            pCtx.lineWidth = 1.4;
+            pCtx.beginPath(); pCtx.moveTo(x1, yArr); pCtx.lineTo(x2, yArr); pCtx.stroke();
+            // Left & right arrowheads
+            pCtx.beginPath(); pCtx.moveTo(x1 + 6, yArr - 3.5); pCtx.lineTo(x1, yArr); pCtx.lineTo(x1 + 6, yArr + 3.5); pCtx.stroke();
+            pCtx.beginPath(); pCtx.moveTo(x2 - 6, yArr - 3.5); pCtx.lineTo(x2, yArr); pCtx.lineTo(x2 - 6, yArr + 3.5); pCtx.stroke();
+            pCtx.fillStyle = '#0B1324';
+            pCtx.fillRect((x1 + x2) / 2 - 52, yArr - 8, 104, 14);
+            pCtx.fillStyle = '#FDE047';
+            pCtx.font = 'bold 10.5px "Segoe UI", sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('Δφ = 120° (6.67 ms)', (x1 + x2) / 2, yArr + 3);
+          }
+          pCtx.restore();
+
+          // Top Legend & Voltage Summary
+          pCtx.textAlign = 'left';
+          pCtx.font = 'bold 12px "Segoe UI", sans-serif';
+          phases.forEach((ph, idx) => {
+            pCtx.fillStyle = ph.color;
+            pCtx.fillText('━ ' + ph.label, padL + idx * 126, 22);
+          });
+          pCtx.textAlign = 'right';
+          pCtx.fillStyle = '#CBD5E1';
+          pCtx.font = '600 11px "Segoe UI", sans-serif';
+          pCtx.fillText('Phase RMS: ' + Vp.toFixed(1) + ' V  |  Peak: ±' + VpPeak.toFixed(1) + ' V', padL + plotW, 22);
+
+          // X-Axis & Y-Axis Academic Titles
+          pCtx.fillStyle = '#E0A526';
+          pCtx.font = 'bold 12px "Segoe UI", sans-serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText('Electrical Angle ωt [degrees]  /  Time t [ms]  (50 Hz Supply, T = 20 ms)', padL + plotW / 2, H - 8);
+
+          pCtx.save();
+          pCtx.translate(18, padT + plotH / 2);
+          pCtx.rotate(-Math.PI / 2);
+          pCtx.fillText('Phase Voltage v(t) [V]', 0, 0);
+          pCtx.restore();
 
           elPhOut.innerHTML = \`
             <div class="sim-kpi-grid">
-              <div class="sim-kpi"><div class="sim-kpi-val">\${Vp.toFixed(1)} V</div><div class="sim-kpi-lbl">Phase Voltage (V<sub>P</sub>)</div></div>
+              <div class="sim-kpi"><div class="sim-kpi-val">\${Vp.toFixed(1)} V</div><div class="sim-kpi-lbl">Phase Voltage (V<sub>P</sub> rms)</div></div>
               <div class="sim-kpi"><div class="sim-kpi-val">\${Ip.toFixed(2)} A</div><div class="sim-kpi-lbl">Phase Current (I<sub>P</sub>)</div></div>
               <div class="sim-kpi"><div class="sim-kpi-val">\${IL.toFixed(2)} A</div><div class="sim-kpi-lbl">Line Current (I<sub>L</sub>)</div></div>
               <div class="sim-kpi"><div class="sim-kpi-val">\${(P / 1000).toFixed(2)} kW</div><div class="sim-kpi-lbl">Total Real Power (P)</div></div>

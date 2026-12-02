@@ -161,6 +161,13 @@ const html = `${getHead('Course Overview', extraCss)}
         </div>
       </a>
 
+      <a href="circuits_lab.html" class="topic-card" style="background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%); border-color:#93C5FD;">
+        <div class="card-top"><span class="card-badge" style="background:#DBEAFE; color:#1E3A8A; border-color:#60A5FA;">Extra Notes</span><span class="card-weeks">Field &amp; Applied Topics</span></div>
+        <div class="card-heading">Extra Notes: Applied Circuits &amp; Industrial Power</div>
+        <div class="card-summary">Essential real-world topics beyond the core syllabus for mechanical engineers: DC vs AC behaviour, AC R–C/R–L/R–L–C impedance, Single-Phase vs 3-Phase (Star Y / Delta &Delta;) waveforms, interactive explorers, and expandable field notes.</div>
+        <div style="font-size:0.85rem; font-weight:700; color:#1F5FA8; margin-top:auto;">Open Extra Notes &rarr;</div>
+      </a>
+
       <a href="glossary.html" class="topic-card" style="background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);">
         <div class="card-top"><span class="card-badge" style="background:#FFF4D6; color:#7A5308; border-color:#E0A526;">Reference</span><span class="card-weeks">A–Z Search</span></div>
         <div class="card-heading">Course Glossary &amp; Formula Reference</div>

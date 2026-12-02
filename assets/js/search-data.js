@@ -189,39 +189,46 @@ const EET_SEARCH_INDEX = [
     "keywords": "lab report clo3 plo11 apa references discussion"
   },
   {
-    "topic": "Circuits Lab",
+    "topic": "Extra Notes",
     "title": "Fundamental Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-topo",
     "snippet": "Visual schematics and formulas for Pure R, Pure L, Pure C, R-L, R-C, and R-L-C circuits with paper-work upload checker.",
-    "keywords": "series parallel series-parallel parallel-series rl rc rlc impedance reactance xl xc"
+    "keywords": "extra notes series parallel series-parallel parallel-series rl rc rlc impedance reactance xl xc"
   },
   {
-    "topic": "Circuits Lab",
+    "topic": "Extra Notes",
     "title": "3. DC vs AC Behaviour of R-C, R-L & R-L-C Circuits",
     "url": "circuits_lab.html#sec-dc-vs-ac",
     "snippet": "What happens to R-C, R-L, and R-L-C circuits on DC (f=0 Hz: L short, C open) vs AC (50 Hz: reactance XL, XC), flyback diode & AC coil burnout warnings.",
-    "keywords": "dc vs ac rc rl rlc steady state short circuit open circuit flyback diode coil burnout"
+    "keywords": "extra notes dc vs ac rc rl rlc steady state short circuit open circuit flyback diode coil burnout"
   },
   {
-    "topic": "Circuits Lab",
+    "topic": "Extra Notes",
     "title": "5. R-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rc-circuits",
     "snippet": "AC R-C impedance Z, capacitive reactance XC, leading power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
-    "keywords": "rc circuit series parallel series-parallel parallel-series capacitive reactance xc leading power factor impedance"
+    "keywords": "extra notes rc circuit series parallel series-parallel parallel-series capacitive reactance xc leading power factor impedance"
   },
   {
-    "topic": "Circuits Lab",
+    "topic": "Extra Notes",
     "title": "6. R-L Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rl-circuits",
     "snippet": "AC R-L impedance Z, inductive reactance XL, lagging power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
-    "keywords": "rl circuit series parallel series-parallel parallel-series inductive reactance xl lagging power factor impedance"
+    "keywords": "extra notes rl circuit series parallel series-parallel parallel-series inductive reactance xl lagging power factor impedance"
   },
   {
-    "topic": "Circuits Lab",
+    "topic": "Extra Notes",
     "title": "7. R-L-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
     "url": "circuits_lab.html#sec-rlc-circuits",
     "snippet": "AC R-L-C impedance Z, resonance, net reactance XL-XC, power factor correction, 4-topology SVG schematics, and 4 worked examples.",
-    "keywords": "rlc circuit series parallel series-parallel parallel-series resonance power factor correction xl xc impedance"
+    "keywords": "extra notes rlc circuit series parallel series-parallel parallel-series resonance power factor correction xl xc impedance"
+  },
+  {
+    "topic": "Extra Notes",
+    "title": "9. Single-Phase vs Three-Phase (Star Y & Delta Δ) Waveforms & Power",
+    "url": "circuits_lab.html#sec-3phase",
+    "snippet": "Single-phase 230 V vs 3-phase 400 V Star (Y) and Delta (Δ) connections, 120° displaced waveforms, line vs phase voltage/current, and 3-phase power calculations.",
+    "keywords": "extra notes three phase 3 phase single phase star wye delta 400v 230v 120 degree waveform power"
   },
   {
     "topic": "Glossary",

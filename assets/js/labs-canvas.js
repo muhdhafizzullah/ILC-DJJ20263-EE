@@ -473,35 +473,72 @@ document.addEventListener('DOMContentLoaded', () => {
     const elDiag = document.getElementById('lab-rect-diag');
     const elInfo = document.getElementById('lab-rect-info');
 
-    function drawMiniScope(x0, y0, w, h, title, color, yMin, yMax, samplesFn) {
+    function drawMiniScope(x0, y0, w, h, title, color, yMin, yMax, tSpanMs, samplesFn) {
       ctx.fillStyle = '#0B1324';
       ctx.fillRect(x0, y0, w, h);
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 1.4;
       ctx.strokeRect(x0, y0, w, h);
 
-      const padL = 36, padR = 10, padT = 24, padB = 14;
+      const padL = 44, padR = 12, padT = 24, padB = 26;
       const pw = w - padL - padR, ph = h - padT - padB;
       const mapX = (u) => x0 + padL + u * pw;
       const mapY = (v) => y0 + padT + ((yMax - v) / (yMax - yMin)) * ph;
 
+      // Subtle vertical & horizontal gridlines
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        const gx = mapX(i / 4);
+        ctx.beginPath(); ctx.moveTo(gx, y0 + padT); ctx.lineTo(gx, y0 + padT + ph); ctx.stroke();
+      }
+      const yMid = (yMax + yMin) / 2;
+      ctx.beginPath(); ctx.moveTo(x0 + padL, mapY(yMid)); ctx.lineTo(x0 + padL + pw, mapY(yMid)); ctx.stroke();
+
+      // Zero line
       if (yMin <= 0 && yMax >= 0) {
         const yZero = mapY(0);
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(x0 + padL, yZero); ctx.lineTo(x0 + padL + pw, yZero); ctx.stroke();
       }
 
+      // Plot axes borders
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x0 + padL, y0 + padT);
+      ctx.lineTo(x0 + padL, y0 + padT + ph);
+      ctx.lineTo(x0 + padL + pw, y0 + padT + ph);
+      ctx.stroke();
+
+      // Panel title
       ctx.fillStyle = color;
-      ctx.font = 'bold 11.5px "Segoe UI", sans-serif';
+      ctx.font = 'bold 11px "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(title, x0 + 8, y0 + 15);
 
+      // Y-axis ticks & unit
       ctx.fillStyle = '#94A3B8';
-      ctx.font = '10px "Segoe UI", sans-serif';
+      ctx.font = '9.5px "Segoe UI", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(yMax.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + 4);
-      ctx.fillText(yMin.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + ph);
+      if (yMin < 0 && yMax > 0) {
+        ctx.fillText('0V', x0 + padL - 4, mapY(0) + 3);
+      } else {
+        ctx.fillText((yMax / 2).toFixed(0) + 'V', x0 + padL - 4, mapY(yMax / 2) + 3);
+      }
+      ctx.fillText(yMin.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + ph + 3);
+
+      // X-axis ticks & label (Time t in ms)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('0', mapX(0), y0 + padT + ph + 11);
+      ctx.fillText((tSpanMs / 2).toFixed(0), mapX(0.5), y0 + padT + ph + 11);
+      ctx.fillText(tSpanMs.toFixed(0), mapX(1) - 4, y0 + padT + ph + 11);
+      ctx.fillStyle = '#E0A526';
+      ctx.font = 'bold 9.5px "Segoe UI", sans-serif';
+      ctx.fillText('Time t (ms)', x0 + padL + pw / 2, y0 + h - 4);
 
       ctx.save();
       ctx.beginPath();
@@ -650,16 +687,17 @@ document.addEventListener('DOMContentLoaded', () => {
         filterArr.push(vCap);
       }
 
-      drawMiniScope(gap, gap, cw, ch, `1. Transformer (T1): ${isNaN(Vs) ? 0 : Vs} V RMS (${VpSec.toFixed(1)} V Peak)`, fault1 ? '#EF4444' : '#38BDF8', -yScale, yScale,
+      const tSpanMs = tSpan * 1000;
+      drawMiniScope(gap, gap, cw, ch, `1. Transformer (T1): ${isNaN(Vs) ? 0 : Vs} V RMS (${VpSec.toFixed(1)} V Peak)`, fault1 ? '#EF4444' : '#38BDF8', -yScale, yScale, tSpanMs,
         (u) => fault1 ? 0 : VpSec * Math.sin(2 * Math.PI * safeF * (u * tSpan)));
 
-      drawMiniScope(gap * 2 + cw, gap, cw, ch, `2. Bridge (D1–D4): ${VpRect.toFixed(1)} V Peak (${2 * safeF} Hz)`, fault2 ? '#EF4444' : '#F97316', 0, yScale,
+      drawMiniScope(gap * 2 + cw, gap, cw, ch, `2. Bridge (D1–D4): ${VpRect.toFixed(1)} V Peak (${2 * safeF} Hz)`, fault2 ? '#EF4444' : '#F97316', 0, yScale, tSpanMs,
         (u) => (fault1 || fault2) ? 0 : Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * safeF * (u * tSpan))) - VdTotal));
 
-      drawMiniScope(gap, gap * 2 + ch, cw, ch, `3. Filter (C1 = ${isNaN(C_uF) ? 0 : C_uF} μF): Ripple = ${Vrpp.toFixed(2)} V`, fault3 ? '#EF4444' : '#E0A526', 0, yScale,
+      drawMiniScope(gap, gap * 2 + ch, cw, ch, `3. Filter (C1 = ${isNaN(C_uF) ? 0 : C_uF} μF): Ripple = ${Vrpp.toFixed(2)} V`, fault3 ? '#EF4444' : '#E0A526', 0, yScale, tSpanMs,
         (u) => (fault1 || fault3) ? 0 : filterArr[Math.min(N, Math.round(u * N))]);
 
-      drawMiniScope(gap * 2 + cw, gap * 2 + ch, cw, ch, `4. Regulator (LM78${String(Vreg).padStart(2, '0')}): ${errors.length ? 'FAULT!' : (headroomOk ? Vreg.toFixed(2) + ' V Steady DC' : '⚠️ DROPOUT!')}`, (errors.length || !headroomOk) ? '#EF4444' : '#22C55E', 0, yScale,
+      drawMiniScope(gap * 2 + cw, gap * 2 + ch, cw, ch, `4. Regulator (LM78${String(Vreg).padStart(2, '0')}): ${errors.length ? 'FAULT!' : (headroomOk ? Vreg.toFixed(2) + ' V Steady DC' : '⚠️ DROPOUT!')}`, (errors.length || !headroomOk) ? '#EF4444' : '#22C55E', 0, yScale, tSpanMs,
         (u) => {
           if (errors.length) return 0;
           const vin = filterArr[Math.min(N, Math.round(u * N))];
