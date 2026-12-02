@@ -513,25 +513,100 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
             interpretation: "If a smaller capacitor (e.g., 220 &mu;F) were used, ripple would jump to 5.45 V and V_min would drop below 14 V, causing ripple to leak into the 12 V regulated output!"
           })}
 
-          <!-- INTERACTIVE LAB 4: 4-STAGE SIMULTANEOUS AC-TO-DC CONVERTER OSCILLOSCOPE -->
+          <!-- INTERACTIVE LAB 4: LIVE INTERACTIVE AC-TO-DC CIRCUIT + 4-STAGE WAVEFORMS + FAULT DIAGNOSTICS -->
           <div class="sim-card">
-            <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (All 4 Stage Waveforms Simultaneously)</span><span>Topic 1.3.5 Live Circuit</span></div>
+            <div class="sim-header"><span>⚡ Interactive AC-to-DC Converter Lab (Live Circuit, Component Values &amp; 4 Stage Waveforms)</span><span>Topic 1.3.5 Design Bench</span></div>
             <div class="sim-body">
-              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Set the transformer secondary voltage, filter capacitor C<sub>1</sub>, regulator IC, and load R<sub>L</sub> to watch all <strong>4 stage waveforms</strong> update simultaneously:</p>
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Ubah nilai <strong>setiap komponen pada litar di bawah</strong> (`T1`, `D1–D4`, `C1`, `U1`, `R_L`) untuk melihat bentuk gelombang pada kesemua 4 peringkat serta semakan keselamatan kejuruteraan secara automatik:</p>
+
+              <!-- Live Dynamic Circuit Diagram inside the Lab -->
+              <div class="diagram-frame" style="margin:0 0 1rem 0; padding:0.75rem;">
+                <svg viewBox="0 0 740 195" width="740" height="195" role="img" aria-label="Interactive Live AC-to-DC Converter Circuit">
+                  <rect id="live-blk-1" x="8" y="8" width="166" height="178" rx="8" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="91" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F5FA8">1. TRANSFORMER (T1)</text>
+                  <circle cx="34" cy="98" r="14" fill="#FFF" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <path d="M26 98 Q30 90 34 98 T42 98" fill="none" stroke="#1F5FA8" stroke-width="1.8"/>
+                  <text x="34" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">230 V AC</text>
+                  <text id="lbl-live-freq" x="34" y="140" text-anchor="middle" font-size="9.5" fill="#1F5FA8">50 Hz</text>
+                  <path d="M78 64 C88 64 88 82 78 82 C88 82 88 100 78 100 C88 100 88 118 78 118 C88 118 88 136 78 136" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+                  <line x1="94" y1="62" x2="94" y2="138" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <line x1="99" y1="62" x2="99" y2="138" stroke="#0B2A4A" stroke-width="1.8"/>
+                  <path d="M115 70 C105 70 105 92 115 92 C105 92 105 114 115 114 C105 114 105 134 115 134" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+                  <text id="lbl-live-vs" x="112" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">T1: 12 V RMS</text>
+                  <text id="lbl-live-vpsec" x="112" y="176" text-anchor="middle" font-size="9.5" fill="#1F5FA8">Vp = 17.0 V</text>
+
+                  <rect id="live-blk-2" x="184" y="8" width="174" height="178" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="271" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2410C">2. BRIDGE (D1–D4)</text>
+                  <polygon points="271,48 326,98 271,148 216,98" fill="#FFF" stroke="#EA580C" stroke-width="2.2"/>
+                  <text x="271" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#0B2A4A">D1–D4</text>
+                  <text id="lbl-live-diode" x="271" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#C2410C">1N4007 (Si 0.7V)</text>
+                  <text id="lbl-live-vprect" x="271" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">Vp(rect) = 15.6 V</text>
+
+                  <rect id="live-blk-3" x="368" y="8" width="146" height="178" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="441" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A16207">3. FILTER (C1)</text>
+                  <line x1="441" y1="62" x2="441" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+                  <line x1="422" y1="92" x2="460" y2="92" stroke="#0B2A4A" stroke-width="3"/>
+                  <path d="M422 104 Q441 96 460 104" fill="none" stroke="#0B2A4A" stroke-width="2.4"/>
+                  <line x1="441" y1="101" x2="441" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+                  <text id="lbl-live-c1" x="441" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A16207">C1: 1000 &mu;F / 25V</text>
+                  <text id="lbl-live-vrpp" x="441" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">Vr(pp) = 1.20 V</text>
+
+                  <rect id="live-blk-4" x="524" y="8" width="208" height="178" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="5,3"/>
+                  <text x="628" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">4. REGULATOR (U1) &amp; LOAD</text>
+                  <rect x="546" y="66" width="66" height="40" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+                  <text id="lbl-live-u1" x="579" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">LM7812</text>
+                  <rect x="658" y="68" width="22" height="54" fill="#FFF" stroke="#0B2A4A" stroke-width="2"/>
+                  <text id="lbl-live-rl" x="669" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#0B2A4A">RL = 100 &Omega;</text>
+                  <text id="lbl-live-vout" x="628" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Vout = 12.00 V DC</text>
+                  <text id="lbl-live-il" x="628" y="177" text-anchor="middle" font-size="9.5" fill="#5B6675">IL = 120 mA</text>
+
+                  <!-- Connecting bus lines -->
+                  <line x1="115" y1="70" x2="216" y2="98" stroke="#0B2A4A" stroke-width="1.6"/>
+                  <line x1="115" y1="134" x2="271" y2="148" stroke="#0B2A4A" stroke-width="1.6"/>
+                  <line x1="326" y1="98" x2="352" y2="98" stroke="#C92A2A" stroke-width="2"/>
+                  <line x1="352" y1="98" x2="352" y2="62" stroke="#C92A2A" stroke-width="2"/>
+                  <line x1="352" y1="62" x2="546" y2="62" stroke="#C92A2A" stroke-width="2"/>
+                  <line x1="612" y1="78" x2="669" y2="78" stroke="#16A34A" stroke-width="2"/>
+                  <line x1="352" y1="146" x2="669" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!-- Editable Controls for EVERY Component -->
               <div class="sim-controls">
-                <div class="sim-field"><label for="rect-vs">Transformer V<sub>s</sub> (V RMS)</label><input type="number" id="rect-vs" value="12" min="5" max="30" step="1"></div>
-                <div class="sim-field"><label for="rect-freq">AC Frequency f (Hz)</label><input type="number" id="rect-freq" value="50" min="25" max="100" step="10"></div>
-                <div class="sim-field"><label for="rect-cap">Filter Capacitor C<sub>1</sub> (&mu;F)</label><input type="number" id="rect-cap" value="1000" min="10" step="100"></div>
+                <div class="sim-field"><label for="rect-vs">1. Transformer T1: V<sub>s</sub> (V RMS)</label><input type="number" id="rect-vs" value="12" step="1"></div>
+                <div class="sim-field"><label for="rect-freq">1. Mains Frequency f (Hz)</label><input type="number" id="rect-freq" value="50" step="10"></div>
                 <div class="sim-field">
-                  <label for="rect-reg">Regulator IC (U1)</label>
-                  <select id="rect-reg">
-                    <option value="5">LM7805 (5 V DC)</option>
-                    <option value="9">LM7809 (9 V DC)</option>
-                    <option value="12" selected>LM7812 (12 V DC)</option>
+                  <label for="rect-diode">2. Bridge Diodes (D1–D4)</label>
+                  <select id="rect-diode">
+                    <option value="0.7" selected>1N4007 Silicon (0.7 V/diode)</option>
+                    <option value="0.3">1N5819 Schottky (0.3 V/diode)</option>
+                    <option value="0">Ideal Diode (0 V drop)</option>
                   </select>
                 </div>
-                <div class="sim-field"><label for="rect-load">Load Resistor R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" min="10" step="10"></div>
+                <div class="sim-field"><label for="rect-cap">3. Filter Cap C<sub>1</sub> (&mu;F)</label><input type="number" id="rect-cap" value="1000" step="100"></div>
+                <div class="sim-field">
+                  <label for="rect-capv">3. C<sub>1</sub> Voltage Rating</label>
+                  <select id="rect-capv">
+                    <option value="16">16 V Rated</option>
+                    <option value="25" selected>25 V Rated</option>
+                    <option value="35">35 V Rated</option>
+                    <option value="50">50 V Rated</option>
+                  </select>
+                </div>
+                <div class="sim-field">
+                  <label for="rect-reg">4. Regulator IC (U1)</label>
+                  <select id="rect-reg">
+                    <option value="5">LM7805 (5 V DC, max 1 A)</option>
+                    <option value="9">LM7809 (9 V DC, max 1 A)</option>
+                    <option value="12" selected>LM7812 (12 V DC, max 1 A)</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="rect-load">4. Load Resistor R<sub>L</sub> (&Omega;)</label><input type="number" id="rect-load" value="100" step="10"></div>
               </div>
+
+              <!-- Live Engineering Validation & "Kenapa Tak Boleh?" Diagnostics Box -->
+              <div id="lab-rect-diag" style="margin-bottom:0.9rem;"></div>
+
               <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
                 <canvas id="lab-rect-canvas" width="760" height="360" style="width:100%; height:auto; display:block;"></canvas>
               </div>

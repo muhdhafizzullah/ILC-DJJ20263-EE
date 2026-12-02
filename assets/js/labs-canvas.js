@@ -458,16 +458,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // LAB 4 (TOPIC 1.3.5): AC-TO-DC CONVERTER 4-STAGE SIMULTANEOUS OSCILLOSCOPE
+  // LAB 4 (TOPIC 1.3.5): AC-TO-DC CONVERTER LIVE CIRCUIT + 4-STAGE OSCILLOSCOPE + DIAGNOSTICS
   // =========================================================================
   const rectCanvas = document.getElementById('lab-rect-canvas');
   if (rectCanvas) {
     const ctx = rectCanvas.getContext('2d');
     const elVs = document.getElementById('rect-vs');
     const elFreq = document.getElementById('rect-freq');
+    const elDiode = document.getElementById('rect-diode');
     const elCap = document.getElementById('rect-cap');
+    const elCapV = document.getElementById('rect-capv');
     const elReg = document.getElementById('rect-reg');
     const elLoad = document.getElementById('rect-load');
+    const elDiag = document.getElementById('lab-rect-diag');
     const elInfo = document.getElementById('lab-rect-info');
 
     function drawMiniScope(x0, y0, w, h, title, color, yMin, yMax, samplesFn) {
@@ -482,7 +485,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const mapX = (u) => x0 + padL + u * pw;
       const mapY = (v) => y0 + padT + ((yMax - v) / (yMax - yMin)) * ph;
 
-      // Zero line
       if (yMin <= 0 && yMax >= 0) {
         const yZero = mapY(0);
         ctx.strokeStyle = '#475569';
@@ -490,7 +492,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.beginPath(); ctx.moveTo(x0 + padL, yZero); ctx.lineTo(x0 + padL + pw, yZero); ctx.stroke();
       }
 
-      // Title & Y-axis min/max labels
       ctx.fillStyle = color;
       ctx.font = 'bold 11.5px "Segoe UI", sans-serif';
       ctx.textAlign = 'left';
@@ -502,7 +503,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillText(yMax.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + 4);
       ctx.fillText(yMin.toFixed(0) + 'V', x0 + padL - 4, y0 + padT + ph);
 
-      // Plot curve
       ctx.save();
       ctx.beginPath();
       ctx.rect(x0 + padL, y0 + padT, pw, ph);
@@ -522,23 +522,111 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.restore();
     }
 
-    function renderRectLab() {
-      const Vs = Math.max(5, parseFloat(elVs ? elVs.value : 12) || 12);
-      const f = Math.max(25, parseFloat(elFreq ? elFreq.value : 50) || 50);
-      const C_uF = Math.max(10, parseFloat(elCap ? elCap.value : 1000) || 1000);
-      const Vreg = parseFloat(elReg ? elReg.value : 12) || 12;
-      const RL = Math.max(10, parseFloat(elLoad ? elLoad.value : 100) || 100);
+    function setBlkStatus(id, isFault, okStroke, okFill) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute('stroke', isFault ? '#DC2626' : okStroke);
+      el.setAttribute('fill', isFault ? '#FEE2E2' : okFill);
+    }
 
-      const VpSec = Vs * Math.SQRT2;
-      const Vd = 1.4; // 2 silicon diodes conducting per half-cycle
-      const VpRect = Math.max(0, VpSec - Vd);
-      const IL = Vreg / RL;
-      const C_F = C_uF * 1e-6;
-      const Vrpp = Math.min(VpRect, IL / (2 * f * C_F));
+    function renderRectLab() {
+      const Vs = parseFloat(elVs ? elVs.value : 12);
+      const f = parseFloat(elFreq ? elFreq.value : 50);
+      const VdSingle = parseFloat(elDiode ? elDiode.value : 0.7);
+      const C_uF = parseFloat(elCap ? elCap.value : 1000);
+      const C_rating = parseFloat(elCapV ? elCapV.value : 25);
+      const Vreg = parseFloat(elReg ? elReg.value : 12);
+      const RL = parseFloat(elLoad ? elLoad.value : 100);
+
+      const errors = [];
+      const warnings = [];
+      let fault1 = false, fault2 = false, fault3 = false, fault4 = false;
+
+      if (isNaN(Vs) || Vs <= 0) { errors.push('<strong>Transformer T1 (V<sub>s</sub> &le; 0 V):</strong> Voltan sekunder mestilah lebih besar daripada 0 V AC. Tanpa voltan masukan, litar tiada tenaga.'); fault1 = true; }
+      if (isNaN(f) || f <= 0) { errors.push('<strong>Frekuensi f &le; 0 Hz:</strong> Transformer hanya berfungsi pada arus ulang-alik (AC, contohnya 50 Hz). Pada 0 Hz (DC), tiada perubahan fluks (d&Phi;/dt = 0) dan transformer boleh terbakar!'); fault1 = true; }
+      if (isNaN(C_uF) || C_uF <= 0) { errors.push('<strong>Kapasitor C<sub>1</sub> &le; 0 &mu;F:</strong> Nilai kemuatan mestilah positif (contoh: 470 &mu;F hingga 2200 &mu;F) untuk menapis riak gelombang.'); fault3 = true; }
+      if (isNaN(RL) || RL <= 0) { errors.push('<strong>Perintang Beban R<sub>L</sub> &le; 0 &Omega;:</strong> Nilai 0 &Omega; menyebabkan <strong>LITAR PINTAS (Short Circuit)</strong> terus ke bumi (GND) dan merosakkan pengatur U1!'); fault4 = true; }
+
+      const safeVs = Math.max(0.1, isNaN(Vs) ? 0.1 : Vs);
+      const safeF = Math.max(1, isNaN(f) ? 50 : f);
+      const safeC = Math.max(1, isNaN(C_uF) ? 1 : C_uF);
+      const safeRL = Math.max(0.1, isNaN(RL) ? 0.1 : RL);
+
+      const VpSec = safeVs * Math.SQRT2;
+      const VdTotal = 2 * VdSingle;
+      const VpRect = Math.max(0, VpSec - VdTotal);
+      const IL = Vreg / safeRL;
+      const C_F = safeC * 1e-6;
+      const Vrpp = Math.min(VpRect, IL / (2 * safeF * C_F));
       const VdcUnreg = Math.max(0, VpRect - Vrpp / 2);
       const VminFilter = Math.max(0, VpRect - Vrpp);
-      const headroomOk = VminFilter >= (Vreg + 2.0);
+      const Preg = Math.max(0, (VdcUnreg - Vreg) * IL);
+      const headroomOk = VminFilter >= (Vreg + 2.0) && errors.length === 0;
 
+      // Engineering Design Rule Checks ("Kenapa Tak Boleh?")
+      if (VpSec <= VdTotal && !fault1) {
+        errors.push(`<strong>Diod D1–D4 Tidak Mengalir (V<sub>p(sec)</sub> = ${VpSec.toFixed(2)} V &le; ${VdTotal.toFixed(1)} V):</strong> Voltan puncak transformer terlalu rendah untuk mengatasi kejatuhan voltan 2 diod bersiri (${VdTotal.toFixed(1)} V). Keluaran rektifier = 0 V!`);
+        fault2 = true;
+      }
+      if (VpRect > C_rating) {
+        errors.push(`<strong>💥 KAPASITOR C<sub>1</sub> ROSAK / MELETUP (Over-Voltage):</strong> Voltan puncak rektifier (${VpRect.toFixed(1)} V) melebihi kadar voltan kapasitor C<sub>1</sub> (${C_rating} V)! Pilih kapasitor berkadar sekurang-kurangnya <strong>${Math.ceil(VpRect * 1.4)} V</strong> (contoh: 25 V, 35 V, atau 50 V).`);
+        fault3 = true;
+      }
+      if (VpRect > 35) {
+        errors.push(`<strong>🔥 IC PENGATUR U1 (LM78${String(Vreg).padStart(2, '0')}) TERBAKAR (Input &gt; 35 V):</strong> Had voltan masukan maksimum LM78xx ialah <strong>35 V DC</strong>, tetapi masukan semasa ialah ${VpRect.toFixed(1)} V! Turunkan voltan sekunder transformer T1.`);
+        fault4 = true;
+      }
+      if (IL > 1.0 && !fault4) {
+        errors.push(`<strong>🔥 ARUS BEBAN MELEBIHI HAD (I<sub>L</sub> = ${IL.toFixed(2)} A &gt; 1.0 A):</strong> IC LM78xx dan diod 1N4007 hanya berkadar maksimum <strong>1.0 A</strong>! Besarkan perintang beban R<sub>L</sub> (minimum ${(Vreg / 1.0).toFixed(0)} &Omega;) supaya arus tidak melebihi 1.0 A.`);
+        fault2 = true; fault4 = true;
+      }
+      if (!headroomOk && errors.length === 0) {
+        warnings.push(`<strong>⚠️ DROPOUT PENGATUR U1 (Voltan Tidak Stabil):</strong> Voltan minimum selepas penapis (V<sub>min</sub> = ${VminFilter.toFixed(2)} V) lebih rendah daripada syarat minimum LM78${String(Vreg).padStart(2, '0')} iaitu <strong>V<sub>reg</sub> + 2 V = ${(Vreg + 2).toFixed(1)} V</strong>. <em>Penyelesaian:</em> Naikkan voltan sekunder T1 (V<sub>s</sub>) atau besarkan nilai kapasitor penapis C<sub>1</sub> untuk mengecilkan riak!`);
+        fault4 = true;
+      }
+      if (Preg > 2.0 && errors.length === 0) {
+        warnings.push(`<strong>🌡️ AMARAN HABA PADA U1 (P<sub>loss</sub> = ${Preg.toFixed(2)} W):</strong> Pelelesapan haba pada IC LM78xx melebihi 2.0 W. Dalam amalan sebenar, anda <strong>wajib pasang Heatsink aluminium</strong> atau turunkan V<sub>s</sub> supaya litar lebih cekap.`);
+      }
+
+      // Highlight Live SVG Circuit Blocks & Update Component Labels
+      setBlkStatus('live-blk-1', fault1, '#1F5FA8', '#EFF6FB');
+      setBlkStatus('live-blk-2', fault2, '#EA580C', '#FFF7ED');
+      setBlkStatus('live-blk-3', fault3, '#CA8A04', '#FEFCE8');
+      setBlkStatus('live-blk-4', fault4, '#16A34A', '#F0FDF4');
+
+      const setTxt = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+      setTxt('lbl-live-freq', `${safeF} Hz`);
+      setTxt('lbl-live-vs', `T1: ${isNaN(Vs) ? 0 : Vs} V RMS`);
+      setTxt('lbl-live-vpsec', `Vp = ${VpSec.toFixed(1)} V`);
+      setTxt('lbl-live-diode', VdSingle === 0.7 ? '1N4007 (Si 0.7V)' : (VdSingle === 0.3 ? '1N5819 (0.3V)' : 'Ideal (0 V)'));
+      setTxt('lbl-live-vprect', `Vp(rect) = ${VpRect.toFixed(1)} V`);
+      setTxt('lbl-live-c1', `C1: ${isNaN(C_uF) ? 0 : C_uF} μF / ${C_rating}V`);
+      setTxt('lbl-live-vrpp', `Vr(pp) = ${Vrpp.toFixed(2)} V`);
+      setTxt('lbl-live-u1', `LM78${String(Vreg).padStart(2, '0')}`);
+      setTxt('lbl-live-rl', `RL = ${isNaN(RL) ? 0 : RL} Ω`);
+      setTxt('lbl-live-vout', errors.length ? 'FAULT / 0 V' : (headroomOk ? `Vout = ${Vreg}.00 V DC` : 'DROPOUT (Ripple!)'));
+      setTxt('lbl-live-il', `IL = ${(IL * 1000).toFixed(0)} mA`);
+
+      // Render Engineering Diagnostic Banner ("Kenapa Tak Boleh?")
+      if (elDiag) {
+        if (errors.length > 0) {
+          elDiag.innerHTML = `<div style="background:#FEE2E2; border:2px solid #DC2626; border-radius:8px; padding:0.85rem 1rem; color:#7F1D1D; font-size:0.9rem; line-height:1.55;">
+            <div style="font-weight:800; font-size:0.98rem; margin-bottom:0.35rem;">🚫 NILAI KOMPONEN TIDAK DIBENARKAN — KENAPA TAK BOLEH?</div>
+            <ul style="margin-left:1.25rem;">${errors.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>`;
+        } else if (warnings.length > 0) {
+          elDiag.innerHTML = `<div style="background:#FEF3C7; border:2px solid #D97706; border-radius:8px; padding:0.85rem 1rem; color:#78350F; font-size:0.9rem; line-height:1.55;">
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:0.35rem;">⚠️ AMARAN REKA BENTUK KEJURUTERAAN:</div>
+            <ul style="margin-left:1.25rem;">${warnings.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>`;
+        } else {
+          elDiag.innerHTML = `<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:8px; padding:0.75rem 1rem; color:#14532D; font-size:0.9rem; font-weight:700;">
+            ✅ REKA BENTUK LITAR SELAMAT &amp; STABIL! Semua komponen beroperasi dalam julat selamat dan LM78${String(Vreg).padStart(2, '0')} menghasilkan keluaran rata <strong>${Vreg}.00 V DC</strong>.
+          </div>`;
+        }
+      }
+
+      // Draw All 4 Stage Waveforms Simultaneously
       const W = rectCanvas.width, H = rectCanvas.height;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#0F172A';
@@ -547,58 +635,50 @@ document.addEventListener('DOMContentLoaded', () => {
       const gap = 10;
       const cw = (W - gap * 3) / 2;
       const ch = (H - gap * 3) / 2;
-      const yScale = Math.ceil((VpSec * 1.2) / 5) * 5;
-      const tSpan = 2 / f; // 2 cycles
+      const yScale = Math.max(10, Math.ceil((VpSec * 1.2) / 5) * 5);
+      const tSpan = 2 / safeF;
       const RC = (VpRect / Math.max(0.001, IL)) * C_F;
 
-      // Precompute filter capacitor curve cleanly over 2 cycles
       const N = 220;
       const filterArr = [];
       let vCap = VpRect;
       const dt = tSpan / N;
       for (let i = 0; i <= N; i++) {
         const t = (i / N) * tSpan;
-        const vBr = Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * f * t)) - Vd);
+        const vBr = Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * safeF * t)) - VdTotal);
         vCap = Math.max(vBr, vCap * Math.exp(-dt / Math.max(1e-5, RC)));
         filterArr.push(vCap);
       }
 
-      // 1. Top-Left: Stage 1 Transformer Secondary AC
-      drawMiniScope(gap, gap, cw, ch, `1. Transformer (T1): ${Vs} V RMS (${VpSec.toFixed(1)} V Peak)`, '#38BDF8', -yScale, yScale,
-        (u) => VpSec * Math.sin(2 * Math.PI * f * (u * tSpan)));
+      drawMiniScope(gap, gap, cw, ch, `1. Transformer (T1): ${isNaN(Vs) ? 0 : Vs} V RMS (${VpSec.toFixed(1)} V Peak)`, fault1 ? '#EF4444' : '#38BDF8', -yScale, yScale,
+        (u) => fault1 ? 0 : VpSec * Math.sin(2 * Math.PI * safeF * (u * tSpan)));
 
-      // 2. Top-Right: Stage 2 Bridge Rectifier (D1–D4)
-      drawMiniScope(gap * 2 + cw, gap, cw, ch, `2. Bridge Rectifier (D1–D4): ${VpRect.toFixed(1)} V Peak (${2 * f} Hz)`, '#F97316', 0, yScale,
-        (u) => Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * f * (u * tSpan))) - Vd));
+      drawMiniScope(gap * 2 + cw, gap, cw, ch, `2. Bridge (D1–D4): ${VpRect.toFixed(1)} V Peak (${2 * safeF} Hz)`, fault2 ? '#EF4444' : '#F97316', 0, yScale,
+        (u) => (fault1 || fault2) ? 0 : Math.max(0, Math.abs(VpSec * Math.sin(2 * Math.PI * safeF * (u * tSpan))) - VdTotal));
 
-      // 3. Bottom-Left: Stage 3 Filter Capacitor (C1)
-      drawMiniScope(gap, gap * 2 + ch, cw, ch, `3. Filter Capacitor (C1 = ${C_uF} μF): Ripple Vr(pp) = ${Vrpp.toFixed(2)} V`, '#E0A526', 0, yScale,
-        (u) => filterArr[Math.min(N, Math.round(u * N))]);
+      drawMiniScope(gap, gap * 2 + ch, cw, ch, `3. Filter (C1 = ${isNaN(C_uF) ? 0 : C_uF} μF): Ripple = ${Vrpp.toFixed(2)} V`, fault3 ? '#EF4444' : '#E0A526', 0, yScale,
+        (u) => (fault1 || fault3) ? 0 : filterArr[Math.min(N, Math.round(u * N))]);
 
-      // 4. Bottom-Right: Stage 4 Voltage Regulator (U1)
-      drawMiniScope(gap * 2 + cw, gap * 2 + ch, cw, ch, `4. Regulator (LM78${String(Vreg).padStart(2, '0')}): ${headroomOk ? Vreg.toFixed(2) + ' V Steady DC' : '⚠️ DROPOUT (Input Too Low!)'}`, headroomOk ? '#22C55E' : '#EF4444', 0, yScale,
+      drawMiniScope(gap * 2 + cw, gap * 2 + ch, cw, ch, `4. Regulator (LM78${String(Vreg).padStart(2, '0')}): ${errors.length ? 'FAULT!' : (headroomOk ? Vreg.toFixed(2) + ' V Steady DC' : '⚠️ DROPOUT!')}`, (errors.length || !headroomOk) ? '#EF4444' : '#22C55E', 0, yScale,
         (u) => {
+          if (errors.length) return 0;
           const vin = filterArr[Math.min(N, Math.round(u * N))];
           return Math.min(Vreg, Math.max(0, vin - 2.0));
         });
 
       elInfo.innerHTML = `
-        <div style="margin-bottom:0.55rem; font-weight:700; color:${headroomOk ? '#166534' : '#991B1B'};">
-          ${headroomOk
-            ? `✅ Regulation Stable: Minimum filter voltage (${VminFilter.toFixed(2)} V) &ge; V<sub>reg</sub> + 2 V (${(Vreg + 2).toFixed(1)} V) &rarr; Clean <strong>${Vreg}.00 V DC</strong> output!`
-            : `⚠️ Regulator Dropout! Minimum filter voltage (${VminFilter.toFixed(2)} V) is below ${(Vreg + 2).toFixed(1)} V — increase V<sub>s</sub> or Capacitor C<sub>1</sub>!`}
-        </div>
         <div class="sim-kpi-grid">
           <div class="sim-kpi"><div class="sim-kpi-val">${VpSec.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>p(sec)</sub> = &radic;2 &times; V<sub>s</sub></div></div>
-          <div class="sim-kpi"><div class="sim-kpi-val">${VpRect.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>p(rect)</sub> = V<sub>p(sec)</sub> &minus; 1.4 V</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${VpRect.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>p(rect)</sub> = V<sub>p</sub> &minus; ${VdTotal.toFixed(1)} V</div></div>
           <div class="sim-kpi"><div class="sim-kpi-val">${Vrpp.toFixed(2)} V</div><div class="sim-kpi-lbl">Ripple V<sub>r(pp)</sub> = I<sub>L</sub>/(2fC)</div></div>
-          <div class="sim-kpi"><div class="sim-kpi-val">${VdcUnreg.toFixed(2)} V</div><div class="sim-kpi-lbl">Unreg. V<sub>DC</sub> (Avg)</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${VminFilter.toFixed(2)} V</div><div class="sim-kpi-lbl">V<sub>min</sub> (Need &ge; ${(Vreg + 2).toFixed(0)} V)</div></div>
           <div class="sim-kpi"><div class="sim-kpi-val">${(IL * 1000).toFixed(0)} mA</div><div class="sim-kpi-lbl">Load Current I<sub>L</sub></div></div>
+          <div class="sim-kpi"><div class="sim-kpi-val">${Preg.toFixed(2)} W</div><div class="sim-kpi-lbl">Regulator Heat Loss</div></div>
         </div>
       `;
     }
 
-    [elVs, elFreq, elCap, elReg, elLoad].forEach(el => {
+    [elVs, elFreq, elDiode, elCap, elCapV, elReg, elLoad].forEach(el => {
       if (el) el.addEventListener('input', renderRectLab);
       if (el) el.addEventListener('change', renderRectLab);
     });
