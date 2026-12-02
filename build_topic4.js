@@ -1,0 +1,410 @@
+const fs = require('fs');
+const path = require('path');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+
+const topic4Quiz = [
+  {
+    tag: "4.1",
+    question: "What is the essential feature that distinguishes a CLOSED-LOOP control system from an OPEN-LOOP control system?",
+    options: [
+      "It uses a larger power supply",
+      "It uses a feedback sensor to compare actual output against the desired setpoint and correct error",
+      "It has no actuator",
+      "It only operates with manual push-button switches"
+    ],
+    correct: 1,
+    explanation: "Closed-loop (feedback) systems measure actual output (e.g., room temperature in an air conditioner) and continuously adjust the actuator to minimise error."
+  },
+  {
+    tag: "4.1",
+    question: "Which logic gate outputs HIGH (1) ONLY when its two inputs are DIFFERENT (one is 1 and the other is 0)?",
+    options: ["AND", "NAND", "XOR", "XNOR"],
+    correct: 2,
+    explanation: "XOR (Exclusive-OR) outputs 1 for (0,1) and (1,0), and outputs 0 when both inputs are identical (0,0) or (1,1)."
+  },
+  {
+    tag: "4.1",
+    question: "According to De Morgan's Theorem, the Boolean expression (A + B)&#773; is equivalent to:",
+    options: ["A&#773; + B&#773;", "A&#773; &middot; B&#773;", "A &middot; B", "A + B"],
+    correct: 1,
+    explanation: "De Morgan's Law states: break the bar, change the sign → (A + B)̄ = Ā · B̄ (a NOR gate equals an AND gate with inverted inputs)."
+  },
+  {
+    tag: "4.1",
+    question: "What is the decimal value of the 4-bit binary number 1011<sub>2</sub>?",
+    options: ["9", "10", "11", "13"],
+    correct: 2,
+    explanation: "1011₂ = (1×8) + (0×4) + (1×2) + (1×1) = 8 + 0 + 2 + 1 = 11."
+  },
+  {
+    tag: "4.2",
+    question: "In an Active-Low push-button input circuit connected to a microcontroller pin, what is the logic state at the input pin when the button is PRESSED?",
+    options: ["Logic 1 (HIGH / +5 V)", "Logic 0 (LOW / 0 V)", "Floating / undefined", "AC sinusoidal wave"],
+    correct: 1,
+    explanation: "An Active-Low switch uses a pull-up resistor to hold the pin HIGH when unpressed, and shorts the pin to GND (Logic 0) when pressed."
+  },
+  {
+    tag: "4.2",
+    question: "In an H-Bridge DC motor driver (transistors Q1, Q2 on top; Q3, Q4 on bottom), which pair of transistors must be turned ON simultaneously to drive the motor FORWARD?",
+    options: ["Q1 and Q3 (same side)", "Q1 and Q4 (diagonal pair)", "Q2 and Q4 (same side)", "All four Q1, Q2, Q3, Q4"],
+    correct: 1,
+    explanation: "Turning ON diagonal pair Q1 + Q4 drives current left-to-right (Forward); Q2 + Q3 drives right-to-left (Reverse). Turning on same-side pairs (Q1+Q3) causes a destructive short circuit (shoot-through)."
+  },
+  {
+    tag: "4.2",
+    question: "Why is a flyback (freewheeling) diode connected in reverse-parallel across a relay coil driven by a transistor switch?",
+    options: [
+      "To increase relay coil current",
+      "To protect the transistor from high-voltage inductive kickback spikes when the coil switches OFF",
+      "To convert DC into AC",
+      "To slow down the microcontroller clock"
+    ],
+    correct: 1,
+    explanation: "Because e = -L(dI/dt), abruptly switching off an inductive coil generates a large reverse voltage spike; the flyback diode safely circulates this current."
+  },
+  {
+    tag: "4.3",
+    question: "Which type of memory is VOLATILE (loses all stored data when power is removed) and holds runtime variables during program execution?",
+    options: ["ROM", "RAM", "Flash / EEPROM", "Hard disk drive"],
+    correct: 1,
+    explanation: "RAM (Random Access Memory) is volatile read/write workspace, whereas ROM/Flash is non-volatile and retains firmware across power cycles."
+  },
+  {
+    tag: "4.3",
+    question: "Which industrial controller is ruggedised for factory environments, accepts 24 V DC sensor I/O, and is commonly programmed using Ladder Diagram (LD)?",
+    options: ["PLC (Programmable Logic Controller)", "Desktop Microprocessor (MPU)", "7-Segment Display", "Linear Voltage Regulator"],
+    correct: 0,
+    explanation: "PLCs are purpose-built for harsh industrial automation with isolated 24 V I/O modules and IEC 61131-3 Ladder Logic programming."
+  },
+  {
+    tag: "4.4",
+    question: "A workshop press machine (Y) may operate ONLY when the safety guard is closed (A = 1) AND either the Left hand button (B = 1) OR Foot pedal (C = 1) is pressed. What is the Boolean equation for Y?",
+    options: ["Y = A + B &middot; C", "Y = A &middot; (B + C)", "Y = A &middot; B &middot; C", "Y = (A + B) &middot; C"],
+    correct: 1,
+    explanation: "'Safety guard A AND (Left button B OR Foot pedal C)' translates directly to Y = A · (B + C)."
+  }
+];
+
+const html = `${getHead('Topic 4.0: Automation Control System')}
+<body>
+  ${getHeader('topic4')}
+
+  <div class="page-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-title"><span>Topic 4 Contents</span></div>
+      <div class="sidebar-progress">
+        <div class="progress-header"><span>Topic 4 Progress</span><span id="progress-text-4">0%</span></div>
+        <div class="progress-bar-bg"><div id="progress-bar-4" class="progress-bar-fill"></div></div>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-1" class="section-chk" data-topic="4" data-section="sec-4-1"><a href="#sec-4-1" class="toc-link">4.1 Electronic Control, Gates &amp; Boolean Algebra</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-2" class="section-chk" data-topic="4" data-section="sec-4-2"><a href="#sec-4-2" class="toc-link">4.2 Input/Output Peripherals &amp; H-Bridge</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-3" class="section-chk" data-topic="4" data-section="sec-4-3"><a href="#sec-4-3" class="toc-link">4.3 Programming Control, Memory &amp; PLC/MCU/MPU</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-4" class="section-chk" data-topic="4" data-section="sec-4-4"><a href="#sec-4-4" class="toc-link">4.4 Digital Gate Logic Design (Max 3 Inputs)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-sim" class="section-chk" data-topic="4" data-section="sec-4-sim"><a href="#sec-4-sim" class="toc-link">⚡ Interactive Logic Gate Simulator</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-4-quiz" class="section-chk" data-topic="4" data-section="sec-4-quiz"><a href="#sec-4-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <div class="topic-header">
+        <span class="topic-badge">Topic 4.0 • W10–W14 • 7h Lecture, 5h Tutorial • Test 2</span>
+        <h1 class="topic-title">Automation Control System</h1>
+        <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Apply digital logic, I/O interfacing, and control system principles to mechanical automation.</p>
+      </div>
+
+      <!-- SECTION 4.1 -->
+      <section id="sec-4-1" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">4.1 Electronic Control System, Logic Gates &amp; Boolean Algebra <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-1"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <ul>
+            <li><strong>4.1.1 Open-Loop vs Closed-Loop Control:</strong>
+              <ul>
+                <li><em>Open-Loop:</em> No feedback; output is not measured (e.g., timed toaster, basic washing timer). Simple and cheap, but cannot correct disturbances.</li>
+                <li><em>Closed-Loop:</em> Uses a feedback sensor to compare actual output against setpoint and automatically correct error (e.g., inverter air-conditioner, CNC servo axis, boiler temperature controller).</li>
+              </ul>
+            </li>
+            <li><strong>4.1.2 Engineering Diagrams:</strong> <em>Block diagram</em> (functional signal flow), <em>Schematic diagram</em> (electrical symbols &amp; connections), <em>Terminal diagram</em> (numbered terminal strip connections), <em>Layout/Wiring diagram</em> (physical panel placement &amp; wire routes), <em>Ladder diagram</em> (PLC rung-based control logic), and <em>Flowchart</em> (step-by-step algorithm).</li>
+            <li><strong>4.1.3 Analogue vs Digital Signals:</strong> Analogue signals vary continuously over time (e.g., 0–10 V temperature sensor, 4–20 mA pressure loop). Digital signals take discrete binary states: Logic <strong>0 (LOW)</strong> and Logic <strong>1 (HIGH)</strong>—immune to small noise and ideal for microcontrollers/PLCs.</li>
+          </ul>
+
+          <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">4.1.4 Seven Standard Logic Gates</h3>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Gate</th><th>Boolean Expression</th><th>Output Rule (Inputs A, B)</th><th>Outputs for (00, 01, 10, 11)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>AND</strong></td><td><em>Y = A &middot; B</em></td><td>HIGH only if ALL inputs are HIGH.</td><td>0, 0, 0, <strong>1</strong></td></tr>
+                <tr><td><strong>OR</strong></td><td><em>Y = A + B</em></td><td>HIGH if AT LEAST ONE input is HIGH.</td><td>0, <strong>1, 1, 1</strong></td></tr>
+                <tr><td><strong>NOT</strong></td><td><em>Y = A&#773;</em></td><td>Inverts single input (0 &rarr; 1, 1 &rarr; 0).</td><td>A=0 &rarr; <strong>1</strong>; A=1 &rarr; 0</td></tr>
+                <tr><td><strong>NAND</strong></td><td><em>Y = (A &middot; B)&#773;</em></td><td>Inverted AND; LOW only if ALL inputs are HIGH.</td><td><strong>1, 1, 1</strong>, 0</td></tr>
+                <tr><td><strong>NOR</strong></td><td><em>Y = (A + B)&#773;</em></td><td>Inverted OR; HIGH only if ALL inputs are LOW.</td><td><strong>1</strong>, 0, 0, 0</td></tr>
+                <tr><td><strong>XOR</strong></td><td><em>Y = A &oplus; B</em></td><td>HIGH when inputs are DIFFERENT.</td><td>0, <strong>1, 1</strong>, 0</td></tr>
+                <tr><td><strong>XNOR</strong></td><td><em>Y = (A &oplus; B)&#773;</em></td><td>HIGH when inputs are EQUAL.</td><td><strong>1</strong>, 0, 0, <strong>1</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">4.1.5 Binary System &amp; Key Laws of Boolean Algebra</h3>
+          <p>Binary weights (4-bit): <strong>8 – 4 – 2 – 1</strong> (2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup>, 2<sup>0</sup>). Essential Boolean identities:</p>
+          <ul>
+            <li><strong>Identity:</strong> <em>A + 0 = A</em> &nbsp;|&nbsp; <em>A &middot; 1 = A</em></li>
+            <li><strong>Null / Annulment:</strong> <em>A + 1 = 1</em> &nbsp;|&nbsp; <em>A &middot; 0 = 0</em></li>
+            <li><strong>Idempotent:</strong> <em>A + A = A</em> &nbsp;|&nbsp; <em>A &middot; A = A</em></li>
+            <li><strong>Complement:</strong> <em>A + A&#773; = 1</em> &nbsp;|&nbsp; <em>A &middot; A&#773; = 0</em></li>
+            <li><strong>Commutative &amp; Distributive:</strong> <em>A + B = B + A</em> &nbsp;|&nbsp; <em>A(B + C) = AB + AC</em></li>
+            <li><strong>De Morgan's Theorems:</strong> <em>(A &middot; B)&#773; = A&#773; + B&#773;</em> &nbsp;|&nbsp; <em>(A + B)&#773; = A&#773; &middot; B&#773;</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 4.2 -->
+      <section id="sec-4-2" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">4.2 Input &amp; Output Peripherals and Interfacing <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-2"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <ul>
+            <li><strong>4.2.1 Switches as Input Devices:</strong> Momentary push-buttons (Normally Open NO for Start, Normally Closed NC for Emergency Stop), toggle switches (SPST/SPDT), mechanical limit switches (end-of-travel detection), and selector switches.</li>
+            <li><strong>4.2.2 Sensors &amp; Transducers:</strong> A <em>transducer</em> converts one energy form into another; a <em>sensor</em> detects physical parameters (LM35/thermocouple for temperature, inductive proximity sensor for metal parts, ultrasonic for distance/level, LDR/photoelectric for light/object counting).</li>
+            <li><strong>4.2.3 Interfacing Input-Output Modules:</strong>
+              <ul>
+                <li><strong>(a) Transistor as Digital Switch:</strong> A microcontroller pin (~20 mA max) cannot drive a 12 V relay/motor directly. A small base current drives an NPN transistor into <em>saturation</em> (closed switch) or <em>cut-off</em> (open switch) to safely control the higher-current load, protected by a reverse flyback diode.</li>
+                <li><strong>(b) Active-High vs Active-Low Circuit:</strong> Active-High uses a pull-down resistor (pin reads 0 normally, 1 when pressed). Active-Low uses a pull-up resistor (pin reads 1 normally, 0 when pressed—common in industrial fail-safe wiring).</li>
+                <li><strong>(c) H-Bridge Forward–Reverse Motor Interface:</strong> Four electronic switches (Q1–Q4) arranged in an "H" around a DC motor allow bidirectional current flow without physically swapping battery wires.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- H-Bridge SVG Diagram -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 540 215" width="540" height="215" role="img" aria-label="H-Bridge Forward Reverse DC Motor Interface">
+              <!-- Rails -->
+              <line x1="90" y1="25" x2="450" y2="25" stroke="#C92A2A" stroke-width="3"/>
+              <text x="270" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#C92A2A">+V_cc (e.g., 12 V DC Supply)</text>
+              <line x1="90" y1="190" x2="450" y2="190" stroke="#0B2A4A" stroke-width="3"/>
+              <text x="270" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">GND (0 V)</text>
+              <!-- Left and Right Legs -->
+              <line x1="150" y1="25" x2="150" y2="190" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="390" y1="25" x2="390" y2="190" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Q1..Q4 boxes -->
+              <rect x="122" y="45" width="56" height="32" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+              <text x="150" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Q1 (ON)</text>
+              <rect x="362" y="45" width="56" height="32" rx="5" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+              <text x="390" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Q2 (OFF)</text>
+              <rect x="122" y="138" width="56" height="32" rx="5" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+              <text x="150" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Q3 (OFF)</text>
+              <rect x="362" y="138" width="56" height="32" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+              <text x="390" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Q4 (ON)</text>
+              <!-- Center Motor Branch -->
+              <line x1="150" y1="108" x2="232" y2="108" stroke="#0B2A4A" stroke-width="2.5"/>
+              <line x1="308" y1="108" x2="390" y2="108" stroke="#0B2A4A" stroke-width="2.5"/>
+              <circle cx="150" cy="108" r="4" fill="#0B2A4A"/>
+              <circle cx="390" cy="108" r="4" fill="#0B2A4A"/>
+              <circle cx="270" cy="108" r="36" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="2.5"/>
+              <text x="270" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#0B2A4A">M</text>
+              <text x="270" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#7A5308">DC Motor</text>
+              <!-- Forward current arrow -->
+              <text x="200" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#C92A2A">I &rarr;</text>
+              <text x="340" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#C92A2A">I &rarr;</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.1: H-Bridge interface driving DC motor FORWARD (Q1 + Q4 ON). For REVERSE, turn Q2 + Q3 ON. NEVER turn on Q1+Q3 or Q2+Q4 together!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4.3 -->
+      <section id="sec-4-3" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">4.3 Programming System Control, Memory &amp; Controllers <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-3"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <ul>
+            <li><strong>4.3.1 Programming Language Levels:</strong> Machine Language (raw binary 0/1) &rarr; Assembly Language (mnemonics like <code>MOV</code>, <code>ADD</code>) &rarr; High-Level Languages (C, C++, Python) &amp; Industrial PLC Languages (Ladder Diagram, Function Block Diagram).</li>
+            <li><strong>4.3.2 ROM, RAM and Register:</strong>
+              <ul>
+                <li><strong>ROM (Read-Only Memory / Flash):</strong> Non-volatile; permanently stores boot firmware/program even when power is OFF.</li>
+                <li><strong>RAM (Random Access Memory):</strong> Volatile; stores active variables and sensor buffers while running.</li>
+                <li><strong>Register:</strong> Ultra-fast memory cells inside the CPU itself holding immediate operands, instructions, and I/O port states.</li>
+              </ul>
+            </li>
+          </ul>
+          <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">4.3.3 PLC vs Microcontroller (Micro C) vs Microprocessor (Micro P)</h3>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Feature</th><th>PLC</th><th>Microcontroller (MCU / Micro C)</th><th>Microprocessor (MPU / Micro P)</th></tr></thead>
+              <tbody>
+                <tr><td>Architecture</td><td>Industrial rugged CPU + isolated 24 V I/O modules.</td><td>Single chip: CPU + Flash + RAM + ADC/PWM/GPIO.</td><td>CPU core only; needs external RAM, ROM &amp; I/O chips.</td></tr>
+                <tr><td>Programming</td><td>Ladder Diagram (LD), Structured Text.</td><td>Embedded C / C++ / Arduino / STM32.</td><td>OS-based (Linux/Windows), Python, C++.</td></tr>
+                <tr><td>Best Used For</td><td>Factory conveyors, packaging lines, safety interlocks.</td><td>Smart appliances, robots, IoT sensor nodes.</td><td>PCs, industrial HMIs, vision/AI computers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4.4 -->
+      <section id="sec-4-4" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">4.4 Digital Gate Logic Problems (Maximum 3 Inputs) <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-4"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <p><strong>Design Workflow:</strong> Engineering Situation &rarr; Define Inputs (A, B, C) &amp; Output (Y) &rarr; Build Truth Table (2<sup>n</sup> rows: 4 rows for 2 inputs, 8 rows for 3 inputs) &rarr; Write Sum-of-Products (SOP) Boolean Equation &rarr; Draw Logic Gate Schematic.</p>
+
+          <div class="review-flag-box">
+            <strong>⚠️ Lecturer Review Note:</strong> In the source syllabus text, sub-items under 4.4 appear numbered as 4.4.1, 4.3.2, and 4.3.3 (the last two appear intended as 4.4.2 and 4.4.3). Confirm against the master syllabus PDF.
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-4-1",
+            title: "2-Input Machine Guard Safety Interlock (Situation → Truth Table → Equation)",
+            level: "Basic",
+            problem: "A drilling machine motor (Y = 1) shall run ONLY when the Power Switch is ON (A = 1) AND the Safety Guard is closed (B = 1). Construct the truth table and Boolean equation.",
+            given: "Inputs: A (Power Switch: 1 = ON), B (Safety Guard: 1 = Closed)<br>Output: Y (Motor: 1 = RUN)",
+            required: "Truth table, Boolean equation, and gate selection",
+            formula: "2-input AND condition: <em>Y = A &middot; B</em>",
+            steps: "Rows (A, B &rarr; Y):<br>(0, 0 &rarr; 0) | (0, 1 &rarr; 0) | (1, 0 &rarr; 0) | <strong>(1, 1 &rarr; 1)</strong>.<br>Only row (1,1) produces Y = 1, giving <em>Y = A &middot; B</em>.",
+            answer: "Y = A · B (Single 2-input AND gate)",
+            interpretation: "Opening the safety guard (B = 0) immediately forces Y = 0 regardless of the power switch state."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-4-2",
+            title: "3-Input Boiler Over-Temperature Alarm",
+            level: "Intermediate",
+            problem: "An industrial boiler alarm (Y = 1) activates when the System is Enabled (A = 1) AND either Temperature is High (B = 1) OR Pressure is High (C = 1). Derive the Boolean equation and list all input combinations that trigger the alarm.",
+            given: "3 inputs: A (Enable), B (High Temp), C (High Pressure) &rarr; 2<sup>3</sup> = 8 rows",
+            required: "Boolean equation and active truth-table rows",
+            formula: "<em>Y = A &middot; (B + C)</em>",
+            steps: "Evaluate <em>Y = 1</em> when A = 1 and (B = 1 or C = 1):<br>&bull; (1, 0, 1) &rarr; Y = 1<br>&bull; (1, 1, 0) &rarr; Y = 1<br>&bull; (1, 1, 1) &rarr; Y = 1<br>All other 5 combinations give Y = 0. Schematic: feed B and C into a 2-input OR gate, then feed that output and A into a 2-input AND gate.",
+            answer: "Y = A · (B + C); Active for (A,B,C) = (1,0,1), (1,1,0), (1,1,1)",
+            interpretation: "Using 1 OR gate + 1 AND gate requires only 2 standard logic gates instead of three 3-input AND gates."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-4-3",
+            title: "3-Input Automated Water Tank Pump Control (With NOT Gate)",
+            level: "Challenging",
+            problem: "A coolant pump (Y = 1) turns ON when the Manual Override is pressed (A = 1), OR when the Tank Level is NOT Full (B = 0) AND the Flow Sensor detects no blockage (C = 1). Write the Boolean equation and simplify/verify.",
+            given: "A = Manual Override (1 = pressed), B = Tank Full sensor (1 = full, so B&#773; = not full), C = Flow OK (1 = OK)",
+            required: "Boolean expression and logic gate implementation",
+            formula: "<em>Y = A + (B&#773; &middot; C)</em>",
+            steps: "1. 'Tank NOT Full' = <em>B&#773;</em> (1 NOT gate on B).<br>2. 'NOT Full AND Flow OK' = <em>B&#773; &middot; C</em> (1 AND gate).<br>3. 'Manual Override OR automatic condition' = <em>A + (B&#773; &middot; C)</em> (1 OR gate).<br>4. Output Y = 1 for rows: (0,0,1) [auto], and all four rows where A = 1: (1,0,0), (1,0,1), (1,1,0), (1,1,1).",
+            answer: "Y = A + (B̄ · C) using 1 NOT gate, 1 AND gate, and 1 OR gate",
+            interpretation: "Always map active-high/low sensor wording carefully: 'NOT full' requires an inverter (NOT gate) before the AND gate."
+          })}
+
+          <div class="mistake-box">
+            <h4>⚠️ Common Student Mistakes in Topic 4.0</h4>
+            <ul>
+              <li><strong>Missing rows in a 3-input truth table:</strong> A 3-input system ALWAYS has 2<sup>3</sup> = <strong>8 rows</strong> (000 through 111).</li>
+              <li><strong>Confusing NAND/NOR with inverted inputs:</strong> <em>(A &middot; B)&#773; &ne; A&#773; &middot; B&#773;</em>; by De Morgan's Law, <em>(A &middot; B)&#773; = A&#773; + B&#773;</em>.</li>
+              <li><strong>H-Bridge shoot-through:</strong> Turning on both transistors on the same vertical leg (Q1+Q3 or Q2+Q4) shorts V<sub>cc</sub> directly to GND.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE LOGIC GATE SIMULATOR -->
+      <section id="sec-4-sim" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">⚡ Interactive Logic Gate &amp; Truth Table Simulator <span class="auth-badge badge-supp">Interactive Lab</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-sim"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div class="sim-card">
+            <div class="sim-header"><span>Live Digital Logic Gate Bench</span><span>Topic 4.1.4 Simulator</span></div>
+            <div class="sim-body">
+              <div class="sim-controls" style="grid-template-columns: minmax(180px, 260px) 1fr;">
+                <div class="sim-field">
+                  <label for="t4-gate-select">Select Logic Gate</label>
+                  <select id="t4-gate-select">
+                    <option value="AND">AND Gate</option>
+                    <option value="OR">OR Gate</option>
+                    <option value="NOT">NOT Gate (Inverter)</option>
+                    <option value="NAND">NAND Gate</option>
+                    <option value="NOR">NOR Gate</option>
+                    <option value="XOR">XOR Gate</option>
+                    <option value="XNOR">XNOR Gate</option>
+                  </select>
+                </div>
+                <div class="sim-field">
+                  <label>Toggle Digital Inputs (Click to switch 0 / 1)</label>
+                  <div class="gate-switch-row">
+                    <button type="button" class="gate-toggle-btn" id="t4-in-a">Input A = 0</button>
+                    <button type="button" class="gate-toggle-btn" id="t4-in-b">Input B = 0</button>
+                    <span class="led-indicator" id="t4-led-out">⚪ Output Y = 0</span>
+                  </div>
+                </div>
+              </div>
+              <div id="t4-gate-expr" style="margin-bottom:0.75rem; color:#0B2A4A;"></div>
+              <div class="eet-table-wrap" style="max-width:340px; margin:0;">
+                <table class="eet-table">
+                  <thead><tr><th>Input A</th><th>Input B</th><th>Output Y</th></tr></thead>
+                  <tbody id="t4-tt-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="sec-4-quiz" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📝 Topic 4.0 Reinforcement Quiz (10 Questions)</h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-quiz"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div id="quiz-container-4" class="quiz-container"></div>
+          ${formatSyncCard(4)}
+        </div>
+      </section>
+
+      <div class="ref-box">
+        <h3>Topic 4.0 References (APA 7th Edition)</h3>
+        <ol>
+          <li>Floyd, T. L., &amp; Buchla, D. M. (2021). <em>Principles of Electric Circuits: Conventional Current</em> (10th ed.). Pearson Education (US).</li>
+          <li>Hambley, A. R. (2019). <em>Electrical Engineering: Principles &amp; Applications</em> (7th ed.). Pearson Education Limited.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+
+  ${getFooter()}
+  ${getCommonScripts()}
+  <script>
+    const topic4QuizData = ${JSON.stringify(topic4Quiz)};
+    document.addEventListener('DOMContentLoaded', () => {
+      EETTracker.init('4');
+      EETQuiz.init('4', topic4QuizData);
+    });
+  </script>
+</body>
+</html>`;
+
+fs.writeFileSync(path.join(__dirname, 'topic4.html'), html, 'utf8');
+console.log('Generated topic4.html successfully.');

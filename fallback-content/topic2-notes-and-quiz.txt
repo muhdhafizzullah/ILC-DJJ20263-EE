@@ -1,0 +1,23 @@
+====================================================================
+DJJ20263 – ELECTRICAL AND ELECTRONIC TECHNOLOGY
+Politeknik Merlimau Melaka (PMM) • Department of Mechanical Engineering
+TOPIC 2.0: ELECTROMAGNETISMS AND ELECTROSTATIC (W4–W6 | Quiz 1 & Test 1)
+====================================================================
+
+[OPTION B – PLAIN-TEXT SUMMARY FOR GOOGLE SITES]
+- 2.1 Permanent vs Temporary magnets; Ferromagnetic, Paramagnetic, Diamagnetic materials; Electrostatic charges (like repel, unlike attract).
+- 2.2 N-S polarity; Faraday's Law (e = -N dPhi/dt) & Lenz's Law; MMF = NI, H = NI/l, Phi = BA, B = mu*H, Reluctance S = l/(mu*A).
+- 2.3 Magnetic flux from current: Single conductor (Right-Hand Grip Rule), Two parallel conductors (same direction attract, opposite repel), Solenoid.
+- 2.4 Self & Mutual inductance; W_L = 0.5*L*I²; W_C = 0.5*C*V²; Series/Parallel L & C (capacitors opposite to resistors); Transformer V1/V2 = N1/N2 = I2/I1, E = 4.44*f*N*Phi_m.
+
+[OPTION B – QUIZ BANK READY FOR GOOGLE FORMS (* = Correct Answer)]
+Q1. High-permeability core material: A) Diamagnetic B) Paramagnetic C) Ferromagnetic* D) Insulator
+Q2. Why soft iron for electromagnets? A) Permanent magnetism B) Easily magnetised & demagnetised* C) Non-magnetic D) Infinite reluctance
+Q3. Lenz's Law states induced EMF: A) Aids flux change B) Opposes flux change* C) Constant D) DC only
+Q4. 400 turns, 2.5 A, length 0.50 m -> MMF & H: A) 1000 A-t, 2000 A/m* B) 160 A-t, 320 A/m C) 1000 A-t, 500 A/m D) 200 A-t, 400 A/m
+Q5. SI unit of magnetic flux density B: A) Weber B) Tesla* C) Henry D) Farad
+Q6. Two parallel wires with current in SAME direction: A) Repel B) Attract* C) No force D) Rotate
+Q7. Energy in 0.4 H inductor at 5 A: A) 1.0 J B) 2.0 J C) 5.0 J* D) 10.0 J
+Q8. 6 uF and 3 uF capacitors in SERIES: A) 9 uF B) 4.5 uF C) 2 uF* D) 1.5 uF
+Q9. Ideal transformer N1=1000, N2=100, V1=230 V -> V2: A) 2300 V B) 23 V* C) 115 V D) 2.3 V
+Q10. Why laminate transformer cores? A) Increase eddy currents B) Reduce eddy current losses* C) Allow DC D) Remove secondary

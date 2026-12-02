@@ -1,0 +1,23 @@
+====================================================================
+DJJ20263 – ELECTRICAL AND ELECTRONIC TECHNOLOGY
+Politeknik Merlimau Melaka (PMM) • Department of Mechanical Engineering
+TOPIC 3.0: MOTOR & GENERATOR (W7–W10 | Test 2)
+====================================================================
+
+[OPTION B – PLAIN-TEXT SUMMARY FOR GOOGLE SITES]
+- 3.1 Definitions: Generator, DC motor, AC motor, Induction, Synchronous, Stepper, Brushless (BLDC), Servo motor.
+- 3.2 Basic components: Rotor, Stator, Coil, Shaft, Bearing, Brush, Commutator (DC), Slip ring (AC).
+- 3.3 Fleming's Right-Hand Rule (Generator) & Left-Hand Rule (Motor); Torque T = 60*P/(2*pi*N); Efficiency = (P_out/P_in)*100%; DC vs AC comparison.
+- 3.4 Induction motor formulas: N_s = 120*f/P; s = (N_s - N_r)/N_s; N_r = N_s*(1 - s); f_r = s*f.
+
+[OPTION B – QUIZ BANK READY FOR GOOGLE FORMS (* = Correct Answer)]
+Q1. Motor rotating in discrete digital steps: A) Induction B) Stepper* C) Synchronous D) Universal
+Q2. Key feature of Servo Motor: A) No stator B) Closed-loop feedback sensor* C) 50 Hz only D) Slip rings
+Q3. Commutator function in DC motor: A) Reduce friction B) Reverse armature current every half-turn* C) Change frequency D) Cooling
+Q4. Transfers current without reversing polarity: A) Commutator B) Slip ring* C) Bearing D) Stator
+Q5. Hand rule for motor force direction: A) Fleming's Right-Hand B) Fleming's Left-Hand* C) Solenoid D) Lenz
+Q6. P_in = 5.0 kW, P_out = 4.25 kW -> Efficiency: A) 75% B) 80% C) 85%* D) 90%
+Q7. 4-pole, 50 Hz synchronous speed N_s: A) 1000 rpm B) 1440 rpm C) 1500 rpm* D) 3000 rpm
+Q8. 4-pole, 50 Hz motor at N_r = 1440 rpm -> % slip: A) 2% B) 4%* C) 5% D) 6%
+Q9. 50 Hz motor at 4% slip -> rotor frequency f_r: A) 2.0 Hz* B) 4.0 Hz C) 48 Hz D) 50 Hz
+Q10. Why induction motor cannot run at N_r = N_s under load: A) Bearings B) Zero relative motion -> zero induced rotor EMF/torque* C) Slip rings D) Zero supply f

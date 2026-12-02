@@ -1,0 +1,23 @@
+====================================================================
+DJJ20263 – ELECTRICAL AND ELECTRONIC TECHNOLOGY
+Politeknik Merlimau Melaka (PMM) • Department of Mechanical Engineering
+TOPIC 4.0: AUTOMATION CONTROL SYSTEM (W10–W14 | Test 2)
+====================================================================
+
+[OPTION B – PLAIN-TEXT SUMMARY FOR GOOGLE SITES]
+- 4.1 Open-loop vs Closed-loop; Diagrams (Block, Schematic, Terminal, Layout/Wiring, Ladder, Flowchart); Analogue vs Digital; AND, OR, NOT, NAND, NOR, XOR, XNOR; Binary & Boolean Algebra.
+- 4.2 Switches, Sensors & Transducers; Interfacing: (a) Transistor digital switch, (b) Active-High & Active-Low, (c) H-Bridge forward-reverse DC motor circuit.
+- 4.3 Programming levels; ROM, RAM, Register; PLC vs Microcontroller (MCU) vs Microprocessor (MPU).
+- 4.4 Max 3-input digital gate logic: Situation -> Truth Table -> Boolean Equation -> Logic Gate Schematic.
+
+[OPTION B – QUIZ BANK READY FOR GOOGLE FORMS (* = Correct Answer)]
+Q1. Distinguishes closed-loop from open-loop: A) Bigger PSU B) Feedback sensor comparing output to setpoint* C) No actuator D) Manual switch
+Q2. Gate outputting 1 ONLY when inputs differ: A) AND B) NAND C) XOR* D) XNOR
+Q3. De Morgan equivalent of (A + B)_bar: A) A_bar + B_bar B) A_bar * B_bar* C) A*B D) A+B
+Q4. Decimal value of binary 1011_2: A) 9 B) 10 C) 11* D) 13
+Q5. Active-Low switch logic level when PRESSED: A) Logic 1 B) Logic 0 (LOW)* C) Floating D) AC
+Q6. H-Bridge transistors ON for FORWARD: A) Q1+Q3 B) Q1+Q4* C) Q2+Q4 D) All four
+Q7. Purpose of flyback diode across relay coil: A) More current B) Suppress inductive voltage spike* C) DC to AC D) Slow clock
+Q8. Volatile runtime memory: A) ROM B) RAM* C) Flash D) HDD
+Q9. Rugged 24 V factory controller using Ladder Logic: A) PLC* B) Desktop MPU C) 7-seg D) Regulator
+Q10. Guard A AND (Left B OR Foot C): A) A + B*C B) A*(B + C)* C) A*B*C D) (A+B)*C

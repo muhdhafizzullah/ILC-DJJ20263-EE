@@ -1,0 +1,403 @@
+const fs = require('fs');
+const path = require('path');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+
+const topic3Quiz = [
+  {
+    tag: "3.1",
+    question: "Which type of electric motor rotates in precise discrete angular steps in response to digital input pulses, making it popular in 3D printers and CNC stages?",
+    options: ["Squirrel-cage induction motor", "Stepper motor", "Synchronous AC generator", "Universal AC motor"],
+    correct: 1,
+    explanation: "A stepper motor divides a full 360° revolution into discrete steps (e.g., 1.8°/step = 200 steps/rev) for open-loop positioning."
+  },
+  {
+    tag: "3.1",
+    question: "What distinguishes a Servo Motor from a standard DC or stepper motor?",
+    options: [
+      "It has no stator windings",
+      "It incorporates a closed-loop feedback sensor (encoder/potentiometer) to precisely control position, speed, or torque",
+      "It can only run at 50 Hz mains frequency",
+      "It uses permanent slip rings instead of a controller"
+    ],
+    correct: 1,
+    explanation: "A servo motor uses continuous position/velocity feedback so its controller corrects any error against the target setpoint."
+  },
+  {
+    tag: "3.2",
+    question: "What is the primary function of the commutator in a brushed DC motor?",
+    options: [
+      "To reduce friction on the rotating shaft",
+      "To periodically reverse armature current direction every half-turn so torque remains unidirectional",
+      "To convert mechanical speed into AC frequency",
+      "To cool the stator core"
+    ],
+    correct: 1,
+    explanation: "The split-ring commutator acts as a mechanical rectifier/reversing switch, keeping rotational torque in the same direction."
+  },
+  {
+    tag: "3.2",
+    question: "Which component transfers electrical current to a rotating coil WITHOUT reversing current polarity (used in AC generators/wound-rotor AC motors)?",
+    options: ["Commutator", "Slip ring", "Ball bearing", "Laminated stator"],
+    correct: 1,
+    explanation: "Continuous circular slip rings maintain uninterrupted sliding electrical contact without reversing current direction."
+  },
+  {
+    tag: "3.3",
+    question: "Which hand rule is used to determine the direction of FORCE (motion) on a current-carrying conductor inside a motor?",
+    options: ["Fleming's Right-Hand Rule", "Fleming's Left-Hand Rule", "Right-Hand Solenoid Rule", "Lenz's Rule"],
+    correct: 1,
+    explanation: "Fleming's Left-Hand Rule applies to MOTORS (Force = Thumb, Field B = First finger, Current I = Second finger). Right-Hand Rule applies to GENERATORS."
+  },
+  {
+    tag: "3.3",
+    question: "An electric motor draws 5.0 kW of electrical input power and delivers 4.25 kW of mechanical shaft output power. What is its efficiency &eta;?",
+    options: ["75%", "80%", "85%", "90%"],
+    correct: 2,
+    explanation: "η = (P_out / P_in) × 100% = (4.25 / 5.0) × 100% = 85.0%."
+  },
+  {
+    tag: "3.4",
+    question: "Calculate the synchronous speed N_s of a 4-pole, 3-phase induction motor connected to Malaysia's 50 Hz AC supply.",
+    options: ["1000 rpm", "1440 rpm", "1500 rpm", "3000 rpm"],
+    correct: 2,
+    explanation: "N_s = 120 × f / P = (120 × 50) / 4 = 6000 / 4 = 1500 rpm."
+  },
+  {
+    tag: "3.4",
+    question: "A 4-pole, 50 Hz induction motor runs at a full-load rotor speed of 1440 rpm. What is its percentage slip?",
+    options: ["2.0%", "4.0%", "5.0%", "6.0%"],
+    correct: 1,
+    explanation: "N_s = 1500 rpm. %s = [(N_s - N_r) / N_s] × 100% = [(1500 - 1440) / 1500] × 100% = (60 / 1500) × 100% = 4.0%."
+  },
+  {
+    tag: "3.4",
+    question: "If a 50 Hz induction motor operates with a slip of 4% (s = 0.04), what is the rotor current frequency f_r?",
+    options: ["2.0 Hz", "4.0 Hz", "48.0 Hz", "50.0 Hz"],
+    correct: 0,
+    explanation: "Rotor frequency f_r = s × f = 0.04 × 50 Hz = 2.0 Hz."
+  },
+  {
+    tag: "3.4",
+    question: "Why can a 3-phase induction motor NEVER run at exactly synchronous speed (s = 0) under load?",
+    options: [
+      "Because the bearings overheat at synchronous speed",
+      "Because at N_r = N_s there is zero relative motion between stator flux and rotor bars, so zero rotor EMF and zero torque are induced",
+      "Because slip rings disconnect at synchronous speed",
+      "Because supply frequency drops to zero"
+    ],
+    correct: 1,
+    explanation: "Induction motors rely on Faraday's Law: relative cutting of stator rotating magnetic field by rotor bars is required to induce rotor current and torque."
+  }
+];
+
+const html = `${getHead('Topic 3.0: Motor & Generator')}
+<body>
+  ${getHeader('topic3')}
+
+  <div class="page-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-title"><span>Topic 3 Contents</span></div>
+      <div class="sidebar-progress">
+        <div class="progress-header"><span>Topic 3 Progress</span><span id="progress-text-3">0%</span></div>
+        <div class="progress-bar-bg"><div id="progress-bar-3" class="progress-bar-fill"></div></div>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-1" class="section-chk" data-topic="3" data-section="sec-3-1"><a href="#sec-3-1" class="toc-link">3.1 Types of Generators &amp; Motors</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-2" class="section-chk" data-topic="3" data-section="sec-3-2"><a href="#sec-3-2" class="toc-link">3.2 Basic Machine Components</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-3" class="section-chk" data-topic="3" data-section="sec-3-3"><a href="#sec-3-3" class="toc-link">3.3 Operating Principles, Fleming's Rules &amp; DC vs AC</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-4" class="section-chk" data-topic="3" data-section="sec-3-4"><a href="#sec-3-4" class="toc-link">3.4 Synchronous Speed, Slip, Rotor Speed &amp; Frequency</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-sim" class="section-chk" data-topic="3" data-section="sec-3-sim"><a href="#sec-3-sim" class="toc-link">⚡ Induction Motor Slip &amp; Speed Simulator</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-quiz" class="section-chk" data-topic="3" data-section="sec-3-quiz"><a href="#sec-3-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
+      </ul>
+    </aside>
+
+    <main class="content-area">
+      <div class="topic-header">
+        <span class="topic-badge">Topic 3.0 • W7–W10 • 7h Lecture, 3h Tutorial • Test 2</span>
+        <h1 class="topic-title">Motor &amp; Generator</h1>
+        <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Understand electrical machine construction, operating principles, and induction motor speed/slip calculations.</p>
+      </div>
+
+      <!-- SECTION 3.1 -->
+      <section id="sec-3-1" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">3.1 Definitions of Generator &amp; Electric Motors <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-1"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Machine Type</th><th>Definition &amp; Core Operating Characteristic</th><th>Common Engineering Applications</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Generator</strong></td><td>Electromechanical machine converting <em>mechanical</em> energy into <em>electrical</em> energy via electromagnetic induction.</td><td>Power stations, backup diesel gensets, car alternators.</td></tr>
+                <tr><td><strong>DC Motor</strong></td><td>Converts DC electrical power into mechanical rotation using magnetic interaction with armature current (easy speed control).</td><td>Cordless drills, EV traction, conveyors, car starters.</td></tr>
+                <tr><td><strong>AC Motor</strong></td><td>Driven by alternating current (single-phase or three-phase); rugged, low-maintenance industrial workhorse.</td><td>Pumps, HVAC fans, factory compressors, lathes.</td></tr>
+                <tr><td><strong>Induction Motor</strong></td><td>Asynchronous AC motor where rotor current is induced magnetically by the stator's rotating field (no rotor brushes needed in squirrel-cage type).</td><td>90%+ of industrial drives, escalators, workshop machinery.</td></tr>
+                <tr><td><strong>Synchronous Motor</strong></td><td>AC motor whose rotor locks onto and rotates at exact synchronous speed (<em>N<sub>r</sub> = N<sub>s</sub></em>, zero slip).</td><td>Power factor correction, precision constant-speed mills.</td></tr>
+                <tr><td><strong>Stepper Motor</strong></td><td>Brushless DC-pulsed motor that rotates in exact fixed angular steps without needing an encoder.</td><td>3D printers, CNC axes, camera gimbals, plotters.</td></tr>
+                <tr><td><strong>Brushless Motor (BLDC)</strong></td><td>Permanent-magnet rotor with electronic commutation (ESC); no carbon brushes &rarr; high efficiency, long life, low noise.</td><td>Drones, cooling fans, modern cordless tools, e-bikes.</td></tr>
+                <tr><td><strong>Servo Motor</strong></td><td>Motor integrated with a closed-loop feedback sensor (encoder/potentiometer) for high-accuracy angle, speed, and torque control.</td><td>Robotic arms, industrial CNC machines, automated valves.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.2 -->
+      <section id="sec-3-2" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">3.2 Basic Components of an Electrical Motor <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-2"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Component</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Stator</strong></td><td>Stationary outer housing and laminated magnetic core that produces the main or rotating magnetic field.</td></tr>
+                <tr><td><strong>Rotor</strong></td><td>Rotating inner assembly mounted on the shaft that interacts with the stator field to produce torque.</td></tr>
+                <tr><td><strong>Coil (Winding)</strong></td><td>Insulated copper wire turns carrying electric current to establish magnetic fields (field coil) or experience force (armature coil).</td></tr>
+                <tr><td><strong>Shaft</strong></td><td>Hardened steel central axle that transmits mechanical output torque from the rotor to the driven load (pulley/gearbox).</td></tr>
+                <tr><td><strong>Bearing</strong></td><td>Ball or roller support elements at both end-bells that allow smooth, low-friction rotor rotation while maintaining a tiny air gap.</td></tr>
+                <tr><td><strong>Brush</strong></td><td>Spring-loaded carbon/graphite blocks that conduct current between stationary terminals and a rotating commutator or slip ring.</td></tr>
+                <tr><td><strong>Commutator</strong></td><td>Segmented copper split-ring (in DC machines) that reverses armature current every half-turn so torque stays in one direction.</td></tr>
+                <tr><td><strong>Slip Ring</strong></td><td>Continuous copper/brass rings (in AC generators &amp; wound-rotor AC motors) that carry current to/from the rotor without reversing polarity.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 600 220" width="600" height="220" role="img" aria-label="Basic Electric Motor Components Cross-Section">
+              <!-- Outer Stator Frame -->
+              <circle cx="200" cy="110" r="88" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="3"/>
+              <!-- Stator Poles -->
+              <path d="M126 80 L156 80 L156 140 L126 140 Z" fill="#C92A2A" opacity="0.85"/>
+              <text x="141" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">N</text>
+              <path d="M244 80 L274 80 L274 140 L244 140 Z" fill="#1F5FA8" opacity="0.9"/>
+              <text x="259" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">S</text>
+              <!-- Rotor -->
+              <circle cx="200" cy="110" r="42" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="2.2"/>
+              <circle cx="200" cy="110" r="14" fill="#5B6675" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Coil slots -->
+              <circle cx="200" cy="76" r="5" fill="#E0A526" stroke="#0B2A4A"/>
+              <circle cx="200" cy="144" r="5" fill="#E0A526" stroke="#0B2A4A"/>
+              <circle cx="166" cy="110" r="5" fill="#E0A526" stroke="#0B2A4A"/>
+              <circle cx="234" cy="110" r="5" fill="#E0A526" stroke="#0B2A4A"/>
+              <!-- Callouts -->
+              <g font-size="12" font-weight="700" fill="#0B2A4A">
+                <line x1="270" y1="55" x2="345" y2="35" stroke="#0B2A4A" stroke-width="1.5"/>
+                <text x="352" y="39">Stator (Stationary Magnetic Frame)</text>
+                <line x1="236" y1="88" x2="345" y2="75" stroke="#0B2A4A" stroke-width="1.5"/>
+                <text x="352" y="79">Rotor &amp; Copper Coils (Rotating Core)</text>
+                <line x1="214" y1="110" x2="345" y2="115" stroke="#0B2A4A" stroke-width="1.5"/>
+                <text x="352" y="119">Shaft &amp; Bearings (Output Torque)</text>
+                <line x1="200" y1="152" x2="345" y2="155" stroke="#0B2A4A" stroke-width="1.5"/>
+                <text x="352" y="159">Air Gap (Magnetic Flux Coupling)</text>
+                <rect x="352" y="172" width="230" height="32" rx="6" fill="#F4F7FB" stroke="#1F5FA8"/>
+                <text x="362" y="192" font-size="11" fill="#1F5FA8">DC: Brushes + Commutator | AC: Slip Rings</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 3.1: Cross-sectional view of core electric motor components (stator, poles, rotor, windings, air gap, and shaft).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.3 -->
+      <section id="sec-3-3" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">3.3 Operating Principles, Fleming's Rules &amp; DC vs AC Motors <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-3"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <h3 style="color:#0B2A4A; margin-bottom:0.5rem;">3.3.1 Fleming's Right-Hand &amp; Left-Hand Rules</h3>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Rule</th><th>Applies To</th><th>Thumb</th><th>First Finger</th><th>Second Finger</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Fleming's Right-Hand Rule</strong></td><td><strong>Generator</strong> (Mechanical &rarr; Electrical)</td><td>Direction of <strong>Motion</strong> (Force)</td><td>Magnetic <strong>Field</strong> (N &rarr; S)</td><td>Induced <strong>Current</strong> (EMF)</td></tr>
+                <tr><td><strong>Fleming's Left-Hand Rule</strong></td><td><strong>Motor</strong> (Electrical &rarr; Mechanical)</td><td>Direction of <strong>Force / Motion</strong></td><td>Magnetic <strong>Field</strong> (N &rarr; S)</td><td>Supplied <strong>Current</strong> (+ &rarr; &minus;)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">3.3.2 Voltage, Torque, Speed &amp; Motor Efficiency</h3>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Mechanical Shaft Power &amp; Torque</div>
+              <div class="formula-math"><var>P</var><sub>out</sub> = <var>T</var><var>&omega;</var> = <span class="frac"><span>2&pi;<var>NT</var></span><span>60</span></span></div>
+              <div class="formula-units"><em>T</em> = torque (N&middot;m), <em>N</em> = speed (rpm), <em>P<sub>out</sub></em> in W.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Motor Efficiency</div>
+              <div class="formula-math"><var>&eta;</var> = <span class="frac"><span><var>P</var><sub>out</sub></span><span><var>P</var><sub>in</sub></span></span> &times; 100%</div>
+              <div class="formula-units"><em>P<sub>in</sub> = V I</em> (DC) or <em>&radic;3 V<sub>L</sub> I<sub>L</sub> cos&phi;</em> (3-phase AC).</div>
+            </div>
+          </div>
+
+          <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">3.3.3 &amp; 3.3.4 DC Motor vs AC Induction Motor Comparison</h3>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Feature</th><th>DC Motor (Brushed)</th><th>AC Induction Motor (3-Phase)</th></tr></thead>
+              <tbody>
+                <tr><td>Supply</td><td>Direct Current (battery, DC rectifier).</td><td>Alternating Current (230 V 1-&phi; or 400 V 3-&phi;).</td></tr>
+                <tr><td>Working Mechanism</td><td>Commutator &amp; brushes switch armature current inside a stationary field.</td><td>Stator produces a rotating magnetic field that induces rotor current (no brushes).</td></tr>
+                <tr><td>Starting Torque &amp; Speed Control</td><td>High starting torque; simple voltage/PWM speed control.</td><td>Self-starting (3-&phi;); speed controlled via Variable Frequency Drive (VFD).</td></tr>
+                <tr><td>Maintenance</td><td>Higher (carbon brushes &amp; commutator wear out).</td><td>Very low (rugged, no sliding brush contacts).</td></tr>
+                <tr><td>Typical Applications</td><td>Electric vehicles, cranes, hoists, portable battery tools.</td><td>Factory pumps, compressors, conveyors, lathes, HVAC chillers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.4 -->
+      <section id="sec-3-4" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">3.4 Synchronous Speed, Slip, Rotor Speed &amp; Rotor Frequency <span class="auth-badge badge-official">Official Syllabus</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-4"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Synchronous Speed</div>
+              <div class="formula-math"><var>N</var><sub>s</sub> = <span class="frac"><span>120<var>f</var></span><span><var>P</var></span></span></div>
+              <div class="formula-units"><em>f</em> = supply frequency (Hz), <em>P</em> = number of stator poles (2, 4, 6, 8...).</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Fractional &amp; Percentage Slip</div>
+              <div class="formula-math"><var>s</var> = <span class="frac"><span><var>N</var><sub>s</sub> &minus; <var>N</var><sub>r</sub></span><span><var>N</var><sub>s</sub></span></span></div>
+              <div class="formula-units">Percentage slip: <em>%s = s &times; 100%</em>. Typical full-load slip is 2%–6%.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Rotor Speed &amp; Rotor Frequency</div>
+              <div class="formula-math"><var>N</var><sub>r</sub> = <var>N</var><sub>s</sub>(1 &minus; <var>s</var>) &nbsp;|&nbsp; <var>f</var><sub>r</sub> = <var>s</var><var>f</var></div>
+              <div class="formula-units"><em>N<sub>r</sub></em> in rpm; <em>f<sub>r</sub></em> in Hz. At standstill (<em>N<sub>r</sub>=0</em>), <em>s=1</em> and <em>f<sub>r</sub>=f</em>.</div>
+            </div>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-3-1",
+            title: "Synchronous Speed of a 6-Pole AC Motor",
+            level: "Basic",
+            problem: "A 6-pole, 3-phase induction motor is connected to a 50 Hz Malaysian industrial power supply. Calculate its synchronous speed N<sub>s</sub>.",
+            given: "<em>P</em> = 6 poles, <em>f</em> = 50 Hz",
+            required: "Synchronous speed <em>N<sub>s</sub></em> (rpm)",
+            formula: "<em>N<sub>s</sub> = 120 f / P</em>",
+            steps: "<em>N<sub>s</sub></em> = (120 &times; 50) / 6 = 6000 / 6 = <strong>1000 rpm</strong>",
+            answer: "N<sub>s</sub> = 1000 rpm",
+            interpretation: "More poles produce a lower synchronous speed (2 poles = 3000 rpm, 4 poles = 1500 rpm, 6 poles = 1000 rpm at 50 Hz)."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-3-2",
+            title: "Slip and Rotor Frequency Under Full Load",
+            level: "Intermediate",
+            problem: "A 4-pole, 50 Hz induction motor drives a centrifugal water pump at a measured shaft speed of 1425 rpm. Calculate (a) synchronous speed, (b) percentage slip, and (c) rotor current frequency.",
+            given: "<em>P</em> = 4, <em>f</em> = 50 Hz, <em>N<sub>r</sub></em> = 1425 rpm",
+            required: "(a) <em>N<sub>s</sub></em>, (b) <em>%s</em>, (c) <em>f<sub>r</sub></em>",
+            formula: "<em>N<sub>s</sub> = 120f/P</em> &nbsp;|&nbsp; <em>s = (N<sub>s</sub> &minus; N<sub>r</sub>)/N<sub>s</sub></em> &nbsp;|&nbsp; <em>f<sub>r</sub> = s &times; f</em>",
+            steps: "(a) <em>N<sub>s</sub></em> = (120 &times; 50) / 4 = <strong>1500 rpm</strong><br>(b) <em>s</em> = (1500 &minus; 1425) / 1500 = 75 / 1500 = <strong>0.05 (5.0%)</strong><br>(c) <em>f<sub>r</sub></em> = 0.05 &times; 50 Hz = <strong>2.5 Hz</strong>",
+            answer: "N<sub>s</sub> = 1500 rpm | Slip = 5.0% | f<sub>r</sub> = 2.5 Hz",
+            interpretation: "At full load, the rotor current oscillates slowly at just 2.5 Hz—indicating healthy, low-slip operation."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-3-3",
+            title: "Motor Torque, Output Power & Efficiency",
+            level: "Challenging",
+            problem: "A 4-pole, 50 Hz induction motor operates with 4% slip while delivering 3.75 kW mechanical power to a workshop compressor. If the electrical input power is 4.40 kW, calculate (a) rotor speed N<sub>r</sub>, (b) shaft torque T, and (c) motor efficiency &eta;.",
+            given: "<em>P</em> = 4, <em>f</em> = 50 Hz, <em>s</em> = 0.04, <em>P<sub>out</sub></em> = 3750 W, <em>P<sub>in</sub></em> = 4400 W",
+            required: "(a) <em>N<sub>r</sub></em> (rpm), (b) Torque <em>T</em> (N&middot;m), (c) Efficiency <em>&eta;</em> (%)",
+            formula: "<em>N<sub>r</sub> = N<sub>s</sub>(1 &minus; s)</em> &nbsp;|&nbsp; <em>T = 60 P<sub>out</sub> / (2&pi; N<sub>r</sub>)</em> &nbsp;|&nbsp; <em>&eta; = (P<sub>out</sub>/P<sub>in</sub>)&times;100%</em>",
+            steps: "(a) <em>N<sub>s</sub></em> = 1500 rpm &rarr; <em>N<sub>r</sub></em> = 1500 &times; (1 &minus; 0.04) = <strong>1440 rpm</strong><br>(b) <em>T</em> = (60 &times; 3750) / (2&pi; &times; 1440) = 225000 / 9047.79 = <strong>24.87 N&middot;m</strong><br>(c) <em>&eta;</em> = (3750 / 4400) &times; 100% = <strong>85.23%</strong>",
+            answer: "N<sub>r</sub> = 1440 rpm | T = 24.87 N&middot;m | &eta; = 85.23%",
+            interpretation: "The remaining 650 W (4400 &minus; 3750 W) is dissipated as copper I²R, iron core, friction, and windage losses."
+          })}
+
+          <div class="mistake-box">
+            <h4>⚠️ Common Student Mistakes in Topic 3.0</h4>
+            <ul>
+              <li><strong>Using pole pairs instead of total poles:</strong> In <em>N<sub>s</sub> = 120f/P</em>, <em>P</em> is the <em>total number of poles</em> (e.g., 4 for a 4-pole motor, NOT 2).</li>
+              <li><strong>Forgetting to convert % slip to decimal:</strong> In <em>f<sub>r</sub> = s &times; f</em> and <em>N<sub>r</sub> = N<sub>s</sub>(1 &minus; s)</em>, use <em>s = 0.04</em>, not 4.</li>
+              <li><strong>Mixing up Fleming's Left &amp; Right Hand Rules:</strong> Remember <strong>L</strong>eft = <strong>M</strong>otor (force), <strong>R</strong>ight = <strong>G</strong>enerator (current).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULATOR -->
+      <section id="sec-3-sim" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">⚡ Interactive Induction Motor Speed &amp; Slip Simulator <span class="auth-badge badge-supp">Interactive Lab</span></h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-sim"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div class="sim-card">
+            <div class="sim-header"><span>AC Induction Motor Explorer</span><span>Topic 3.4 Live Calculator</span></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="sim-field"><label for="t3-f">Supply Frequency f (Hz)</label><input type="number" id="t3-f" value="50" step="5"></div>
+                <div class="sim-field"><label for="t3-p">Number of Poles P (Even)</label><input type="number" id="t3-p" value="4" step="2" min="2"></div>
+                <div class="sim-field"><label for="t3-nr">Measured Rotor Speed N<sub>r</sub> (rpm)</label><input type="number" id="t3-nr" value="1440" step="10"></div>
+              </div>
+              <button type="button" class="sim-btn" id="sim-t3-calc">Calculate Motor Parameters</button>
+              <div id="sim-t3-out" class="sim-output"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="sec-3-quiz" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📝 Topic 3.0 Reinforcement Quiz (10 Questions)</h2>
+          </div>
+          <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-quiz"><span>Mark as done</span></label>
+        </div>
+        <div class="section-body">
+          <div id="quiz-container-3" class="quiz-container"></div>
+          ${formatSyncCard(3)}
+        </div>
+      </section>
+
+      <div class="ref-box">
+        <h3>Topic 3.0 References (APA 7th Edition)</h3>
+        <ol>
+          <li>Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
+          <li>Hambley, A. R. (2019). <em>Electrical Engineering: Principles &amp; Applications</em> (7th ed.). Pearson Education Limited.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+
+  ${getFooter()}
+  ${getCommonScripts()}
+  <script>
+    const topic3QuizData = ${JSON.stringify(topic3Quiz)};
+    document.addEventListener('DOMContentLoaded', () => {
+      EETTracker.init('3');
+      EETQuiz.init('3', topic3QuizData);
+    });
+  </script>
+</body>
+</html>`;
+
+fs.writeFileSync(path.join(__dirname, 'topic3.html'), html, 'utf8');
+console.log('Generated topic3.html successfully.');

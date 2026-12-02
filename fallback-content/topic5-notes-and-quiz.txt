@@ -1,0 +1,23 @@
+====================================================================
+DJJ20263 – ELECTRICAL AND ELECTRONIC TECHNOLOGY
+Politeknik Merlimau Melaka (PMM) • Department of Mechanical Engineering
+TOPIC 5.0: PRACTICAL & LABORATORY SKILLS (10h Practical | CLO2 & CLO3)
+====================================================================
+
+[OPTION B – PLAIN-TEXT SUMMARY FOR GOOGLE SITES]
+- 5.1 Lab Safety & SOP: PPE, dry hands, de-energise before wiring, verify polarity & current limit before power-on, group roles.
+- 5.2 Data Analysis: % Error = |Measured - Theoretical|/|Theoretical| * 100%, V-I graph best-fit line & gradient R = dV/dI, tolerance discussion.
+- 5.3 Lab Equipment: DMM (Voltage parallel, Current series, Resistance power-OFF), Bench DC PSU, Oscilloscope, Function Generator, Breadboard.
+- CLO3 Report: Objectives, Theory (APA 7th), Apparatus, Procedure, Results/Graphs, Error Discussion, Conclusion.
+
+[OPTION B – QUIZ BANK READY FOR GOOGLE FORMS (* = Correct Answer)]
+Q1. First step before powering on breadboard: A) Max voltage B) Check polarity, shorts & current limit* C) Touch IC D) Measure ohms live
+Q2. DMM connection for VOLTAGE: A) Series B) Parallel* C) Power OFF D) Earth only
+Q3. DMM connection for CURRENT: A) Parallel B) Series (break loop)* C) Power OFF D) Neutral-earth
+Q4. Power supply state when measuring RESISTANCE: A) ON 12 V B) OFF & isolated* C) AC 230 V D) With ammeter
+Q5. Oscilloscope 4.0 div peak-to-peak at 2 V/div -> Peak V_m: A) 8.0 V B) 4.0 V* C) 2.0 V D) 1.0 V
+Q6. Breadboard inner rows a1-e1: A) Isolated B) Shorted horizontally in 5-hole strip* C) Vertical rails D) Need 5 V
+Q7. Theoretical 25.0 mA, Measured 24.0 mA -> % Error: A) 1.0% B) 4.0%* C) 4.17% D) 2.5%
+Q8. Gradient dV/dI of V vs I graph represents: A) Power B) Resistance (Ohm)* C) Conductance D) Frequency
+Q9. Valid reason for ~3% lab error: A) Ohm's Law failed B) Resistor tolerance, contact & meter resistance* C) Missing date D) Gravity
+Q10. CLO assessing lab report independent learning & info management: A) CLO1 B) CLO2 C) CLO3 (A3, PLO11)* D) None
