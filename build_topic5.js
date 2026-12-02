@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const topic5Quiz = [
   {
@@ -116,6 +116,7 @@ const html = `${getHead('Topic 5.0: Practical & Laboratory Skills')}
         <h1 class="topic-title">Practical &amp; Laboratory Skills</h1>
         <p class="topic-meta">Aligned to <strong>CLO2 (P4, PLO5)</strong> &amp; <strong>CLO3 (A3, PLO11)</strong>: Safe experiment organisation, instrumentation mastery, data analysis, and independent lab reporting.</p>
       </div>
+      ${formatSlideDeckBar('topic5', 'DJJ20263_Topic_5_Practical.pdf', 'Topic 5.0 – Practical & Laboratory Skills')}
 
       <div class="review-flag-box">
         <strong>📌 Official Notice (No Fabricated Lab Sheets):</strong> Official Practical Task 1(P), 2(P), 3(P), and 3(A) lab instruction sheets were not supplied with the Course Outline. This module covers the official syllabus competencies (5.1–5.3) and laboratory fundamentals. Any sample experiment below is clearly labelled <strong>Supplementary</strong>. Students must follow the official Practical Task sheets issued in class by the lecturer.

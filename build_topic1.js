@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const topic1Quiz = [
   {
@@ -114,6 +114,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
         <h1 class="topic-title">Introduction to Electrical and Electronic</h1>
         <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Apply fundamental knowledge in electricity and electronics to solve engineering problems.</p>
       </div>
+      ${formatSlideDeckBar('topic1', 'DJJ20263_Topic_1_Introduction_Electrical_Electronic.pdf', 'Topic 1.0 – Introduction to Electrical & Electronic')}
 
       <!-- SECTION 1.1 -->
       <section id="sec-1-1" class="topic-section open">

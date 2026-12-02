@@ -248,24 +248,26 @@
       <a href="index.html" class="tool-btn" style="background:#0B2A4A; border-color:#E0A526; color:#FFE6A8;">🏠 Course Hub</a>
       <label for="topicSelect" style="font-size:0.82rem; color:#94A3B8; font-weight:700;">DECK:</label>
       <select id="topicSelect" class="select-topic">
-        <option value="outline">Course Outline (6 slides)</option>
-        <option value="topic1" selected>Topic 1.0: Intro to Electrical &amp; Electronic (10 slides)</option>
-        <option value="topic2">Topic 2.0: Electromagnetisms &amp; Electrostatic (10 slides)</option>
-        <option value="topic3">Topic 3.0: Motor &amp; Generator (9 slides)</option>
-        <option value="topic4">Topic 4.0: Automation Control System (10 slides)</option>
-        <option value="topic5">Topic 5.0: Practical &amp; Lab Skills (7 slides)</option>
+        <option value="outline">Course Outline (Official PDF)</option>
+        <option value="topic1" selected>Topic 1.0: Intro to Electrical &amp; Electronic</option>
+        <option value="topic2">Topic 2.0: Electromagnetisms &amp; Electrostatic</option>
+        <option value="topic3">Topic 3.0: Motor &amp; Generator</option>
+        <option value="topic4">Topic 4.0: Automation Control System</option>
+        <option value="topic5">Topic 5.0: Practical &amp; Lab Skills</option>
       </select>
     </div>
 
     <div class="toolbar-group">
       <button id="prevBtn" class="tool-btn">◀</button>
-      <span id="pageIndicator" class="page-indicator">1 / 10</span>
+      <span id="pageIndicator" class="page-indicator">1 / 1</span>
       <button id="nextBtn" class="tool-btn">▶</button>
       <input type="number" id="jumpInput" class="jump-input" min="1" max="10" value="1" title="Jump to slide">
       <button id="mobileToolsBtn" class="tool-btn mobile-drawer-btn">☰ Tools</button>
     </div>
 
     <div class="toolbar-group tools-collapsible" id="toolsDrawer">
+      <button id="sourceToggleBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;" title="Toggle Official PDF Deck (8K Vector) vs Summary Slides">📄 PDF Deck</button>
+      <a id="downloadPdfBtn" class="tool-btn" href="assets/slides/DJJ20263_Topic_1_Introduction_Electrical_Electronic.pdf" download style="text-decoration:none;" title="Download Official Topic PDF">📥 PDF</a>
       <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">➖</button>
       <span id="zoomLabel" class="zoom-badge">100%</span>
       <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">➕</button>
@@ -310,6 +312,7 @@
   <main class="presentation-container" id="presentationContainer">
     <div class="zoom-stage" id="zoomStage">
       <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="pdf-canvas" style="position:absolute; inset:0; width:100%; height:100%; display:none; background:#FFFFFF;"></canvas>
         <div id="slide-stage"></div>
         <canvas id="drawing-canvas"></canvas>
         <div id="laser-pointer"></div>
@@ -328,11 +331,27 @@
   </div>
 
   <script src="assets/js/tracker.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script>
     const DECKS = {"outline":{"name":"Course Outline (6 slides)","slides":[{"type":"cover","badge":"OFFICIAL COURSE OUTLINE • SIGNED 04.08.2025","title":"DJJ20263 – Electrical and Electronic Technology","subtitle":"Department of Mechanical Engineering • Politeknik Merlimau Melaka (PMM)","meta":"Credit Value: 3  |  Prerequisite: None  |  CA 50% + FE 50%"},{"title":"Course Synopsis","tag":"Official Syllabus","bullets":["Exposes Diploma Mechanical Engineering students to basic electrical circuit concepts and electronic components.","Covers application of electromagnetism in electrical machines, transformers, and usage of renewable energy.","Focuses on types of electrical circuits, voltage–current–resistance relationships, and electronic component functions.","Develops hands-on laboratory skills through practical demonstrations and SOP-compliant group experiments."]},{"title":"Course Learning Outcomes (CLO) & PLO Mapping","tag":"Official Syllabus","table":{"headers":["CLO","Official Statement","Domain / PLO"],"rows":[["CLO1","Apply fundamental knowledge in electricity, electronic, electromagnetisms and Electrostatics in motor and generator control systems to solve related problems.","C3, PLO1 (DK1–DK4)"],["CLO2","Organize appropriate experiments in groups according to Standard Operating Procedure.","P4, PLO5 (DK2, DK6)"],["CLO3","Demonstrate continuous learning and information management skills while engaging in independent acquisition of new knowledge and skills in laboratory report.","A3, PLO11 (DK8)"]]}},{"title":"Official Teaching Schedule & Assessment","tag":"Official Syllabus","table":{"headers":["Topic","Title","Contact Hours","Assessment","Weeks"],"rows":[["1.0","Introduction to Electrical & Electronic","6h Lec, 3h Tut","Test 1","W1–W3"],["2.0","Electromagnetisms & Electrostatic","5.5h Lec, 3h Tut","Quiz 1, Test 1","W4–W6"],["3.0","Motor & Generator","7h Lec, 3h Tut","Test 2","W7–W10"],["4.0","Automation Control System","7h Lec, 5h Tut","Test 2","W10–W14"],["5.0","Practical","10h Practical","Task 1(P), 2(P), 3(P), 3(A)","W3, W6–9, W11"]]}},{"title":"Assessment Breakdown & Totals","tag":"Official Course Outline","cards":[{"head":"Continuous Assessment (CA)","val":"50%","desc":"Quiz 1, Test 1, Test 2, Practical Tasks 1(P), 2(P), 3(P) & 3(A)."},{"head":"Final Examination (FE)","val":"50%","desc":"Comprehensive written assessment covering CLO1 across Topics 1.0–4.0."},{"head":"Total Contact Hours","val":"49.5 h","desc":"25.5 h Lecture • 14 h Tutorial • 10 h Practical."}]},{"title":"Official References (APA 7th Edition)","tag":"Official Course Outline","bullets":["Main: Bird, J. (2022). Bird's Electrical Circuit Theory and Technology (7th ed.). Taylor & Francis.","Additional: Floyd, T. L., & Buchla, D. M. (2021). Principles of Electric Circuits: Conventional Current (10th ed.). Pearson.","Additional: Bird, J. (2021/2022). Bird's Electrical and Electronic Principles and Technology (7th ed.). Routledge.","Additional: Hambley, A. R. (2019). Electrical Engineering: Principles & Applications (7th ed.). Pearson.","Additional: Wang, M. (2019). Understandable Electric Circuits: Key concepts (2nd ed.). IET."]}]},"topic1":{"name":"Topic 1.0: Intro to Electrical & Electronic (10 slides)","slides":[{"type":"cover","badge":"TOPIC 1.0 • W1–W3 • 6h LEC / 3h TUT • TEST 1","title":"Introduction to Electrical and Electronic","subtitle":"Components • Energy Sources & Grid • DC vs AC • Ohm's Law, Power & Resistor Circuits","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"1.1 Passive & Protective Components","tag":"Official Syllabus 1.1","table":{"headers":["Component","Symbol / Unit","Primary Function"],"rows":[["Resistor (R)","Rectangle / Ω","Limits current and divides voltage in a circuit."],["Inductor (L)","Coil loops / H","Stores energy in a magnetic field; opposes current change."],["Capacitor (C)","Parallel plates / F","Stores energy in an electric field; smooths voltage."],["Switch (SW)","Break contact","Opens or closes an electrical circuit manually/mechanically."],["Fuse & MCB","Box / Breaker","Overcurrent protection (Fuse melts; MCB trips & resets)."]]}},{"title":"1.1 Active, Switching & Magnetic Components","tag":"Official Syllabus 1.1","table":{"headers":["Component","Key Characteristic","Typical Application"],"rows":[["Diode (D)","One-way current flow (Anode → Cathode)","AC-to-DC bridge rectifiers, flyback protection."],["Transistor (BJT)","Small base current controls large collector current","Digital electronic switch, signal amplifier."],["Relay (RL)","Electromagnetic coil isolates & switches load","Motor starters, PLC outputs, automotive circuits."],["Transformer (T)","Steps AC voltage up/down via mutual induction","National Grid substations, 230 V → 12 V adapters."]]}},{"title":"1.2.1 Electric Energy Source Technologies","tag":"Official Syllabus 1.2.1","bullets":["Electromagnetic Induction: Hydro, wind, biomass (renewable); coal, gas, diesel turbines (non-renewable).","Photoelectric Effect: Solar PV panels convert sunlight photons directly into DC electricity.","Electrochemistry: Batteries (Li-ion, lead-acid) and hydrogen fuel cells.","Thermoelectric (Seebeck): Temperature gradient across dissimilar metals (thermocouples).","Piezoelectricity: Mechanical stress on crystals produces voltage (igniters, vibration sensors).","Static Electricity & Nuclear ('nucleus transformation'): Triboelectric charge; uranium fission plants."]},{"title":"1.2.2–1.2.3 Transmission, National Grid & Cable Colours","tag":"Updated Malaysian Info","bullets":["Conductor Resistance: R = ρl / A (increases with length l and temperature; decreases with larger area A).","Peninsular Malaysia National Grid (TNB): 500 kV / 275 kV / 132 kV transmission → 33 / 22 / 11 kV distribution → 400 V (3-phase) & 230 V (1-phase) at 50 Hz ±1%.","High transmission voltage lowers current I, drastically reducing I²R heat losses.","Cable Colour Code (IEC 60445 transition): Live = Brown (was Red) | 3-Phase = Brown/Black/Grey (was Red/Yellow/Blue) | Neutral = Blue (was Black) | Earth = Green-Yellow."]},{"title":"1.3 Direct Current (DC) vs Alternate Current (AC)","tag":"Official Syllabus 1.3","formula":"V(t) = V sin(ωt ± θ)   |   ω = 2πf   |   V_rms = V_m / √2","bullets":["DC flows in one constant polarity (batteries, solar PV, regulated bench supplies).","AC reverses direction periodically: Malaysia mains f = 50 Hz, Period T = 1/f = 20 ms, V_rms = 230 V, Peak V_m ≈ 325 V.","Linear AC-to-DC Power Supply stages: Step-Down Transformer → Bridge Rectifier → Filter Capacitor → Voltage Regulator."]},{"title":"1.4 Fundamental Electrical Quantities & Ohm's Law","tag":"Official Syllabus 1.4","formula":"V = I × R   |   P = VI = I²R = V²/R   |   E = P × t","cards":[{"head":"Voltage (V) & EMF (E)","val":"Volt (V)","desc":"Energy per unit charge (1 V = 1 J/C)."},{"head":"Current (I)","val":"Ampere (A)","desc":"Rate of charge flow (1 A = 1 C/s)."},{"head":"Resistance (R)","val":"Ohm (Ω)","desc":"Opposition to current flow."},{"head":"Energy Units","val":"J, kWh, cal","desc":"1 kWh = 3.6 MJ | 1 cal = 4.184 J."}]},{"title":"1.4.4 Series, Parallel & Combination Resistors","tag":"Official Syllabus 1.4.4","formula":"Series: R_S = R₁ + R₂   |   Parallel: 1/R_P = 1/R₁ + 1/R₂","bullets":["Series Circuit: Same current I through all resistors; voltages divide (V_T = V₁ + V₂); R_T > largest resistor.","Parallel Circuit: Same voltage V across all branches; currents divide (I_T = I₁ + I₂); R_P < smallest resistor.","Two-Resistor Shortcut: R_P = (R₁ × R₂) / (R₁ + R₂)."]},{"title":"Worked Example: Series-Parallel DC Circuit","tag":"Lecturer-Created Example","bullets":["Problem: A 24 V DC source supplies R₁ = 4 Ω in series with (R₂ = 6 Ω || R₃ = 12 Ω). Find R_T, I_T, and I₂.","Step 1 (Parallel pair): R_P = (6 × 12) / (6 + 12) = 72 / 18 = 4 Ω.","Step 2 (Total resistance): R_T = R₁ + R_P = 4 + 4 = 8 Ω.","Step 3 (Total current): I_T = V / R_T = 24 / 8 = 3.0 A.","Step 4 (Branch current): V_P = 3.0 × 4 = 12 V  →  I₂ = 12 / 6 = 2.0 A (and I₃ = 1.0 A)."]},{"title":"Topic 1.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["Never add parallel resistors directly — always verify R_P is smaller than the smallest branch.","Match units for energy: Watts × seconds = Joules; kW × hours = kWh.","Complete the 10-question Topic 1 Quiz and Ohm's Law Simulator on topic1.html!"]}]},"topic2":{"name":"Topic 2.0: Electromagnetisms & Electrostatic (10 slides)","slides":[{"type":"cover","badge":"TOPIC 2.0 • W4–W6 • 5.5h LEC / 3h TUT • QUIZ 1 & TEST 1","title":"Electromagnetisms and Electrostatic","subtitle":"Magnets & Electrostatics • Magnetic Quantities • Flux • Inductance, Capacitors & Transformers","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"2.1 Permanent vs Temporary Magnets & Materials","tag":"Official Syllabus 2.1","bullets":["Permanent Magnets (hardened steel, NdFeB): Retain magnetism continuously without electrical power.","Temporary Magnets (soft iron core electromagnets): Magnetise strongly when current flows and release immediately when OFF.","Ferromagnetic (iron, silicon steel): μ_r >> 1, strongly concentrates magnetic flux.","Paramagnetic (aluminium): Weakly attracted. Diamagnetic (copper, water): Weakly repelled.","Electrostatics: Like charges repel, unlike charges attract (Coulomb's Law: F = k q₁q₂ / r²)."]},{"title":"2.2.1–2.2.3 Polarity, Faraday's & Lenz's Law","tag":"Official Syllabus 2.2","formula":"Faraday's & Lenz's Law:  e = −N (dΦ / dt)","bullets":["Flux lines form closed loops: North → South outside the magnet, South → North inside.","Faraday's Law: Induced EMF magnitude is proportional to rate of change of flux linkage.","Lenz's Law (minus sign): Induced current always OPPOSES the flux change producing it.","Electromagnet strength increases with: higher current I, more turns N, higher core permeability μ, shorter length l."]},{"title":"2.2.4 Magnetic Quantities, Formulas & Units","tag":"Official Syllabus 2.2.4","table":{"headers":["Quantity","Symbol","Formula","SI Unit"],"rows":[["Magnetomotive Force (MMF)","F_m","F_m = N × I","A-t (or A)"],["Magnetic Field Strength","H","H = NI / l","A/m"],["Magnetic Flux","Φ","Φ = B × A = F_m / S","Weber (Wb)"],["Flux Density","B","B = Φ / A = μH","Tesla (T)"],["Permeability","μ","μ = μ₀ μ_r (μ₀ = 4π×10⁻⁷)","H/m"],["Reluctance","S","S = l / (μA) = F_m / Φ","A/Wb"]]}},{"title":"2.3 Magnetic Flux from Electric Current","tag":"Official Syllabus 2.3","cards":[{"head":"2.3.1 Single Conductor","val":"Grip Rule","desc":"Thumb = Current (+ to −); curled fingers = circular flux direction."},{"head":"2.3.2 Two Conductors","val":"Attract / Repel","desc":"Same current direction → ATTRACT. Opposite directions → REPEL."},{"head":"2.3.3 Solenoid","val":"Bar Magnet","desc":"Helical coil concentrates uniform internal flux (fingers = I, thumb = N pole)."}]},{"title":"2.4.1–2.4.5 Inductance & Construction","tag":"Official Syllabus 2.4","bullets":["Self-Inductance (L): Coil opposes its own current changes (e = −L dI/dt, unit: Henry).","Mutual Inductance (M): Changing current in Coil 1 induces EMF in Coil 2 (M = k√(L₁L₂)).","Transformer Core: Thin insulated silicon-steel laminations reduce circulating eddy-current heat losses.","Capacitor: Two plates separated by a dielectric insulator (C = ε₀ ε_r A / d, unit: Farad)."]},{"title":"2.4.6–2.4.7 Stored Energy & Series/Parallel L and C","tag":"Official Syllabus 2.4","formula":"W_L = ½ L I²   |   W_C = ½ C V²","bullets":["Inductors combine LIKE resistors: Series L_S = L₁ + L₂ | Parallel 1/L_P = 1/L₁ + 1/L₂.","Capacitors combine OPPOSITE to resistors: Parallel C_P = C₁ + C₂ | Series 1/C_S = 1/C₁ + 1/C₂.","Always convert prefixes (mH = 10⁻³, μF = 10⁻⁶) to SI base units before finding energy in Joules."]},{"title":"2.4.8 Ideal Transformer Equations","tag":"Official Syllabus 2.4.8","formula":"V₁ / V₂ = N₁ / N₂ = I₂ / I₁   |   E = 4.44 f N Φ_m","bullets":["Step-Up Transformer: N₂ > N₁ → V₂ > V₁ and I₂ < I₁.","Step-Down Transformer: N₂ < N₁ → V₂ < V₁ and I₂ > I₁.","Transformers operate ONLY on AC (constant DC produces dΦ/dt = 0 and zero secondary EMF)."]},{"title":"Worked Example: 230 V / 23 V Ideal Transformer","tag":"Lecturer-Created Example","bullets":["Given: V₁ = 230 V, V₂ = 23 V, f = 50 Hz, N₁ = 800 turns, I₂ = 5.0 A.","(a) Secondary turns: N₂ = N₁ × (V₂ / V₁) = 800 × (23 / 230) = 80 turns.","(b) Primary current: I₁ = I₂ × (V₂ / V₁) = 5.0 × (23 / 230) = 0.50 A.","(c) Peak flux: Φ_m = 230 / (4.44 × 50 × 800) = 0.001295 Wb = 1.30 mWb."]},{"title":"Topic 2.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["Capacitors in parallel ADD; capacitors in series use reciprocal formula.","Transformer current ratio is INVERSE to voltage/turns ratio (I₁/I₂ = N₂/N₁).","Test different turns ratios in the Interactive Transformer Simulator on topic2.html!"]}]},"topic3":{"name":"Topic 3.0: Motor & Generator (9 slides)","slides":[{"type":"cover","badge":"TOPIC 3.0 • W7–W10 • 7h LEC / 3h TUT • TEST 2","title":"Motor & Generator","subtitle":"Machine Types • 8 Basic Components • Fleming's Rules • Induction Motor Speed & Slip","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"3.1 Definitions of Generators & Motors","tag":"Official Syllabus 3.1","table":{"headers":["Machine","Core Principle / Distinguishing Feature"],"rows":[["Generator","Converts mechanical rotation into electrical energy (induction)."],["DC / AC Motor","Converts DC or AC electrical energy into mechanical shaft torque."],["Induction Motor","Asynchronous AC motor; rotor current induced magnetically (runs below N_s)."],["Synchronous Motor","Rotor locks onto exact synchronous speed (N_r = N_s, zero slip)."],["Stepper / BLDC / Servo","Stepper: discrete pulses | BLDC: electronic commutation | Servo: closed-loop encoder."]]}},{"title":"3.2 Eight Basic Components of an Electrical Motor","tag":"Official Syllabus 3.2","bullets":["Stator (stationary magnetic frame) & Rotor (rotating inner core).","Coil / Winding (insulated copper turns creating magnetic fields / carrying current).","Shaft (transmits mechanical torque to load) & Bearings (low-friction support maintaining air gap).","Brushes (sliding carbon contacts), Commutator (split-ring reversing DC current), Slip Ring (continuous AC contact without reversing polarity)."]},{"title":"3.3.1 Fleming's Right-Hand & Left-Hand Rules","tag":"Official Syllabus 3.3.1","table":{"headers":["Rule","Used For","Thumb","First Finger","Second Finger"],"rows":[["Right-Hand Rule","GENERATOR","Motion (Force)","Magnetic Field (N→S)","Induced Current"],["Left-Hand Rule","MOTOR","Force / Motion","Magnetic Field (N→S)","Supplied Current"]]}},{"title":"3.3.2 Torque, Speed & Motor Efficiency","tag":"Official Syllabus 3.3.2","formula":"P_out = (2π N T) / 60   |   η = (P_out / P_in) × 100%","bullets":["Torque T (N·m) is rotational turning effort at the motor shaft.","Efficiency η compares useful mechanical shaft output power P_out against electrical input power P_in.","Losses = P_in − P_out (copper I²R loss, iron core loss, bearing friction & windage)."]},{"title":"3.3.3–3.3.4 DC Motor vs AC Induction Motor","tag":"Official Syllabus 3.3","table":{"headers":["Criteria","Brushed DC Motor","3-Phase AC Induction Motor"],"rows":[["Commutation","Mechanical brushes + commutator","No brushes (rotating stator field)"],["Speed Control","Simple voltage / PWM control","Variable Frequency Drive (VFD)"],["Maintenance","Higher (brush wear)","Very low, rugged industrial life"],["Applications","EVs, hoists, battery drills","Pumps, lathes, conveyors, HVAC"]]}},{"title":"3.4 Induction Motor Speed, Slip & Rotor Frequency","tag":"Official Syllabus 3.4","formula":"N_s = 120f / P   |   s = (N_s − N_r)/N_s   |   N_r = N_s(1 − s)   |   f_r = s × f","bullets":["At 50 Hz: 2 poles → 3000 rpm | 4 poles → 1500 rpm | 6 poles → 1000 rpm | 8 poles → 750 rpm.","An induction motor MUST have slip (N_r < N_s) to induce rotor EMF and torque.","Typical full-load slip is 2% to 6% (s = 0.02 to 0.06)."]},{"title":"Worked Example: 4-Pole 50 Hz Induction Motor","tag":"Lecturer-Created Example","bullets":["Given: P = 4 poles, f = 50 Hz, measured rotor speed N_r = 1425 rpm.","(a) Synchronous speed: N_s = (120 × 50) / 4 = 1500 rpm.","(b) Slip: s = (1500 − 1425) / 1500 = 75 / 1500 = 0.05 (5.0%).","(c) Rotor frequency: f_r = s × f = 0.05 × 50 Hz = 2.5 Hz."]},{"title":"Topic 3.0 Quick Revision & Common Mistakes","tag":"Revision","bullets":["P in N_s = 120f/P is TOTAL poles (e.g., 4), NOT pole pairs!","Convert % slip to decimal before computing f_r = s × f or N_r = N_s(1 − s).","Explore live slip curves using the Induction Motor Simulator on topic3.html!"]}]},"topic4":{"name":"Topic 4.0: Automation Control System (10 slides)","slides":[{"type":"cover","badge":"TOPIC 4.0 • W10–W14 • 7h LEC / 5h TUT • TEST 2","title":"Automation Control System","subtitle":"Control Loops & Diagrams • Logic Gates & Boolean Algebra • I/O & H-Bridge • PLC/MCU/MPU","meta":"CLO1 (C3, PLO1) • DJJ20263"},{"title":"4.1.1–4.1.3 Control Loops, Diagrams & Signals","tag":"Official Syllabus 4.1","bullets":["Open-Loop: No feedback sensor (e.g., timed toaster). Closed-Loop: Uses feedback to compare actual output with setpoint and correct error (e.g., air-con thermostat, CNC servo).","6 Engineering Diagrams: Block, Schematic, Terminal, Layout/Wiring, Ladder (PLC), and Flowchart.","Analogue Signals: Continuous values (0–10 V, 4–20 mA). Digital Signals: Discrete binary 0 (LOW) and 1 (HIGH)."]},{"title":"4.1.4 Seven Standard Logic Gates","tag":"Official Syllabus 4.1.4","table":{"headers":["Gate","Expression","Rule (Inputs A, B)","(00, 01, 10, 11)"],"rows":[["AND / NAND","A·B  /  (A·B)̄","AND: 1 if all 1 | NAND: inverse","0,0,0,1  /  1,1,1,0"],["OR / NOR","A+B  /  (A+B)̄","OR: 1 if any 1 | NOR: inverse","0,1,1,1  /  1,0,0,0"],["NOT","Ā","Inverts single input","0→1, 1→0"],["XOR / XNOR","A⊕B  /  (A⊕B)̄","XOR: 1 if different | XNOR: 1 if equal","0,1,1,0  /  1,0,0,1"]]}},{"title":"4.1.5 Binary System & Laws of Boolean Algebra","tag":"Official Syllabus 4.1.5","formula":"De Morgan's Laws:  (A · B)̄ = Ā + B̄   |   (A + B)̄ = Ā · B̄","bullets":["4-bit Binary Weights: 8 – 4 – 2 – 1 (Example: 1011₂ = 8 + 0 + 2 + 1 = 11₁₀).","Identity: A + 0 = A, A · 1 = A  |  Null: A + 1 = 1, A · 0 = 0.","Complement: A + Ā = 1, A · Ā = 0  |  Idempotent: A + A = A, A · A = A."]},{"title":"4.2.1–4.2.2 Input Switches, Sensors & Transducers","tag":"Official Syllabus 4.2","bullets":["Switches: Push-button (NO for Start, NC for E-Stop), Toggle (SPST/SPDT), Limit Switch, Selector.","Sensors & Transducers convert physical quantities into electrical signals:","Temperature (LM35, Thermocouple) • Proximity (Inductive for metal, Capacitive) • Ultrasonic (distance/level) • Optical/LDR."]},{"title":"4.2.3 Interfacing: Transistor Switch, Active-High/Low & H-Bridge","tag":"Official Syllabus 4.2.3","bullets":["(a) Transistor Digital Switch: MCU pin drives NPN base into saturation (ON) or cut-off (OFF) to switch 12 V relays/motors; always add a reverse flyback diode across coils.","(b) Active-High (pull-down resistor, 1 when pressed) vs Active-Low (pull-up resistor, 0 when pressed).","(c) H-Bridge (Q1–Q4): Q1+Q4 ON = Forward | Q2+Q3 ON = Reverse | NEVER turn on Q1+Q3 or Q2+Q4 (shoot-through short circuit!)."]},{"title":"4.3 Programming Levels, Memory & Controllers","tag":"Official Syllabus 4.3","table":{"headers":["Controller / Memory","Key Characteristic & Role"],"rows":[["ROM vs RAM vs Register","ROM: non-volatile firmware | RAM: volatile runtime data | Register: ultra-fast inside CPU."],["PLC","Rugged industrial 24 V I/O controller programmed in Ladder Diagram (LD)."],["Microcontroller (MCU)","Single chip (CPU + Flash + RAM + ADC/PWM/GPIO) for embedded C control."],["Microprocessor (MPU)","High-speed CPU core requiring external RAM/ROM/I/O (PCs, HMIs)."]]}},{"title":"4.4 Digital Gate Logic Design (Max 3 Inputs)","tag":"Official Syllabus 4.4","bullets":["Step 1: Identify inputs (A, B, C) and output (Y) with active states (0 or 1).","Step 2: Build Truth Table (4 rows for 2 inputs; 8 rows for 3 inputs).","Step 3: Write Boolean equation from rows where Y = 1 (or directly from logic statement).","Step 4: Draw clean Logic Gate Schematic (NOT → AND → OR)."]},{"title":"Case Study: 3-Input Boiler Over-Temp Alarm","tag":"Lecturer-Created Example","formula":"Y = A · (B + C)","bullets":["Condition: Alarm (Y = 1) triggers when System Enabled (A = 1) AND (High Temp B = 1 OR High Pressure C = 1).","Active Truth Table Rows (A, B, C): (1, 0, 1), (1, 1, 0), and (1, 1, 1).","Hardware: 1 two-input OR gate (inputs B, C) feeding 1 two-input AND gate (with input A)."]},{"title":"Topic 4.0 Live Classroom Demo","tag":"Interactive Lab","bullets":["Use the Interactive Logic Gate & Truth Table Simulator on topic4.html to toggle A & B live in class!","Complete all 10 reinforcement quiz questions to prepare for Test 2."]}]},"topic5":{"name":"Topic 5.0: Practical & Laboratory Skills (7 slides)","slides":[{"type":"cover","badge":"TOPIC 5.0 • 10h PRACTICAL • CLO2 (P4) & CLO3 (A3)","title":"Practical & Laboratory Skills","subtitle":"Lab Safety & SOP • Equipment Mastery • Data & Graph Analysis • CLO3 Lab Reports","meta":"Tasks 1(P) W3 • 2(P) W6–W7 • 3(P) W8–W9 • 3(A) W11"},{"title":"Official Scope Notice","tag":"Honesty & Authority Rule","bullets":["Official Practical Task 1(P), 2(P), 3(P), and 3(A) sheets were not attached to the Course Outline.","This deck covers official syllabus competencies 5.1–5.3: safety, SOP, equipment, data analysis, and CLO3 reporting.","Any sample experiment shown is strictly Supplementary — always follow the official Practical Task sheets issued in lab."]},{"title":"5.1 Mandatory Electrical Lab Safety & SOP","tag":"Official Syllabus 5.1","bullets":["Wear covered insulated shoes; remove metal jewellery; keep liquids away from benches.","ALWAYS switch OFF power before wiring, modifying, or dismantling any circuit.","Verify component polarity, multimeter socket selection (V/Ω vs mA/10A), and set PSU current limit before power-on.","Group SOP Roles (CLO2): Circuit Builder, Instrument Operator, Data Recorder, Safety Checker."]},{"title":"5.3 Core Laboratory Equipment Rules","tag":"Official Syllabus 5.3","table":{"headers":["Instrument","Critical Operating Rule"],"rows":[["Digital Multimeter (DMM)","Voltage = PARALLEL | Current = SERIES (break loop) | Resistance = POWER OFF."],["DC Power Supply","Set voltage and safe current limit BEFORE connecting load."],["Oscilloscope (DSO)","Measure V_pp = div × (V/div) and T = div × (s/div); mind earth ground clip."],["Breadboard","Inner 5-hole strips connect horizontally; outer power rails run vertically."]]}},{"title":"5.2 Data Analysis, Graphs & Percentage Error","tag":"Official Syllabus 5.2","formula":"% Error = (|Measured − Theoretical| / |Theoretical|) × 100%","bullets":["Tabulate raw data clearly with SI units in column headers (e.g., V [V], I [mA]).","Plot V (y-axis) vs I (x-axis) with numbered ticks, grid, best-fit straight line, and large gradient triangle (R = ΔV / ΔI).","Discuss realistic physical error sources: ±5% resistor tolerance, breadboard contact resistance, meter loading."]},{"title":"CLO3 (A3, PLO11): Independent Lab Report Structure","tag":"CLO3 Assessment Guide","bullets":["1. Title & Objectives  •  2. Theory with independent APA 7th citations (textbooks, datasheets, IEC/MS standards).","3. Apparatus & Schematic  •  4. Procedure (past passive voice)  •  5. Tables, V–I Graphs & Sample Calculations.","6. Discussion & Error Analysis (compare theoretical vs experimental)  •  7. Conclusion & References."]},{"title":"Topic 5.0 Lab Readiness Checklist","tag":"Revision","bullets":["Before entering lab: review circuit schematic, calculate theoretical expected values, and know DMM modes.","Complete the 10-question Lab Safety & Equipment Quiz on topic5.html!"]}]}};
+    const PDF_FILES = {
+      outline: 'assets/slides/DJJ20263_Course_Outline_PMM.pdf',
+      topic1: 'assets/slides/DJJ20263_Topic_1_Introduction_Electrical_Electronic.pdf',
+      topic2: 'assets/slides/DJJ20263_Topic_2_Electromagnetisms_Electrostatic.pdf',
+      topic3: 'assets/slides/DJJ20263_Topic_3_Motor_Generator.pdf',
+      topic4: 'assets/slides/DJJ20263_Topic_4_Automation_Control_System.pdf',
+      topic5: 'assets/slides/DJJ20263_Topic_5_Practical.pdf'
+    };
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
     const container = document.getElementById('presentationContainer');
     const stage = document.getElementById('slide-stage');
+    const pdfCanvas = document.getElementById('pdf-canvas');
+    const pdfCtx = pdfCanvas.getContext('2d');
+    const sourceToggleBtn = document.getElementById('sourceToggleBtn');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
     const wrapper = document.getElementById('canvasWrapper');
     const zoomStage = document.getElementById('zoomStage');
     const drawCanvas = document.getElementById('drawing-canvas');
@@ -563,6 +582,76 @@
       setLiveStatus('⚪ Offline (Local View)');
     });
 
+    // === PDF.JS 8K-SHARP VECTOR RENDERING ENGINE (WITH NATIVE VECTOR FALLBACK) ===
+    let usePdfMode = (typeof pdfjsLib !== 'undefined');
+    const pdfDocCache = {};
+    let activePdfDoc = null;
+    let activePdfRenderTask = null;
+    let zoomRenderTimer = null;
+
+    function updateSourceUI() {
+      downloadPdfBtn.href = PDF_FILES[currentDeck] || PDF_FILES.topic1;
+      sourceToggleBtn.textContent = usePdfMode ? '📄 PDF Deck' : '⚡ Vector Notes';
+      sourceToggleBtn.style.background = usePdfMode ? '#1F5FA8' : '#334155';
+    }
+
+    async function loadPdfDoc(deckKey) {
+      if (typeof pdfjsLib === 'undefined' || !PDF_FILES[deckKey]) return null;
+      if (pdfDocCache[deckKey]) return pdfDocCache[deckKey];
+      const doc = await pdfjsLib.getDocument(PDF_FILES[deckKey]).promise;
+      pdfDocCache[deckKey] = doc;
+      return doc;
+    }
+
+    async function renderPdfPage(num) {
+      if (!activePdfDoc) return;
+      if (activePdfRenderTask) {
+        try { activePdfRenderTask.cancel(); } catch (e) {}
+      }
+      const page = await activePdfDoc.getPage(num);
+      const baseVp = page.getViewport({ scale: 1 });
+      const dpr = window.devicePixelRatio || 1;
+      const isMobile = window.innerWidth <= 900;
+      const maxPx = isMobile ? 3840 : 7680; // 4K mobile / 8K desktop & 48" TV
+      const targetCssW = Math.max(wrapper.clientWidth || 960, 640);
+      const desiredPxW = Math.min(maxPx, Math.round(targetCssW * dpr * Math.max(1, currentZoom)));
+      const scale = desiredPxW / baseVp.width;
+      const vp = page.getViewport({ scale });
+
+      pdfCanvas.width = Math.round(vp.width);
+      pdfCanvas.height = Math.round(vp.height);
+      pdfCanvas.style.display = 'block';
+      stage.style.display = 'none';
+
+      activePdfRenderTask = page.render({ canvasContext: pdfCtx, viewport: vp });
+      try {
+        await activePdfRenderTask.promise;
+      } catch (e) {
+        // Ignore cancelled render tasks during rapid zoom/flip
+      }
+    }
+
+    function scheduleCrispPdfRender() {
+      if (!usePdfMode || !activePdfDoc) return;
+      if (zoomRenderTimer) clearTimeout(zoomRenderTimer);
+      zoomRenderTimer = setTimeout(() => {
+        renderPdfPage(currentSlide);
+      }, 140);
+    }
+
+    sourceToggleBtn.addEventListener('click', () => {
+      if (typeof pdfjsLib === 'undefined') {
+        alert('PDF.js library is unavailable offline. Showing built-in Vector Notes.');
+        usePdfMode = false;
+        updateSourceUI();
+        renderSlide(1, true);
+        return;
+      }
+      usePdfMode = !usePdfMode;
+      updateSourceUI();
+      renderSlide(1, false);
+    });
+
     // === ZERO-BLUR ZOOM (100% - 500%) & PAN ===
     function applyZoom(val, newPanX = panX, newPanY = panY, fromRemote = false) {
       currentZoom = Math.max(1.0, Math.min(5.0, Math.round(val * 20) / 20));
@@ -577,6 +666,7 @@
       const pct = Math.round(currentZoom * 100) + '%';
       zoomLabel.textContent = pct;
       document.getElementById('immZoomReset').textContent = pct;
+      scheduleCrispPdfRender();
       if (!fromRemote && isHostingLive) {
         publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
       }
@@ -647,7 +737,39 @@
       }
     }
 
-    function renderSlide(num, fromRemote = false) {
+    async function renderSlide(num, fromRemote = false) {
+      updateSourceUI();
+
+      // Mode 1: Official PDF Deck via PDF.js (8K-sharp vector)
+      if (usePdfMode && PDF_FILES[currentDeck] && typeof pdfjsLib !== 'undefined') {
+        try {
+          activePdfDoc = await loadPdfDoc(currentDeck);
+          if (activePdfDoc) {
+            const total = activePdfDoc.numPages;
+            if (num < 1) num = 1;
+            if (num > total) num = total;
+            currentSlide = num;
+            pageIndicator.textContent = `${num} / ${total}`;
+            jumpInput.max = total;
+            jumpInput.value = num;
+            strokeSegments = [];
+            syncCanvas();
+            await renderPdfPage(num);
+            if (!fromRemote && isHostingLive) {
+              publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
+            }
+            return;
+          }
+        } catch (pdfErr) {
+          console.warn('PDF.js fallback to built-in vector slides:', pdfErr);
+          usePdfMode = false;
+          updateSourceUI();
+        }
+      }
+
+      // Mode 2: Built-in Native 16:9 Vector Slides (Offline Fallback)
+      pdfCanvas.style.display = 'none';
+      stage.style.display = 'flex';
       const slides = DECKS[currentDeck].slides;
       const total = slides.length;
       if (num < 1) num = 1;
@@ -821,9 +943,16 @@
       isDrawing = false; isPanning = false; lastNormPt = null; pinchDist0 = 0;
     });
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const reqDeck = urlParams.get('deck');
+    if (reqDeck && DECKS[reqDeck]) {
+      currentDeck = reqDeck;
+      topicSelect.value = reqDeck;
+    }
+    updateSourceUI();
     renderSlide(1, true);
 
-    const sharedRoom = new URLSearchParams(window.location.search).get('room');
+    const sharedRoom = urlParams.get('room');
     if (sharedRoom) {
       roomCodeInput.value = sharedRoom.toUpperCase();
       if (!isAdminOrStaff) setTimeout(() => joinLiveRoom(sharedRoom), 450);

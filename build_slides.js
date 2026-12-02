@@ -814,24 +814,26 @@ const html = `<!DOCTYPE html>
       <a href="index.html" class="tool-btn" style="background:#0B2A4A; border-color:#E0A526; color:#FFE6A8;">🏠 Course Hub</a>
       <label for="topicSelect" style="font-size:0.82rem; color:#94A3B8; font-weight:700;">DECK:</label>
       <select id="topicSelect" class="select-topic">
-        <option value="outline">Course Outline (6 slides)</option>
-        <option value="topic1" selected>Topic 1.0: Intro to Electrical &amp; Electronic (10 slides)</option>
-        <option value="topic2">Topic 2.0: Electromagnetisms &amp; Electrostatic (10 slides)</option>
-        <option value="topic3">Topic 3.0: Motor &amp; Generator (9 slides)</option>
-        <option value="topic4">Topic 4.0: Automation Control System (10 slides)</option>
-        <option value="topic5">Topic 5.0: Practical &amp; Lab Skills (7 slides)</option>
+        <option value="outline">Course Outline (Official PDF)</option>
+        <option value="topic1" selected>Topic 1.0: Intro to Electrical &amp; Electronic</option>
+        <option value="topic2">Topic 2.0: Electromagnetisms &amp; Electrostatic</option>
+        <option value="topic3">Topic 3.0: Motor &amp; Generator</option>
+        <option value="topic4">Topic 4.0: Automation Control System</option>
+        <option value="topic5">Topic 5.0: Practical &amp; Lab Skills</option>
       </select>
     </div>
 
     <div class="toolbar-group">
       <button id="prevBtn" class="tool-btn">◀</button>
-      <span id="pageIndicator" class="page-indicator">1 / 10</span>
+      <span id="pageIndicator" class="page-indicator">1 / 1</span>
       <button id="nextBtn" class="tool-btn">▶</button>
       <input type="number" id="jumpInput" class="jump-input" min="1" max="10" value="1" title="Jump to slide">
       <button id="mobileToolsBtn" class="tool-btn mobile-drawer-btn">☰ Tools</button>
     </div>
 
     <div class="toolbar-group tools-collapsible" id="toolsDrawer">
+      <button id="sourceToggleBtn" class="tool-btn" style="background:#1F5FA8; border-color:#38BDF8;" title="Toggle Official PDF Deck (8K Vector) vs Summary Slides">📄 PDF Deck</button>
+      <a id="downloadPdfBtn" class="tool-btn" href="assets/slides/DJJ20263_Topic_1_Introduction_Electrical_Electronic.pdf" download style="text-decoration:none;" title="Download Official Topic PDF">📥 PDF</a>
       <button id="zoomOutBtn" class="tool-btn" title="Zoom Out (-)">➖</button>
       <span id="zoomLabel" class="zoom-badge">100%</span>
       <button id="zoomInBtn" class="tool-btn" title="Zoom In (+)">➕</button>
@@ -876,6 +878,7 @@ const html = `<!DOCTYPE html>
   <main class="presentation-container" id="presentationContainer">
     <div class="zoom-stage" id="zoomStage">
       <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="pdf-canvas" style="position:absolute; inset:0; width:100%; height:100%; display:none; background:#FFFFFF;"></canvas>
         <div id="slide-stage"></div>
         <canvas id="drawing-canvas"></canvas>
         <div id="laser-pointer"></div>
@@ -894,11 +897,27 @@ const html = `<!DOCTYPE html>
   </div>
 
   <script src="assets/js/tracker.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script>
     const DECKS = ${JSON.stringify(slideDecks)};
+    const PDF_FILES = {
+      outline: 'assets/slides/DJJ20263_Course_Outline_PMM.pdf',
+      topic1: 'assets/slides/DJJ20263_Topic_1_Introduction_Electrical_Electronic.pdf',
+      topic2: 'assets/slides/DJJ20263_Topic_2_Electromagnetisms_Electrostatic.pdf',
+      topic3: 'assets/slides/DJJ20263_Topic_3_Motor_Generator.pdf',
+      topic4: 'assets/slides/DJJ20263_Topic_4_Automation_Control_System.pdf',
+      topic5: 'assets/slides/DJJ20263_Topic_5_Practical.pdf'
+    };
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
     const container = document.getElementById('presentationContainer');
     const stage = document.getElementById('slide-stage');
+    const pdfCanvas = document.getElementById('pdf-canvas');
+    const pdfCtx = pdfCanvas.getContext('2d');
+    const sourceToggleBtn = document.getElementById('sourceToggleBtn');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
     const wrapper = document.getElementById('canvasWrapper');
     const zoomStage = document.getElementById('zoomStage');
     const drawCanvas = document.getElementById('drawing-canvas');
@@ -1129,6 +1148,76 @@ const html = `<!DOCTYPE html>
       setLiveStatus('⚪ Offline (Local View)');
     });
 
+    // === PDF.JS 8K-SHARP VECTOR RENDERING ENGINE (WITH NATIVE VECTOR FALLBACK) ===
+    let usePdfMode = (typeof pdfjsLib !== 'undefined');
+    const pdfDocCache = {};
+    let activePdfDoc = null;
+    let activePdfRenderTask = null;
+    let zoomRenderTimer = null;
+
+    function updateSourceUI() {
+      downloadPdfBtn.href = PDF_FILES[currentDeck] || PDF_FILES.topic1;
+      sourceToggleBtn.textContent = usePdfMode ? '📄 PDF Deck' : '⚡ Vector Notes';
+      sourceToggleBtn.style.background = usePdfMode ? '#1F5FA8' : '#334155';
+    }
+
+    async function loadPdfDoc(deckKey) {
+      if (typeof pdfjsLib === 'undefined' || !PDF_FILES[deckKey]) return null;
+      if (pdfDocCache[deckKey]) return pdfDocCache[deckKey];
+      const doc = await pdfjsLib.getDocument(PDF_FILES[deckKey]).promise;
+      pdfDocCache[deckKey] = doc;
+      return doc;
+    }
+
+    async function renderPdfPage(num) {
+      if (!activePdfDoc) return;
+      if (activePdfRenderTask) {
+        try { activePdfRenderTask.cancel(); } catch (e) {}
+      }
+      const page = await activePdfDoc.getPage(num);
+      const baseVp = page.getViewport({ scale: 1 });
+      const dpr = window.devicePixelRatio || 1;
+      const isMobile = window.innerWidth <= 900;
+      const maxPx = isMobile ? 3840 : 7680; // 4K mobile / 8K desktop & 48" TV
+      const targetCssW = Math.max(wrapper.clientWidth || 960, 640);
+      const desiredPxW = Math.min(maxPx, Math.round(targetCssW * dpr * Math.max(1, currentZoom)));
+      const scale = desiredPxW / baseVp.width;
+      const vp = page.getViewport({ scale });
+
+      pdfCanvas.width = Math.round(vp.width);
+      pdfCanvas.height = Math.round(vp.height);
+      pdfCanvas.style.display = 'block';
+      stage.style.display = 'none';
+
+      activePdfRenderTask = page.render({ canvasContext: pdfCtx, viewport: vp });
+      try {
+        await activePdfRenderTask.promise;
+      } catch (e) {
+        // Ignore cancelled render tasks during rapid zoom/flip
+      }
+    }
+
+    function scheduleCrispPdfRender() {
+      if (!usePdfMode || !activePdfDoc) return;
+      if (zoomRenderTimer) clearTimeout(zoomRenderTimer);
+      zoomRenderTimer = setTimeout(() => {
+        renderPdfPage(currentSlide);
+      }, 140);
+    }
+
+    sourceToggleBtn.addEventListener('click', () => {
+      if (typeof pdfjsLib === 'undefined') {
+        alert('PDF.js library is unavailable offline. Showing built-in Vector Notes.');
+        usePdfMode = false;
+        updateSourceUI();
+        renderSlide(1, true);
+        return;
+      }
+      usePdfMode = !usePdfMode;
+      updateSourceUI();
+      renderSlide(1, false);
+    });
+
     // === ZERO-BLUR ZOOM (100% - 500%) & PAN ===
     function applyZoom(val, newPanX = panX, newPanY = panY, fromRemote = false) {
       currentZoom = Math.max(1.0, Math.min(5.0, Math.round(val * 20) / 20));
@@ -1143,6 +1232,7 @@ const html = `<!DOCTYPE html>
       const pct = Math.round(currentZoom * 100) + '%';
       zoomLabel.textContent = pct;
       document.getElementById('immZoomReset').textContent = pct;
+      scheduleCrispPdfRender();
       if (!fromRemote && isHostingLive) {
         publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: strokeSegments }, true);
       }
@@ -1213,7 +1303,39 @@ const html = `<!DOCTYPE html>
       }
     }
 
-    function renderSlide(num, fromRemote = false) {
+    async function renderSlide(num, fromRemote = false) {
+      updateSourceUI();
+
+      // Mode 1: Official PDF Deck via PDF.js (8K-sharp vector)
+      if (usePdfMode && PDF_FILES[currentDeck] && typeof pdfjsLib !== 'undefined') {
+        try {
+          activePdfDoc = await loadPdfDoc(currentDeck);
+          if (activePdfDoc) {
+            const total = activePdfDoc.numPages;
+            if (num < 1) num = 1;
+            if (num > total) num = total;
+            currentSlide = num;
+            pageIndicator.textContent = \`\${num} / \${total}\`;
+            jumpInput.max = total;
+            jumpInput.value = num;
+            strokeSegments = [];
+            syncCanvas();
+            await renderPdfPage(num);
+            if (!fromRemote && isHostingLive) {
+              publishMqtt('state', { deck: currentDeck, slide: currentSlide, zoom: currentZoom, strokes: [] }, true);
+            }
+            return;
+          }
+        } catch (pdfErr) {
+          console.warn('PDF.js fallback to built-in vector slides:', pdfErr);
+          usePdfMode = false;
+          updateSourceUI();
+        }
+      }
+
+      // Mode 2: Built-in Native 16:9 Vector Slides (Offline Fallback)
+      pdfCanvas.style.display = 'none';
+      stage.style.display = 'flex';
       const slides = DECKS[currentDeck].slides;
       const total = slides.length;
       if (num < 1) num = 1;
@@ -1387,9 +1509,16 @@ const html = `<!DOCTYPE html>
       isDrawing = false; isPanning = false; lastNormPt = null; pinchDist0 = 0;
     });
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const reqDeck = urlParams.get('deck');
+    if (reqDeck && DECKS[reqDeck]) {
+      currentDeck = reqDeck;
+      topicSelect.value = reqDeck;
+    }
+    updateSourceUI();
     renderSlide(1, true);
 
-    const sharedRoom = new URLSearchParams(window.location.search).get('room');
+    const sharedRoom = urlParams.get('room');
     if (sharedRoom) {
       roomCodeInput.value = sharedRoom.toUpperCase();
       if (!isAdminOrStaff) setTimeout(() => joinLiveRoom(sharedRoom), 450);

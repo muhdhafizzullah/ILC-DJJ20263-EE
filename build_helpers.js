@@ -129,6 +129,19 @@ function formatSyncCard(topicId) {
   </div>`;
 }
 
+function formatSlideDeckBar(deckKey, pdfFile, label) {
+  return `
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; background:#EFF6FB; border:1px solid #C9D3E0; border-left:4px solid #1E69AA; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.25rem;">
+    <div style="font-size:0.9rem; color:#0B2A4A;">
+      <strong>📄 Official Lecture Slides:</strong> ${label}
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <a href="interactive_slides.html?deck=${deckKey}" class="sim-btn" style="background:#14304E; color:#FFFFFF; text-decoration:none; padding:6px 12px; font-size:0.84rem;">📡 Open in Live Slides (8K PDF)</a>
+      <a href="assets/slides/${pdfFile}" download class="sim-btn" style="background:#E0A526; color:#0B2A4A; text-decoration:none; padding:6px 12px; font-size:0.84rem;">📥 Download PDF</a>
+    </div>
+  </div>`;
+}
+
 function getCommonScripts() {
   return `
   <script src="assets/js/search-data.js"></script>
@@ -146,5 +159,6 @@ module.exports = {
   getFooter,
   formatWorkedExample,
   formatSyncCard,
+  formatSlideDeckBar,
   getCommonScripts
 };

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const topic2Quiz = [
   {
@@ -117,6 +117,7 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
         <h1 class="topic-title">Electromagnetisms and Electrostatic</h1>
         <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Apply electromagnetisms and electrostatics principles to inductors, capacitors, and transformers.</p>
       </div>
+      ${formatSlideDeckBar('topic2', 'DJJ20263_Topic_2_Electromagnetisms_Electrostatic.pdf', 'Topic 2.0 – Electromagnetisms & Electrostatic')}
 
       <!-- SECTION 2.1 -->
       <section id="sec-2-1" class="topic-section open">

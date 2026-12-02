@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const extraCss = `
   .hero-banner {
@@ -105,6 +105,8 @@ const html = `${getHead('Course Overview', extraCss)}
         <div class="stat-card"><div class="stat-val">5 Topics</div><div class="stat-lbl">50 Interactive Quiz Questions</div></div>
       </div>
     </section>
+
+    ${formatSlideDeckBar('outline', 'DJJ20263_Course_Outline_PMM.pdf', 'DJJ20263 Course Outline (Signed 04.08.2025)')}
 
     <!-- Learning Modules Grid -->
     <h2 style="color:#0B2A4A; font-size:1.45rem; margin-bottom:1rem;">Interactive Learning Modules</h2>

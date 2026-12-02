@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const topic4Quiz = [
   {
@@ -112,6 +112,7 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
         <h1 class="topic-title">Automation Control System</h1>
         <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Apply digital logic, I/O interfacing, and control system principles to mechanical automation.</p>
       </div>
+      ${formatSlideDeckBar('topic4', 'DJJ20263_Topic_4_Automation_Control_System.pdf', 'Topic 4.0 – Automation Control System')}
 
       <!-- SECTION 4.1 -->
       <section id="sec-4-1" class="topic-section open">

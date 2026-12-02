@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, getCommonScripts } = require('./build_helpers');
+const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 
 const topic3Quiz = [
   {
@@ -117,6 +117,7 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
         <h1 class="topic-title">Motor &amp; Generator</h1>
         <p class="topic-meta">Aligned to <strong>CLO1 (C3, PLO1)</strong>: Understand electrical machine construction, operating principles, and induction motor speed/slip calculations.</p>
       </div>
+      ${formatSlideDeckBar('topic3', 'DJJ20263_Topic_3_Motor_Generator.pdf', 'Topic 3.0 – Motor & Generator')}
 
       <!-- SECTION 3.1 -->
       <section id="sec-3-1" class="topic-section open">
