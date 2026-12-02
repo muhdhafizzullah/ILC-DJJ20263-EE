@@ -215,16 +215,16 @@
       <!-- STAFF / ADMIN SECTION -->
       <div id="section-staff" class="role-section">
         <div class="staff-note" id="staff-role-desc">
-          <strong>🛡️ Mod Staf / Pensyarah:</strong> Membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Tukar Slaid, Laser Pointer, Pen Conteng &amp; Zoom In/Out serentak ke peranti pelajar).
+          <strong>🛡️ Mod Staf / Pensyarah:</strong> Log masuk menggunakan <strong>Kod Pensyarah</strong> untuk membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Slaid, Laser Pointer, Conteng &amp; Zoom In/Out).
         </div>
         <form id="page-staff-form">
           <div class="form-group">
-            <label for="p-staff-name" id="staff-name-label">Nama Pensyarah / Staf</label>
-            <input type="text" id="p-staff-name" class="form-input" placeholder="Contoh: En. Muhd Hafizzullah / Pn. Nor Hamidah" required>
+            <label for="p-staff-code" id="staff-name-label">Kod Pensyarah</label>
+            <input type="text" id="p-staff-code" class="form-input" placeholder="Contoh: JMHZ" style="text-transform:uppercase;" autocomplete="username" required>
           </div>
           <div class="form-group">
-            <label for="p-staff-pin">Kod Akses Staf / Admin</label>
-            <input type="password" id="p-staff-pin" class="form-input" placeholder="Masukkan Kod Akses JKM" required>
+            <label for="p-staff-pin">Kata Laluan (Password)</label>
+            <input type="password" id="p-staff-pin" class="form-input" placeholder="Masukkan kata laluan pensyarah" autocomplete="current-password" required>
           </div>
           <button type="submit" class="btn-primary-login btn-staff-login" id="staff-submit-btn">🛡️ Log Masuk Staf &amp; Buka Kursus &rarr;</button>
           <div id="staff-login-msg" style="margin-top:0.7rem; font-size:0.85rem; font-weight:700;"></div>
@@ -262,13 +262,13 @@
           secStudent.classList.remove('active');
           secStaff.classList.add('active');
           if (val === 'admin') {
-            staffNameLabel.textContent = 'Nama Admin Kursus';
+            staffNameLabel.textContent = 'Kod Pensyarah (Admin)';
             staffDesc.innerHTML = '<strong>👑 Mod Admin Kursus:</strong> Kawalan pentadbir penuh termasuk <strong>Smart Classroom Live Broadcast</strong> (Slaid, Laser Pointer, Conteng &amp; Zoom In/Out ke skrin pelajar).';
-            staffSubmitBtn.textContent = '👑 Log Masuk Admin & Buka Live Slides →';
+            staffSubmitBtn.textContent = '👑 Log Masuk Admin & Buka Kursus →';
           } else {
-            staffNameLabel.textContent = 'Nama Pensyarah / Staf';
-            staffDesc.innerHTML = '<strong>🛡️ Mod Staf / Pensyarah:</strong> Membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong> (Tukar Slaid, Laser Pointer, Pen Conteng &amp; Zoom In/Out serentak ke peranti pelajar).';
-            staffSubmitBtn.textContent = '🛡️ Log Masuk Staf & Buka Live Slides →';
+            staffNameLabel.textContent = 'Kod Pensyarah (Staf)';
+            staffDesc.innerHTML = '<strong>🛡️ Mod Staf / Pensyarah:</strong> Log masuk menggunakan <strong>Kod Pensyarah</strong> untuk membuka kawalan penuh <strong>Smart Classroom Live Broadcast</strong>.';
+            staffSubmitBtn.textContent = '🛡️ Log Masuk Staf & Buka Kursus →';
           }
         }
       }
@@ -324,22 +324,40 @@
         window.location.replace(getSafeNext('index.html'));
       });
 
-      document.getElementById('page-staff-form').addEventListener('submit', (e) => {
+      const STAFF_DIRECTORY = {"JMHZ":{"name":"Muhammad Hafizzullah bin Zakaria","allowedRoles":["admin","staff"],"passHash":"b2588f381a06d9c79597e85c1a69db54aa839b3762c931461a6ec638462bd277"}};
+
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      document.getElementById('page-staff-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('p-staff-name').value.trim();
+        const code = document.getElementById('p-staff-code').value.trim().toUpperCase();
         const role = roleDropdown.value === 'admin' ? 'admin' : 'staff';
-        const pin = document.getElementById('p-staff-pin').value.trim().toUpperCase();
+        const pass = document.getElementById('p-staff-pin').value;
         const msg = document.getElementById('staff-login-msg');
 
-        if (pin !== 'PMM2026' && pin !== 'JKM2026') {
+        const staff = STAFF_DIRECTORY[code];
+        if (!staff || !staff.allowedRoles.includes(role)) {
           msg.style.color = '#991B1B';
-          msg.textContent = '✗ Kod Akses Staf/Admin tidak sah. Sila cuba lagi.';
+          msg.textContent = '✗ Kod Pensyarah tidak dijumpai atau tiada akses untuk peranan ini.';
           return;
         }
-        EETTracker.setProfile({ role, name, matric: role.toUpperCase() + '-PMM', studentClass: 'JKM' });
+
+        const enteredHash = await sha256Hex(pass);
+        if (enteredHash !== staff.passHash) {
+          msg.style.color = '#991B1B';
+          msg.textContent = '✗ Kata laluan tidak tepat. Sila cuba lagi.';
+          return;
+        }
+
+        const roleLabel = role === 'admin' ? 'Admin' : 'Staf';
+        EETTracker.setProfile({ role, name: staff.name, matric: code, studentClass: 'JKM PMM' });
         msg.style.color = '#166534';
-        msg.textContent = '✓ Pengesahan berjaya! Membuka kursus...';
-        setTimeout(() => { window.location.replace(getSafeNext('index.html')); }, 400);
+        msg.textContent = `✓ Selamat datang, ${staff.name} (${roleLabel})! Membuka kursus...`;
+        setTimeout(() => { window.location.replace(getSafeNext('index.html')); }, 500);
       });
     });
   </script>
