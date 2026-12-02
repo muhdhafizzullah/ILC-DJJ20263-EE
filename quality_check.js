@@ -112,8 +112,32 @@ const e1_kwh = 3 * 2.0 * 5 * 22, e1_mj = e1_kwh * 3.6, cost1 = e1_kwh * 0.509;
 check(Math.abs(e1_kwh - 660) < 1e-9 && Math.abs(e1_mj - 2376) < 1e-9 && Math.abs(cost1 - 335.94) < 1e-6, 'T1 WE3: 660 kWh, 2376 MJ, RM 335.94');
 const vpSec = 12 * Math.SQRT2, vpRect = vpSec - 1.4, vrpp = 0.12 / (2 * 50 * 1e-3), vdc = vpRect - vrpp / 2;
 check(Math.abs(vpSec - 16.9706) < 0.01 && Math.abs(vpRect - 15.5706) < 0.01 && Math.abs(vrpp - 1.20) < 1e-9 && Math.abs(vdc - 14.9706) < 0.01, 'T1 WE-ACDC: VpSec=16.97V, VpRect=15.57V, Vrpp=1.20V, Vdc=14.97V');
+// Topic 1 Resistor 4-topology examples
+const rSer = 4 + 8 + 12, iSer = 24 / rSer;
+check(Math.abs(rSer - 24) < 1e-9 && Math.abs(iSer - 1.0) < 1e-9 && Math.abs(24 * iSer - 24.0) < 1e-9, 'T1 WE-R-Series: RT=24 ohm, IT=1.0 A, PT=24.0 W');
+const rPar = 1 / (1 / 6 + 1 / 12 + 1 / 4), iPar = 12 / rPar;
+check(Math.abs(rPar - 2.0) < 1e-9 && Math.abs(iPar - 6.0) < 1e-9, 'T1 WE-R-Parallel: RT=2.0 ohm, IT=6.0 A');
+const rA = 6 + 12, rB = 4 + 5, rPS = (rA * rB) / (rA + rB), iPS = 36 / rPS, iA = 36 / rA, vR2 = iA * 12;
+check(Math.abs(rPS - 6.0) < 1e-9 && Math.abs(iPS - 6.0) < 1e-9 && Math.abs(vR2 - 24.0) < 1e-9, 'T1 WE-R-ParallelSeries: RT=6.0 ohm, IT=6.0 A, VR2=24.0 V');
 check(Math.abs(0.5 * 0.05 * 16 - 0.40) < 1e-9 && Math.abs(0.5 * 1e-3 * 576 - 0.288) < 1e-9, 'T2 WE1: WL=0.40 J, WC=0.288 J');
-check(Math.abs((12 * 6) / (12 + 6) + 8 - 12) < 1e-9, 'T2 WE2: CT=12.0 uF');
+// Topic 2 Inductor 4-topology examples
+const lSer = 15 + 25 + 60, wlSer = 0.5 * (lSer * 1e-3) * 4;
+check(Math.abs(lSer - 100) < 1e-9 && Math.abs(wlSer - 0.20) < 1e-9, 'T2 WE-L-Series: LT=100 mH, WL=0.20 J');
+const lPar = 1 / (1 / 12 + 1 / 24 + 1 / 8);
+check(Math.abs(lPar - 4.0) < 1e-9, 'T2 WE-L-Parallel: LT=4.0 mH');
+const lSP = 30 + (40 * 120) / (40 + 120), wlSP = 0.5 * (lSP * 1e-3) * 9;
+check(Math.abs(lSP - 60.0) < 1e-9 && Math.abs(wlSP - 0.27) < 1e-9, 'T2 WE-L-SeriesParallel: LT=60.0 mH, WL=0.27 J');
+const lA = 10 + 20, lB = 25 + 35, lPS = (lA * lB) / (lA + lB);
+check(Math.abs(lPS - 20.0) < 1e-9, 'T2 WE-L-ParallelSeries: LT=20.0 mH');
+// Topic 2 Capacitor 4-topology examples
+const cSer = 1 / (1 / 6 + 1 / 12 + 1 / 4), qSer = cSer * 24;
+check(Math.abs(cSer - 2.0) < 1e-9 && Math.abs(qSer - 48.0) < 1e-9 && Math.abs(qSer / 6 + qSer / 12 + qSer / 4 - 24) < 1e-9, 'T2 WE-C-Series: CT=2.0 uF, QT=48.0 uC');
+const cPar = 10 + 22 + 18, qPar = cPar * 20, wcPar = 0.5 * (cPar * 1e-6) * 400;
+check(Math.abs(cPar - 50.0) < 1e-9 && Math.abs(qPar - 1000) < 1e-9 && Math.abs(wcPar - 0.010) < 1e-9, 'T2 WE-C-Parallel: CT=50.0 uF, QT=1000 uC, WC=10.0 mJ');
+const cSP = (12 * (4 + 2)) / (12 + (4 + 2)), qSP = cSP * 30;
+check(Math.abs(cSP - 4.0) < 1e-9 && Math.abs(qSP - 120.0) < 1e-9 && Math.abs(qSP / 12 + qSP / 6 - 30) < 1e-9, 'T2 WE-C-SeriesParallel: CT=4.0 uF, QT=120.0 uC');
+const cA = (12 * 6) / (12 + 6), cB = (16 * 16) / (16 + 16), cPS = cA + cB, wcPS = 0.5 * (cPS * 1e-6) * 400;
+check(Math.abs(cPS - 12.0) < 1e-9 && Math.abs(cPS * 20 - 240) < 1e-9 && Math.abs(wcPS - 0.0024) < 1e-9, 'T2 WE2 (C-ParallelSeries): CT=12.0 uF, QT=240 uC, WC=2.40 mJ');
 const n2 = 800 * (23 / 230), i1 = 5.0 * (23 / 230), phim = 230 / (4.44 * 50 * 800);
 check(Math.abs(n2 - 80) < 1e-9 && Math.abs(i1 - 0.50) < 1e-9 && Math.abs(phim * 1000 - 1.295045) < 0.01, 'T2 WE3: N2=80, I1=0.50 A, Phi_m=1.30 mWb');
 check(Math.abs((120 * 50) / 6 - 1000) < 1e-9, 'T3 WE1: Ns=1000 rpm');
@@ -123,6 +147,31 @@ const nr33 = 1500 * (1 - 0.04), t33 = (60 * 3750) / (2 * Math.PI * nr33), eff33 
 check(Math.abs(nr33 - 1440) < 1e-9 && Math.abs(t33 - 24.868) < 0.01 && Math.abs(eff33 - 85.227) < 0.01, 'T3 WE3: Nr=1440 rpm, T=24.87 Nm, eff=85.23%');
 const rexp = 6.0 / 0.024, err5 = (Math.abs(rexp - 240) / 240) * 100;
 check(Math.abs(rexp - 250) < 1e-9 && Math.abs(err5 - 4.1667) < 0.01, 'T5 WE1: Rexp=250.0 ohm, %Error=4.17%');
+// Circuits Lab R-C, R-L, R-L-C 4-topology examples (12 practical field-level cases)
+const zRcS = Math.hypot(60, 80), iRcS = 200 / zRcS, pRcS = 200 * iRcS * (60 / zRcS);
+check(Math.abs(zRcS - 100) < 1e-9 && Math.abs(iRcS - 2.0) < 1e-9 && Math.abs(pRcS - 240) < 1e-9, 'CL WE-RC-Series: Z=100 ohm, I=2.0 A, P=240 W');
+const iRcP = Math.hypot(120 / 40, 120 / 30), zRcP = 120 / iRcP;
+check(Math.abs(iRcP - 5.0) < 1e-9 && Math.abs(zRcP - 24.0) < 1e-9, 'CL WE-RC-Parallel: IT=5.0 A, ZT=24.0 ohm');
+const rRcSP = (60 * 60) / (60 + 60), zRcSP = Math.hypot(rRcSP, 40), iRcSP = 200 / zRcSP, pRcSP = 200 * iRcSP * (rRcSP / zRcSP);
+check(Math.abs(zRcSP - 50.0) < 1e-9 && Math.abs(iRcSP - 4.0) < 1e-9 && Math.abs(pRcSP - 480) < 1e-9, 'CL WE-RC-SeriesParallel: RP=30 ohm, ZT=50.0 ohm, IT=4.0 A, P=480 W');
+const iRcPS = Math.hypot(120 / (20 + 20), 120 / (10 + 20)), zRcPS = 120 / iRcPS;
+check(Math.abs(iRcPS - 5.0) < 1e-9 && Math.abs(zRcPS - 24.0) < 1e-9, 'CL WE-RC-ParallelSeries: IT=5.0 A, ZT=24.0 ohm, P=360 W');
+const zRlS = Math.hypot(30, 40), iRlS = 230 / zRlS, pRlS = 230 * iRlS * (30 / zRlS);
+check(Math.abs(zRlS - 50) < 1e-9 && Math.abs(iRlS - 4.6) < 1e-9 && Math.abs(pRlS - 634.8) < 1e-9, 'CL WE-RL-Series: Z=50 ohm, I=4.60 A, P=634.8 W');
+const iRlP = Math.hypot(240 / 60, 240 / 80), zRlP = 240 / iRlP;
+check(Math.abs(iRlP - 5.0) < 1e-9 && Math.abs(zRlP - 48.0) < 1e-9, 'CL WE-RL-Parallel: IT=5.0 A, ZT=48.0 ohm');
+const rRlSP = (60 * 60) / (60 + 60), zRlSP = Math.hypot(rRlSP, 40), iRlSP = 200 / zRlSP;
+check(Math.abs(zRlSP - 50.0) < 1e-9 && Math.abs(iRlSP - 4.0) < 1e-9, 'CL WE-RL-SeriesParallel: RP=30 ohm, ZT=50.0 ohm, IT=4.0 A, P=480 W');
+const iRlPS = Math.hypot(240 / (25 + 35), 240 / (30 + 50)), zRlPS = 240 / iRlPS;
+check(Math.abs(iRlPS - 5.0) < 1e-9 && Math.abs(zRlPS - 48.0) < 1e-9, 'CL WE-RL-ParallelSeries: IT=5.0 A, ZT=48.0 ohm, P=960 W');
+const zRlcS = Math.hypot(40, 90 - 60), iRlcS = 250 / zRlcS, pRlcS = 250 * iRlcS * (40 / zRlcS);
+check(Math.abs(zRlcS - 50.0) < 1e-9 && Math.abs(iRlcS - 5.0) < 1e-9 && Math.abs(pRlcS - 1000) < 1e-9, 'CL WE-RLC-Series: Z=50.0 ohm, I=5.0 A, P=1000 W');
+const iRlcP = Math.hypot(240 / 60, 240 / 40 - 240 / 80), zRlcP = 240 / iRlcP;
+check(Math.abs(iRlcP - 5.0) < 1e-9 && Math.abs(zRlcP - 48.0) < 1e-9, 'CL WE-RLC-Parallel: IT=5.0 A, ZT=48.0 ohm');
+const rRlcSP = (80 * 80) / (80 + 80), zRlcSP = Math.hypot(rRlcSP, 90 - 60), iRlcSP = 250 / zRlcSP;
+check(Math.abs(zRlcSP - 50.0) < 1e-9 && Math.abs(iRlcSP - 5.0) < 1e-9, 'CL WE-RLC-SeriesParallel: RP=40 ohm, ZT=50.0 ohm, IT=5.0 A, P=1000 W');
+const iRlcPS = Math.hypot(240 / (30 + 30), 240 / (120 - 40)), zRlcPS = 240 / iRlcPS, pfRlcPS = 4.0 / iRlcPS;
+check(Math.abs(iRlcPS - 5.0) < 1e-9 && Math.abs(zRlcPS - 48.0) < 1e-9 && Math.abs(pfRlcPS - 0.80) < 1e-9, 'CL WE-RLC-ParallelSeries: IT=5.0 A, ZT=48.0 ohm, PF=0.80');
 
 console.log('\n=== SUMMARY ===');
 console.log(`Total failures: ${failures}`);

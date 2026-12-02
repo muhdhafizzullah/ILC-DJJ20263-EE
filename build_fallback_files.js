@@ -9,7 +9,7 @@ const topics = [
       "1.1 Components & Symbols: Resistor, Inductor, Capacitor, Switch, Fuse, Circuit Breaker (MCB), Diode, Transistor, Relay, Transformer.",
       "1.2 Energy Sources & Grid: Renewable ('Renewal') & Non-renewable (Electromagnetic induction, Electrochemistry, Photoelectric, Thermoelectric, Piezoelectric, Static, Nuclear/'nucleus transformation'). R = rho*l/A. TNB Grid: 500/275/132 kV -> 33/22/11 kV -> 400/230 V, 50 Hz. Cable colours transitioning to IEC 60445.",
       "1.3 DC & AC: Single-phase (230 V) & Three-phase (400 V). V(t) = V sin(wt ± theta) [standard peak V_m]. AC-to-DC supply: Transformer -> Bridge Rectifier -> Filter -> Regulator.",
-      "1.4 Quantities & Circuits: V, E, I, R; Ohm's Law V = IR; Power P = VI = I²R = V²/R; Energy E = P*t (1 kWh = 3.6 MJ, 1 cal = 4.184 J); Series R_S = R1+R2; Parallel 1/R_P = 1/R1 + 1/R2."
+      "1.4 Quantities & Circuits: V, E, I, R; Ohm's Law V = IR; Power P = VI = I²R = V²/R; Energy E = P*t (1 kWh = 3.6 MJ, 1 cal = 4.184 J); Resistor Circuits (Series R_T = R1+R2+R3, Parallel 1/R_T = 1/R1+1/R2+1/R3, Series-Parallel R_T = R1 + (R2||R3), Parallel-Series R_T = (R1+R2)||(R3+R4))."
     ],
     questions: [
       "Q1. Which component allows current in one direction only? A) Resistor B) Diode* C) Inductor D) Relay",
@@ -31,7 +31,7 @@ const topics = [
       "2.1 Permanent vs Temporary magnets; Ferromagnetic, Paramagnetic, Diamagnetic materials; Electrostatic charges (like repel, unlike attract).",
       "2.2 N-S polarity; Faraday's Law (e = -N dPhi/dt) & Lenz's Law; MMF = NI, H = NI/l, Phi = BA, B = mu*H, Reluctance S = l/(mu*A).",
       "2.3 Magnetic flux from current: Single conductor (Right-Hand Grip Rule), Two parallel conductors (same direction attract, opposite repel), Solenoid.",
-      "2.4 Self & Mutual inductance; W_L = 0.5*L*I²; W_C = 0.5*C*V²; Series/Parallel L & C (capacitors opposite to resistors); Transformer V1/V2 = N1/N2 = I2/I1, E = 4.44*f*N*Phi_m."
+      "2.4 Self & Mutual inductance; W_L = 0.5*L*I²; W_C = 0.5*C*V²; Inductor (L) & Capacitor (C) Circuits across all 4 topologies (Series, Parallel, Series-Parallel, Parallel-Series — C rules are exact opposite of R & L); Transformer V1/V2 = N1/N2 = I2/I1, E = 4.44*f*N*Phi_m."
     ],
     questions: [
       "Q1. High-permeability core material: A) Diamagnetic B) Paramagnetic C) Ferromagnetic* D) Insulator",

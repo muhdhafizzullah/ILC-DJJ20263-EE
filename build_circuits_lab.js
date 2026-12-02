@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, getCommonScripts } = require('./build_helpers');
+const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
 
 const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
 <body>
@@ -11,11 +12,14 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
       <div class="sidebar-title"><span>Circuits Lab Contents</span></div>
       <ul class="toc-list">
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-topo" class="toc-link">1. Series, Parallel &amp; Combination Topologies</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-formulas" class="toc-link">2. Formulas: R, L, R–L, R–C &amp; R–L–C</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-examples" class="toc-link">3. Step-by-Step Worked Examples (5 Cases)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">4. Interactive R / L / R-L / R-C / R-L-C Explorer</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">5. Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">6. ✍️ Latihan Kertas &amp; Muat Naik Semakan</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-examples" class="toc-link">2. Pure R, L &amp; C Quick Worked Examples</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-formulas" class="toc-link">3. AC Impedance Formulas Overview</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rc-circuits" class="toc-link">4. R–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rl-circuits" class="toc-link">5. R–L Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-circuits" class="toc-link">6. R–L–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">7. Interactive R / L / R-L / R-C / R-L-C Explorer</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">8. Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">9. ✍️ Paper-Work Practice &amp; Upload Checker</a></div></li>
       </ul>
     </aside>
 
@@ -125,15 +129,119 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
               </tbody>
             </table>
           </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; justify-content:space-between; background:#EFF6FB; border:1px solid #C9D3E0; border-left:4px solid #1F5FA8; border-radius:8px; padding:0.85rem 1rem; margin-top:1rem;">
+            <div style="font-size:0.9rem; color:#0B2A4A;">
+              <strong>📘 Full 4-Topology Concept Notes &amp; 24 Step-by-Step Worked Examples (Series, Parallel, Series–Parallel &amp; Parallel–Series):</strong>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <a href="topic1.html#sec-1-4-resistor-circuits" class="sim-btn" style="background:#0B2A4A; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">Pure R &rarr;</a>
+              <a href="topic2.html#sec-2-4-inductor" class="sim-btn" style="background:#1F5FA8; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">Pure L &rarr;</a>
+              <a href="topic2.html#sec-2-4-capacitor" class="sim-btn" style="background:#16A34A; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">Pure C &rarr;</a>
+              <a href="#sec-rc-circuits" class="sim-btn" style="background:#0E7490; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">R–C (4 Cases) &darr;</a>
+              <a href="#sec-rl-circuits" class="sim-btn" style="background:#B45309; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">R–L (4 Cases) &darr;</a>
+              <a href="#sec-rlc-circuits" class="sim-btn" style="background:#7C3AED; color:#FFFFFF; text-decoration:none; padding:6px 11px; font-size:0.82rem;">R–L–C (4 Cases) &darr;</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- SECTION 2: R-L, R-C, R-L-C AC FORMULAS -->
+      <!-- SECTION 2: PURE R, L & C QUICK WORKED EXAMPLES -->
+      <section id="sec-examples" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2. Pure R, L &amp; C Quick Comparison Examples</h2>
+          </div>
+        </div>
+        <div class="section-body">
+          ${formatWorkedExample({
+            id: "we-c-1",
+            title: "Pure R — Parallel–Series Combination",
+            level: "Basic",
+            diagram: svgParallelSeries({
+              title: "PURE R PARALLEL–SERIES CIRCUIT (24 V DC)",
+              source: { type: 'dc', label: 'V = 24 V', sub: 'DC Supply' },
+              currentLabel: 'I_T = 4.0 A',
+              branchA: {
+                name: 'Branch A (12 &Omega;)',
+                current: 'I_A = 2 A',
+                c1: { type: 'R', label: 'R1', val: '4 &Omega;' },
+                c2: { type: 'R', label: 'R2', val: '8 &Omega;' }
+              },
+              branchB: {
+                name: 'Branch B (12 &Omega;)',
+                current: 'I_B = 2 A',
+                c1: { type: 'R', label: 'R3', val: '6 &Omega;' },
+                c2: { type: 'R', label: 'R4', val: '6 &Omega;' }
+              },
+              caption: "Schematic: Pure R Parallel–Series network — Branch A (4 &Omega; + 8 &Omega;) in parallel with Branch B (6 &Omega; + 6 &Omega;) across 24 V DC."
+            }),
+            problem: "A 24 V DC source feeds two parallel branches. Branch A has R<sub>1</sub> = 4 &Omega; in series with R<sub>2</sub> = 8 &Omega;. Branch B has R<sub>3</sub> = 6 &Omega; in series with R<sub>4</sub> = 6 &Omega;. Calculate total resistance R<sub>T</sub> and total current I<sub>T</sub>.",
+            given: "<em>V</em> = 24 V | Branch A: 4 &Omega; + 8 &Omega; | Branch B: 6 &Omega; + 6 &Omega;",
+            required: "<em>R<sub>T</sub></em> (&Omega;) and <em>I<sub>T</sub></em> (A)",
+            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>R<sub>B</sub> = R<sub>3</sub>+R<sub>4</sub></em>, <em>R<sub>T</sub> = (R<sub>A</sub> R<sub>B</sub>)/(R<sub>A</sub>+R<sub>B</sub>)</em>",
+            steps: "1. Branch A: <em>R<sub>A</sub></em> = 4 + 8 = <strong>12 &Omega;</strong><br>2. Branch B: <em>R<sub>B</sub></em> = 6 + 6 = <strong>12 &Omega;</strong><br>3. Parallel combination: <em>R<sub>T</sub></em> = (12 &times; 12)/(12 + 12) = 144 / 24 = <strong>6.0 &Omega;</strong><br>4. Total current: <em>I<sub>T</sub></em> = 24 V / 6.0 &Omega; = <strong>4.0 A</strong>",
+            answer: "R<sub>T</sub> = 6.0 &Omega; | I<sub>T</sub> = 4.0 A",
+            interpretation: "Two identical 12 &Omega; branches in parallel always halve the resistance to 6 &Omega;, splitting the 4.0 A evenly (2.0 A per branch)."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-c-2",
+            title: "Pure L — Series–Parallel Inductor Network",
+            level: "Basic",
+            diagram: svgSeriesParallel({
+              title: "PURE L SERIES–PARALLEL NETWORK (NON-COUPLED)",
+              source: { type: 'term', label: 'L_T = 40 mH', sub: 'Terminals A–B' },
+              currentLabel: 'I_T',
+              seriesComps: [{ type: 'L', label: 'L1', val: '20 mH' }],
+              parallelBranches: [
+                { type: 'L', label: 'L2', val: '60 mH' },
+                { type: 'L', label: 'L3', val: '30 mH' }
+              ],
+              caption: "Schematic: Pure L Series–Parallel network — L<sub>1</sub> = 20 mH in series with parallel pair L<sub>2</sub> = 60 mH and L<sub>3</sub> = 30 mH."
+            }),
+            problem: "An inductor L<sub>1</sub> = 20 mH is connected in series with the parallel pair L<sub>2</sub> = 60 mH and L<sub>3</sub> = 30 mH. Find total inductance L<sub>T</sub>.",
+            given: "<em>L<sub>1</sub></em> = 20 mH, <em>L<sub>2</sub></em> = 60 mH, <em>L<sub>3</sub></em> = 30 mH",
+            required: "Total inductance <em>L<sub>T</sub></em> (mH)",
+            formula: "<em>L<sub>P</sub> = (L<sub>2</sub> L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em> &nbsp;|&nbsp; <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em>",
+            steps: "1. Parallel pair: <em>L<sub>P</sub></em> = (60 &times; 30)/(60 + 30) = 1800 / 90 = <strong>20 mH</strong><br>2. Add series L<sub>1</sub>: <em>L<sub>T</sub></em> = 20 + 20 = <strong>40 mH</strong>",
+            answer: "L<sub>T</sub> = 40 mH (0.040 H)",
+            interpretation: "Non-coupled inductors follow the exact same series/parallel rules as resistors."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-c-2b",
+            title: "Pure C — Series–Parallel Capacitor Network",
+            level: "Basic",
+            diagram: svgSeriesParallel({
+              title: "PURE C SERIES–PARALLEL NETWORK (30 V DC)",
+              source: { type: 'dc', label: 'V_S = 30 V', sub: 'DC Supply' },
+              currentLabel: 'Q_T = 120 &mu;C',
+              seriesComps: [{ type: 'C', label: 'C1', val: '12 &mu;F' }],
+              parallelBranches: [
+                { type: 'C', label: 'C2', val: '4 &mu;F' },
+                { type: 'C', label: 'C3', val: '2 &mu;F' }
+              ],
+              caption: "Schematic: Pure C Series–Parallel network — C<sub>1</sub> = 12 &mu;F in series with parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across 30 V DC."
+            }),
+            problem: "A capacitor C<sub>1</sub> = 12 &mu;F is connected in series with the parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across a 30 V DC supply. Find total capacitance C<sub>T</sub> and total charge Q<sub>T</sub>.",
+            given: "<em>V<sub>S</sub></em> = 30 V, <em>C<sub>1</sub></em> = 12 &mu;F, <em>C<sub>2</sub></em> = 4 &mu;F, <em>C<sub>3</sub></em> = 2 &mu;F",
+            required: "<em>C<sub>T</sub></em> (&mu;F) and <em>Q<sub>T</sub></em> (&mu;C)",
+            formula: "<em>C<sub>P</sub> = C<sub>2</sub> + C<sub>3</sub></em> &nbsp;|&nbsp; <em>C<sub>T</sub> = (C<sub>1</sub> C<sub>P</sub>)/(C<sub>1</sub> + C<sub>P</sub>)</em> &nbsp;|&nbsp; <em>Q<sub>T</sub> = C<sub>T</sub> V<sub>S</sub></em>",
+            steps: "1. Parallel pair (ADD directly): <em>C<sub>P</sub></em> = 4 + 2 = <strong>6.0 &mu;F</strong><br>2. Series combination (reciprocal): <em>C<sub>T</sub></em> = (12 &times; 6)/(12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>3. Total charge: <em>Q<sub>T</sub></em> = 4.0 &mu;F &times; 30 V = <strong>120.0 &mu;C</strong>",
+            answer: "C<sub>T</sub> = 4.0 &mu;F | Q<sub>T</sub> = 120.0 &mu;C",
+            interpretation: "Capacitors obey the exact opposite combination rule of resistors and inductors: parallel adds, series is reciprocal."
+          })}
+        </div>
+      </section>
+
+      <!-- SECTION 3: R-L, R-C, R-L-C AC FORMULAS -->
       <section id="sec-rlc-formulas" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">2. AC Impedance Formulas: R, L, R–L, R–C &amp; R–L–C <span class="auth-badge badge-supp">Supplementary AC Extension</span></h2>
+            <h2 class="section-title">3. AC Impedance Formulas Overview (R–C, R–L &amp; R–L–C) <span class="auth-badge badge-supp">Practical Field Reference</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -167,88 +275,775 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
         </div>
       </section>
 
-      <!-- SECTION 3: 5 STEP-BY-STEP WORKED EXAMPLES -->
-      <section id="sec-examples" class="topic-section open">
+      <!-- SECTION 2A: R-C CIRCUITS (ALL 4 TOPOLOGIES) -->
+      <section id="sec-rc-circuits" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3. Step-by-Step Worked Examples (R, L, R–L, R–C &amp; R–L–C)</h2>
+            <h2 class="section-title">4. R–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
           </div>
         </div>
         <div class="section-body">
-          ${formatWorkedExample({
-            id: "we-c-1",
-            title: "Pure R — Parallel–Series Combination",
-            level: "Basic",
-            problem: "A 24 V DC source feeds two parallel branches. Branch A has R<sub>1</sub> = 4 &Omega; in series with R<sub>2</sub> = 8 &Omega;. Branch B has R<sub>3</sub> = 6 &Omega; in series with R<sub>4</sub> = 6 &Omega;. Calculate total resistance R<sub>T</sub> and total current I<sub>T</sub>.",
-            given: "<em>V</em> = 24 V | Branch A: 4 &Omega; + 8 &Omega; | Branch B: 6 &Omega; + 6 &Omega;",
-            required: "<em>R<sub>T</sub></em> (&Omega;) and <em>I<sub>T</sub></em> (A)",
-            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>R<sub>B</sub> = R<sub>3</sub>+R<sub>4</sub></em>, <em>R<sub>T</sub> = (R<sub>A</sub> R<sub>B</sub>)/(R<sub>A</sub>+R<sub>B</sub>)</em>",
-            steps: "1. Branch A: <em>R<sub>A</sub></em> = 4 + 8 = <strong>12 &Omega;</strong><br>2. Branch B: <em>R<sub>B</sub></em> = 6 + 6 = <strong>12 &Omega;</strong><br>3. Parallel combination: <em>R<sub>T</sub></em> = (12 &times; 12)/(12 + 12) = 144 / 24 = <strong>6.0 &Omega;</strong><br>4. Total current: <em>I<sub>T</sub></em> = 24 V / 6.0 &Omega; = <strong>4.0 A</strong>",
-            answer: "R<sub>T</sub> = 6.0 &Omega; | I<sub>T</sub> = 4.0 A",
-            interpretation: "Two identical 12 &Omega; branches in parallel always halve the resistance to 6 &Omega;, splitting the 4.0 A evenly (2.0 A per branch)."
-          })}
+          <p>In an AC <strong>R–C circuit</strong>, resistance <em>R</em> dissipates real heat/power while capacitive reactance <em>X<sub>C</sub> = 1/(2&pi;fC)</em> opposes AC current so that <strong>current LEADS supply voltage</strong> (leading power factor). Because <em>R</em> and <em>X<sub>C</sub></em> act at 90&deg; to each other, combine them using <strong>simple Pythagoras</strong> (<em>Z = &radic;(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em>), never straight addition.</p>
+          <div class="staff-note" style="background:#ECFEFF; border-left:4px solid #0E7490; padding:0.65rem 0.9rem; border-radius:6px; font-size:0.86rem; color:#164E63; margin-bottom:0.9rem;">
+            <strong>🔧 Why Mechanical Technicians Need This on Site:</strong> R–C circuits appear in single-phase motor start/run capacitors (pumps, fans, air-cond compressors), DC power-supply ripple filters, and RC snubbers protecting PLC relay contacts from sparks.
+          </div>
 
-          ${formatWorkedExample({
-            id: "we-c-2",
-            title: "Pure L — Series–Parallel Inductor Network",
-            level: "Basic",
-            problem: "An inductor L<sub>1</sub> = 20 mH is connected in series with the parallel pair L<sub>2</sub> = 60 mH and L<sub>3</sub> = 30 mH. Find total inductance L<sub>T</sub>.",
-            given: "<em>L<sub>1</sub></em> = 20 mH, <em>L<sub>2</sub></em> = 60 mH, <em>L<sub>3</sub></em> = 30 mH",
-            required: "Total inductance <em>L<sub>T</sub></em> (mH)",
-            formula: "<em>L<sub>P</sub> = (L<sub>2</sub> L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em> &nbsp;|&nbsp; <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em>",
-            steps: "1. Parallel pair: <em>L<sub>P</sub></em> = (60 &times; 30)/(60 + 30) = 1800 / 90 = <strong>20 mH</strong><br>2. Add series L<sub>1</sub>: <em>L<sub>T</sub></em> = 20 + 20 = <strong>40 mH</strong>",
-            answer: "L<sub>T</sub> = 40 mH (0.040 H)",
-            interpretation: "Non-coupled inductors follow the exact same series/parallel rules as resistors."
-          })}
+          <!-- 4-Panel R-C Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="R-C Series, Parallel, Series-Parallel, and Parallel-Series AC Circuits">
+              <!-- Panel 1: SERIES R-C -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">1. SERIES R–C</text>
+              <line x1="20" y1="92" x2="42" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="42" y="84" width="36" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="60" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R</text>
+              <line x1="78" y1="92" x2="112" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="112" y1="78" x2="112" y2="106" stroke="#16A34A" stroke-width="2.6"/><line x1="120" y1="78" x2="120" y2="106" stroke="#16A34A" stroke-width="2.6"/>
+              <text x="116" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C (X_C)</text>
+              <line x1="120" y1="92" x2="164" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="20" cy="92" r="3" fill="#0B2A4A"/><circle cx="164" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="93" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">Z = &radic;(R&sup2; + X_C&sup2;)</text>
+              <text x="93" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">V = &radic;(V_R&sup2; + V_C&sup2;)</text>
+              <text x="93" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">I = V / Z (Leads V)</text>
+              <text x="93" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = R / Z (Leading)</text>
 
-          ${formatWorkedExample({
-            id: "we-c-3",
-            title: "Series R–L AC Circuit (50 Hz)",
-            level: "Intermediate",
-            problem: "A coil with resistance R = 30 &Omega; and inductance L = 127.3 mH is connected to a 230 V, 50 Hz AC supply. Calculate (a) X<sub>L</sub>, (b) Impedance Z, (c) Current I, and (d) Power factor cos&phi;.",
-            given: "<em>V</em> = 230 V, <em>f</em> = 50 Hz, <em>R</em> = 30 &Omega;, <em>L</em> = 0.1273 H",
-            required: "<em>X<sub>L</sub></em>, <em>Z</em>, <em>I</em>, and <em>cos&phi;</em>",
-            formula: "<em>X<sub>L</sub> = 2&pi;fL</em> | <em>Z = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em> | <em>I = V/Z</em> | <em>cos&phi; = R/Z</em>",
-            steps: "(a) <em>X<sub>L</sub></em> = 2&pi;(50)(0.1273) = <strong>40.0 &Omega;</strong><br>(b) <em>Z</em> = &radic;(30<sup>2</sup> + 40<sup>2</sup>) = &radic;(900 + 1600) = <strong>50.0 &Omega;</strong><br>(c) <em>I</em> = 230 / 50.0 = <strong>4.60 A</strong><br>(d) <em>cos&phi;</em> = 30 / 50 = <strong>0.60 lagging</strong>",
-            answer: "X<sub>L</sub> = 40.0 &Omega; | Z = 50.0 &Omega; | I = 4.60 A | PF = 0.60 lagging",
-            interpretation: "Never add R and X_L algebraically (30 + 40 = 70 is WRONG!) — they are 90&deg; out of phase and must be combined via Pythagoras."
-          })}
+              <!-- Panel 2: PARALLEL R-C -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">2. PARALLEL R–C</text>
+              <line x1="202" y1="92" x2="226" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="226" y1="64" x2="226" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="326" y1="64" x2="326" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="326" y1="92" x2="352" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Top R -->
+              <line x1="226" y1="64" x2="258" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="258" y="56" width="36" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="294" y1="64" x2="326" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="276" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R</text>
+              <!-- Bottom C -->
+              <line x1="226" y1="120" x2="272" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="108" x2="272" y2="132" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="108" x2="280" y2="132" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="120" x2="326" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="276" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C (X_C)</text>
+              <circle cx="226" cy="92" r="3" fill="#0B2A4A"/><circle cx="326" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="277" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">I_T = &radic;(I_R&sup2; + I_C&sup2;)</text>
+              <text x="277" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">I_R = V/R, I_C = V/X_C</text>
+              <text x="277" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
+              <text x="277" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T (Leading)</text>
+
+              <!-- Panel 3: SERIES-PARALLEL R-C -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">3. SERIES–PARALLEL R–C</text>
+              <line x1="382" y1="92" x2="396" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="396" y="84" width="30" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="411" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <line x1="426" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="64" x2="444" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="64" x2="524" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="92" x2="540" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Top R2 -->
+              <line x1="444" y1="64" x2="468" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="468" y="56" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="500" y1="64" x2="524" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Bottom C -->
+              <line x1="444" y1="120" x2="480" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="480" y1="108" x2="480" y2="132" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="108" x2="488" y2="132" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="488" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="103" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <circle cx="444" cy="92" r="3" fill="#0B2A4A"/><circle cx="524" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="461" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">C series (R1 || R2)</text>
+              <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P = (R1&times;R2)/(R1+R2)</text>
+              <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_C&sup2;)</text>
+              <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Simple Pythagoras!</text>
+
+              <!-- Panel 4: PARALLEL-SERIES R-C -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0E7490">4. PARALLEL–SERIES R–C</text>
+              <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: R1 + C1 -->
+              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="64" x2="668" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="668" y1="53" x2="668" y2="75" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="53" x2="675" y2="75" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="675" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="671" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C1</text>
+              <!-- Branch B: R2 + C2 -->
+              <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="668" y1="109" x2="668" y2="131" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="109" x2="675" y2="131" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="675" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C2</text>
+              <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="646" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0E7490">(R1+R2) || (X_C1+X_C2)</text>
+              <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
+              <text x="646" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) I_T = &radic;(I_A&sup2; + I_B&sup2;)</text>
+              <text x="646" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_A / I_T (Leading)</text>
+            </svg>
+            <div class="diagram-caption">Figure C.2A: Four fundamental R–C AC circuit configurations — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>R–C Topology</th><th>Impedance / Current Formula</th><th>Phase Angle &amp; Power Factor</th><th>Real Power (<em>P</em>)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series R–C</strong></td>
+                  <td><em>Z = &radic;(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em> | <em>I = V / Z</em></td>
+                  <td><em>&phi; = tan<sup>&minus;1</sup>(X<sub>C</sub>/R)</em> | <em>cos&phi; = R/Z</em> (leading)</td>
+                  <td><em>P = VI cos&phi; = I<sup>2</sup>R</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel R–C</strong></td>
+                  <td><em>I<sub>R</sub> = V/R</em>, <em>I<sub>C</sub> = V/X<sub>C</sub></em><br><em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + I<sub>C</sub><sup>2</sup>)</em> | <em>Z<sub>T</sub> = V/I<sub>T</sub></em></td>
+                  <td><em>&phi; = tan<sup>&minus;1</sup>(I<sub>C</sub>/I<sub>R</sub>)</em> | <em>cos&phi; = I<sub>R</sub>/I<sub>T</sub></em> (leading)</td>
+                  <td><em>P = V I<sub>R</sub> = VI<sub>T</sub> cos&phi;</em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel R–C</strong></td>
+                  <td>1. Reduce parallel resistors first: <em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em><br>2. Combine with series <em>X<sub>C</sub></em> via Pythagoras: <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = R<sub>P</sub> / Z<sub>T</sub></em> (leading)</td>
+                  <td><em>P = V I<sub>T</sub> cos&phi;</em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series R–C</strong></td>
+                  <td>1. Sum series resistors (<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>) &amp; series reactances (<em>X<sub>B</sub> = X<sub>C1</sub>+X<sub>C2</sub></em>)<br>2. Branch currents <em>I<sub>A</sub> = V/R<sub>A</sub></em>, <em>I<sub>B</sub> = V/X<sub>B</sub></em> &rarr; <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = I<sub>A</sub> / I<sub>T</sub></em> (leading)</td>
+                  <td><em>P = V I<sub>A</sub></em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           ${formatWorkedExample({
             id: "we-c-4",
-            title: "Series R–C AC Circuit (50 Hz)",
-            level: "Intermediate",
-            problem: "A resistor R = 60 &Omega; is connected in series with a capacitor C = 39.79 &mu;F across a 200 V, 50 Hz AC supply. Calculate (a) X<sub>C</sub>, (b) Z, and (c) Current I.",
+            title: "R–C Case 1 — Series R–C AC Circuit (50 Hz)",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES R–C AC CIRCUIT (200 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 200 V', sub: '50 Hz AC' },
+              currentLabel: 'I = 2.00 A',
+              comps: [
+                { type: 'R', label: 'R', val: '60 &Omega;', note: 'V_R = 120 V' },
+                { type: 'C', label: 'C = 39.79 &mu;F', val: 'X_C = 80 &Omega;', note: 'V_C = 160 V' }
+              ],
+              caption: "Schematic: Series R–C AC circuit with R = 60 &Omega; and C = 39.79 &mu;F (X<sub>C</sub> = 80 &Omega;) supplied by 200 V, 50 Hz AC."
+            }),
+            problem: "A resistor R = 60 &Omega; is connected in series with a capacitor C = 39.79 &mu;F across a 200 V, 50 Hz AC supply. Calculate (a) X<sub>C</sub>, (b) impedance Z, (c) current I, (d) voltages V<sub>R</sub> and V<sub>C</sub>, and (e) power factor cos&phi; &amp; real power P.",
             given: "<em>V</em> = 200 V, <em>f</em> = 50 Hz, <em>R</em> = 60 &Omega;, <em>C</em> = 39.79 &times; 10<sup>&minus;6</sup> F",
-            required: "<em>X<sub>C</sub></em>, <em>Z</em>, and <em>I</em>",
-            formula: "<em>X<sub>C</sub> = 1/(2&pi;fC)</em> | <em>Z = &radic;(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em> | <em>I = V/Z</em>",
-            steps: "(a) <em>X<sub>C</sub></em> = 1 / (2&pi; &times; 50 &times; 39.79 &times; 10<sup>&minus;6</sup>) = <strong>80.0 &Omega;</strong><br>(b) <em>Z</em> = &radic;(60<sup>2</sup> + 80<sup>2</sup>) = &radic;(3600 + 6400) = <strong>100.0 &Omega;</strong><br>(c) <em>I</em> = 200 / 100.0 = <strong>2.00 A</strong> (leading)",
-            answer: "X<sub>C</sub> = 80.0 &Omega; | Z = 100.0 &Omega; | I = 2.00 A",
-            interpretation: "In an R–C circuit, current LEADS supply voltage; capacitors are often used to correct lagging power factor from inductive motors."
+            required: "<em>X<sub>C</sub></em>, <em>Z</em>, <em>I</em>, <em>V<sub>R</sub>, V<sub>C</sub></em>, <em>cos&phi;</em>, and <em>P</em>",
+            formula: "<em>X<sub>C</sub> = 1/(2&pi;fC)</em> | <em>Z = &radic;(R<sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em> | <em>I = V/Z</em> | <em>P = VI cos&phi;</em>",
+            steps: "(a) <em>X<sub>C</sub></em> = 1 / (2&pi; &times; 50 &times; 39.79 &times; 10<sup>&minus;6</sup>) = <strong>80.0 &Omega;</strong><br>(b) <em>Z</em> = &radic;(60<sup>2</sup> + 80<sup>2</sup>) = &radic;(3600 + 6400) = <strong>100.0 &Omega;</strong><br>(c) <em>I</em> = 200 / 100.0 = <strong>2.00 A</strong> (leading)<br>(d) <em>V<sub>R</sub></em> = 2.00 &times; 60 = <strong>120 V</strong>; <em>V<sub>C</sub></em> = 2.00 &times; 80 = <strong>160 V</strong> (Check: &radic;(120<sup>2</sup> + 160<sup>2</sup>) = 200 V ✓)<br>(e) <em>cos&phi;</em> = 60 / 100 = <strong>0.60 leading</strong>; <em>P</em> = 200 &times; 2.00 &times; 0.60 = <strong>240 W</strong>",
+            answer: "X<sub>C</sub> = 80.0 &Omega; | Z = 100.0 &Omega; | I = 2.00 A | V<sub>R</sub> = 120 V, V<sub>C</sub> = 160 V | PF = 0.60 leading | P = 240 W",
+            interpretation: "Notice V<sub>R</sub> + V<sub>C</sub> = 280 V &ne; 200 V because V<sub>R</sub> and V<sub>C</sub> are 90&deg; apart; only their phasor sum &radic;(V<sub>R</sub><sup>2</sup> + V<sub>C</sub><sup>2</sup>) equals 200 V."
           })}
 
           ${formatWorkedExample({
-            id: "we-c-5",
-            title: "Series R–L–C Circuit (Impedance, Current & Real Power)",
-            level: "Challenging",
-            problem: "A series R–L–C circuit has R = 40 &Omega;, X<sub>L</sub> = 90 &Omega;, and X<sub>C</sub> = 60 &Omega; connected to a 250 V, 50 Hz supply. Calculate (a) Total impedance Z, (b) Supply current I, (c) Power factor cos&phi;, and (d) Real power P.",
-            given: "<em>V</em> = 250 V, <em>R</em> = 40 &Omega;, <em>X<sub>L</sub></em> = 90 &Omega;, <em>X<sub>C</sub></em> = 60 &Omega;",
-            required: "<em>Z</em>, <em>I</em>, <em>cos&phi;</em>, and <em>P</em> (W)",
-            formula: "<em>Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>)</em> | <em>I = V/Z</em> | <em>P = VI cos&phi;</em>",
-            steps: "1. Net reactance: <em>X<sub>L</sub> &minus; X<sub>C</sub></em> = 90 &minus; 60 = <strong>30 &Omega;</strong> (inductive)<br>2. Impedance: <em>Z</em> = &radic;(40<sup>2</sup> + 30<sup>2</sup>) = &radic;2500 = <strong>50.0 &Omega;</strong><br>3. Current: <em>I</em> = 250 / 50.0 = <strong>5.00 A</strong><br>4. Power factor: <em>cos&phi;</em> = 40 / 50 = <strong>0.80 lagging</strong><br>5. Real power: <em>P</em> = 250 &times; 5.00 &times; 0.80 = <strong>1000 W (1.0 kW)</strong>",
-            answer: "Z = 50.0 &Omega; | I = 5.00 A | cos&phi; = 0.80 | P = 1000 W",
-            interpretation: "Notice that X_L and X_C partially cancel each other (90 &minus; 60 = 30 &Omega;); at resonance (X_L = X_C), Z drops to its minimum equal to R."
+            id: "we-rc-parallel",
+            title: "R–C Case 2 — Parallel R–C AC Circuit",
+            level: "Basic",
+            diagram: svgParallel({
+              title: "PARALLEL R–C AC CIRCUIT (120 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 120 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branches: [
+                { type: 'R', label: 'R', val: '40 &Omega;', current: 'I_R = 3 A' },
+                { type: 'C', label: 'C (106.1 &mu;F)', val: 'X_C = 30 &Omega;', current: 'I_C = 4 A' }
+              ],
+              caption: "Schematic: Parallel R–C AC circuit with R = 40 &Omega; and X<sub>C</sub> = 30 &Omega; across 120 V, 50 Hz AC."
+            }),
+            problem: "A resistor R = 40 &Omega; and a capacitor with reactance X<sub>C</sub> = 30 &Omega; (C = 106.1 &mu;F at 50 Hz) are connected in parallel across a 120 V, 50 Hz AC supply. Calculate (a) branch currents I<sub>R</sub> and I<sub>C</sub>, (b) total current I<sub>T</sub>, (c) equivalent impedance Z<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 120 V, <em>R</em> = 40 &Omega;, <em>X<sub>C</sub></em> = 30 &Omega;",
+            required: "(a) <em>I<sub>R</sub>, I<sub>C</sub></em>, (b) <em>I<sub>T</sub></em>, (c) <em>Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>I<sub>R</sub> = V/R</em>, <em>I<sub>C</sub> = V/X<sub>C</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + I<sub>C</sub><sup>2</sup>)</em> | <em>Z<sub>T</sub> = V/I<sub>T</sub></em>",
+            steps: "(a) <em>I<sub>R</sub></em> = 120 / 40 = <strong>3.00 A</strong> (in phase); <em>I<sub>C</sub></em> = 120 / 30 = <strong>4.00 A</strong> (leading 90&deg;)<br>(b) <em>I<sub>T</sub></em> = &radic;(3.00<sup>2</sup> + 4.00<sup>2</sup>) = &radic;(9 + 16) = <strong>5.00 A</strong><br>(c) <em>Z<sub>T</sub></em> = 120 / 5.00 = <strong>24.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = <em>I<sub>R</sub> / I<sub>T</sub></em> = 3.00 / 5.00 = <strong>0.60 leading</strong>; <em>P</em> = 120 &times; 3.00 = <strong>360 W</strong>",
+            answer: "I<sub>R</sub> = 3.00 A, I<sub>C</sub> = 4.00 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 24.0 &Omega; | PF = 0.60 leading | P = 360 W",
+            interpretation: "In a parallel R–C circuit, both branches share the same supply voltage, while total current is the phasor sum of active current I<sub>R</sub> and leading capacitive current I<sub>C</sub>."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rc-serpar",
+            title: "R–C Case 3 — Series–Parallel R–C AC Circuit (Redraw & Reduce)",
+            level: "Basic",
+            diagram: svgSeriesParallel({
+              title: "SERIES–PARALLEL R–C AC CIRCUIT (200 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 200 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 4.00 A',
+              seriesComps: [{ type: 'C', label: 'C', val: 'X_C = 40 &Omega;' }],
+              parallelBranches: [
+                { type: 'R', label: 'R1', val: '60 &Omega;', current: 'I1' },
+                { type: 'R', label: 'R2', val: '60 &Omega;', current: 'I2' }
+              ],
+              caption: "Schematic: Series–Parallel R–C circuit — capacitor X<sub>C</sub> = 40 &Omega; in series with two parallel loads R<sub>1</sub> = 60 &Omega; and R<sub>2</sub> = 60 &Omega;."
+            }),
+            problem: "A capacitor with reactance X<sub>C</sub> = 40 &Omega; is connected in series with two parallel load resistors R<sub>1</sub> = 60 &Omega; and R<sub>2</sub> = 60 &Omega; across a 200 V, 50 Hz AC supply. Calculate (a) equivalent parallel resistance R<sub>P</sub>, (b) total impedance Z<sub>T</sub>, (c) total current I<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 200 V, <em>X<sub>C</sub></em> = 40 &Omega;, <em>R<sub>1</sub></em> = 60 &Omega;, <em>R<sub>2</sub></em> = 60 &Omega;",
+            required: "(a) <em>R<sub>P</sub></em>, (b) <em>Z<sub>T</sub></em>, (c) <em>I<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em> | <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>C</sub><sup>2</sup>)</em> | <em>I<sub>T</sub> = V / Z<sub>T</sub></em>",
+            steps: "(a) Reduce parallel resistors: <em>R<sub>P</sub></em> = (60 &times; 60) / (60 + 60) = 3600 / 120 = <strong>30.0 &Omega;</strong><br>(b) Combine <em>R<sub>P</sub></em> and <em>X<sub>C</sub></em> using Pythagoras: <em>Z<sub>T</sub></em> = &radic;(30<sup>2</sup> + 40<sup>2</sup>) = &radic;2500 = <strong>50.0 &Omega;</strong><br>(c) Supply current: <em>I<sub>T</sub></em> = 200 / 50.0 = <strong>4.00 A</strong> (leading)<br>(d) <em>cos&phi;</em> = 30 / 50 = <strong>0.60 leading</strong> | <em>P</em> = 200 &times; 4.00 &times; 0.60 = <strong>480 W</strong>",
+            answer: "R<sub>P</sub> = 30.0 &Omega; | Z<sub>T</sub> = 50.0 &Omega; | I<sub>T</sub> = 4.00 A | PF = 0.60 leading | P = 480 W",
+            interpretation: "Step 1 reduces the two parallel loads into a single 30 &Omega; equivalent resistor; Step 2 applies the simple right-angle impedance triangle (30–40–50) with no complex numbers required."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rc-parser",
+            title: "R–C Case 4 — Parallel–Series R–C AC Circuit",
+            level: "Intermediate",
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES R–C AC CIRCUIT (120 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 120 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branchA: {
+                name: 'Branch A (R_A = 40 &Omega;)',
+                current: 'I_A = 3 A',
+                c1: { type: 'R', label: 'R1', val: '20 &Omega;' },
+                c2: { type: 'R', label: 'R2', val: '20 &Omega;' }
+              },
+              branchB: {
+                name: 'Branch B (X_B = 30 &Omega;)',
+                current: 'I_B = 4 A',
+                c1: { type: 'C', label: 'C1', val: 'X_C1 = 10 &Omega;' },
+                c2: { type: 'C', label: 'C2', val: 'X_C2 = 20 &Omega;' }
+              },
+              caption: "Schematic: Parallel–Series R–C network — resistive Branch A (20 &Omega; + 20 &Omega;) in parallel with capacitive Branch B (10 &Omega; + 20 &Omega;) across 120 V AC."
+            }),
+            problem: "A 120 V, 50 Hz AC supply feeds two parallel branches. Branch A has two resistors in series: R<sub>1</sub> = 20 &Omega; and R<sub>2</sub> = 20 &Omega;. Branch B has two capacitive reactances in series: X<sub>C1</sub> = 10 &Omega; and X<sub>C2</sub> = 20 &Omega;. Calculate (a) branch values R<sub>A</sub> and X<sub>B</sub>, (b) branch currents I<sub>A</sub> and I<sub>B</sub>, (c) total supply current I<sub>T</sub> and Z<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 120 V | Branch A: <em>R<sub>1</sub></em> = 20 &Omega;, <em>R<sub>2</sub></em> = 20 &Omega; | Branch B: <em>X<sub>C1</sub></em> = 10 &Omega;, <em>X<sub>C2</sub></em> = 20 &Omega;",
+            required: "(a) <em>R<sub>A</sub>, X<sub>B</sub></em>, (b) <em>I<sub>A</sub>, I<sub>B</sub></em>, (c) <em>I<sub>T</sub>, Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>X<sub>B</sub> = X<sub>C1</sub>+X<sub>C2</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em> | <em>P = V I<sub>A</sub></em>",
+            steps: "(a) Branch A: <em>R<sub>A</sub></em> = 20 + 20 = <strong>40 &Omega;</strong> | Branch B: <em>X<sub>B</sub></em> = 10 + 20 = <strong>30 &Omega;</strong><br>(b) Branch currents (same 120 V across both branches):<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>A</sub></em> = 120 / 40 = <strong>3.00 A</strong> (in phase) | <em>I<sub>B</sub></em> = 120 / 30 = <strong>4.00 A</strong> (leading 90&deg;)<br>(c) Total current via Pythagoras: <em>I<sub>T</sub></em> = &radic;(3.00<sup>2</sup> + 4.00<sup>2</sup>) = <strong>5.00 A</strong> | <em>Z<sub>T</sub></em> = 120 / 5.00 = <strong>24.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = 3.00 / 5.00 = <strong>0.60 leading</strong> | <em>P</em> = 120 &times; 3.00 = <strong>360 W</strong>",
+            answer: "R<sub>A</sub> = 40 &Omega;, X<sub>B</sub> = 30 &Omega; | I<sub>A</sub> = 3.0 A, I<sub>B</sub> = 4.0 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 24.0 &Omega; | PF = 0.60 leading | P = 360 W",
+            interpretation: "Simplify each series branch first, calculate each branch current with Ohm's Law, then combine resistive and capacitive branch currents using Pythagoras."
           })}
         </div>
       </section>
 
-      <!-- SECTION 4: INTERACTIVE R / L / R-L / R-C / R-L-C EXPLORER -->
+      <!-- SECTION 2B: R-L CIRCUITS (ALL 4 TOPOLOGIES) -->
+      <section id="sec-rl-circuits" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">5. R–L Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Most industrial loads (induction motors, solenoid valves, transformers, relay coils) behave as <strong>R–L circuits</strong>: winding resistance <em>R</em> combined with inductive reactance <em>X<sub>L</sub> = 2&pi;fL</em>. In every R–L circuit, <strong>current LAGS supply voltage</strong> (lagging power factor) and impedance follows simple Pythagoras: <em>Z = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em>.</p>
+          <div class="staff-note" style="background:#FFFBEB; border-left:4px solid #D97706; padding:0.65rem 0.9rem; border-radius:6px; font-size:0.86rem; color:#78350F; margin-bottom:0.9rem;">
+            <strong>🔧 Why Mechanical Technicians Need This on Site:</strong> Induction motors (lathes, pumps, compressors, conveyors), hydraulic/pneumatic solenoid valves, and electromagnetic clutches are all R–L loads — understanding lagging current explains motor starter sizing and why cables run hotter at low power factor.
+          </div>
+
+          <!-- 4-Panel R-L Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="R-L Series, Parallel, Series-Parallel, and Parallel-Series AC Circuits">
+              <!-- Panel 1: SERIES R-L -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">1. SERIES R–L</text>
+              <line x1="20" y1="92" x2="40" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="40" y="84" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="57" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R</text>
+              <line x1="74" y1="92" x2="100" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M100 92 A5 5 0 0 1 110 92 A5 5 0 0 1 120 92 A5 5 0 0 1 130 92 A5 5 0 0 1 140 92" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <text x="120" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L (X_L)</text>
+              <line x1="140" y1="92" x2="164" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="20" cy="92" r="3" fill="#0B2A4A"/><circle cx="164" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="93" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Z = &radic;(R&sup2; + X_L&sup2;)</text>
+              <text x="93" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">V = &radic;(V_R&sup2; + V_L&sup2;)</text>
+              <text x="93" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">I = V / Z (Lags V)</text>
+              <text x="93" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = R / Z (Lagging)</text>
+
+              <!-- Panel 2: PARALLEL R-L -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">2. PARALLEL R–L</text>
+              <line x1="202" y1="92" x2="226" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="226" y1="64" x2="226" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="326" y1="64" x2="326" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="326" y1="92" x2="352" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Top R -->
+              <line x1="226" y1="64" x2="258" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="258" y="56" width="36" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="294" y1="64" x2="326" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="276" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R</text>
+              <!-- Bottom L -->
+              <line x1="226" y1="120" x2="256" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M256 120 A5 5 0 0 1 266 120 A5 5 0 0 1 276 120 A5 5 0 0 1 286 120 A5 5 0 0 1 296 120" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="296" y1="120" x2="326" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="276" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L (X_L)</text>
+              <circle cx="226" cy="92" r="3" fill="#0B2A4A"/><circle cx="326" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="277" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">I_T = &radic;(I_R&sup2; + I_L&sup2;)</text>
+              <text x="277" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">I_R = V/R, I_L = V/X_L</text>
+              <text x="277" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
+              <text x="277" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T (Lagging)</text>
+
+              <!-- Panel 3: SERIES-PARALLEL R-L -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">3. SERIES–PARALLEL R–L</text>
+              <line x1="382" y1="92" x2="396" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="396" y="84" width="30" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="411" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <line x1="426" y1="92" x2="444" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="64" x2="444" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="64" x2="524" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="92" x2="540" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Top R2 -->
+              <line x1="444" y1="64" x2="468" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="468" y="56" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="500" y1="64" x2="524" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Bottom L -->
+              <line x1="444" y1="120" x2="464" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M464 120 A5 5 0 0 1 474 120 A5 5 0 0 1 484 120 A5 5 0 0 1 494 120 A5 5 0 0 1 504 120" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="504" y1="120" x2="524" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="108" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
+              <circle cx="444" cy="92" r="3" fill="#0B2A4A"/><circle cx="524" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="461" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">L series (R1 || R2)</text>
+              <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P = (R1&times;R2)/(R1+R2)</text>
+              <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_L&sup2;)</text>
+              <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Simple Pythagoras!</text>
+
+              <!-- Panel 4: PARALLEL-SERIES R-L -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">4. PARALLEL–SERIES R–L</text>
+              <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: R1 + L1 -->
+              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="64" x2="652" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 64 A5 5 0 0 1 662 64 A5 5 0 0 1 672 64 A5 5 0 0 1 682 64" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="682" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="667" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L1</text>
+              <!-- Branch B: R2 + L2 -->
+              <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="120" x2="652" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 120 A5 5 0 0 1 662 120 A5 5 0 0 1 672 120 A5 5 0 0 1 682 120" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="682" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <text x="667" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L2</text>
+              <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="646" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">(R1+R2) || (X_L1+X_L2)</text>
+              <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
+              <text x="646" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) I_T = &radic;(I_A&sup2; + I_B&sup2;)</text>
+              <text x="646" y="214" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_A / I_T (Lagging)</text>
+            </svg>
+            <div class="diagram-caption">Figure C.2B: Four fundamental R–L AC circuit configurations — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>R–L Topology</th><th>Impedance / Current Formula</th><th>Phase Angle &amp; Power Factor</th><th>Real Power (<em>P</em>)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series R–L</strong></td>
+                  <td><em>Z = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em> | <em>I = V / Z</em></td>
+                  <td><em>&phi; = tan<sup>&minus;1</sup>(X<sub>L</sub>/R)</em> | <em>cos&phi; = R/Z</em> (lagging)</td>
+                  <td><em>P = VI cos&phi; = I<sup>2</sup>R</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel R–L</strong></td>
+                  <td><em>I<sub>R</sub> = V/R</em>, <em>I<sub>L</sub> = V/X<sub>L</sub></em><br><em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + I<sub>L</sub><sup>2</sup>)</em> | <em>Z<sub>T</sub> = V/I<sub>T</sub></em></td>
+                  <td><em>&phi; = tan<sup>&minus;1</sup>(I<sub>L</sub>/I<sub>R</sub>)</em> | <em>cos&phi; = I<sub>R</sub>/I<sub>T</sub></em> (lagging)</td>
+                  <td><em>P = V I<sub>R</sub> = VI<sub>T</sub> cos&phi;</em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel R–L</strong></td>
+                  <td>1. Reduce parallel resistors first: <em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em><br>2. Combine with series <em>X<sub>L</sub></em> via Pythagoras: <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = R<sub>P</sub> / Z<sub>T</sub></em> (lagging)</td>
+                  <td><em>P = V I<sub>T</sub> cos&phi;</em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series R–L</strong></td>
+                  <td>1. Sum series resistors (<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>) &amp; series reactances (<em>X<sub>B</sub> = X<sub>L1</sub>+X<sub>L2</sub></em>)<br>2. Branch currents <em>I<sub>A</sub> = V/R<sub>A</sub></em>, <em>I<sub>B</sub> = V/X<sub>B</sub></em> &rarr; <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = I<sub>A</sub> / I<sub>T</sub></em> (lagging)</td>
+                  <td><em>P = V I<sub>A</sub></em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-c-3",
+            title: "R–L Case 1 — Series R–L AC Circuit (50 Hz)",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES R–L AC CIRCUIT (230 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 230 V', sub: '50 Hz AC' },
+              currentLabel: 'I = 4.60 A',
+              comps: [
+                { type: 'R', label: 'R', val: '30 &Omega;' },
+                { type: 'L', label: 'L = 127.3 mH', val: 'X_L = 40 &Omega;' }
+              ],
+              caption: "Schematic: Series R–L coil circuit with R = 30 &Omega; and L = 127.3 mH (X<sub>L</sub> = 40 &Omega;) across 230 V, 50 Hz AC."
+            }),
+            problem: "A coil with resistance R = 30 &Omega; and inductance L = 127.3 mH is connected to a 230 V, 50 Hz AC supply. Calculate (a) X<sub>L</sub>, (b) Impedance Z, (c) Current I, and (d) Power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 230 V, <em>f</em> = 50 Hz, <em>R</em> = 30 &Omega;, <em>L</em> = 0.1273 H",
+            required: "<em>X<sub>L</sub></em>, <em>Z</em>, <em>I</em>, <em>cos&phi;</em>, and <em>P</em>",
+            formula: "<em>X<sub>L</sub> = 2&pi;fL</em> | <em>Z = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em> | <em>I = V/Z</em> | <em>cos&phi; = R/Z</em> | <em>P = VI cos&phi;</em>",
+            steps: "(a) <em>X<sub>L</sub></em> = 2&pi;(50)(0.1273) = <strong>40.0 &Omega;</strong><br>(b) <em>Z</em> = &radic;(30<sup>2</sup> + 40<sup>2</sup>) = &radic;(900 + 1600) = <strong>50.0 &Omega;</strong><br>(c) <em>I</em> = 230 / 50.0 = <strong>4.60 A</strong><br>(d) <em>cos&phi;</em> = 30 / 50 = <strong>0.60 lagging</strong>; <em>P</em> = 230 &times; 4.60 &times; 0.60 = <strong>634.8 W</strong>",
+            answer: "X<sub>L</sub> = 40.0 &Omega; | Z = 50.0 &Omega; | I = 4.60 A | PF = 0.60 lagging | P = 634.8 W",
+            interpretation: "Never add R and X<sub>L</sub> algebraically (30 + 40 = 70 is WRONG!) — they are 90&deg; out of phase and must be combined via Pythagoras."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rl-parallel",
+            title: "R–L Case 2 — Parallel R–L AC Circuit",
+            level: "Basic",
+            diagram: svgParallel({
+              title: "PARALLEL R–L AC CIRCUIT (240 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 240 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branches: [
+                { type: 'R', label: 'R', val: '60 &Omega;', current: 'I_R = 4 A' },
+                { type: 'L', label: 'L (254.6 mH)', val: 'X_L = 80 &Omega;', current: 'I_L = 3 A' }
+              ],
+              caption: "Schematic: Parallel R–L AC circuit with R = 60 &Omega; and X<sub>L</sub> = 80 &Omega; across 240 V, 50 Hz AC."
+            }),
+            problem: "A resistor R = 60 &Omega; and an inductive branch of reactance X<sub>L</sub> = 80 &Omega; (L = 254.6 mH at 50 Hz) are connected in parallel across a 240 V, 50 Hz AC supply. Calculate (a) branch currents I<sub>R</sub> and I<sub>L</sub>, (b) total current I<sub>T</sub>, (c) equivalent impedance Z<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 240 V, <em>R</em> = 60 &Omega;, <em>X<sub>L</sub></em> = 80 &Omega;",
+            required: "(a) <em>I<sub>R</sub>, I<sub>L</sub></em>, (b) <em>I<sub>T</sub></em>, (c) <em>Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>I<sub>R</sub> = V/R</em>, <em>I<sub>L</sub> = V/X<sub>L</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + I<sub>L</sub><sup>2</sup>)</em> | <em>Z<sub>T</sub> = V/I<sub>T</sub></em>",
+            steps: "(a) <em>I<sub>R</sub></em> = 240 / 60 = <strong>4.00 A</strong> (in phase); <em>I<sub>L</sub></em> = 240 / 80 = <strong>3.00 A</strong> (lagging 90&deg;)<br>(b) <em>I<sub>T</sub></em> = &radic;(4.00<sup>2</sup> + 3.00<sup>2</sup>) = &radic;(16 + 9) = <strong>5.00 A</strong><br>(c) <em>Z<sub>T</sub></em> = 240 / 5.00 = <strong>48.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = 4.00 / 5.00 = <strong>0.80 lagging</strong>; <em>P</em> = 240 &times; 4.00 = <strong>960 W</strong>",
+            answer: "I<sub>R</sub> = 4.00 A, I<sub>L</sub> = 3.00 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 48.0 &Omega; | PF = 0.80 lagging | P = 960 W",
+            interpretation: "Notice that only the resistive branch consumes real power (960 W); the inductive branch draws 3.00 A of magnetising reactive current."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rl-serpar",
+            title: "R–L Case 3 — Series–Parallel R–L AC Circuit (Redraw & Reduce)",
+            level: "Basic",
+            diagram: svgSeriesParallel({
+              title: "SERIES–PARALLEL R–L AC CIRCUIT (200 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 200 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 4.00 A',
+              seriesComps: [{ type: 'L', label: 'L', val: 'X_L = 40 &Omega;' }],
+              parallelBranches: [
+                { type: 'R', label: 'R1', val: '60 &Omega;', current: 'I1' },
+                { type: 'R', label: 'R2', val: '60 &Omega;', current: 'I2' }
+              ],
+              caption: "Schematic: Series–Parallel R–L circuit — inductor X<sub>L</sub> = 40 &Omega; in series with parallel load resistors R<sub>1</sub> = 60 &Omega; and R<sub>2</sub> = 60 &Omega;."
+            }),
+            problem: "An inductor with reactance X<sub>L</sub> = 40 &Omega; is connected in series with two parallel load resistors R<sub>1</sub> = 60 &Omega; and R<sub>2</sub> = 60 &Omega; across a 200 V, 50 Hz supply. Calculate (a) equivalent parallel resistance R<sub>P</sub>, (b) total impedance Z<sub>T</sub>, (c) supply current I<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 200 V, <em>X<sub>L</sub></em> = 40 &Omega;, <em>R<sub>1</sub></em> = 60 &Omega;, <em>R<sub>2</sub></em> = 60 &Omega;",
+            required: "(a) <em>R<sub>P</sub></em>, (b) <em>Z<sub>T</sub></em>, (c) <em>I<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em> | <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>L</sub><sup>2</sup>)</em> | <em>I<sub>T</sub> = V / Z<sub>T</sub></em>",
+            steps: "(a) Reduce parallel resistors: <em>R<sub>P</sub></em> = (60 &times; 60) / (60 + 60) = 3600 / 120 = <strong>30.0 &Omega;</strong><br>(b) Combine <em>R<sub>P</sub></em> and <em>X<sub>L</sub></em> using Pythagoras: <em>Z<sub>T</sub></em> = &radic;(30<sup>2</sup> + 40<sup>2</sup>) = &radic;2500 = <strong>50.0 &Omega;</strong><br>(c) Supply current: <em>I<sub>T</sub></em> = 200 / 50.0 = <strong>4.00 A</strong> (lagging)<br>(d) <em>cos&phi;</em> = 30 / 50 = <strong>0.60 lagging</strong> | <em>P</em> = 200 &times; 4.00 &times; 0.60 = <strong>480 W</strong>",
+            answer: "R<sub>P</sub> = 30.0 &Omega; | Z<sub>T</sub> = 50.0 &Omega; | I<sub>T</sub> = 4.00 A | PF = 0.60 lagging | P = 480 W",
+            interpretation: "Compare directly with R–C Case 3: the calculation steps are identical (30–40–50 triangle), except current LAGS voltage in an inductive R–L circuit."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rl-parser",
+            title: "R–L Case 4 — Parallel–Series R–L AC Circuit",
+            level: "Intermediate",
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES R–L AC CIRCUIT (240 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 240 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branchA: {
+                name: 'Branch A (R_A = 60 &Omega;)',
+                current: 'I_A = 4 A',
+                c1: { type: 'R', label: 'R1', val: '25 &Omega;' },
+                c2: { type: 'R', label: 'R2', val: '35 &Omega;' }
+              },
+              branchB: {
+                name: 'Branch B (X_B = 80 &Omega;)',
+                current: 'I_B = 3 A',
+                c1: { type: 'L', label: 'L1', val: 'X_L1 = 30 &Omega;' },
+                c2: { type: 'L', label: 'L2', val: 'X_L2 = 50 &Omega;' }
+              },
+              caption: "Schematic: Parallel–Series R–L network — resistive Branch A (25 &Omega; + 35 &Omega;) in parallel with inductive Branch B (30 &Omega; + 50 &Omega;) across 240 V AC."
+            }),
+            problem: "A 240 V, 50 Hz AC supply feeds two parallel workshop branches. Branch A has two heater resistors in series: R<sub>1</sub> = 25 &Omega; and R<sub>2</sub> = 35 &Omega;. Branch B has two inductive coils in series: X<sub>L1</sub> = 30 &Omega; and X<sub>L2</sub> = 50 &Omega;. Calculate (a) branch values R<sub>A</sub> and X<sub>B</sub>, (b) branch currents I<sub>A</sub> and I<sub>B</sub>, (c) total supply current I<sub>T</sub> and Z<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 240 V | Branch A: <em>R<sub>1</sub></em> = 25 &Omega;, <em>R<sub>2</sub></em> = 35 &Omega; | Branch B: <em>X<sub>L1</sub></em> = 30 &Omega;, <em>X<sub>L2</sub></em> = 50 &Omega;",
+            required: "(a) <em>R<sub>A</sub>, X<sub>B</sub></em>, (b) <em>I<sub>A</sub>, I<sub>B</sub></em>, (c) <em>I<sub>T</sub>, Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>X<sub>B</sub> = X<sub>L1</sub>+X<sub>L2</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em> | <em>P = V I<sub>A</sub></em>",
+            steps: "(a) Branch A: <em>R<sub>A</sub></em> = 25 + 35 = <strong>60 &Omega;</strong> | Branch B: <em>X<sub>B</sub></em> = 30 + 50 = <strong>80 &Omega;</strong><br>(b) Branch currents (same 240 V across both branches):<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>A</sub></em> = 240 / 60 = <strong>4.00 A</strong> (in phase) | <em>I<sub>B</sub></em> = 240 / 80 = <strong>3.00 A</strong> (lagging 90&deg;)<br>(c) Total current via Pythagoras: <em>I<sub>T</sub></em> = &radic;(4.00<sup>2</sup> + 3.00<sup>2</sup>) = <strong>5.00 A</strong> | <em>Z<sub>T</sub></em> = 240 / 5.00 = <strong>48.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = 4.00 / 5.00 = <strong>0.80 lagging</strong> | <em>P</em> = 240 &times; 4.00 = <strong>960 W</strong>",
+            answer: "R<sub>A</sub> = 60 &Omega;, X<sub>B</sub> = 80 &Omega; | I<sub>A</sub> = 4.0 A, I<sub>B</sub> = 3.0 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 48.0 &Omega; | PF = 0.80 lagging | P = 960 W",
+            interpretation: "Only the resistive heater branch converts energy into useful heat (960 W), while the inductive coils draw 3.0 A of reactive current that increases total cable current to 5.0 A."
+          })}
+        </div>
+      </section>
+
+      <!-- SECTION 2C: R-L-C CIRCUITS (ALL 4 TOPOLOGIES) -->
+      <section id="sec-rlc-circuits" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">6. R–L–C Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-supp">AC Impedance &amp; Resonance</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>An <strong>R–L–C circuit</strong> combines resistance (<em>R</em>), inductance (<em>L</em>), and capacitance (<em>C</em>). Because inductive reactance (<em>X<sub>L</sub></em>) and capacitive reactance (<em>X<sub>C</sub></em>) act in <strong>exact opposite directions</strong>, they cancel each other: net reactance is simply <em>X<sub>net</sub> = |X<sub>L</sub> &minus; X<sub>C</sub>|</em> (series) or net reactive current is <em>|I<sub>L</sub> &minus; I<sub>C</sub>|</em> (parallel). At <strong>resonance</strong> (<em>X<sub>L</sub> = X<sub>C</sub></em>), reactive effects cancel completely and power factor reaches unity (<em>cos&phi; = 1.0</em>).</p>
+          <div class="staff-note" style="background:#F5F3FF; border-left:4px solid #7C3AED; padding:0.65rem 0.9rem; border-radius:6px; font-size:0.86rem; color:#4C1D95; margin-bottom:0.9rem;">
+            <strong>🔧 Why Mechanical Technicians Need This on Site:</strong> In Malaysia, TNB charges factories a <strong>Low Power Factor Penalty</strong> whenever plant power factor drops below <strong>0.85 lagging</strong> (caused by many inductive motors). Installing a <strong>Capacitor Bank</strong> in parallel cancels lagging inductive current — turning the plant into a balanced R–L–C system!
+          </div>
+
+          <!-- 4-Panel R-L-C Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 248" width="740" height="248" role="img" aria-label="R-L-C Series, Parallel, Series-Parallel, and Parallel-Series AC Circuits">
+              <!-- Panel 1: SERIES R-L-C -->
+              <rect x="6" y="8" width="174" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6D28D9">1. SERIES R–L–C</text>
+              <line x1="16" y1="92" x2="28" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="28" y="84" width="28" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="42" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R</text>
+              <line x1="56" y1="92" x2="72" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M72 92 A5 5 0 0 1 82 92 A5 5 0 0 1 92 92 A5 5 0 0 1 102 92" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <text x="87" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
+              <line x1="102" y1="92" x2="132" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="132" y1="78" x2="132" y2="106" stroke="#16A34A" stroke-width="2.6"/><line x1="140" y1="78" x2="140" y2="106" stroke="#16A34A" stroke-width="2.6"/>
+              <text x="136" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <line x1="140" y1="92" x2="168" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="16" cy="92" r="3" fill="#0B2A4A"/><circle cx="168" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="93" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">Z = &radic;(R&sup2; + (X_L&minus;X_C)&sup2;)</text>
+              <text x="93" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">X_L &gt; X_C: Inductive</text>
+              <text x="93" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">X_C &gt; X_L: Capacitive</text>
+              <text x="93" y="214" text-anchor="middle" font-size="9" fill="#5B6675">X_L = X_C: Resonance (Z=R)</text>
+
+              <!-- Panel 2: PARALLEL R-L-C -->
+              <rect x="190" y="8" width="174" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6D28D9">2. PARALLEL R–L–C</text>
+              <line x1="202" y1="92" x2="224" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="224" y1="54" x2="224" y2="130" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="54" x2="328" y2="130" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="92" x2="352" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- R -->
+              <line x1="224" y1="54" x2="260" y2="54" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="260" y="47" width="32" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="292" y1="54" x2="328" y2="54" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="246" y="49" font-size="9" font-weight="700" fill="#0B2A4A">R</text>
+              <!-- L -->
+              <line x1="224" y1="92" x2="260" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M260 92 A5 5 0 0 1 270 92 A5 5 0 0 1 280 92 A5 5 0 0 1 290 92" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="290" y1="92" x2="328" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="246" y="87" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
+              <!-- C -->
+              <line x1="224" y1="130" x2="272" y2="130" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="120" x2="272" y2="140" stroke="#16A34A" stroke-width="2.4"/><line x1="280" y1="120" x2="280" y2="140" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="280" y1="130" x2="328" y2="130" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="246" y="125" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <circle cx="224" cy="92" r="3" fill="#0B2A4A"/><circle cx="328" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="277" y="160" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">I_T = &radic;(I_R&sup2; + (I_L&minus;I_C)&sup2;)</text>
+              <text x="277" y="179" text-anchor="middle" font-size="9.5" fill="#0B2A4A">I_L &amp; I_C oppose 180&deg;</text>
+              <text x="277" y="198" text-anchor="middle" font-size="9.5" fill="#4A5B70">Z_T = V / I_T</text>
+              <text x="277" y="216" text-anchor="middle" font-size="9" fill="#5B6675">cos&phi; = I_R / I_T</text>
+
+              <!-- Panel 3: SERIES-PARALLEL R-L-C -->
+              <rect x="374" y="8" width="174" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#6D28D9">3. SERIES–PARALLEL RLC</text>
+              <line x1="380" y1="92" x2="388" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="388" y="85" width="22" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <text x="399" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R1</text>
+              <line x1="410" y1="92" x2="418" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M418 92 A4 4 0 0 1 426 92 A4 4 0 0 1 434 92 A4 4 0 0 1 442 92" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <text x="430" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">L</text>
+              <line x1="442" y1="92" x2="456" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="456" y1="64" x2="456" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="528" y1="64" x2="528" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="528" y1="92" x2="542" y2="92" stroke="#0B2A4A" stroke-width="1.8"/>
+              <!-- R2 top -->
+              <line x1="456" y1="64" x2="478" y2="64" stroke="#0B2A4A" stroke-width="1.6"/>
+              <rect x="478" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="506" y1="64" x2="528" y2="64" stroke="#0B2A4A" stroke-width="1.6"/>
+              <text x="492" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- C bottom -->
+              <line x1="456" y1="120" x2="488" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="488" y1="110" x2="488" y2="130" stroke="#16A34A" stroke-width="2.4"/><line x1="495" y1="110" x2="495" y2="130" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="495" y1="120" x2="528" y2="120" stroke="#0B2A4A" stroke-width="1.6"/>
+              <text x="492" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B2A4A">C</text>
+              <circle cx="456" cy="92" r="3" fill="#0B2A4A"/><circle cx="528" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="461" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">(L+C) series (R1 || R2)</text>
+              <text x="461" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) R_P &amp; X_net = X_L&minus;X_C</text>
+              <text x="461" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) Z_T = &radic;(R_P&sup2; + X_net&sup2;)</text>
+              <text x="461" y="214" text-anchor="middle" font-size="9" fill="#5B6675">Reduce &rarr; Pythagoras</text>
+
+              <!-- Panel 4: PARALLEL-SERIES R-L-C -->
+              <rect x="558" y="8" width="176" height="232" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#6D28D9">4. PARALLEL–SERIES RLC</text>
+              <line x1="566" y1="92" x2="580" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="64" x2="580" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="64" x2="712" y2="120" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="92" x2="726" y2="92" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: R1 + L -->
+              <line x1="580" y1="64" x2="594" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="57" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="64" x2="652" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 64 A5 5 0 0 1 662 64 A5 5 0 0 1 672 64 A5 5 0 0 1 682 64" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="682" y1="64" x2="712" y2="64" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="667" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L</text>
+              <!-- Branch B: R2 + C -->
+              <line x1="580" y1="120" x2="594" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="594" y="113" width="28" height="14" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="622" y1="120" x2="668" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="668" y1="109" x2="668" y2="131" stroke="#16A34A" stroke-width="2.4"/><line x1="675" y1="109" x2="675" y2="131" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="675" y1="120" x2="712" y2="120" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="608" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <text x="671" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C</text>
+              <circle cx="580" cy="92" r="3" fill="#0B2A4A"/><circle cx="712" cy="92" r="3" fill="#0B2A4A"/>
+              <text x="646" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">(R1+R2) || (X_L &minus; X_C)</text>
+              <text x="646" y="176" text-anchor="middle" font-size="9.5" fill="#0B2A4A">1) Find I_A &amp; I_B</text>
+              <text x="646" y="195" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) I_T = &radic;(I_A&sup2; + I_B&sup2;)</text>
+              <text x="646" y="214" text-anchor="middle" font-size="9" fill="#5B6675">PF Correction Principle!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.2C: Four fundamental R–L–C AC circuit configurations — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>R–L–C Topology</th><th>Impedance / Current Formula</th><th>Condition &amp; Power Factor</th><th>Engineering Significance</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series R–L–C</strong></td>
+                  <td><em>Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>)</em> | <em>I = V / Z</em></td>
+                  <td><em>cos&phi; = R/Z</em><br>Resonance: <em>f<sub>r</sub> = 1/[2&pi;&radic;(LC)]</em></td>
+                  <td>Minimum <em>Z = R</em> and maximum current at resonance (tuning/bandpass filters).</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel R–L–C</strong></td>
+                  <td><em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + (I<sub>L</sub> &minus; I<sub>C</sub>)<sup>2</sup>)</em><br><em>Z<sub>T</sub> = V / I<sub>T</sub></em></td>
+                  <td><em>cos&phi; = I<sub>R</sub>/I<sub>T</sub></em><br><em>I<sub>L</sub> &gt; I<sub>C</sub></em> lagging; <em>I<sub>C</sub> &gt; I<sub>L</sub></em> leading</td>
+                  <td>At resonance (<em>I<sub>L</sub> = I<sub>C</sub></em>), line current drops to minimum <em>I<sub>R</sub></em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel R–L–C</strong></td>
+                  <td>1. Reduce parallel resistors <em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em><br>2. Find net reactance <em>X<sub>net</sub> = X<sub>L</sub> &minus; X<sub>C</sub></em> &rarr; <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>net</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = R<sub>P</sub> / Z<sub>T</sub></em></td>
+                  <td>Shows how parallel workshop loads combine with series inductive/capacitive lines.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series R–L–C</strong></td>
+                  <td>1. Sum resistive branch <em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em> &amp; reactive branch <em>X<sub>B</sub> = |X<sub>L</sub> &minus; X<sub>C</sub>|</em><br>2. Branch currents <em>I<sub>A</sub> = V/R<sub>A</sub></em>, <em>I<sub>B</sub> = V/X<sub>B</sub></em> &rarr; <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em></td>
+                  <td><em>cos&phi; = I<sub>A</sub> / I<sub>T</sub></em></td>
+                  <td>Core principle of <strong>Power Factor Correction</strong> (capacitor cancels inductive lag).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-c-5",
+            title: "R–L–C Case 1 — Series R–L–C Circuit (Impedance, Current & Real Power)",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES R–L–C AC CIRCUIT (250 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 250 V', sub: '50 Hz AC' },
+              currentLabel: 'I = 5.00 A',
+              comps: [
+                { type: 'R', label: 'R', val: '40 &Omega;' },
+                { type: 'L', label: 'L', val: 'X_L = 90 &Omega;' },
+                { type: 'C', label: 'C', val: 'X_C = 60 &Omega;' }
+              ],
+              caption: "Schematic: Series R–L–C AC circuit with R = 40 &Omega;, X<sub>L</sub> = 90 &Omega;, and X<sub>C</sub> = 60 &Omega; across 250 V, 50 Hz AC."
+            }),
+            problem: "A series R–L–C circuit has R = 40 &Omega;, X<sub>L</sub> = 90 &Omega;, and X<sub>C</sub> = 60 &Omega; connected to a 250 V, 50 Hz supply. Calculate (a) Total impedance Z, (b) Supply current I, (c) Power factor cos&phi;, and (d) Real power P.",
+            given: "<em>V</em> = 250 V, <em>R</em> = 40 &Omega;, <em>X<sub>L</sub></em> = 90 &Omega;, <em>X<sub>C</sub></em> = 60 &Omega;",
+            required: "<em>Z</em>, <em>I</em>, <em>cos&phi;</em>, and <em>P</em> (W)",
+            formula: "<em>Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>)</em> | <em>I = V/Z</em> | <em>P = VI cos&phi;</em>",
+            steps: "1. Net reactance: <em>X<sub>L</sub> &minus; X<sub>C</sub></em> = 90 &minus; 60 = <strong>30 &Omega;</strong> (net inductive)<br>2. Impedance: <em>Z</em> = &radic;(40<sup>2</sup> + 30<sup>2</sup>) = &radic;2500 = <strong>50.0 &Omega;</strong><br>3. Current: <em>I</em> = 250 / 50.0 = <strong>5.00 A</strong><br>4. Power factor: <em>cos&phi;</em> = 40 / 50 = <strong>0.80 lagging</strong><br>5. Real power: <em>P</em> = 250 &times; 5.00 &times; 0.80 = <strong>1000 W (1.0 kW)</strong>",
+            answer: "Z = 50.0 &Omega; | I = 5.00 A | cos&phi; = 0.80 lagging | P = 1000 W",
+            interpretation: "Notice that X<sub>L</sub> and X<sub>C</sub> partially cancel each other (90 &minus; 60 = 30 &Omega;); at resonance (X<sub>L</sub> = X<sub>C</sub>), Z drops to its minimum equal to R."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rlc-parallel",
+            title: "R–L–C Case 2 — Parallel R–L–C AC Circuit",
+            level: "Intermediate",
+            diagram: svgParallel({
+              title: "PARALLEL R–L–C AC CIRCUIT (240 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 240 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branches: [
+                { type: 'R', label: 'R', val: '60 &Omega;', current: 'I_R = 4 A' },
+                { type: 'L', label: 'L', val: 'X_L = 40 &Omega;', current: 'I_L = 6 A' },
+                { type: 'C', label: 'C', val: 'X_C = 80 &Omega;', current: 'I_C = 3 A' }
+              ],
+              caption: "Schematic: Parallel R–L–C AC circuit — R = 60 &Omega;, X<sub>L</sub> = 40 &Omega;, and X<sub>C</sub> = 80 &Omega; sharing a 240 V, 50 Hz supply."
+            }),
+            problem: "A resistor R = 60 &Omega;, an inductor with X<sub>L</sub> = 40 &Omega;, and a capacitor with X<sub>C</sub> = 80 &Omega; are connected in parallel across a 240 V, 50 Hz AC supply. Calculate (a) branch currents I<sub>R</sub>, I<sub>L</sub>, and I<sub>C</sub>, (b) total supply current I<sub>T</sub>, (c) equivalent impedance Z<sub>T</sub>, and (d) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 240 V, <em>R</em> = 60 &Omega;, <em>X<sub>L</sub></em> = 40 &Omega;, <em>X<sub>C</sub></em> = 80 &Omega;",
+            required: "(a) <em>I<sub>R</sub>, I<sub>L</sub>, I<sub>C</sub></em>, (b) <em>I<sub>T</sub></em>, (c) <em>Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>I<sub>R</sub> = V/R</em>, <em>I<sub>L</sub> = V/X<sub>L</sub></em>, <em>I<sub>C</sub> = V/X<sub>C</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>R</sub><sup>2</sup> + (I<sub>L</sub> &minus; I<sub>C</sub>)<sup>2</sup>)</em>",
+            steps: "(a) <em>I<sub>R</sub></em> = 240/60 = <strong>4.00 A</strong>; <em>I<sub>L</sub></em> = 240/40 = <strong>6.00 A</strong> (lag); <em>I<sub>C</sub></em> = 240/80 = <strong>3.00 A</strong> (lead)<br>(b) Net reactive current: <em>I<sub>L</sub> &minus; I<sub>C</sub></em> = 6.00 &minus; 3.00 = <strong>3.00 A</strong> (net inductive)<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>T</sub></em> = &radic;(4.00<sup>2</sup> + 3.00<sup>2</sup>) = &radic;(16 + 9) = <strong>5.00 A</strong><br>(c) <em>Z<sub>T</sub></em> = 240 / 5.00 = <strong>48.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = 4.00 / 5.00 = <strong>0.80 lagging</strong>; <em>P</em> = 240 &times; 4.00 = <strong>960 W</strong>",
+            answer: "I<sub>R</sub> = 4 A, I<sub>L</sub> = 6 A, I<sub>C</sub> = 3 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 48.0 &Omega; | PF = 0.80 lagging | P = 960 W",
+            interpretation: "Even though the inductor draws 6.0 A, the parallel capacitor supplies 3.0 A of opposing reactive current, cutting total line current down to just 5.00 A!"
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rlc-serpar",
+            title: "R–L–C Case 3 — Series–Parallel R–L–C AC Circuit (Redraw & Reduce)",
+            level: "Intermediate",
+            diagram: svgSeriesParallel({
+              title: "SERIES–PARALLEL R–L–C AC CIRCUIT (250 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 250 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              seriesComps: [
+                { type: 'L', label: 'L', val: 'X_L = 90 &Omega;' },
+                { type: 'C', label: 'C', val: 'X_C = 60 &Omega;' }
+              ],
+              parallelBranches: [
+                { type: 'R', label: 'R1', val: '80 &Omega;', current: 'I1' },
+                { type: 'R', label: 'R2', val: '80 &Omega;', current: 'I2' }
+              ],
+              caption: "Schematic: Series–Parallel R–L–C circuit — series reactances (X<sub>L</sub> = 90 &Omega;, X<sub>C</sub> = 60 &Omega;) feeding two parallel loads R<sub>1</sub> = 80 &Omega; and R<sub>2</sub> = 80 &Omega;."
+            }),
+            problem: "A series pair of reactances X<sub>L</sub> = 90 &Omega; and X<sub>C</sub> = 60 &Omega; is connected in series with two parallel load resistors R<sub>1</sub> = 80 &Omega; and R<sub>2</sub> = 80 &Omega; across a 250 V, 50 Hz AC supply. Calculate (a) equivalent parallel resistance R<sub>P</sub>, (b) net reactance X<sub>net</sub>, (c) total impedance Z<sub>T</sub>, (d) supply current I<sub>T</sub>, and (e) power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 250 V | Series: <em>X<sub>L</sub></em> = 90 &Omega;, <em>X<sub>C</sub></em> = 60 &Omega; | Parallel: <em>R<sub>1</sub></em> = 80 &Omega;, <em>R<sub>2</sub></em> = 80 &Omega;",
+            required: "(a) <em>R<sub>P</sub></em>, (b) <em>X<sub>net</sub></em>, (c) <em>Z<sub>T</sub></em>, (d) <em>I<sub>T</sub></em>, (e) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>P</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em> | <em>X<sub>net</sub> = X<sub>L</sub> &minus; X<sub>C</sub></em> | <em>Z<sub>T</sub> = &radic;(R<sub>P</sub><sup>2</sup> + X<sub>net</sub><sup>2</sup>)</em>",
+            steps: "(a) Reduce parallel loads: <em>R<sub>P</sub></em> = (80 &times; 80) / (80 + 80) = 6400 / 160 = <strong>40.0 &Omega;</strong><br>(b) Net reactance: <em>X<sub>net</sub></em> = 90 &minus; 60 = <strong>30.0 &Omega;</strong> (net inductive)<br>(c) Impedance via Pythagoras: <em>Z<sub>T</sub></em> = &radic;(40<sup>2</sup> + 30<sup>2</sup>) = &radic;2500 = <strong>50.0 &Omega;</strong><br>(d) Supply current: <em>I<sub>T</sub></em> = 250 / 50.0 = <strong>5.00 A</strong><br>(e) <em>cos&phi;</em> = 40 / 50 = <strong>0.80 lagging</strong> | <em>P</em> = 250 &times; 5.00 &times; 0.80 = <strong>1000 W (1.0 kW)</strong>",
+            answer: "R<sub>P</sub> = 40.0 &Omega; | X<sub>net</sub> = 30.0 &Omega; | Z<sub>T</sub> = 50.0 &Omega; | I<sub>T</sub> = 5.00 A | PF = 0.80 lagging | P = 1000 W",
+            interpretation: "Notice how reducing the two parallel 80 &Omega; loads into 40 &Omega; and subtracting X<sub>L</sub> &minus; X<sub>C</sub> turns a 4-component circuit into a simple 30–40–50 right triangle!"
+          })}
+
+          ${formatWorkedExample({
+            id: "we-rlc-parser",
+            title: "R–L–C Case 4 — Parallel–Series R–L–C Circuit (Power Factor Balance)",
+            level: "Intermediate",
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES R–L–C CIRCUIT (240 V, 50 Hz)",
+              source: { type: 'ac', label: 'V = 240 V', sub: '50 Hz AC' },
+              currentLabel: 'I_T = 5.00 A',
+              branchA: {
+                name: 'Branch A: Heaters (R_A = 60 &Omega;)',
+                current: 'I_A = 4 A',
+                c1: { type: 'R', label: 'R1', val: '30 &Omega;' },
+                c2: { type: 'R', label: 'R2', val: '30 &Omega;' }
+              },
+              branchB: {
+                name: 'Branch B: L–C (X_B = 80 &Omega;)',
+                current: 'I_B = 3 A',
+                c1: { type: 'L', label: 'L', val: 'X_L = 120 &Omega;' },
+                c2: { type: 'C', label: 'C', val: 'X_C = 40 &Omega;' }
+              },
+              caption: "Schematic: Parallel–Series R–L–C workshop circuit — resistive heater Branch A (30 &Omega; + 30 &Omega;) in parallel with reactive L–C Branch B (120 &Omega; &minus; 40 &Omega;)."
+            }),
+            problem: "A 240 V, 50 Hz AC supply feeds two parallel branches in a workshop. Branch A has two heater elements in series: R<sub>1</sub> = 30 &Omega; and R<sub>2</sub> = 30 &Omega;. Branch B has an inductive coil X<sub>L</sub> = 120 &Omega; in series with a capacitor X<sub>C</sub> = 40 &Omega;. Calculate (a) branch equivalents R<sub>A</sub> and X<sub>B</sub>, (b) branch currents I<sub>A</sub> and I<sub>B</sub>, (c) total supply current I<sub>T</sub> and Z<sub>T</sub>, and (d) overall power factor cos&phi; &amp; real power P.",
+            given: "<em>V</em> = 240 V | Branch A: <em>R<sub>1</sub></em> = 30 &Omega;, <em>R<sub>2</sub></em> = 30 &Omega; | Branch B: <em>X<sub>L</sub></em> = 120 &Omega;, <em>X<sub>C</sub></em> = 40 &Omega;",
+            required: "(a) <em>R<sub>A</sub>, X<sub>B</sub></em>, (b) <em>I<sub>A</sub>, I<sub>B</sub></em>, (c) <em>I<sub>T</sub>, Z<sub>T</sub></em>, (d) <em>cos&phi;</em> &amp; <em>P</em>",
+            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>X<sub>B</sub> = X<sub>L</sub> &minus; X<sub>C</sub></em> | <em>I<sub>T</sub> = &radic;(I<sub>A</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>)</em> | <em>P = V I<sub>A</sub></em>",
+            steps: "(a) Branch A (series R): <em>R<sub>A</sub></em> = 30 + 30 = <strong>60 &Omega;</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;Branch B (series L–C cancel): <em>X<sub>B</sub></em> = 120 &minus; 40 = <strong>80 &Omega;</strong> (net inductive)<br>(b) Branch currents (both across 240 V):<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>A</sub></em> = 240 / 60 = <strong>4.00 A</strong> (active) | <em>I<sub>B</sub></em> = 240 / 80 = <strong>3.00 A</strong> (lagging 90&deg;)<br>(c) Total current via Pythagoras: <em>I<sub>T</sub></em> = &radic;(4.00<sup>2</sup> + 3.00<sup>2</sup>) = <strong>5.00 A</strong> | <em>Z<sub>T</sub></em> = 240 / 5.00 = <strong>48.0 &Omega;</strong><br>(d) <em>cos&phi;</em> = 4.00 / 5.00 = <strong>0.80 lagging</strong> | <em>P</em> = 240 &times; 4.00 = <strong>960 W</strong>",
+            answer: "R<sub>A</sub> = 60 &Omega;, X<sub>B</sub> = 80 &Omega; | I<sub>A</sub> = 4.0 A, I<sub>B</sub> = 3.0 A | I<sub>T</sub> = 5.00 A | Z<sub>T</sub> = 48.0 &Omega; | PF = 0.80 lagging | P = 960 W",
+            interpretation: "Each branch is simplified first (addition for resistors, subtraction for X<sub>L</sub> &minus; X<sub>C</sub>), then combined with a single Pythagoras step — easy to check on site with a clamp meter!"
+          })}
+        </div>
+      </section>
+
+      <!-- SECTION 7: INTERACTIVE R / L / R-L / R-C / R-L-C EXPLORER -->
       <section id="sec-live-calc" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4. Interactive R, L, R–L, R–C &amp; R–L–C Circuit Calculator <span class="auth-badge badge-supp">Live Explorer</span></h2>
+            <h2 class="section-title">7. Interactive R, L, R–L, R–C &amp; R–L–C Circuit Calculator <span class="auth-badge badge-supp">Live Explorer</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -277,12 +1072,12 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
         </div>
       </section>
 
-      <!-- SECTION 5: SINGLE-PHASE VS THREE-PHASE (STAR Y & DELTA Δ) -->
+      <!-- SECTION 8: SINGLE-PHASE VS THREE-PHASE (STAR Y & DELTA Δ) -->
       <section id="sec-3phase" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5. Single-Phase vs Three-Phase: Star (Y) &amp; Delta (&Delta;) Connections <span class="auth-badge badge-official">Syllabus 1.2.3 &amp; 1.3.1</span></h2>
+            <h2 class="section-title">8. Single-Phase vs Three-Phase: Star (Y) &amp; Delta (&Delta;) Connections <span class="auth-badge badge-official">Syllabus 1.2.3 &amp; 1.3.1</span></h2>
           </div>
         </div>
         <div class="section-body">
@@ -379,24 +1174,24 @@ const html = `${getHead('Fundamental Circuits: R, L, R-L, R-C & R-L-C Lab')}
         </div>
       </section>
 
-      <!-- SECTION 6: PAPER-WORK UPLOAD & AUTO-CHECKER FOR ALL CIRCUIT TYPES -->
+      <!-- SECTION 9: PAPER-WORK UPLOAD & AUTO-CHECKER FOR ALL CIRCUIT TYPES -->
       <section id="sec-paper-check" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">6. ✍️ Latihan Pengiraan Kertas &amp; Muat Naik Foto (Semakan Automatik)</h2>
+            <h2 class="section-title">9. ✍️ Paper-Work Calculation Practice &amp; Photo Upload Checker</h2>
           </div>
         </div>
         <div class="section-body">
           <div class="sim-card" style="border-color:#0B2A4A;">
             <div class="sim-header" style="background:linear-gradient(90deg, #0B2A4A, #1F5FA8);">
-              <span>Pilih Jenis Litar untuk Latihan Kertas Anda</span>
-              <button type="button" class="sim-btn" id="cl-new-prob" style="padding:4px 10px; font-size:0.8rem;">🎲 Jana Soalan Baharu</button>
+              <span>Select Circuit Category for Your Paper Practice</span>
+              <button type="button" class="sim-btn" id="cl-new-prob" style="padding:4px 10px; font-size:0.8rem;">🎲 Generate New Question</button>
             </div>
             <div class="sim-body">
               <div class="sim-controls" style="max-width:460px;">
                 <div class="sim-field">
-                  <label for="cl-prob-mode">Kategori Litar</label>
+                  <label for="cl-prob-mode">Circuit Category</label>
                   <select id="cl-prob-mode">
                     <option value="r-comb">1. Pure R (Parallel–Series / Series–Parallel)</option>
                     <option value="l-comb">2. Pure L (Series–Parallel Inductors)</option>

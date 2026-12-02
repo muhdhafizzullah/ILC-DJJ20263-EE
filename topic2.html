@@ -69,6 +69,8 @@
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-2" class="section-chk" data-topic="2" data-section="sec-2-2"><a href="#sec-2-2" class="toc-link">2.2 Magnetic Quantities, Faraday's &amp; Lenz's Law</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-3" class="section-chk" data-topic="2" data-section="sec-2-3"><a href="#sec-2-3" class="toc-link">2.3 Magnetic Flux from Current</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-4" class="section-chk" data-topic="2" data-section="sec-2-4"><a href="#sec-2-4" class="toc-link">2.4 Inductance, Capacitors &amp; Transformers</a></div></li>
+        <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-inductor" class="toc-link">&rdsh; 2.4.7A Inductor (L) Circuits (4 Types)</a></div></li>
+        <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-capacitor" class="toc-link">&rdsh; 2.4.7B Capacitor (C) Circuits (4 Types)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-sim" class="section-chk" data-topic="2" data-section="sec-2-sim"><a href="#sec-2-sim" class="toc-link">⚡ Interactive Transformer Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-quiz" class="section-chk" data-topic="2" data-section="sec-2-quiz"><a href="#sec-2-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -291,15 +293,6 @@
             </div>
           </div>
 
-          <!-- Figure 2.2: How Single-Phase Transformer Works Video -->
-          <div class="diagram-frame">
-            <video controls playsinline preload="metadata" style="width:100%; max-width:760px; border-radius:8px; background:#0F172A; display:block; margin:0 auto; box-shadow:0 4px 14px rgba(11,42,74,0.18);">
-              <source src="assets/video/001-how-single-phase-transformer-works.mp4" type="video/mp4">
-              Your browser does not support HTML5 video playback. <a href="assets/video/001-how-single-phase-transformer-works.mp4" download>Download video (MP4)</a>.
-            </video>
-            <div class="diagram-caption">Figure 2.2: Video explanation — How a single-phase transformer works, linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
-          </div>
-
           
   <div class="worked-example" id="we-2-1">
     <div class="we-header">
@@ -308,6 +301,7 @@
     </div>
     <div class="we-body">
       <div class="we-problem">Calculate the energy stored in (a) a 50 mH inductor carrying 4.0 A, and (b) a 1000 &mu;F smoothing capacitor charged to 24 V.</div>
+      
       <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
       <div class="we-solution">
         <div class="we-grid">
@@ -325,30 +319,902 @@
     </div>
   </div>
 
+          <!-- 2.4.7A INDUCTOR (L) CIRCUITS -->
+          <h3 id="sec-2-4-inductor" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.7A Inductor (L) Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>An <strong>inductor (<em>L</em>)</strong> stores energy in a magnetic field (<em>W<sub>L</sub> = &frac12; L I<sup>2</sup></em>) and opposes changes in current (<em>v<sub>L</sub> = L di/dt</em>). Assuming <strong>non-coupled inductors</strong> (no mutual inductance between coils, <em>M = 0</em>), inductors combine using the <strong>exact same mathematical rules as resistors</strong>: series inductances add directly, while parallel inductances combine reciprocally.</p>
+
+          <!-- 4-Panel Inductor Circuit Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="Inductor Series, Parallel, Series-Parallel, and Parallel-Series Circuits">
+              <!-- Panel 1: SERIES L -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (L)</text>
+              <line x1="16" y1="96" x2="28" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M28 96 A5 5 0 0 1 38 96 A5 5 0 0 1 48 96 A5 5 0 0 1 58 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="43" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <line x1="58" y1="96" x2="74" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M74 96 A5 5 0 0 1 84 96 A5 5 0 0 1 94 96 A5 5 0 0 1 104 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="89" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <line x1="104" y1="96" x2="120" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M120 96 A5 5 0 0 1 130 96 A5 5 0 0 1 140 96 A5 5 0 0 1 150 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="135" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <line x1="150" y1="96" x2="168" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="16" cy="96" r="3" fill="#0B2A4A"/><circle cx="168" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="93" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Same Current (I)</text>
+              <text x="93" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_T = L1 + L2 + L3</text>
+              <text x="93" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">v_T = v1 + v2 + v3</text>
+              <text x="93" y="222" text-anchor="middle" font-size="9" fill="#5B6675">L_T &gt; largest inductor</text>
+
+              <!-- Panel 2: PARALLEL L -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (L)</text>
+              <line x1="202" y1="96" x2="224" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="224" y1="58" x2="224" y2="134" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="58" x2="328" y2="134" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="96" x2="352" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch 1 -->
+              <line x1="224" y1="58" x2="254" y2="58" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 58 A5 5 0 0 1 264 58 A5 5 0 0 1 274 58 A5 5 0 0 1 284 58 A5 5 0 0 1 294 58" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="58" x2="328" y2="58" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <!-- Branch 2 -->
+              <line x1="224" y1="96" x2="254" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 96 A5 5 0 0 1 264 96 A5 5 0 0 1 274 96 A5 5 0 0 1 284 96 A5 5 0 0 1 294 96" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="96" x2="328" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- Branch 3 -->
+              <line x1="224" y1="134" x2="254" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 134 A5 5 0 0 1 264 134 A5 5 0 0 1 274 134 A5 5 0 0 1 284 134 A5 5 0 0 1 294 134" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="134" x2="328" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <circle cx="224" cy="96" r="3" fill="#0B2A4A"/><circle cx="328" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="277" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Same Voltage (v)</text>
+              <text x="277" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1/L_T = 1/L1 + 1/L2 + 1/L3</text>
+              <text x="277" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">i_T = i1 + i2 + i3</text>
+              <text x="277" y="222" text-anchor="middle" font-size="9" fill="#5B6675">L_T &lt; smallest inductor</text>
+
+              <!-- Panel 3: SERIES-PARALLEL L -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL (L)</text>
+              <line x1="382" y1="96" x2="394" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M394 96 A5 5 0 0 1 404 96 A5 5 0 0 1 414 96 A5 5 0 0 1 424 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="409" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <line x1="424" y1="96" x2="444" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="66" x2="444" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="66" x2="524" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="96" x2="540" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- L2 top -->
+              <line x1="444" y1="66" x2="464" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M464 66 A5 5 0 0 1 474 66 A5 5 0 0 1 484 66 A5 5 0 0 1 494 66" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="494" y1="66" x2="524" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="479" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- L3 bottom -->
+              <line x1="444" y1="126" x2="464" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M464 126 A5 5 0 0 1 474 126 A5 5 0 0 1 484 126 A5 5 0 0 1 494 126" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="494" y1="126" x2="524" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="479" y="115" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <circle cx="444" cy="96" r="3" fill="#0B2A4A"/><circle cx="524" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="461" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">L1 + (L2 || L3)</text>
+              <text x="461" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_P = (L2&times;L3)/(L2+L3)</text>
+              <text x="461" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">L_T = L1 + L_P</text>
+              <text x="461" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Solve parallel, then add L1</text>
+
+              <!-- Panel 4: PARALLEL-SERIES L -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES (L)</text>
+              <line x1="566" y1="96" x2="580" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="66" x2="580" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="66" x2="712" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="96" x2="726" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: L1 + L2 -->
+              <line x1="580" y1="66" x2="594" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 66 A5 5 0 0 1 604 66 A5 5 0 0 1 614 66 A5 5 0 0 1 624 66" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="624" y1="66" x2="652" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 66 A5 5 0 0 1 662 66 A5 5 0 0 1 672 66 A5 5 0 0 1 682 66" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="682" y1="66" x2="712" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="609" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L1</text>
+              <text x="667" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- Branch B: L3 + L4 -->
+              <line x1="580" y1="126" x2="594" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 126 A5 5 0 0 1 604 126 A5 5 0 0 1 614 126 A5 5 0 0 1 624 126" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="624" y1="126" x2="652" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 126 A5 5 0 0 1 662 126 A5 5 0 0 1 672 126 A5 5 0 0 1 682 126" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="682" y1="126" x2="712" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="609" y="115" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L3</text>
+              <text x="667" y="115" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L4</text>
+              <circle cx="580" cy="96" r="3" fill="#0B2A4A"/><circle cx="712" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="646" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">(L1+L2) || (L3+L4)</text>
+              <text x="646" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_A = L1+L2, L_B = L3+L4</text>
+              <text x="646" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">L_T = (L_A&times;L_B)/(L_A+L_B)</text>
+              <text x="646" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Add branches, then parallel</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.3: Four fundamental non-coupled Inductor (L) circuit topologies — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Inductor Circuit Type</th><th>Key Concept (Non-Coupled, <em>M = 0</em>)</th><th>Equivalent Inductance (<em>L<sub>T</sub></em>)</th><th>Current, Voltage &amp; Energy Equations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series (L)</strong></td>
+                  <td>Single path; same current flows through all coils, total induced voltage adds.</td>
+                  <td><em>L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> + &hellip; + L<sub>n</sub></em></td>
+                  <td><em>i<sub>T</sub> = i<sub>1</sub> = i<sub>2</sub> = i<sub>3</sub></em> | <em>v<sub>T</sub> = v<sub>1</sub> + v<sub>2</sub> + v<sub>3</sub></em><br><em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sup>2</sup></em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel (L)</strong></td>
+                  <td>Shared nodes; same voltage across every coil, branch currents add.</td>
+                  <td><em>1/L<sub>T</sub> = 1/L<sub>1</sub> + 1/L<sub>2</sub> + &hellip; + 1/L<sub>n</sub></em><br>2 coils: <em>L<sub>T</sub> = (L<sub>1</sub>L<sub>2</sub>)/(L<sub>1</sub>+L<sub>2</sub>)</em></td>
+                  <td><em>v<sub>T</sub> = v<sub>1</sub> = v<sub>2</sub> = v<sub>3</sub></em> | <em>i<sub>T</sub> = i<sub>1</sub> + i<sub>2</sub> + i<sub>3</sub></em><br><em>L<sub>T</sub></em> is always &lt; smallest coil</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel (L)</strong></td>
+                  <td>Series inductor <em>L<sub>1</sub></em> feeding parallel branch <em>L<sub>2</sub> &parallel; L<sub>3</sub></em>.</td>
+                  <td>1. <em>L<sub>P</sub> = (L<sub>2</sub>L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em><br>2. <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em></td>
+                  <td>Simplify parallel group first, then add series inductor directly.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series (L)</strong></td>
+                  <td>Parallel branches where each branch contains inductors in series.</td>
+                  <td>1. <em>L<sub>A</sub> = L<sub>1</sub> + L<sub>2</sub></em>; <em>L<sub>B</sub> = L<sub>3</sub> + L<sub>4</sub></em><br>2. <em>L<sub>T</sub> = (L<sub>A</sub>L<sub>B</sub>)/(L<sub>A</sub>+L<sub>B</sub>)</em></td>
+                  <td>Sum inductors along each series branch first, then combine branches in parallel.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           
-  <div class="worked-example" id="we-2-2">
+  <div class="worked-example" id="we-2-l-series">
     <div class="we-header">
-      <span class="we-title">Worked Example: Series-Parallel Capacitor Network <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
-      <span class="we-level level-inter">Intermediate</span>
+      <span class="we-title">Worked Example: Inductor Case 1 — Series Inductor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-basic">Basic</span>
     </div>
     <div class="we-body">
-      <div class="we-problem">Two capacitors C<sub>1</sub> = 12 &mu;F and C<sub>2</sub> = 6 &mu;F are connected in series, and this combination is connected in parallel with C<sub>3</sub> = 8 &mu;F. Find the total equivalent capacitance C<sub>T</sub>.</div>
+      <div class="we-problem">Three non-coupled inductors L<sub>1</sub> = 15 mH, L<sub>2</sub> = 25 mH, and L<sub>3</sub> = 60 mH are connected in series and carry a steady current of I = 2.0 A. Calculate (a) total inductance L<sub>T</sub> and (b) total magnetic energy stored W<sub>L</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 600 200" width="600" height="200" role="img" aria-label="SERIES INDUCTOR CIRCUIT (NON-COUPLED, I = 2.0 A)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="600" height="200" rx="8" fill="#FFFFFF"/>
+      
+    <text x="300" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">SERIES INDUCTOR CIRCUIT (NON-COUPLED, I = 2.0 A)</text>
+    
+    <circle cx="105" cy="56" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="105" cy="166" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="95" y="60" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">A</text>
+    <text x="95" y="170" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">B</text>
+    <line x1="105" y1="68" x2="105" y2="154" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="95" y="109" text-anchor="end" font-size="11" font-weight="800" fill="#1F5FA8">L_T = ?</text>
+    <text x="95" y="123" text-anchor="end" font-size="9.5" font-weight="700" fill="#5B6675">I = 2.0 A</text>
+    <line x1="105" y1="56" x2="158" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="533" y1="56" x2="545" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="545" y1="56" x2="545" y2="166" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="166" x2="545" y2="166" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="158" y1="56" x2="196.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M196.5 56 A6 6 0 0 1 208.5 56 A6 6 0 0 1 220.5 56 A6 6 0 0 1 232.5 56 A6 6 0 0 1 244.5 56" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="244.5" y1="56" x2="283" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="220.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">L1</text>
+    <text x="220.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">15 mH</text>
+    
+      <line x1="283" y1="56" x2="321.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M321.5 56 A6 6 0 0 1 333.5 56 A6 6 0 0 1 345.5 56 A6 6 0 0 1 357.5 56 A6 6 0 0 1 369.5 56" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="369.5" y1="56" x2="408" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="345.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">L2</text>
+    <text x="345.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">25 mH</text>
+    
+      <line x1="408" y1="56" x2="446.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M446.5 56 A6 6 0 0 1 458.5 56 A6 6 0 0 1 470.5 56 A6 6 0 0 1 482.5 56 A6 6 0 0 1 494.5 56" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="494.5" y1="56" x2="533" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="470.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">L3</text>
+    <text x="470.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">60 mH</text>
+    
+    <line x1="113" y1="43" x2="144" y2="43" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="152,43 144,39.2 144,46.8" fill="#C92A2A"/>
+    <text x="132.5" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">I = 2.0 A</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Three non-coupled inductors L<sub>1</sub> = 15 mH, L<sub>2</sub> = 25 mH, L<sub>3</sub> = 60 mH connected in series carrying I = 2.0 A.</div>
+  </div>
       <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
       <div class="we-solution">
         <div class="we-grid">
-          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>C<sub>1</sub></em> = 12 &mu;F, <em>C<sub>2</sub></em> = 6 &mu;F (series); <em>C<sub>3</sub></em> = 8 &mu;F (parallel)</div>
-          <div class="we-box"><strong>Required</strong>Total capacitance <em>C<sub>T</sub></em> (&mu;F)</div>
-          <div class="we-box"><strong>Formula</strong><em>C<sub>S</sub> = (C<sub>1</sub> C<sub>2</sub>) / (C<sub>1</sub> + C<sub>2</sub>)</em><br><em>C<sub>T</sub> = C<sub>S</sub> + C<sub>3</sub></em></div>
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>L<sub>1</sub></em> = 15 mH, <em>L<sub>2</sub></em> = 25 mH, <em>L<sub>3</sub></em> = 60 mH, <em>I</em> = 2.0 A</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>L<sub>T</sub></em> (mH and H), (b) <em>W<sub>L</sub></em> (J)</div>
+          <div class="we-box"><strong>Formula</strong><em>L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub></em> | <em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sup>2</sup></em></div>
         </div>
         <div class="we-box" style="margin-bottom:0.5rem;">
           <strong>Step-by-Step Calculation</strong>
-          1. Series pair: <em>C<sub>S</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>2. Add parallel branch: <em>C<sub>T</sub></em> = 4.0 + 8.0 = <strong>12.0 &mu;F</strong>
+          (a) <em>L<sub>T</sub></em> = 15 + 25 + 60 = <strong>100 mH = 0.100 H</strong><br>(b) <em>W<sub>L</sub></em> = 0.5 &times; 0.100 H &times; (2.0 A)<sup>2</sup> = 0.5 &times; 0.100 &times; 4.0 = <strong>0.20 J</strong>
         </div>
-        <div class="we-ans">Final Answer: C<sub>T</sub> = 12.0 &mu;F</div>
-        <div class="we-interp"><strong>Engineering Interpretation:</strong> Always remember that capacitor combination rules are the exact dual (opposite) of resistor combination rules.</div>
+        <div class="we-ans">Final Answer: L<sub>T</sub> = 100 mH (0.100 H) | W<sub>L</sub> = 0.20 J</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Connecting inductors in series increases total inductance directly, useful in power-supply filter chokes where higher inductance is needed to smooth current ripple.</div>
       </div>
     </div>
   </div>
+
+          
+  <div class="worked-example" id="we-2-l-parallel">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Inductor Case 2 — Parallel Inductor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-basic">Basic</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Three non-coupled inductors L<sub>1</sub> = 12 mH, L<sub>2</sub> = 24 mH, and L<sub>3</sub> = 8 mH are connected in parallel. Calculate the equivalent inductance L<sub>T</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 620 215" width="620" height="215" role="img" aria-label="PARALLEL INDUCTOR CIRCUIT (NON-COUPLED)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="620" height="215" rx="8" fill="#FFFFFF"/>
+      
+    <text x="310" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">PARALLEL INDUCTOR CIRCUIT (NON-COUPLED)</text>
+    
+    <circle cx="105" cy="48" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="105" cy="186" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="95" y="52" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">A</text>
+    <text x="95" y="190" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">B</text>
+    <line x1="105" y1="60" x2="105" y2="174" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="95" y="115" text-anchor="end" font-size="11" font-weight="800" fill="#1F5FA8">L_T = ?</text>
+    <text x="95" y="129" text-anchor="end" font-size="9.5" font-weight="700" fill="#5B6675">Terminals A–B</text>
+    <line x1="105" y1="48" x2="490" y2="48" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="186" x2="490" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="119" y1="36" x2="194" y2="36" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="202,36 194,32.2 194,39.8" fill="#C92A2A"/>
+    <text x="160.5" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">I_T</text>
+      <line x1="220" y1="48" x2="220" y2="100.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M220 100.5 A5.5 5.5 0 0 1 220 111.5 A5.5 5.5 0 0 1 220 122.5 A5.5 5.5 0 0 1 220 133.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="220" y1="133.5" x2="220" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="236" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L1</text>
+    <text x="236" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">12 mH</text><circle cx="220" cy="48" r="3.6" fill="#0B2A4A"/><circle cx="220" cy="186" r="3.6" fill="#0B2A4A"/>
+    <line x1="208" y1="58" x2="208" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="208,86 204.4,78 211.6,78" fill="#C92A2A"/>
+    <text x="201" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I1</text>
+      <line x1="355" y1="48" x2="355" y2="100.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M355 100.5 A5.5 5.5 0 0 1 355 111.5 A5.5 5.5 0 0 1 355 122.5 A5.5 5.5 0 0 1 355 133.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="355" y1="133.5" x2="355" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="371" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L2</text>
+    <text x="371" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">24 mH</text><circle cx="355" cy="48" r="3.6" fill="#0B2A4A"/><circle cx="355" cy="186" r="3.6" fill="#0B2A4A"/>
+    <line x1="343" y1="58" x2="343" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="343,86 339.4,78 346.6,78" fill="#C92A2A"/>
+    <text x="336" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I2</text>
+      <line x1="490" y1="48" x2="490" y2="100.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M490 100.5 A5.5 5.5 0 0 1 490 111.5 A5.5 5.5 0 0 1 490 122.5 A5.5 5.5 0 0 1 490 133.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="490" y1="133.5" x2="490" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="506" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L3</text>
+    <text x="506" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">8 mH</text>
+    <line x1="478" y1="58" x2="478" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="478,86 474.4,78 481.6,78" fill="#C92A2A"/>
+    <text x="471" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I3</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Three non-coupled inductors L<sub>1</sub> = 12 mH, L<sub>2</sub> = 24 mH, and L<sub>3</sub> = 8 mH connected in parallel across terminals A–B.</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>L<sub>1</sub></em> = 12 mH, <em>L<sub>2</sub></em> = 24 mH, <em>L<sub>3</sub></em> = 8 mH</div>
+          <div class="we-box"><strong>Required</strong>Total equivalent inductance <em>L<sub>T</sub></em> (mH)</div>
+          <div class="we-box"><strong>Formula</strong><em>1/L<sub>T</sub> = 1/L<sub>1</sub> + 1/L<sub>2</sub> + 1/L<sub>3</sub></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          1. Reciprocal sum: <em>1/L<sub>T</sub></em> = 1/12 + 1/24 + 1/8 = (2 + 1 + 3) / 24 = 6 / 24 = 1/4 mH<sup>&minus;1</sup><br>2. Invert to get <em>L<sub>T</sub></em>: <em>L<sub>T</sub></em> = 24 / 6 = <strong>4.0 mH</strong>
+        </div>
+        <div class="we-ans">Final Answer: L<sub>T</sub> = 4.0 mH (0.004 H)</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Just like parallel resistors, parallel inductors always produce an equivalent inductance smaller than the smallest individual coil (4.0 mH &lt; 8 mH) while sharing current across branches.</div>
+      </div>
+    </div>
+  </div>
+
+          
+  <div class="worked-example" id="we-2-l-serpar">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Inductor Case 3 — Series–Parallel Inductor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">An inductor L<sub>1</sub> = 30 mH is connected in series with the parallel combination of L<sub>2</sub> = 40 mH and L<sub>3</sub> = 120 mH. If the total circuit current is I<sub>T</sub> = 3.0 A, calculate (a) total inductance L<sub>T</sub> and (b) total magnetic energy stored W<sub>L</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 620 215" width="620" height="215" role="img" aria-label="SERIES–PARALLEL INDUCTOR CIRCUIT (I_T = 3.0 A)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="620" height="215" rx="8" fill="#FFFFFF"/>
+      
+    <text x="310" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">SERIES–PARALLEL INDUCTOR CIRCUIT (I_T = 3.0 A)</text>
+    
+    <circle cx="105" cy="54" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="105" cy="188" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="95" y="58" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">A</text>
+    <text x="95" y="192" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">B</text>
+    <line x1="105" y1="66" x2="105" y2="176" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="95" y="119" text-anchor="end" font-size="11" font-weight="800" fill="#1F5FA8">L_T = ?</text>
+    <text x="95" y="133" text-anchor="end" font-size="9.5" font-weight="700" fill="#5B6675">I_T = 3.0 A</text>
+    <line x1="105" y1="54" x2="148" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="284" y1="54" x2="485" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="188" x2="485" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="148" y1="54" x2="192" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M192 54 A6 6 0 0 1 204 54 A6 6 0 0 1 216 54 A6 6 0 0 1 228 54 A6 6 0 0 1 240 54" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="240" y1="54" x2="284" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="216" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">L1</text>
+    <text x="216" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">30 mH</text>
+    
+    <line x1="111" y1="41" x2="134" y2="41" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="142,41 134,37.2 134,44.8" fill="#C92A2A"/>
+    <text x="126.5" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">I_T = 3.0 A</text>
+      <line x1="345" y1="54" x2="345" y2="104.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M345 104.5 A5.5 5.5 0 0 1 345 115.5 A5.5 5.5 0 0 1 345 126.5 A5.5 5.5 0 0 1 345 137.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="345" y1="137.5" x2="345" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="361" y="119" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L2</text>
+    <text x="361" y="132" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">40 mH</text><circle cx="345" cy="54" r="3.6" fill="#0B2A4A"/><circle cx="345" cy="188" r="3.6" fill="#0B2A4A"/>
+    <line x1="333" y1="64" x2="333" y2="84" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="333,92 329.4,84 336.6,84" fill="#C92A2A"/>
+    <text x="326" y="81" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I2</text>
+      <line x1="485" y1="54" x2="485" y2="104.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M485 104.5 A5.5 5.5 0 0 1 485 115.5 A5.5 5.5 0 0 1 485 126.5 A5.5 5.5 0 0 1 485 137.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="485" y1="137.5" x2="485" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="501" y="119" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L3</text>
+    <text x="501" y="132" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">120 mH</text>
+    <line x1="473" y1="64" x2="473" y2="84" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="473,92 469.4,84 476.6,84" fill="#C92A2A"/>
+    <text x="466" y="81" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I3</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Inductor L<sub>1</sub> = 30 mH in series with parallel pair L<sub>2</sub> = 40 mH and L<sub>3</sub> = 120 mH.</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>L<sub>1</sub></em> = 30 mH, <em>L<sub>2</sub></em> = 40 mH, <em>L<sub>3</sub></em> = 120 mH, <em>I<sub>T</sub></em> = 3.0 A</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>L<sub>T</sub></em> (mH), (b) <em>W<sub>L</sub></em> (J)</div>
+          <div class="we-box"><strong>Formula</strong><em>L<sub>P</sub> = (L<sub>2</sub>L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em> | <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em> | <em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sub>T</sub><sup>2</sup></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) 1. Parallel pair: <em>L<sub>P</sub></em> = (40 &times; 120) / (40 + 120) = 4800 / 160 = <strong>30.0 mH</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;2. Add series L<sub>1</sub>: <em>L<sub>T</sub></em> = 30.0 + 30.0 = <strong>60.0 mH = 0.060 H</strong><br>(b) <em>W<sub>L</sub></em> = 0.5 &times; 0.060 H &times; (3.0 A)<sup>2</sup> = 0.5 &times; 0.060 &times; 9.0 = <strong>0.27 J</strong>
+        </div>
+        <div class="we-ans">Final Answer: L<sub>T</sub> = 60.0 mH (0.060 H) | W<sub>L</sub> = 0.27 J</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Remember to convert mH to Henrys (&times;10<sup>&minus;3</sup>) before substituting into W<sub>L</sub> = &frac12; L I<sup>2</sup> so the answer is in Joules.</div>
+      </div>
+    </div>
+  </div>
+
+          
+  <div class="worked-example" id="we-2-l-parser">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Inductor Case 4 — Parallel–Series Inductor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Two parallel inductor branches are connected across a circuit: Branch A has L<sub>1</sub> = 10 mH in series with L<sub>2</sub> = 20 mH, and Branch B has L<sub>3</sub> = 25 mH in series with L<sub>4</sub> = 35 mH. Calculate (a) branch inductances L<sub>A</sub> and L<sub>B</sub>, and (b) total equivalent inductance L<sub>T</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 630 240" width="630" height="240" role="img" aria-label="PARALLEL–SERIES INDUCTOR CIRCUIT (NON-COUPLED)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="630" height="240" rx="8" fill="#FFFFFF"/>
+      
+    <text x="315" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">PARALLEL–SERIES INDUCTOR CIRCUIT (NON-COUPLED)</text>
+    
+    <circle cx="105" cy="50" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="105" cy="202" r="4.5" fill="#FFFFFF" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="95" y="54" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">A</text>
+    <text x="95" y="206" text-anchor="end" font-size="11" font-weight="800" fill="#0B2A4A">B</text>
+    <line x1="105" y1="62" x2="105" y2="190" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="95" y="124" text-anchor="end" font-size="11" font-weight="800" fill="#1F5FA8">L_T = ?</text>
+    <text x="95" y="138" text-anchor="end" font-size="9.5" font-weight="700" fill="#5B6675">Terminals A–B</text>
+    <line x1="105" y1="50" x2="456" y2="50" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="202" x2="456" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="258" cy="50" r="3.6" fill="#0B2A4A"/>
+    <circle cx="258" cy="202" r="3.6" fill="#0B2A4A"/>
+    <text x="280" y="42" text-anchor="start" font-size="9.5" font-weight="800" fill="#1F5FA8">Branch A (L_A = 30 mH)</text>
+    <text x="478" y="42" text-anchor="start" font-size="9.5" font-weight="800" fill="#15803D">Branch B (L_B = 60 mH)</text>
+    <line x1="119" y1="38" x2="232" y2="38" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="240,38 232,34.2 232,41.8" fill="#C92A2A"/>
+    <text x="179.5" y="33" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">I_T</text>
+      <line x1="258" y1="50" x2="258" y2="71.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M258 71.5 A5.5 5.5 0 0 1 258 82.5 A5.5 5.5 0 0 1 258 93.5 A5.5 5.5 0 0 1 258 104.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="258" y1="104.5" x2="258" y2="126" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="274" y="86" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L1</text>
+    <text x="274" y="99" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">10 mH</text>
+      <line x1="258" y1="126" x2="258" y2="147.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M258 147.5 A5.5 5.5 0 0 1 258 158.5 A5.5 5.5 0 0 1 258 169.5 A5.5 5.5 0 0 1 258 180.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="258" y1="180.5" x2="258" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="274" y="162" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L2</text>
+    <text x="274" y="175" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">20 mH</text>
+    <line x1="246" y1="58" x2="246" y2="76" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="246,84 242.4,76 249.6,76" fill="#C92A2A"/>
+    <text x="239" y="74" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I_A</text>
+      <line x1="456" y1="50" x2="456" y2="71.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M456 71.5 A5.5 5.5 0 0 1 456 82.5 A5.5 5.5 0 0 1 456 93.5 A5.5 5.5 0 0 1 456 104.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="456" y1="104.5" x2="456" y2="126" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="472" y="86" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L3</text>
+    <text x="472" y="99" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">25 mH</text>
+      <line x1="456" y1="126" x2="456" y2="147.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <path d="M456 147.5 A5.5 5.5 0 0 1 456 158.5 A5.5 5.5 0 0 1 456 169.5 A5.5 5.5 0 0 1 456 180.5" fill="none" stroke="#B45309" stroke-width="2.4"/>
+      <line x1="456" y1="180.5" x2="456" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="472" y="162" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">L4</text>
+    <text x="472" y="175" text-anchor="start" font-size="9.6" font-weight="700" fill="#B45309">35 mH</text>
+    <line x1="444" y1="58" x2="444" y2="76" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="444,84 440.4,76 447.6,76" fill="#C92A2A"/>
+    <text x="437" y="74" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">I_B</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Parallel–Series inductor network — Branch A (10 mH + 20 mH) in parallel with Branch B (25 mH + 35 mH).</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong>Branch A: <em>L<sub>1</sub></em> = 10 mH, <em>L<sub>2</sub></em> = 20 mH | Branch B: <em>L<sub>3</sub></em> = 25 mH, <em>L<sub>4</sub></em> = 35 mH</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>L<sub>A</sub>, L<sub>B</sub></em>, (b) <em>L<sub>T</sub></em> (mH)</div>
+          <div class="we-box"><strong>Formula</strong><em>L<sub>A</sub> = L<sub>1</sub>+L<sub>2</sub></em>, <em>L<sub>B</sub> = L<sub>3</sub>+L<sub>4</sub></em> | <em>L<sub>T</sub> = (L<sub>A</sub>L<sub>B</sub>)/(L<sub>A</sub>+L<sub>B</sub>)</em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) Branch A: <em>L<sub>A</sub></em> = 10 + 20 = <strong>30 mH</strong>; Branch B: <em>L<sub>B</sub></em> = 25 + 35 = <strong>60 mH</strong><br>(b) Parallel combination: <em>L<sub>T</sub></em> = (30 &times; 60) / (30 + 60) = 1800 / 90 = <strong>20.0 mH</strong>
+        </div>
+        <div class="we-ans">Final Answer: L<sub>A</sub> = 30 mH, L<sub>B</sub> = 60 mH | L<sub>T</sub> = 20.0 mH (0.020 H)</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> In a parallel–series inductor network, reduce each series branch by addition first, then combine the reduced branches using the parallel formula.</div>
+      </div>
+    </div>
+  </div>
+
+          <!-- 2.4.7B CAPACITOR (C) CIRCUITS -->
+          <h3 id="sec-2-4-capacitor" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.7B Capacitor (C) Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>A <strong>capacitor (<em>C</em>)</strong> stores energy in an electric field (<em>W<sub>C</sub> = &frac12; C V<sup>2</sup></em>) with electric charge <em>Q = C V</em>. Because <em>C = &varepsilon;<sub>0</sub>&varepsilon;<sub>r</sub>A / d</em>, connecting capacitors in <strong>parallel</strong> increases total effective plate area <em>A</em> (so capacitances <strong>add</strong>), whereas connecting them in <strong>series</strong> increases effective dielectric thickness <em>d</em> (so capacitances combine <strong>reciprocally</strong>) — the <strong>exact opposite</strong> of resistors and inductors!</p>
+
+          <!-- 4-Panel Capacitor Circuit Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="Capacitor Series, Parallel, Series-Parallel, and Parallel-Series Circuits">
+              <!-- Panel 1: SERIES C -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (C)</text>
+              <line x1="16" y1="96" x2="40" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="40" y1="82" x2="40" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="48" y1="82" x2="48" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="44" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <line x1="48" y1="96" x2="86" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="86" y1="82" x2="86" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="94" y1="82" x2="94" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="90" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <line x1="94" y1="96" x2="132" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="132" y1="82" x2="132" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="140" y1="82" x2="140" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="136" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <line x1="140" y1="96" x2="168" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="16" cy="96" r="3" fill="#0B2A4A"/><circle cx="168" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="93" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#C92A2A">Reciprocal Rule! Same Q</text>
+              <text x="93" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1/C_T = 1/C1 + 1/C2 + 1/C3</text>
+              <text x="93" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">V_T = V1 + V2 + V3</text>
+              <text x="93" y="222" text-anchor="middle" font-size="9" fill="#5B6675">C_T &lt; smallest capacitor</text>
+
+              <!-- Panel 2: PARALLEL C -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (C)</text>
+              <line x1="202" y1="96" x2="224" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="224" y1="56" x2="224" y2="136" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="56" x2="328" y2="136" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="96" x2="352" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch 1 -->
+              <line x1="224" y1="56" x2="272" y2="56" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="45" x2="272" y2="67" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="45" x2="280" y2="67" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="56" x2="328" y2="56" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="49" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <!-- Branch 2 -->
+              <line x1="224" y1="96" x2="272" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="85" x2="272" y2="107" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="85" x2="280" y2="107" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="96" x2="328" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="89" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- Branch 3 -->
+              <line x1="224" y1="136" x2="272" y2="136" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="125" x2="272" y2="147" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="125" x2="280" y2="147" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="136" x2="328" y2="136" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="129" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <circle cx="224" cy="96" r="3" fill="#0B2A4A"/><circle cx="328" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="277" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Direct Sum! Same V</text>
+              <text x="277" y="187" text-anchor="middle" font-size="10" fill="#0B2A4A">C_T = C1 + C2 + C3</text>
+              <text x="277" y="205" text-anchor="middle" font-size="9.5" fill="#4A5B70">Q_T = Q1 + Q2 + Q3</text>
+              <text x="277" y="222" text-anchor="middle" font-size="9" fill="#5B6675">C_T &gt; largest capacitor</text>
+
+              <!-- Panel 3: SERIES-PARALLEL C -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL (C)</text>
+              <line x1="382" y1="96" x2="404" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="404" y1="82" x2="404" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="412" y1="82" x2="412" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="408" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <line x1="412" y1="96" x2="444" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="66" x2="444" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="66" x2="524" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="96" x2="540" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- C2 top -->
+              <line x1="444" y1="66" x2="480" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="480" y1="55" x2="480" y2="77" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="55" x2="488" y2="77" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="488" y1="66" x2="524" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- C3 bottom -->
+              <line x1="444" y1="126" x2="480" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="480" y1="115" x2="480" y2="137" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="115" x2="488" y2="137" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="488" y1="126" x2="524" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <circle cx="444" cy="96" r="3" fill="#0B2A4A"/><circle cx="524" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="461" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">C1 series (C2 || C3)</text>
+              <text x="461" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1) C_P = C2 + C3</text>
+              <text x="461" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) C_T = (C1&times;C_P)/(C1+C_P)</text>
+              <text x="461" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Add parallel, then series C1</text>
+
+              <!-- Panel 4: PARALLEL-SERIES C -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES (C)</text>
+              <line x1="566" y1="96" x2="580" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="66" x2="580" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="66" x2="712" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="96" x2="726" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: C1 series C2 -->
+              <line x1="580" y1="66" x2="612" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="612" y1="55" x2="612" y2="77" stroke="#1F5FA8" stroke-width="2.4"/><line x1="619" y1="55" x2="619" y2="77" stroke="#1F5FA8" stroke-width="2.4"/>
+              <line x1="619" y1="66" x2="670" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="670" y1="55" x2="670" y2="77" stroke="#1F5FA8" stroke-width="2.4"/><line x1="677" y1="55" x2="677" y2="77" stroke="#1F5FA8" stroke-width="2.4"/>
+              <line x1="677" y1="66" x2="712" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="615" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C1</text>
+              <text x="674" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- Branch B: C3 series C4 -->
+              <line x1="580" y1="126" x2="612" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="612" y1="115" x2="612" y2="137" stroke="#16A34A" stroke-width="2.4"/><line x1="619" y1="115" x2="619" y2="137" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="619" y1="126" x2="670" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="670" y1="115" x2="670" y2="137" stroke="#16A34A" stroke-width="2.4"/><line x1="677" y1="115" x2="677" y2="137" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="677" y1="126" x2="712" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="615" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C3</text>
+              <text x="674" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C4</text>
+              <circle cx="580" cy="96" r="3" fill="#0B2A4A"/><circle cx="712" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="646" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">(C1 ser C2) || (C3 ser C4)</text>
+              <text x="646" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1) C_A, C_B reciprocally</text>
+              <text x="646" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) C_T = C_A + C_B</text>
+              <text x="646" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Solve series, then add</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.4: Four fundamental Capacitor (C) circuit topologies — Series, Parallel, Series–Parallel, and Parallel–Series (dual of R &amp; L rules).</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Capacitor Circuit Type</th><th>Key Concept (Opposite of R &amp; L!)</th><th>Equivalent Capacitance (<em>C<sub>T</sub></em>)</th><th>Charge, Voltage &amp; Energy Equations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series (C)</strong></td>
+                  <td>Single path; <strong>same charge <em>Q</em></strong> on every capacitor; smaller capacitor gets larger voltage share.</td>
+                  <td><em>1/C<sub>T</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + &hellip; + 1/C<sub>n</sub></em><br>2 caps: <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em></td>
+                  <td><em>Q<sub>T</sub> = Q<sub>1</sub> = Q<sub>2</sub> = Q<sub>3</sub> = C<sub>T</sub>V<sub>S</sub></em><br><em>V<sub>k</sub> = Q<sub>T</sub> / C<sub>k</sub></em> | <em>V<sub>S</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel (C)</strong></td>
+                  <td>Shared nodes; <strong>same voltage <em>V</em></strong> across every capacitor; plate areas and charges add directly.</td>
+                  <td><em>C<sub>T</sub> = C<sub>1</sub> + C<sub>2</sub> + &hellip; + C<sub>n</sub></em></td>
+                  <td><em>V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub> = V<sub>S</sub></em><br><em>Q<sub>k</sub> = C<sub>k</sub>V<sub>S</sub></em> | <em>Q<sub>T</sub> = Q<sub>1</sub> + Q<sub>2</sub> + Q<sub>3</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel (C)</strong></td>
+                  <td>Series capacitor <em>C<sub>1</sub></em> connected in series with parallel group (<em>C<sub>2</sub> &parallel; C<sub>3</sub></em>).</td>
+                  <td>1. <em>C<sub>P</sub> = C<sub>2</sub> + C<sub>3</sub></em><br>2. <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>P</sub>)/(C<sub>1</sub>+C<sub>P</sub>)</em></td>
+                  <td><em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em>; <em>V<sub>1</sub> = Q<sub>T</sub>/C<sub>1</sub></em>, <em>V<sub>P</sub> = Q<sub>T</sub>/C<sub>P</sub></em><br>Check: <em>V<sub>1</sub> + V<sub>P</sub> = V<sub>S</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series (C)</strong></td>
+                  <td>Parallel branches where each branch contains capacitors connected in series.</td>
+                  <td>1. <em>C<sub>A</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em>;<br>&nbsp;&nbsp;&nbsp;<em>C<sub>B</sub> = (C<sub>3</sub>C<sub>4</sub>)/(C<sub>3</sub>+C<sub>4</sub>)</em><br>2. <em>C<sub>T</sub> = C<sub>A</sub> + C<sub>B</sub></em></td>
+                  <td><em>V<sub>A</sub> = V<sub>B</sub> = V<sub>S</sub></em>; <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em><br><em>W<sub>C</sub> = &frac12; C<sub>T</sub> V<sub>S</sub><sup>2</sup></em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          
+  <div class="worked-example" id="we-2-c-series">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Capacitor Case 1 — Series Capacitor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-basic">Basic</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Three capacitors C<sub>1</sub> = 6 &mu;F, C<sub>2</sub> = 12 &mu;F, and C<sub>3</sub> = 4 &mu;F are connected in series across a 24 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge Q<sub>T</sub>, and (c) voltage across each capacitor (V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub>).</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 600 200" width="600" height="200" role="img" aria-label="SERIES CAPACITOR CIRCUIT (24 V DC)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="600" height="200" rx="8" fill="#FFFFFF"/>
+      
+    <text x="300" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">SERIES CAPACITOR CIRCUIT (24 V DC)</text>
+    
+      <line x1="105" y1="56" x2="105" y2="102" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="89" y1="102" x2="121" y2="102" stroke="#C92A2A" stroke-width="3"/>
+      <line x1="96" y1="114" x2="114" y2="114" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="89" y1="124" x2="121" y2="124" stroke="#0B2A4A" stroke-width="2"/>
+      <line x1="96" y1="132" x2="114" y2="132" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="105" y1="132" x2="105" y2="166" stroke="#0B2A4A" stroke-width="2.2"/>
+      <text x="84" y="104" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
+      <text x="84" y="135" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
+      <text x="81" y="115" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">V_S = 24 V</text>
+      <text x="81" y="128" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">DC Supply</text>
+    <line x1="105" y1="56" x2="158" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="533" y1="56" x2="545" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="545" y1="56" x2="545" y2="166" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="166" x2="545" y2="166" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="158" y1="56" x2="215.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="215.5" y1="42" x2="215.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="225.5" y1="42" x2="225.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="225.5" y1="56" x2="283" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="220.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">C1</text>
+    <text x="220.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">6 &mu;F</text>
+    <text x="220.5" y="84" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B6675">V1 = 8 V</text>
+      <line x1="283" y1="56" x2="340.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="340.5" y1="42" x2="340.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="350.5" y1="42" x2="350.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="350.5" y1="56" x2="408" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="345.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">C2</text>
+    <text x="345.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">12 &mu;F</text>
+    <text x="345.5" y="84" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B6675">V2 = 4 V</text>
+      <line x1="408" y1="56" x2="465.5" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="465.5" y1="42" x2="465.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="475.5" y1="42" x2="475.5" y2="70" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="475.5" y1="56" x2="533" y2="56" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="470.5" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">C3</text>
+    <text x="470.5" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">4 &mu;F</text>
+    <text x="470.5" y="84" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B6675">V3 = 12 V</text>
+    <line x1="113" y1="43" x2="144" y2="43" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="152,43 144,39.2 144,46.8" fill="#C92A2A"/>
+    <text x="132.5" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">Q_T = 48 &mu;C</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Three capacitors C<sub>1</sub> = 6 &mu;F, C<sub>2</sub> = 12 &mu;F, C<sub>3</sub> = 4 &mu;F in series across 24 V DC (same charge Q<sub>T</sub> on all three).</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>S</sub></em> = 24 V, <em>C<sub>1</sub></em> = 6 &mu;F, <em>C<sub>2</sub></em> = 12 &mu;F, <em>C<sub>3</sub></em> = 4 &mu;F</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C), (c) <em>V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub></em> (V)</div>
+          <div class="we-box"><strong>Formula</strong><em>1/C<sub>T</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub></em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em> | <em>V<sub>k</sub> = Q<sub>T</sub>/C<sub>k</sub></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) <em>1/C<sub>T</sub></em> = 1/6 + 1/12 + 1/4 = (2 + 1 + 3)/12 = 6/12 = 0.50 &mu;F<sup>&minus;1</sup> &rArr; <em>C<sub>T</sub></em> = <strong>2.0 &mu;F</strong><br>(b) <em>Q<sub>T</sub></em> = <em>C<sub>T</sub> &times; V<sub>S</sub></em> = 2.0 &mu;F &times; 24 V = <strong>48.0 &mu;C</strong> (identical charge on C<sub>1</sub>, C<sub>2</sub>, and C<sub>3</sub>)<br>(c) <em>V<sub>1</sub></em> = 48 / 6 = <strong>8.0 V</strong>; <em>V<sub>2</sub></em> = 48 / 12 = <strong>4.0 V</strong>; <em>V<sub>3</sub></em> = 48 / 4 = <strong>12.0 V</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;<em>KVL Check:</em> 8.0 + 4.0 + 12.0 = 24.0 V = <em>V<sub>S</sub></em> ✓
+        </div>
+        <div class="we-ans">Final Answer: C<sub>T</sub> = 2.0 &mu;F | Q<sub>T</sub> = 48.0 &mu;C | V<sub>1</sub> = 8.0 V, V<sub>2</sub> = 4.0 V, V<sub>3</sub> = 12.0 V</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> In a series capacitor circuit, the smallest capacitor (4 &mu;F) develops the largest voltage drop (12 V) — verify its voltage rating carefully so it does not break down!</div>
+      </div>
+    </div>
+  </div>
+
+          
+  <div class="worked-example" id="we-2-c-parallel">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Capacitor Case 2 — Parallel Capacitor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-basic">Basic</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Three capacitors C<sub>1</sub> = 10 &mu;F, C<sub>2</sub> = 22 &mu;F, and C<sub>3</sub> = 18 &mu;F are connected in parallel across a 20 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge stored Q<sub>T</sub>, and (c) total stored electric energy W<sub>C</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 620 215" width="620" height="215" role="img" aria-label="PARALLEL CAPACITOR CIRCUIT (20 V DC)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="620" height="215" rx="8" fill="#FFFFFF"/>
+      
+    <text x="310" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">PARALLEL CAPACITOR CIRCUIT (20 V DC)</text>
+    
+      <line x1="105" y1="48" x2="105" y2="108" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="89" y1="108" x2="121" y2="108" stroke="#C92A2A" stroke-width="3"/>
+      <line x1="96" y1="120" x2="114" y2="120" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="89" y1="130" x2="121" y2="130" stroke="#0B2A4A" stroke-width="2"/>
+      <line x1="96" y1="138" x2="114" y2="138" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="105" y1="138" x2="105" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+      <text x="84" y="110" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
+      <text x="84" y="141" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
+      <text x="81" y="121" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">V_S = 20 V</text>
+      <text x="81" y="134" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">DC Supply</text>
+    <line x1="105" y1="48" x2="490" y2="48" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="186" x2="490" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="119" y1="36" x2="194" y2="36" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="202,36 194,32.2 194,39.8" fill="#C92A2A"/>
+    <text x="160.5" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">Q_T = 1.00 mC</text>
+      <line x1="220" y1="48" x2="220" y2="112.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="207" y1="112.5" x2="233" y2="112.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="207" y1="121.5" x2="233" y2="121.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="220" y1="121.5" x2="220" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="236" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C1</text>
+    <text x="236" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">10 &mu;F</text><circle cx="220" cy="48" r="3.6" fill="#0B2A4A"/><circle cx="220" cy="186" r="3.6" fill="#0B2A4A"/>
+    <line x1="208" y1="58" x2="208" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="208,86 204.4,78 211.6,78" fill="#C92A2A"/>
+    <text x="201" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q1</text>
+      <line x1="355" y1="48" x2="355" y2="112.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="342" y1="112.5" x2="368" y2="112.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="342" y1="121.5" x2="368" y2="121.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="355" y1="121.5" x2="355" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="371" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C2</text>
+    <text x="371" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">22 &mu;F</text><circle cx="355" cy="48" r="3.6" fill="#0B2A4A"/><circle cx="355" cy="186" r="3.6" fill="#0B2A4A"/>
+    <line x1="343" y1="58" x2="343" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="343,86 339.4,78 346.6,78" fill="#C92A2A"/>
+    <text x="336" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q2</text>
+      <line x1="490" y1="48" x2="490" y2="112.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="477" y1="112.5" x2="503" y2="112.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="477" y1="121.5" x2="503" y2="121.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="490" y1="121.5" x2="490" y2="186" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="506" y="115" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C3</text>
+    <text x="506" y="128" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">18 &mu;F</text>
+    <line x1="478" y1="58" x2="478" y2="78" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="478,86 474.4,78 481.6,78" fill="#C92A2A"/>
+    <text x="471" y="75" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q3</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Three parallel capacitor branches (10 &mu;F, 22 &mu;F, 18 &mu;F) across 20 V DC (same voltage across every branch).</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>S</sub></em> = 20 V, <em>C<sub>1</sub></em> = 10 &mu;F, <em>C<sub>2</sub></em> = 22 &mu;F, <em>C<sub>3</sub></em> = 18 &mu;F</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C or mC), (c) <em>W<sub>C</sub></em> (J or mJ)</div>
+          <div class="we-box"><strong>Formula</strong><em>C<sub>T</sub> = C<sub>1</sub> + C<sub>2</sub> + C<sub>3</sub></em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em> | <em>W<sub>C</sub> = &frac12; C<sub>T</sub> V<sub>S</sub><sup>2</sup></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) <em>C<sub>T</sub></em> = 10 + 22 + 18 = <strong>50.0 &mu;F</strong> (50 &times; 10<sup>&minus;6</sup> F)<br>(b) <em>Q<sub>T</sub></em> = 50.0 &mu;F &times; 20 V = <strong>1000 &mu;C = 1.00 mC</strong><br>(c) <em>W<sub>C</sub></em> = 0.5 &times; (50 &times; 10<sup>&minus;6</sup>) &times; 20<sup>2</sup> = 0.5 &times; 50 &times; 10<sup>&minus;6</sup> &times; 400 = <strong>0.010 J = 10.0 mJ</strong>
+        </div>
+        <div class="we-ans">Final Answer: C<sub>T</sub> = 50.0 &mu;F | Q<sub>T</sub> = 1.00 mC | W<sub>C</sub> = 10.0 mJ (0.010 J)</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Power-supply filter banks connect capacitors in parallel to multiply total capacitance and energy storage while keeping the same voltage rating across every capacitor.</div>
+      </div>
+    </div>
+  </div>
+
+          
+  <div class="worked-example" id="we-2-c-serpar">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Capacitor Case 3 — Series–Parallel Capacitor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">A capacitor C<sub>1</sub> = 12 &mu;F is connected in series with the parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across a 30 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge Q<sub>T</sub>, and (c) voltages V<sub>1</sub> (across C<sub>1</sub>) and V<sub>P</sub> (across C<sub>2</sub> &parallel; C<sub>3</sub>).</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 620 215" width="620" height="215" role="img" aria-label="SERIES–PARALLEL CAPACITOR CIRCUIT (30 V DC)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="620" height="215" rx="8" fill="#FFFFFF"/>
+      
+    <text x="310" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">SERIES–PARALLEL CAPACITOR CIRCUIT (30 V DC)</text>
+    
+      <line x1="105" y1="54" x2="105" y2="112" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="89" y1="112" x2="121" y2="112" stroke="#C92A2A" stroke-width="3"/>
+      <line x1="96" y1="124" x2="114" y2="124" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="89" y1="134" x2="121" y2="134" stroke="#0B2A4A" stroke-width="2"/>
+      <line x1="96" y1="142" x2="114" y2="142" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="105" y1="142" x2="105" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+      <text x="84" y="114" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
+      <text x="84" y="145" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
+      <text x="81" y="125" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">V_S = 30 V</text>
+      <text x="81" y="138" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">DC Supply</text>
+    <line x1="105" y1="54" x2="148" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="284" y1="54" x2="485" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="188" x2="485" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="148" y1="54" x2="211" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="211" y1="40" x2="211" y2="68" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="221" y1="40" x2="221" y2="68" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="221" y1="54" x2="284" y2="54" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="216" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">C1</text>
+    <text x="216" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">12 &mu;F</text>
+    <text x="216" y="82" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B6675">V1 = 10 V</text>
+    <line x1="111" y1="41" x2="134" y2="41" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="142,41 134,37.2 134,44.8" fill="#C92A2A"/>
+    <text x="126.5" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">Q_T = 120 &mu;C</text>
+      <line x1="345" y1="54" x2="345" y2="116.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="332" y1="116.5" x2="358" y2="116.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="332" y1="125.5" x2="358" y2="125.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="345" y1="125.5" x2="345" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="361" y="119" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C2</text>
+    <text x="361" y="132" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">4 &mu;F</text><circle cx="345" cy="54" r="3.6" fill="#0B2A4A"/><circle cx="345" cy="188" r="3.6" fill="#0B2A4A"/>
+    <line x1="333" y1="64" x2="333" y2="84" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="333,92 329.4,84 336.6,84" fill="#C92A2A"/>
+    <text x="326" y="81" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q2</text>
+      <line x1="485" y1="54" x2="485" y2="116.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="472" y1="116.5" x2="498" y2="116.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="472" y1="125.5" x2="498" y2="125.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="485" y1="125.5" x2="485" y2="188" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="501" y="119" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C3</text>
+    <text x="501" y="132" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">2 &mu;F</text>
+    <line x1="473" y1="64" x2="473" y2="84" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="473,92 469.4,84 476.6,84" fill="#C92A2A"/>
+    <text x="466" y="81" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q3</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Capacitor C<sub>1</sub> = 12 &mu;F in series with parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across 30 V DC.</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>S</sub></em> = 30 V, <em>C<sub>1</sub></em> = 12 &mu;F (series); <em>C<sub>2</sub></em> = 4 &mu;F, <em>C<sub>3</sub></em> = 2 &mu;F (parallel)</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C), (c) <em>V<sub>1</sub></em> and <em>V<sub>P</sub></em> (V)</div>
+          <div class="we-box"><strong>Formula</strong><em>C<sub>P</sub> = C<sub>2</sub> + C<sub>3</sub></em> | <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>P</sub>)/(C<sub>1</sub>+C<sub>P</sub>)</em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) 1. Parallel pair (ADD directly): <em>C<sub>P</sub></em> = 4 + 2 = <strong>6.0 &mu;F</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;2. Series with C<sub>1</sub> (reciprocal): <em>C<sub>T</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>(b) <em>Q<sub>T</sub></em> = 4.0 &mu;F &times; 30 V = <strong>120.0 &mu;C</strong><br>(c) <em>V<sub>1</sub></em> = 120 / 12 = <strong>10.0 V</strong>; <em>V<sub>P</sub></em> = 120 / 6 = <strong>20.0 V</strong> (Check: 10 + 20 = 30 V ✓)
+        </div>
+        <div class="we-ans">Final Answer: C<sub>T</sub> = 4.0 &mu;F | Q<sub>T</sub> = 120.0 &mu;C | V<sub>1</sub> = 10.0 V, V<sub>P</sub> = 20.0 V</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Solve the parallel capacitor pair by addition first, then combine with the series capacitor using product-over-sum — the exact opposite sequence of a series–parallel resistor network.</div>
+      </div>
+    </div>
+  </div>
+
+          
+  <div class="worked-example" id="we-2-2">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Capacitor Case 4 — Parallel–Series Capacitor Circuit <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Two parallel capacitor branches are connected across a 20 V DC supply. Branch A contains C<sub>1</sub> = 12 &mu;F in series with C<sub>2</sub> = 6 &mu;F. Branch B contains C<sub>3</sub> = 16 &mu;F in series with C<sub>4</sub> = 16 &mu;F. Calculate (a) branch capacitances C<sub>A</sub> and C<sub>B</sub>, (b) total equivalent capacitance C<sub>T</sub>, (c) total charge Q<sub>T</sub>, and (d) total stored energy W<sub>C</sub>.</div>
+      
+  <div class="diagram-frame" style="margin:0.75rem 0 0.9rem 0; padding:0.75rem 0.85rem;">
+    <svg viewBox="0 0 630 240" width="630" height="240" role="img" aria-label="PARALLEL–SERIES CAPACITOR CIRCUIT (20 V DC)" style="max-width:100%; height:auto;">
+      <rect x="0" y="0" width="630" height="240" rx="8" fill="#FFFFFF"/>
+      
+    <text x="315" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">PARALLEL–SERIES CAPACITOR CIRCUIT (20 V DC)</text>
+    
+      <line x1="105" y1="50" x2="105" y2="117" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="89" y1="117" x2="121" y2="117" stroke="#C92A2A" stroke-width="3"/>
+      <line x1="96" y1="129" x2="114" y2="129" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="89" y1="139" x2="121" y2="139" stroke="#0B2A4A" stroke-width="2"/>
+      <line x1="96" y1="147" x2="114" y2="147" stroke="#0B2A4A" stroke-width="2.4"/>
+      <line x1="105" y1="147" x2="105" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+      <text x="84" y="119" text-anchor="end" font-size="12" font-weight="800" fill="#C92A2A">+</text>
+      <text x="84" y="150" text-anchor="end" font-size="13" font-weight="800" fill="#1F5FA8">&minus;</text>
+      <text x="81" y="130" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">V_S = 20 V</text>
+      <text x="81" y="143" text-anchor="end" font-size="9.5" font-weight="600" fill="#5B6675">DC Supply</text>
+    <line x1="105" y1="50" x2="456" y2="50" stroke="#0B2A4A" stroke-width="2.2"/>
+    <line x1="105" y1="202" x2="456" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <circle cx="258" cy="50" r="3.6" fill="#0B2A4A"/>
+    <circle cx="258" cy="202" r="3.6" fill="#0B2A4A"/>
+    <text x="280" y="42" text-anchor="start" font-size="9.5" font-weight="800" fill="#1F5FA8">Branch A (C_A = 4 &mu;F)</text>
+    <text x="478" y="42" text-anchor="start" font-size="9.5" font-weight="800" fill="#15803D">Branch B (C_B = 8 &mu;F)</text>
+    <line x1="119" y1="38" x2="232" y2="38" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="240,38 232,34.2 232,41.8" fill="#C92A2A"/>
+    <text x="179.5" y="33" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C92A2A">Q_T = 240 &mu;C</text>
+      <line x1="258" y1="50" x2="258" y2="83.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="245" y1="83.5" x2="271" y2="83.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="245" y1="92.5" x2="271" y2="92.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="258" y1="92.5" x2="258" y2="126" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="274" y="86" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C1</text>
+    <text x="274" y="99" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">12 &mu;F</text>
+      <line x1="258" y1="126" x2="258" y2="159.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="245" y1="159.5" x2="271" y2="159.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="245" y1="168.5" x2="271" y2="168.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="258" y1="168.5" x2="258" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="274" y="162" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C2</text>
+    <text x="274" y="175" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">6 &mu;F</text>
+    <line x1="246" y1="58" x2="246" y2="76" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="246,84 242.4,76 249.6,76" fill="#C92A2A"/>
+    <text x="239" y="74" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q_A</text>
+      <line x1="456" y1="50" x2="456" y2="83.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="443" y1="83.5" x2="469" y2="83.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="443" y1="92.5" x2="469" y2="92.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="456" y1="92.5" x2="456" y2="126" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="472" y="86" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C3</text>
+    <text x="472" y="99" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">16 &mu;F</text>
+      <line x1="456" y1="126" x2="456" y2="159.5" stroke="#0B2A4A" stroke-width="2.2"/>
+      <line x1="443" y1="159.5" x2="469" y2="159.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="443" y1="168.5" x2="469" y2="168.5" stroke="#15803D" stroke-width="2.8"/>
+      <line x1="456" y1="168.5" x2="456" y2="202" stroke="#0B2A4A" stroke-width="2.2"/>
+    <text x="472" y="162" text-anchor="start" font-size="10.5" font-weight="800" fill="#0B2A4A">C4</text>
+    <text x="472" y="175" text-anchor="start" font-size="9.6" font-weight="700" fill="#15803D">16 &mu;F</text>
+    <line x1="444" y1="58" x2="444" y2="76" stroke="#C92A2A" stroke-width="2"/>
+    <polygon points="444,84 440.4,76 447.6,76" fill="#C92A2A"/>
+    <text x="437" y="74" text-anchor="end" font-size="10" font-weight="800" fill="#C92A2A">Q_B</text>
+    </svg>
+    <div class="diagram-caption">Schematic: Parallel–Series capacitor network — Branch A (12 &mu;F series 6 &mu;F) in parallel with Branch B (16 &mu;F series 16 &mu;F) across 20 V DC.</div>
+  </div>
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>S</sub></em> = 20 V | Branch A: <em>C<sub>1</sub></em> = 12 &mu;F, <em>C<sub>2</sub></em> = 6 &mu;F | Branch B: <em>C<sub>3</sub></em> = 16 &mu;F, <em>C<sub>4</sub></em> = 16 &mu;F</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>C<sub>A</sub>, C<sub>B</sub></em>, (b) <em>C<sub>T</sub></em> (&mu;F), (c) <em>Q<sub>T</sub></em> (&mu;C), (d) <em>W<sub>C</sub></em> (mJ)</div>
+          <div class="we-box"><strong>Formula</strong><em>C<sub>A</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em>, <em>C<sub>B</sub> = (C<sub>3</sub>C<sub>4</sub>)/(C<sub>3</sub>+C<sub>4</sub>)</em> | <em>C<sub>T</sub> = C<sub>A</sub> + C<sub>B</sub></em> | <em>W<sub>C</sub> = &frac12;C<sub>T</sub>V<sub>S</sub><sup>2</sup></em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          (a) Branch A (series): <em>C<sub>A</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;Branch B (series): <em>C<sub>B</sub></em> = (16 &times; 16) / (16 + 16) = 256 / 32 = <strong>8.0 &mu;F</strong><br>(b) Total capacitance (parallel branches ADD): <em>C<sub>T</sub></em> = 4.0 + 8.0 = <strong>12.0 &mu;F</strong><br>(c) <em>Q<sub>T</sub></em> = 12.0 &mu;F &times; 20 V = <strong>240.0 &mu;C</strong><br>(d) <em>W<sub>C</sub></em> = 0.5 &times; (12 &times; 10<sup>&minus;6</sup>) &times; 20<sup>2</sup> = 0.5 &times; 12 &times; 10<sup>&minus;6</sup> &times; 400 = <strong>0.0024 J = 2.40 mJ</strong>
+        </div>
+        <div class="we-ans">Final Answer: C<sub>A</sub> = 4.0 &mu;F, C<sub>B</sub> = 8.0 &mu;F | C<sub>T</sub> = 12.0 &mu;F | Q<sub>T</sub> = 240.0 &mu;C | W<sub>C</sub> = 2.40 mJ</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Always remember that capacitor combination rules are the exact dual (opposite) of resistor and inductor rules: solve series branches reciprocally first, then add the parallel branches.</div>
+      </div>
+    </div>
+  </div>
+
+          <!-- 2.4.8 SINGLE-PHASE TRANSFORMER -->
+          <h3 id="sec-2-4-transformer" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.8 Single-Phase Transformer Operation &amp; Calculation <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <div class="diagram-frame">
+            <video controls playsinline preload="metadata" style="width:100%; max-width:760px; border-radius:8px; background:#0F172A; display:block; margin:0 auto; box-shadow:0 4px 14px rgba(11,42,74,0.18);">
+              <source src="assets/video/001-how-single-phase-transformer-works.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback. <a href="assets/video/001-how-single-phase-transformer-works.mp4" download>Download video (MP4)</a>.
+            </video>
+            <div class="diagram-caption">Figure 2.2: Video explanation — How a single-phase transformer works, linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
+          </div>
 
           
   <div class="worked-example" id="we-2-3">
@@ -358,6 +1224,7 @@
     </div>
     <div class="we-body">
       <div class="we-problem">A 230 V / 23 V, 50 Hz ideal single-phase transformer has 800 primary turns and supplies a secondary load current of 5.0 A. Calculate (a) secondary turns N<sub>2</sub>, (b) primary current I<sub>1</sub>, and (c) maximum core flux &Phi;<sub>m</sub>.</div>
+      
       <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
       <div class="we-solution">
         <div class="we-grid">

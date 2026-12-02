@@ -29,6 +29,13 @@ const EET_SEARCH_INDEX = [
   },
   {
     "topic": "Topic 1",
+    "title": "1.4.4 Resistor Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "topic1.html#sec-1-4-resistor-circuits",
+    "snippet": "Basic concepts, schematic diagrams, voltage/current divider equations, and 4 step-by-step worked examples for Resistor circuits.",
+    "keywords": "resistor series parallel series-parallel parallel-series voltage divider current divider rt worked example"
+  },
+  {
+    "topic": "Topic 1",
     "title": "Interactive Ohm's Law & Circuit Simulator",
     "url": "topic1.html#sec-1-sim",
     "snippet": "Live calculator for series/parallel resistance, current, power, and energy in kWh and Joules.",
@@ -61,6 +68,20 @@ const EET_SEARCH_INDEX = [
     "url": "topic2.html#sec-2-4",
     "snippet": "Self & mutual inductance, W_L = ½LI², W_C = ½CV², series/parallel L and C, transformer turns ratio & EMF equation.",
     "keywords": "inductance self mutual inductor capacitor energy transformer turns ratio emf 4.44"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.4.7A Inductor (L) Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "topic2.html#sec-2-4-inductor",
+    "snippet": "Non-coupled inductor circuit concepts, SVG diagrams, equations, magnetic energy, and 4 worked examples.",
+    "keywords": "inductor series parallel series-parallel parallel-series lt mh henry magnetic energy worked example"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.4.7B Capacitor (C) Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "topic2.html#sec-2-4-capacitor",
+    "snippet": "Capacitor circuit concepts (dual rule), SVG diagrams, charge Q=CV, voltage sharing, energy, and 4 worked examples.",
+    "keywords": "capacitor series parallel series-parallel parallel-series ct uf farad charge voltage electric energy worked example"
   },
   {
     "topic": "Topic 2",
@@ -173,6 +194,27 @@ const EET_SEARCH_INDEX = [
     "url": "circuits_lab.html#sec-topo",
     "snippet": "Visual schematics and formulas for Pure R, Pure L, Pure C, R-L, R-C, and R-L-C circuits with paper-work upload checker.",
     "keywords": "series parallel series-parallel parallel-series rl rc rlc impedance reactance xl xc"
+  },
+  {
+    "topic": "Circuits Lab",
+    "title": "4. R-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "circuits_lab.html#sec-rc-circuits",
+    "snippet": "AC R-C impedance Z, capacitive reactance XC, leading power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
+    "keywords": "rc circuit series parallel series-parallel parallel-series capacitive reactance xc leading power factor impedance"
+  },
+  {
+    "topic": "Circuits Lab",
+    "title": "5. R-L Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "circuits_lab.html#sec-rl-circuits",
+    "snippet": "AC R-L impedance Z, inductive reactance XL, lagging power factor, 4-topology SVG schematics, and 4 step-by-step worked examples.",
+    "keywords": "rl circuit series parallel series-parallel parallel-series inductive reactance xl lagging power factor impedance"
+  },
+  {
+    "topic": "Circuits Lab",
+    "title": "6. R-L-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
+    "url": "circuits_lab.html#sec-rlc-circuits",
+    "snippet": "AC R-L-C impedance Z, resonance, net reactance XL-XC, power factor correction, 4-topology SVG schematics, and 4 worked examples.",
+    "keywords": "rlc circuit series parallel series-parallel parallel-series resonance power factor correction xl xc impedance"
   },
   {
     "topic": "Glossary",

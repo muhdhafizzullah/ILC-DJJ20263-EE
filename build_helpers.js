@@ -87,7 +87,7 @@ function getFooter() {
   </div>`;
 }
 
-function formatWorkedExample({ id, title, level, problem, given, required, formula, steps, answer, interpretation }) {
+function formatWorkedExample({ id, title, level, diagram = '', problem, given, required, formula, steps, answer, interpretation }) {
   const lvlClass = level === 'Basic' ? 'level-basic' : (level === 'Intermediate' ? 'level-inter' : 'level-chal');
   return `
   <div class="worked-example" id="${id}">
@@ -97,6 +97,7 @@ function formatWorkedExample({ id, title, level, problem, given, required, formu
     </div>
     <div class="we-body">
       <div class="we-problem">${problem}</div>
+      ${diagram}
       <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
       <div class="we-solution">
         <div class="we-grid">

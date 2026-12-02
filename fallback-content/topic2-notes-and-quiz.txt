@@ -8,7 +8,7 @@ TOPIC 2.0: ELECTROMAGNETISMS AND ELECTROSTATIC (W4–W6 | Quiz 1 & Test 1)
 - 2.1 Permanent vs Temporary magnets; Ferromagnetic, Paramagnetic, Diamagnetic materials; Electrostatic charges (like repel, unlike attract).
 - 2.2 N-S polarity; Faraday's Law (e = -N dPhi/dt) & Lenz's Law; MMF = NI, H = NI/l, Phi = BA, B = mu*H, Reluctance S = l/(mu*A).
 - 2.3 Magnetic flux from current: Single conductor (Right-Hand Grip Rule), Two parallel conductors (same direction attract, opposite repel), Solenoid.
-- 2.4 Self & Mutual inductance; W_L = 0.5*L*I²; W_C = 0.5*C*V²; Series/Parallel L & C (capacitors opposite to resistors); Transformer V1/V2 = N1/N2 = I2/I1, E = 4.44*f*N*Phi_m.
+- 2.4 Self & Mutual inductance; W_L = 0.5*L*I²; W_C = 0.5*C*V²; Inductor (L) & Capacitor (C) Circuits across all 4 topologies (Series, Parallel, Series-Parallel, Parallel-Series — C rules are exact opposite of R & L); Transformer V1/V2 = N1/N2 = I2/I1, E = 4.44*f*N*Phi_m.
 
 [OPTION B – QUIZ BANK READY FOR GOOGLE FORMS (* = Correct Answer)]
 Q1. High-permeability core material: A) Diamagnetic B) Paramagnetic C) Ferromagnetic* D) Insulator

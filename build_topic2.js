@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
+const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
 
 const topic2Quiz = [
   {
@@ -106,6 +107,8 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-2" class="section-chk" data-topic="2" data-section="sec-2-2"><a href="#sec-2-2" class="toc-link">2.2 Magnetic Quantities, Faraday's &amp; Lenz's Law</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-3" class="section-chk" data-topic="2" data-section="sec-2-3"><a href="#sec-2-3" class="toc-link">2.3 Magnetic Flux from Current</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-4" class="section-chk" data-topic="2" data-section="sec-2-4"><a href="#sec-2-4" class="toc-link">2.4 Inductance, Capacitors &amp; Transformers</a></div></li>
+        <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-inductor" class="toc-link">&rdsh; 2.4.7A Inductor (L) Circuits (4 Types)</a></div></li>
+        <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-capacitor" class="toc-link">&rdsh; 2.4.7B Capacitor (C) Circuits (4 Types)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-sim" class="section-chk" data-topic="2" data-section="sec-2-sim"><a href="#sec-2-sim" class="toc-link">⚡ Interactive Transformer Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-quiz" class="section-chk" data-topic="2" data-section="sec-2-quiz"><a href="#sec-2-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -319,15 +322,6 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
             </div>
           </div>
 
-          <!-- Figure 2.2: How Single-Phase Transformer Works Video -->
-          <div class="diagram-frame">
-            <video controls playsinline preload="metadata" style="width:100%; max-width:760px; border-radius:8px; background:#0F172A; display:block; margin:0 auto; box-shadow:0 4px 14px rgba(11,42,74,0.18);">
-              <source src="assets/video/001-how-single-phase-transformer-works.mp4" type="video/mp4">
-              Your browser does not support HTML5 video playback. <a href="assets/video/001-how-single-phase-transformer-works.mp4" download>Download video (MP4)</a>.
-            </video>
-            <div class="diagram-caption">Figure 2.2: Video explanation — How a single-phase transformer works, linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
-          </div>
-
           ${formatWorkedExample({
             id: "we-2-1",
             title: "Energy Stored in an Inductor & Capacitor",
@@ -341,18 +335,513 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
             interpretation: "Even a small 1000 &mu;F capacitor stores appreciable energy; high-voltage power-supply capacitors must always be safely discharged before servicing."
           })}
 
+          <!-- 2.4.7A INDUCTOR (L) CIRCUITS -->
+          <h3 id="sec-2-4-inductor" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.7A Inductor (L) Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>An <strong>inductor (<em>L</em>)</strong> stores energy in a magnetic field (<em>W<sub>L</sub> = &frac12; L I<sup>2</sup></em>) and opposes changes in current (<em>v<sub>L</sub> = L di/dt</em>). Assuming <strong>non-coupled inductors</strong> (no mutual inductance between coils, <em>M = 0</em>), inductors combine using the <strong>exact same mathematical rules as resistors</strong>: series inductances add directly, while parallel inductances combine reciprocally.</p>
+
+          <!-- 4-Panel Inductor Circuit Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="Inductor Series, Parallel, Series-Parallel, and Parallel-Series Circuits">
+              <!-- Panel 1: SERIES L -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (L)</text>
+              <line x1="16" y1="96" x2="28" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M28 96 A5 5 0 0 1 38 96 A5 5 0 0 1 48 96 A5 5 0 0 1 58 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="43" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <line x1="58" y1="96" x2="74" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M74 96 A5 5 0 0 1 84 96 A5 5 0 0 1 94 96 A5 5 0 0 1 104 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="89" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <line x1="104" y1="96" x2="120" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M120 96 A5 5 0 0 1 130 96 A5 5 0 0 1 140 96 A5 5 0 0 1 150 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="135" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <line x1="150" y1="96" x2="168" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="16" cy="96" r="3" fill="#0B2A4A"/><circle cx="168" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="93" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Same Current (I)</text>
+              <text x="93" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_T = L1 + L2 + L3</text>
+              <text x="93" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">v_T = v1 + v2 + v3</text>
+              <text x="93" y="222" text-anchor="middle" font-size="9" fill="#5B6675">L_T &gt; largest inductor</text>
+
+              <!-- Panel 2: PARALLEL L -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (L)</text>
+              <line x1="202" y1="96" x2="224" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="224" y1="58" x2="224" y2="134" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="58" x2="328" y2="134" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="96" x2="352" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch 1 -->
+              <line x1="224" y1="58" x2="254" y2="58" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 58 A5 5 0 0 1 264 58 A5 5 0 0 1 274 58 A5 5 0 0 1 284 58 A5 5 0 0 1 294 58" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="58" x2="328" y2="58" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <!-- Branch 2 -->
+              <line x1="224" y1="96" x2="254" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 96 A5 5 0 0 1 264 96 A5 5 0 0 1 274 96 A5 5 0 0 1 284 96 A5 5 0 0 1 294 96" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="96" x2="328" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- Branch 3 -->
+              <line x1="224" y1="134" x2="254" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M254 134 A5 5 0 0 1 264 134 A5 5 0 0 1 274 134 A5 5 0 0 1 284 134 A5 5 0 0 1 294 134" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="294" y1="134" x2="328" y2="134" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="274" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <circle cx="224" cy="96" r="3" fill="#0B2A4A"/><circle cx="328" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="277" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Same Voltage (v)</text>
+              <text x="277" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1/L_T = 1/L1 + 1/L2 + 1/L3</text>
+              <text x="277" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">i_T = i1 + i2 + i3</text>
+              <text x="277" y="222" text-anchor="middle" font-size="9" fill="#5B6675">L_T &lt; smallest inductor</text>
+
+              <!-- Panel 3: SERIES-PARALLEL L -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL (L)</text>
+              <line x1="382" y1="96" x2="394" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <path d="M394 96 A5 5 0 0 1 404 96 A5 5 0 0 1 414 96 A5 5 0 0 1 424 96" fill="none" stroke="#1F5FA8" stroke-width="2.2"/>
+              <text x="409" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L1</text>
+              <line x1="424" y1="96" x2="444" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="66" x2="444" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="66" x2="524" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="96" x2="540" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- L2 top -->
+              <line x1="444" y1="66" x2="464" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M464 66 A5 5 0 0 1 474 66 A5 5 0 0 1 484 66 A5 5 0 0 1 494 66" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="494" y1="66" x2="524" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="479" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- L3 bottom -->
+              <line x1="444" y1="126" x2="464" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M464 126 A5 5 0 0 1 474 126 A5 5 0 0 1 484 126 A5 5 0 0 1 494 126" fill="none" stroke="#B7791F" stroke-width="2.2"/>
+              <line x1="494" y1="126" x2="524" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="479" y="115" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">L3</text>
+              <circle cx="444" cy="96" r="3" fill="#0B2A4A"/><circle cx="524" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="461" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">L1 + (L2 || L3)</text>
+              <text x="461" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_P = (L2&times;L3)/(L2+L3)</text>
+              <text x="461" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">L_T = L1 + L_P</text>
+              <text x="461" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Solve parallel, then add L1</text>
+
+              <!-- Panel 4: PARALLEL-SERIES L -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES (L)</text>
+              <line x1="566" y1="96" x2="580" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="66" x2="580" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="66" x2="712" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="96" x2="726" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: L1 + L2 -->
+              <line x1="580" y1="66" x2="594" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 66 A5 5 0 0 1 604 66 A5 5 0 0 1 614 66 A5 5 0 0 1 624 66" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="624" y1="66" x2="652" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 66 A5 5 0 0 1 662 66 A5 5 0 0 1 672 66 A5 5 0 0 1 682 66" fill="none" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="682" y1="66" x2="712" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="609" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L1</text>
+              <text x="667" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L2</text>
+              <!-- Branch B: L3 + L4 -->
+              <line x1="580" y1="126" x2="594" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M594 126 A5 5 0 0 1 604 126 A5 5 0 0 1 614 126 A5 5 0 0 1 624 126" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="624" y1="126" x2="652" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <path d="M652 126 A5 5 0 0 1 662 126 A5 5 0 0 1 672 126 A5 5 0 0 1 682 126" fill="none" stroke="#B7791F" stroke-width="2"/>
+              <line x1="682" y1="126" x2="712" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="609" y="115" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L3</text>
+              <text x="667" y="115" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">L4</text>
+              <circle cx="580" cy="96" r="3" fill="#0B2A4A"/><circle cx="712" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="646" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">(L1+L2) || (L3+L4)</text>
+              <text x="646" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">L_A = L1+L2, L_B = L3+L4</text>
+              <text x="646" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">L_T = (L_A&times;L_B)/(L_A+L_B)</text>
+              <text x="646" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Add branches, then parallel</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.3: Four fundamental non-coupled Inductor (L) circuit topologies — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Inductor Circuit Type</th><th>Key Concept (Non-Coupled, <em>M = 0</em>)</th><th>Equivalent Inductance (<em>L<sub>T</sub></em>)</th><th>Current, Voltage &amp; Energy Equations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series (L)</strong></td>
+                  <td>Single path; same current flows through all coils, total induced voltage adds.</td>
+                  <td><em>L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> + &hellip; + L<sub>n</sub></em></td>
+                  <td><em>i<sub>T</sub> = i<sub>1</sub> = i<sub>2</sub> = i<sub>3</sub></em> | <em>v<sub>T</sub> = v<sub>1</sub> + v<sub>2</sub> + v<sub>3</sub></em><br><em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sup>2</sup></em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel (L)</strong></td>
+                  <td>Shared nodes; same voltage across every coil, branch currents add.</td>
+                  <td><em>1/L<sub>T</sub> = 1/L<sub>1</sub> + 1/L<sub>2</sub> + &hellip; + 1/L<sub>n</sub></em><br>2 coils: <em>L<sub>T</sub> = (L<sub>1</sub>L<sub>2</sub>)/(L<sub>1</sub>+L<sub>2</sub>)</em></td>
+                  <td><em>v<sub>T</sub> = v<sub>1</sub> = v<sub>2</sub> = v<sub>3</sub></em> | <em>i<sub>T</sub> = i<sub>1</sub> + i<sub>2</sub> + i<sub>3</sub></em><br><em>L<sub>T</sub></em> is always &lt; smallest coil</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel (L)</strong></td>
+                  <td>Series inductor <em>L<sub>1</sub></em> feeding parallel branch <em>L<sub>2</sub> &parallel; L<sub>3</sub></em>.</td>
+                  <td>1. <em>L<sub>P</sub> = (L<sub>2</sub>L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em><br>2. <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em></td>
+                  <td>Simplify parallel group first, then add series inductor directly.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series (L)</strong></td>
+                  <td>Parallel branches where each branch contains inductors in series.</td>
+                  <td>1. <em>L<sub>A</sub> = L<sub>1</sub> + L<sub>2</sub></em>; <em>L<sub>B</sub> = L<sub>3</sub> + L<sub>4</sub></em><br>2. <em>L<sub>T</sub> = (L<sub>A</sub>L<sub>B</sub>)/(L<sub>A</sub>+L<sub>B</sub>)</em></td>
+                  <td>Sum inductors along each series branch first, then combine branches in parallel.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-2-l-series",
+            title: "Inductor Case 1 — Series Inductor Circuit",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES INDUCTOR CIRCUIT (NON-COUPLED, I = 2.0 A)",
+              source: { type: 'term', label: 'L_T = ?', sub: 'I = 2.0 A' },
+              currentLabel: 'I = 2.0 A',
+              comps: [
+                { type: 'L', label: 'L1', val: '15 mH' },
+                { type: 'L', label: 'L2', val: '25 mH' },
+                { type: 'L', label: 'L3', val: '60 mH' }
+              ],
+              caption: "Schematic: Three non-coupled inductors L<sub>1</sub> = 15 mH, L<sub>2</sub> = 25 mH, L<sub>3</sub> = 60 mH connected in series carrying I = 2.0 A."
+            }),
+            problem: "Three non-coupled inductors L<sub>1</sub> = 15 mH, L<sub>2</sub> = 25 mH, and L<sub>3</sub> = 60 mH are connected in series and carry a steady current of I = 2.0 A. Calculate (a) total inductance L<sub>T</sub> and (b) total magnetic energy stored W<sub>L</sub>.",
+            given: "<em>L<sub>1</sub></em> = 15 mH, <em>L<sub>2</sub></em> = 25 mH, <em>L<sub>3</sub></em> = 60 mH, <em>I</em> = 2.0 A",
+            required: "(a) <em>L<sub>T</sub></em> (mH and H), (b) <em>W<sub>L</sub></em> (J)",
+            formula: "<em>L<sub>T</sub> = L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub></em> | <em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sup>2</sup></em>",
+            steps: "(a) <em>L<sub>T</sub></em> = 15 + 25 + 60 = <strong>100 mH = 0.100 H</strong><br>(b) <em>W<sub>L</sub></em> = 0.5 &times; 0.100 H &times; (2.0 A)<sup>2</sup> = 0.5 &times; 0.100 &times; 4.0 = <strong>0.20 J</strong>",
+            answer: "L<sub>T</sub> = 100 mH (0.100 H) | W<sub>L</sub> = 0.20 J",
+            interpretation: "Connecting inductors in series increases total inductance directly, useful in power-supply filter chokes where higher inductance is needed to smooth current ripple."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-2-l-parallel",
+            title: "Inductor Case 2 — Parallel Inductor Circuit",
+            level: "Basic",
+            diagram: svgParallel({
+              title: "PARALLEL INDUCTOR CIRCUIT (NON-COUPLED)",
+              source: { type: 'term', label: 'L_T = ?', sub: 'Terminals A–B' },
+              currentLabel: 'I_T',
+              branches: [
+                { type: 'L', label: 'L1', val: '12 mH', current: 'I1' },
+                { type: 'L', label: 'L2', val: '24 mH', current: 'I2' },
+                { type: 'L', label: 'L3', val: '8 mH', current: 'I3' }
+              ],
+              caption: "Schematic: Three non-coupled inductors L<sub>1</sub> = 12 mH, L<sub>2</sub> = 24 mH, and L<sub>3</sub> = 8 mH connected in parallel across terminals A–B."
+            }),
+            problem: "Three non-coupled inductors L<sub>1</sub> = 12 mH, L<sub>2</sub> = 24 mH, and L<sub>3</sub> = 8 mH are connected in parallel. Calculate the equivalent inductance L<sub>T</sub>.",
+            given: "<em>L<sub>1</sub></em> = 12 mH, <em>L<sub>2</sub></em> = 24 mH, <em>L<sub>3</sub></em> = 8 mH",
+            required: "Total equivalent inductance <em>L<sub>T</sub></em> (mH)",
+            formula: "<em>1/L<sub>T</sub> = 1/L<sub>1</sub> + 1/L<sub>2</sub> + 1/L<sub>3</sub></em>",
+            steps: "1. Reciprocal sum: <em>1/L<sub>T</sub></em> = 1/12 + 1/24 + 1/8 = (2 + 1 + 3) / 24 = 6 / 24 = 1/4 mH<sup>&minus;1</sup><br>2. Invert to get <em>L<sub>T</sub></em>: <em>L<sub>T</sub></em> = 24 / 6 = <strong>4.0 mH</strong>",
+            answer: "L<sub>T</sub> = 4.0 mH (0.004 H)",
+            interpretation: "Just like parallel resistors, parallel inductors always produce an equivalent inductance smaller than the smallest individual coil (4.0 mH &lt; 8 mH) while sharing current across branches."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-2-l-serpar",
+            title: "Inductor Case 3 — Series–Parallel Inductor Circuit",
+            level: "Intermediate",
+            diagram: svgSeriesParallel({
+              title: "SERIES–PARALLEL INDUCTOR CIRCUIT (I_T = 3.0 A)",
+              source: { type: 'term', label: 'L_T = ?', sub: 'I_T = 3.0 A' },
+              currentLabel: 'I_T = 3.0 A',
+              seriesComps: [{ type: 'L', label: 'L1', val: '30 mH' }],
+              parallelBranches: [
+                { type: 'L', label: 'L2', val: '40 mH', current: 'I2' },
+                { type: 'L', label: 'L3', val: '120 mH', current: 'I3' }
+              ],
+              caption: "Schematic: Inductor L<sub>1</sub> = 30 mH in series with parallel pair L<sub>2</sub> = 40 mH and L<sub>3</sub> = 120 mH."
+            }),
+            problem: "An inductor L<sub>1</sub> = 30 mH is connected in series with the parallel combination of L<sub>2</sub> = 40 mH and L<sub>3</sub> = 120 mH. If the total circuit current is I<sub>T</sub> = 3.0 A, calculate (a) total inductance L<sub>T</sub> and (b) total magnetic energy stored W<sub>L</sub>.",
+            given: "<em>L<sub>1</sub></em> = 30 mH, <em>L<sub>2</sub></em> = 40 mH, <em>L<sub>3</sub></em> = 120 mH, <em>I<sub>T</sub></em> = 3.0 A",
+            required: "(a) <em>L<sub>T</sub></em> (mH), (b) <em>W<sub>L</sub></em> (J)",
+            formula: "<em>L<sub>P</sub> = (L<sub>2</sub>L<sub>3</sub>)/(L<sub>2</sub>+L<sub>3</sub>)</em> | <em>L<sub>T</sub> = L<sub>1</sub> + L<sub>P</sub></em> | <em>W<sub>L</sub> = &frac12; L<sub>T</sub> I<sub>T</sub><sup>2</sup></em>",
+            steps: "(a) 1. Parallel pair: <em>L<sub>P</sub></em> = (40 &times; 120) / (40 + 120) = 4800 / 160 = <strong>30.0 mH</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;2. Add series L<sub>1</sub>: <em>L<sub>T</sub></em> = 30.0 + 30.0 = <strong>60.0 mH = 0.060 H</strong><br>(b) <em>W<sub>L</sub></em> = 0.5 &times; 0.060 H &times; (3.0 A)<sup>2</sup> = 0.5 &times; 0.060 &times; 9.0 = <strong>0.27 J</strong>",
+            answer: "L<sub>T</sub> = 60.0 mH (0.060 H) | W<sub>L</sub> = 0.27 J",
+            interpretation: "Remember to convert mH to Henrys (&times;10<sup>&minus;3</sup>) before substituting into W<sub>L</sub> = &frac12; L I<sup>2</sup> so the answer is in Joules."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-2-l-parser",
+            title: "Inductor Case 4 — Parallel–Series Inductor Circuit",
+            level: "Intermediate",
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES INDUCTOR CIRCUIT (NON-COUPLED)",
+              source: { type: 'term', label: 'L_T = ?', sub: 'Terminals A–B' },
+              currentLabel: 'I_T',
+              branchA: {
+                name: 'Branch A (L_A = 30 mH)',
+                current: 'I_A',
+                c1: { type: 'L', label: 'L1', val: '10 mH' },
+                c2: { type: 'L', label: 'L2', val: '20 mH' }
+              },
+              branchB: {
+                name: 'Branch B (L_B = 60 mH)',
+                current: 'I_B',
+                c1: { type: 'L', label: 'L3', val: '25 mH' },
+                c2: { type: 'L', label: 'L4', val: '35 mH' }
+              },
+              caption: "Schematic: Parallel–Series inductor network — Branch A (10 mH + 20 mH) in parallel with Branch B (25 mH + 35 mH)."
+            }),
+            problem: "Two parallel inductor branches are connected across a circuit: Branch A has L<sub>1</sub> = 10 mH in series with L<sub>2</sub> = 20 mH, and Branch B has L<sub>3</sub> = 25 mH in series with L<sub>4</sub> = 35 mH. Calculate (a) branch inductances L<sub>A</sub> and L<sub>B</sub>, and (b) total equivalent inductance L<sub>T</sub>.",
+            given: "Branch A: <em>L<sub>1</sub></em> = 10 mH, <em>L<sub>2</sub></em> = 20 mH | Branch B: <em>L<sub>3</sub></em> = 25 mH, <em>L<sub>4</sub></em> = 35 mH",
+            required: "(a) <em>L<sub>A</sub>, L<sub>B</sub></em>, (b) <em>L<sub>T</sub></em> (mH)",
+            formula: "<em>L<sub>A</sub> = L<sub>1</sub>+L<sub>2</sub></em>, <em>L<sub>B</sub> = L<sub>3</sub>+L<sub>4</sub></em> | <em>L<sub>T</sub> = (L<sub>A</sub>L<sub>B</sub>)/(L<sub>A</sub>+L<sub>B</sub>)</em>",
+            steps: "(a) Branch A: <em>L<sub>A</sub></em> = 10 + 20 = <strong>30 mH</strong>; Branch B: <em>L<sub>B</sub></em> = 25 + 35 = <strong>60 mH</strong><br>(b) Parallel combination: <em>L<sub>T</sub></em> = (30 &times; 60) / (30 + 60) = 1800 / 90 = <strong>20.0 mH</strong>",
+            answer: "L<sub>A</sub> = 30 mH, L<sub>B</sub> = 60 mH | L<sub>T</sub> = 20.0 mH (0.020 H)",
+            interpretation: "In a parallel–series inductor network, reduce each series branch by addition first, then combine the reduced branches using the parallel formula."
+          })}
+
+          <!-- 2.4.7B CAPACITOR (C) CIRCUITS -->
+          <h3 id="sec-2-4-capacitor" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.7B Capacitor (C) Circuits: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>A <strong>capacitor (<em>C</em>)</strong> stores energy in an electric field (<em>W<sub>C</sub> = &frac12; C V<sup>2</sup></em>) with electric charge <em>Q = C V</em>. Because <em>C = &varepsilon;<sub>0</sub>&varepsilon;<sub>r</sub>A / d</em>, connecting capacitors in <strong>parallel</strong> increases total effective plate area <em>A</em> (so capacitances <strong>add</strong>), whereas connecting them in <strong>series</strong> increases effective dielectric thickness <em>d</em> (so capacitances combine <strong>reciprocally</strong>) — the <strong>exact opposite</strong> of resistors and inductors!</p>
+
+          <!-- 4-Panel Capacitor Circuit Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 245" width="740" height="245" role="img" aria-label="Capacitor Series, Parallel, Series-Parallel, and Parallel-Series Circuits">
+              <!-- Panel 1: SERIES C -->
+              <rect x="6" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (C)</text>
+              <line x1="16" y1="96" x2="40" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="40" y1="82" x2="40" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="48" y1="82" x2="48" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="44" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <line x1="48" y1="96" x2="86" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="86" y1="82" x2="86" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="94" y1="82" x2="94" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="90" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <line x1="94" y1="96" x2="132" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="132" y1="82" x2="132" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="140" y1="82" x2="140" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="136" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <line x1="140" y1="96" x2="168" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <circle cx="16" cy="96" r="3" fill="#0B2A4A"/><circle cx="168" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="93" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#C92A2A">Reciprocal Rule! Same Q</text>
+              <text x="93" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1/C_T = 1/C1 + 1/C2 + 1/C3</text>
+              <text x="93" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">V_T = V1 + V2 + V3</text>
+              <text x="93" y="222" text-anchor="middle" font-size="9" fill="#5B6675">C_T &lt; smallest capacitor</text>
+
+              <!-- Panel 2: PARALLEL C -->
+              <rect x="190" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (C)</text>
+              <line x1="202" y1="96" x2="224" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="224" y1="56" x2="224" y2="136" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="56" x2="328" y2="136" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="328" y1="96" x2="352" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch 1 -->
+              <line x1="224" y1="56" x2="272" y2="56" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="45" x2="272" y2="67" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="45" x2="280" y2="67" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="56" x2="328" y2="56" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="49" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <!-- Branch 2 -->
+              <line x1="224" y1="96" x2="272" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="85" x2="272" y2="107" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="85" x2="280" y2="107" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="96" x2="328" y2="96" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="89" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- Branch 3 -->
+              <line x1="224" y1="136" x2="272" y2="136" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="272" y1="125" x2="272" y2="147" stroke="#16A34A" stroke-width="2.6"/><line x1="280" y1="125" x2="280" y2="147" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="280" y1="136" x2="328" y2="136" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="256" y="129" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <circle cx="224" cy="96" r="3" fill="#0B2A4A"/><circle cx="328" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="277" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Direct Sum! Same V</text>
+              <text x="277" y="187" text-anchor="middle" font-size="10" fill="#0B2A4A">C_T = C1 + C2 + C3</text>
+              <text x="277" y="205" text-anchor="middle" font-size="9.5" fill="#4A5B70">Q_T = Q1 + Q2 + Q3</text>
+              <text x="277" y="222" text-anchor="middle" font-size="9" fill="#5B6675">C_T &gt; largest capacitor</text>
+
+              <!-- Panel 3: SERIES-PARALLEL C -->
+              <rect x="374" y="8" width="174" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL (C)</text>
+              <line x1="382" y1="96" x2="404" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="404" y1="82" x2="404" y2="110" stroke="#1F5FA8" stroke-width="2.6"/><line x1="412" y1="82" x2="412" y2="110" stroke="#1F5FA8" stroke-width="2.6"/>
+              <text x="408" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C1</text>
+              <line x1="412" y1="96" x2="444" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="444" y1="66" x2="444" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="66" x2="524" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="524" y1="96" x2="540" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- C2 top -->
+              <line x1="444" y1="66" x2="480" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="480" y1="55" x2="480" y2="77" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="55" x2="488" y2="77" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="488" y1="66" x2="524" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- C3 bottom -->
+              <line x1="444" y1="126" x2="480" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="480" y1="115" x2="480" y2="137" stroke="#16A34A" stroke-width="2.6"/><line x1="488" y1="115" x2="488" y2="137" stroke="#16A34A" stroke-width="2.6"/>
+              <line x1="488" y1="126" x2="524" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="484" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">C3</text>
+              <circle cx="444" cy="96" r="3" fill="#0B2A4A"/><circle cx="524" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="461" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">C1 series (C2 || C3)</text>
+              <text x="461" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1) C_P = C2 + C3</text>
+              <text x="461" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) C_T = (C1&times;C_P)/(C1+C_P)</text>
+              <text x="461" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Add parallel, then series C1</text>
+
+              <!-- Panel 4: PARALLEL-SERIES C -->
+              <rect x="558" y="8" width="176" height="229" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES (C)</text>
+              <line x1="566" y1="96" x2="580" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="580" y1="66" x2="580" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="66" x2="712" y2="126" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="712" y1="96" x2="726" y2="96" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: C1 series C2 -->
+              <line x1="580" y1="66" x2="612" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="612" y1="55" x2="612" y2="77" stroke="#1F5FA8" stroke-width="2.4"/><line x1="619" y1="55" x2="619" y2="77" stroke="#1F5FA8" stroke-width="2.4"/>
+              <line x1="619" y1="66" x2="670" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="670" y1="55" x2="670" y2="77" stroke="#1F5FA8" stroke-width="2.4"/><line x1="677" y1="55" x2="677" y2="77" stroke="#1F5FA8" stroke-width="2.4"/>
+              <line x1="677" y1="66" x2="712" y2="66" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="615" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C1</text>
+              <text x="674" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C2</text>
+              <!-- Branch B: C3 series C4 -->
+              <line x1="580" y1="126" x2="612" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="612" y1="115" x2="612" y2="137" stroke="#16A34A" stroke-width="2.4"/><line x1="619" y1="115" x2="619" y2="137" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="619" y1="126" x2="670" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="670" y1="115" x2="670" y2="137" stroke="#16A34A" stroke-width="2.4"/><line x1="677" y1="115" x2="677" y2="137" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="677" y1="126" x2="712" y2="126" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="615" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C3</text>
+              <text x="674" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">C4</text>
+              <circle cx="580" cy="96" r="3" fill="#0B2A4A"/><circle cx="712" cy="96" r="3" fill="#0B2A4A"/>
+              <text x="646" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">(C1 ser C2) || (C3 ser C4)</text>
+              <text x="646" y="185" text-anchor="middle" font-size="10" fill="#0B2A4A">1) C_A, C_B reciprocally</text>
+              <text x="646" y="204" text-anchor="middle" font-size="9.5" fill="#4A5B70">2) C_T = C_A + C_B</text>
+              <text x="646" y="222" text-anchor="middle" font-size="9" fill="#5B6675">Solve series, then add</text>
+            </svg>
+            <div class="diagram-caption">Figure 2.4: Four fundamental Capacitor (C) circuit topologies — Series, Parallel, Series–Parallel, and Parallel–Series (dual of R &amp; L rules).</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Capacitor Circuit Type</th><th>Key Concept (Opposite of R &amp; L!)</th><th>Equivalent Capacitance (<em>C<sub>T</sub></em>)</th><th>Charge, Voltage &amp; Energy Equations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series (C)</strong></td>
+                  <td>Single path; <strong>same charge <em>Q</em></strong> on every capacitor; smaller capacitor gets larger voltage share.</td>
+                  <td><em>1/C<sub>T</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + &hellip; + 1/C<sub>n</sub></em><br>2 caps: <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em></td>
+                  <td><em>Q<sub>T</sub> = Q<sub>1</sub> = Q<sub>2</sub> = Q<sub>3</sub> = C<sub>T</sub>V<sub>S</sub></em><br><em>V<sub>k</sub> = Q<sub>T</sub> / C<sub>k</sub></em> | <em>V<sub>S</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel (C)</strong></td>
+                  <td>Shared nodes; <strong>same voltage <em>V</em></strong> across every capacitor; plate areas and charges add directly.</td>
+                  <td><em>C<sub>T</sub> = C<sub>1</sub> + C<sub>2</sub> + &hellip; + C<sub>n</sub></em></td>
+                  <td><em>V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub> = V<sub>S</sub></em><br><em>Q<sub>k</sub> = C<sub>k</sub>V<sub>S</sub></em> | <em>Q<sub>T</sub> = Q<sub>1</sub> + Q<sub>2</sub> + Q<sub>3</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel (C)</strong></td>
+                  <td>Series capacitor <em>C<sub>1</sub></em> connected in series with parallel group (<em>C<sub>2</sub> &parallel; C<sub>3</sub></em>).</td>
+                  <td>1. <em>C<sub>P</sub> = C<sub>2</sub> + C<sub>3</sub></em><br>2. <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>P</sub>)/(C<sub>1</sub>+C<sub>P</sub>)</em></td>
+                  <td><em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em>; <em>V<sub>1</sub> = Q<sub>T</sub>/C<sub>1</sub></em>, <em>V<sub>P</sub> = Q<sub>T</sub>/C<sub>P</sub></em><br>Check: <em>V<sub>1</sub> + V<sub>P</sub> = V<sub>S</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series (C)</strong></td>
+                  <td>Parallel branches where each branch contains capacitors connected in series.</td>
+                  <td>1. <em>C<sub>A</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em>;<br>&nbsp;&nbsp;&nbsp;<em>C<sub>B</sub> = (C<sub>3</sub>C<sub>4</sub>)/(C<sub>3</sub>+C<sub>4</sub>)</em><br>2. <em>C<sub>T</sub> = C<sub>A</sub> + C<sub>B</sub></em></td>
+                  <td><em>V<sub>A</sub> = V<sub>B</sub> = V<sub>S</sub></em>; <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em><br><em>W<sub>C</sub> = &frac12; C<sub>T</sub> V<sub>S</sub><sup>2</sup></em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-2-c-series",
+            title: "Capacitor Case 1 — Series Capacitor Circuit",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES CAPACITOR CIRCUIT (24 V DC)",
+              source: { type: 'dc', label: 'V_S = 24 V', sub: 'DC Supply' },
+              currentLabel: 'Q_T = 48 &mu;C',
+              comps: [
+                { type: 'C', label: 'C1', val: '6 &mu;F', note: 'V1 = 8 V' },
+                { type: 'C', label: 'C2', val: '12 &mu;F', note: 'V2 = 4 V' },
+                { type: 'C', label: 'C3', val: '4 &mu;F', note: 'V3 = 12 V' }
+              ],
+              caption: "Schematic: Three capacitors C<sub>1</sub> = 6 &mu;F, C<sub>2</sub> = 12 &mu;F, C<sub>3</sub> = 4 &mu;F in series across 24 V DC (same charge Q<sub>T</sub> on all three)."
+            }),
+            problem: "Three capacitors C<sub>1</sub> = 6 &mu;F, C<sub>2</sub> = 12 &mu;F, and C<sub>3</sub> = 4 &mu;F are connected in series across a 24 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge Q<sub>T</sub>, and (c) voltage across each capacitor (V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub>).",
+            given: "<em>V<sub>S</sub></em> = 24 V, <em>C<sub>1</sub></em> = 6 &mu;F, <em>C<sub>2</sub></em> = 12 &mu;F, <em>C<sub>3</sub></em> = 4 &mu;F",
+            required: "(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C), (c) <em>V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub></em> (V)",
+            formula: "<em>1/C<sub>T</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub></em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em> | <em>V<sub>k</sub> = Q<sub>T</sub>/C<sub>k</sub></em>",
+            steps: "(a) <em>1/C<sub>T</sub></em> = 1/6 + 1/12 + 1/4 = (2 + 1 + 3)/12 = 6/12 = 0.50 &mu;F<sup>&minus;1</sup> &rArr; <em>C<sub>T</sub></em> = <strong>2.0 &mu;F</strong><br>(b) <em>Q<sub>T</sub></em> = <em>C<sub>T</sub> &times; V<sub>S</sub></em> = 2.0 &mu;F &times; 24 V = <strong>48.0 &mu;C</strong> (identical charge on C<sub>1</sub>, C<sub>2</sub>, and C<sub>3</sub>)<br>(c) <em>V<sub>1</sub></em> = 48 / 6 = <strong>8.0 V</strong>; <em>V<sub>2</sub></em> = 48 / 12 = <strong>4.0 V</strong>; <em>V<sub>3</sub></em> = 48 / 4 = <strong>12.0 V</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;<em>KVL Check:</em> 8.0 + 4.0 + 12.0 = 24.0 V = <em>V<sub>S</sub></em> ✓",
+            answer: "C<sub>T</sub> = 2.0 &mu;F | Q<sub>T</sub> = 48.0 &mu;C | V<sub>1</sub> = 8.0 V, V<sub>2</sub> = 4.0 V, V<sub>3</sub> = 12.0 V",
+            interpretation: "In a series capacitor circuit, the smallest capacitor (4 &mu;F) develops the largest voltage drop (12 V) — verify its voltage rating carefully so it does not break down!"
+          })}
+
+          ${formatWorkedExample({
+            id: "we-2-c-parallel",
+            title: "Capacitor Case 2 — Parallel Capacitor Circuit",
+            level: "Basic",
+            diagram: svgParallel({
+              title: "PARALLEL CAPACITOR CIRCUIT (20 V DC)",
+              source: { type: 'dc', label: 'V_S = 20 V', sub: 'DC Supply' },
+              currentLabel: 'Q_T = 1.00 mC',
+              branches: [
+                { type: 'C', label: 'C1', val: '10 &mu;F', current: 'Q1' },
+                { type: 'C', label: 'C2', val: '22 &mu;F', current: 'Q2' },
+                { type: 'C', label: 'C3', val: '18 &mu;F', current: 'Q3' }
+              ],
+              caption: "Schematic: Three parallel capacitor branches (10 &mu;F, 22 &mu;F, 18 &mu;F) across 20 V DC (same voltage across every branch)."
+            }),
+            problem: "Three capacitors C<sub>1</sub> = 10 &mu;F, C<sub>2</sub> = 22 &mu;F, and C<sub>3</sub> = 18 &mu;F are connected in parallel across a 20 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge stored Q<sub>T</sub>, and (c) total stored electric energy W<sub>C</sub>.",
+            given: "<em>V<sub>S</sub></em> = 20 V, <em>C<sub>1</sub></em> = 10 &mu;F, <em>C<sub>2</sub></em> = 22 &mu;F, <em>C<sub>3</sub></em> = 18 &mu;F",
+            required: "(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C or mC), (c) <em>W<sub>C</sub></em> (J or mJ)",
+            formula: "<em>C<sub>T</sub> = C<sub>1</sub> + C<sub>2</sub> + C<sub>3</sub></em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em> | <em>W<sub>C</sub> = &frac12; C<sub>T</sub> V<sub>S</sub><sup>2</sup></em>",
+            steps: "(a) <em>C<sub>T</sub></em> = 10 + 22 + 18 = <strong>50.0 &mu;F</strong> (50 &times; 10<sup>&minus;6</sup> F)<br>(b) <em>Q<sub>T</sub></em> = 50.0 &mu;F &times; 20 V = <strong>1000 &mu;C = 1.00 mC</strong><br>(c) <em>W<sub>C</sub></em> = 0.5 &times; (50 &times; 10<sup>&minus;6</sup>) &times; 20<sup>2</sup> = 0.5 &times; 50 &times; 10<sup>&minus;6</sup> &times; 400 = <strong>0.010 J = 10.0 mJ</strong>",
+            answer: "C<sub>T</sub> = 50.0 &mu;F | Q<sub>T</sub> = 1.00 mC | W<sub>C</sub> = 10.0 mJ (0.010 J)",
+            interpretation: "Power-supply filter banks connect capacitors in parallel to multiply total capacitance and energy storage while keeping the same voltage rating across every capacitor."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-2-c-serpar",
+            title: "Capacitor Case 3 — Series–Parallel Capacitor Circuit",
+            level: "Intermediate",
+            diagram: svgSeriesParallel({
+              title: "SERIES–PARALLEL CAPACITOR CIRCUIT (30 V DC)",
+              source: { type: 'dc', label: 'V_S = 30 V', sub: 'DC Supply' },
+              currentLabel: 'Q_T = 120 &mu;C',
+              seriesComps: [{ type: 'C', label: 'C1', val: '12 &mu;F', note: 'V1 = 10 V' }],
+              parallelBranches: [
+                { type: 'C', label: 'C2', val: '4 &mu;F', current: 'Q2' },
+                { type: 'C', label: 'C3', val: '2 &mu;F', current: 'Q3' }
+              ],
+              caption: "Schematic: Capacitor C<sub>1</sub> = 12 &mu;F in series with parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across 30 V DC."
+            }),
+            problem: "A capacitor C<sub>1</sub> = 12 &mu;F is connected in series with the parallel pair C<sub>2</sub> = 4 &mu;F and C<sub>3</sub> = 2 &mu;F across a 30 V DC supply. Calculate (a) total capacitance C<sub>T</sub>, (b) total charge Q<sub>T</sub>, and (c) voltages V<sub>1</sub> (across C<sub>1</sub>) and V<sub>P</sub> (across C<sub>2</sub> &parallel; C<sub>3</sub>).",
+            given: "<em>V<sub>S</sub></em> = 30 V, <em>C<sub>1</sub></em> = 12 &mu;F (series); <em>C<sub>2</sub></em> = 4 &mu;F, <em>C<sub>3</sub></em> = 2 &mu;F (parallel)",
+            required: "(a) <em>C<sub>T</sub></em> (&mu;F), (b) <em>Q<sub>T</sub></em> (&mu;C), (c) <em>V<sub>1</sub></em> and <em>V<sub>P</sub></em> (V)",
+            formula: "<em>C<sub>P</sub> = C<sub>2</sub> + C<sub>3</sub></em> | <em>C<sub>T</sub> = (C<sub>1</sub>C<sub>P</sub>)/(C<sub>1</sub>+C<sub>P</sub>)</em> | <em>Q<sub>T</sub> = C<sub>T</sub>V<sub>S</sub></em>",
+            steps: "(a) 1. Parallel pair (ADD directly): <em>C<sub>P</sub></em> = 4 + 2 = <strong>6.0 &mu;F</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;2. Series with C<sub>1</sub> (reciprocal): <em>C<sub>T</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>(b) <em>Q<sub>T</sub></em> = 4.0 &mu;F &times; 30 V = <strong>120.0 &mu;C</strong><br>(c) <em>V<sub>1</sub></em> = 120 / 12 = <strong>10.0 V</strong>; <em>V<sub>P</sub></em> = 120 / 6 = <strong>20.0 V</strong> (Check: 10 + 20 = 30 V ✓)",
+            answer: "C<sub>T</sub> = 4.0 &mu;F | Q<sub>T</sub> = 120.0 &mu;C | V<sub>1</sub> = 10.0 V, V<sub>P</sub> = 20.0 V",
+            interpretation: "Solve the parallel capacitor pair by addition first, then combine with the series capacitor using product-over-sum — the exact opposite sequence of a series–parallel resistor network."
+          })}
+
           ${formatWorkedExample({
             id: "we-2-2",
-            title: "Series-Parallel Capacitor Network",
+            title: "Capacitor Case 4 — Parallel–Series Capacitor Circuit",
             level: "Intermediate",
-            problem: "Two capacitors C<sub>1</sub> = 12 &mu;F and C<sub>2</sub> = 6 &mu;F are connected in series, and this combination is connected in parallel with C<sub>3</sub> = 8 &mu;F. Find the total equivalent capacitance C<sub>T</sub>.",
-            given: "<em>C<sub>1</sub></em> = 12 &mu;F, <em>C<sub>2</sub></em> = 6 &mu;F (series); <em>C<sub>3</sub></em> = 8 &mu;F (parallel)",
-            required: "Total capacitance <em>C<sub>T</sub></em> (&mu;F)",
-            formula: "<em>C<sub>S</sub> = (C<sub>1</sub> C<sub>2</sub>) / (C<sub>1</sub> + C<sub>2</sub>)</em><br><em>C<sub>T</sub> = C<sub>S</sub> + C<sub>3</sub></em>",
-            steps: "1. Series pair: <em>C<sub>S</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>2. Add parallel branch: <em>C<sub>T</sub></em> = 4.0 + 8.0 = <strong>12.0 &mu;F</strong>",
-            answer: "C<sub>T</sub> = 12.0 &mu;F",
-            interpretation: "Always remember that capacitor combination rules are the exact dual (opposite) of resistor combination rules."
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES CAPACITOR CIRCUIT (20 V DC)",
+              source: { type: 'dc', label: 'V_S = 20 V', sub: 'DC Supply' },
+              currentLabel: 'Q_T = 240 &mu;C',
+              branchA: {
+                name: 'Branch A (C_A = 4 &mu;F)',
+                current: 'Q_A',
+                c1: { type: 'C', label: 'C1', val: '12 &mu;F' },
+                c2: { type: 'C', label: 'C2', val: '6 &mu;F' }
+              },
+              branchB: {
+                name: 'Branch B (C_B = 8 &mu;F)',
+                current: 'Q_B',
+                c1: { type: 'C', label: 'C3', val: '16 &mu;F' },
+                c2: { type: 'C', label: 'C4', val: '16 &mu;F' }
+              },
+              caption: "Schematic: Parallel–Series capacitor network — Branch A (12 &mu;F series 6 &mu;F) in parallel with Branch B (16 &mu;F series 16 &mu;F) across 20 V DC."
+            }),
+            problem: "Two parallel capacitor branches are connected across a 20 V DC supply. Branch A contains C<sub>1</sub> = 12 &mu;F in series with C<sub>2</sub> = 6 &mu;F. Branch B contains C<sub>3</sub> = 16 &mu;F in series with C<sub>4</sub> = 16 &mu;F. Calculate (a) branch capacitances C<sub>A</sub> and C<sub>B</sub>, (b) total equivalent capacitance C<sub>T</sub>, (c) total charge Q<sub>T</sub>, and (d) total stored energy W<sub>C</sub>.",
+            given: "<em>V<sub>S</sub></em> = 20 V | Branch A: <em>C<sub>1</sub></em> = 12 &mu;F, <em>C<sub>2</sub></em> = 6 &mu;F | Branch B: <em>C<sub>3</sub></em> = 16 &mu;F, <em>C<sub>4</sub></em> = 16 &mu;F",
+            required: "(a) <em>C<sub>A</sub>, C<sub>B</sub></em>, (b) <em>C<sub>T</sub></em> (&mu;F), (c) <em>Q<sub>T</sub></em> (&mu;C), (d) <em>W<sub>C</sub></em> (mJ)",
+            formula: "<em>C<sub>A</sub> = (C<sub>1</sub>C<sub>2</sub>)/(C<sub>1</sub>+C<sub>2</sub>)</em>, <em>C<sub>B</sub> = (C<sub>3</sub>C<sub>4</sub>)/(C<sub>3</sub>+C<sub>4</sub>)</em> | <em>C<sub>T</sub> = C<sub>A</sub> + C<sub>B</sub></em> | <em>W<sub>C</sub> = &frac12;C<sub>T</sub>V<sub>S</sub><sup>2</sup></em>",
+            steps: "(a) Branch A (series): <em>C<sub>A</sub></em> = (12 &times; 6) / (12 + 6) = 72 / 18 = <strong>4.0 &mu;F</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;Branch B (series): <em>C<sub>B</sub></em> = (16 &times; 16) / (16 + 16) = 256 / 32 = <strong>8.0 &mu;F</strong><br>(b) Total capacitance (parallel branches ADD): <em>C<sub>T</sub></em> = 4.0 + 8.0 = <strong>12.0 &mu;F</strong><br>(c) <em>Q<sub>T</sub></em> = 12.0 &mu;F &times; 20 V = <strong>240.0 &mu;C</strong><br>(d) <em>W<sub>C</sub></em> = 0.5 &times; (12 &times; 10<sup>&minus;6</sup>) &times; 20<sup>2</sup> = 0.5 &times; 12 &times; 10<sup>&minus;6</sup> &times; 400 = <strong>0.0024 J = 2.40 mJ</strong>",
+            answer: "C<sub>A</sub> = 4.0 &mu;F, C<sub>B</sub> = 8.0 &mu;F | C<sub>T</sub> = 12.0 &mu;F | Q<sub>T</sub> = 240.0 &mu;C | W<sub>C</sub> = 2.40 mJ",
+            interpretation: "Always remember that capacitor combination rules are the exact dual (opposite) of resistor and inductor rules: solve series branches reciprocally first, then add the parallel branches."
           })}
+
+          <!-- 2.4.8 SINGLE-PHASE TRANSFORMER -->
+          <h3 id="sec-2-4-transformer" style="color:#0B2A4A; margin:1.4rem 0 0.55rem;">2.4.8 Single-Phase Transformer Operation &amp; Calculation <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <div class="diagram-frame">
+            <video controls playsinline preload="metadata" style="width:100%; max-width:760px; border-radius:8px; background:#0F172A; display:block; margin:0 auto; box-shadow:0 4px 14px rgba(11,42,74,0.18);">
+              <source src="assets/video/001-how-single-phase-transformer-works.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback. <a href="assets/video/001-how-single-phase-transformer-works.mp4" download>Download video (MP4)</a>.
+            </video>
+            <div class="diagram-caption">Figure 2.2: Video explanation — How a single-phase transformer works, linking primary (N<sub>1</sub>) and secondary (N<sub>2</sub>) windings via alternating magnetic flux &Phi;<sub>m</sub>.</div>
+          </div>
 
           ${formatWorkedExample({
             id: "we-2-3",

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
+const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
 
 const topic1Quiz = [
   {
@@ -102,6 +103,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-2" class="section-chk" data-topic="1" data-section="sec-1-2"><a href="#sec-1-2" class="toc-link">1.2 Electric Energy Source, Grid &amp; Distribution</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-3" class="section-chk" data-topic="1" data-section="sec-1-3"><a href="#sec-1-3" class="toc-link">1.3 Direct Current (DC) &amp; Alternate Current (AC)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-4" class="section-chk" data-topic="1" data-section="sec-1-4"><a href="#sec-1-4" class="toc-link">1.4 Fundamental Quantities, Ohm's Law &amp; Circuits</a></div></li>
+        <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-1-4-resistor-circuits" class="toc-link">&rdsh; 1.4.4 Resistor Circuits (4 Types)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-sim" class="section-chk" data-topic="1" data-section="sec-1-sim"><a href="#sec-1-sim" class="toc-link">⚡ Interactive Circuit &amp; Energy Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-quiz" class="section-chk" data-topic="1" data-section="sec-1-quiz"><a href="#sec-1-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -689,6 +691,306 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
             </div>
           </div>
 
+          ${formatWorkedExample({
+            id: "we-1-1",
+            title: "Ohm's Law & Power Dissipation",
+            level: "Basic",
+            problem: "A 12 V automotive dashboard lamp draws a steady current of 0.50 A. Calculate (a) the lamp's operating resistance and (b) its power rating.",
+            given: "<em>V</em> = 12 V<br><em>I</em> = 0.50 A",
+            required: "(a) Resistance <em>R</em> (&Omega;)<br>(b) Power <em>P</em> (W)",
+            formula: "<em>R = V / I</em><br><em>P = V &times; I</em>",
+            steps: "(a) <em>R</em> = 12 V / 0.50 A = <strong>24 &Omega;</strong><br>(b) <em>P</em> = 12 V &times; 0.50 A = <strong>6.0 W</strong>",
+            answer: "R = 24 &Omega;, P = 6.0 W",
+            interpretation: "A 6 W lamp is safe to wire through standard thin automotive control cables and a 1 A or 2 A fuse."
+          })}
+
+          <h3 id="sec-1-4-resistor-circuits" style="color:#0B2A4A; margin:1.35rem 0 0.55rem;">1.4.4 Resistor (R) Circuit Configurations: Series, Parallel, Series–Parallel &amp; Parallel–Series <span class="auth-badge badge-official">Official Syllabus</span></h3>
+          <p>Practical electrical and electronic circuits connect resistors in <strong>four fundamental topologies</strong> to control current, divide voltage, and match load requirements. Understanding how current (<em>I</em>), voltage (<em>V</em>), and equivalent resistance (<em>R<sub>T</sub></em>) behave in each configuration is essential before analysing AC or reactive circuits.</p>
+
+          <!-- 4-Panel Resistor Circuit Topologies SVG -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 250" width="740" height="250" role="img" aria-label="Resistor Series, Parallel, Series-Parallel, and Parallel-Series Circuits">
+              <!-- Panel 1: SERIES R -->
+              <rect x="6" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="93" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">1. SERIES (R)</text>
+              <line x1="26" y1="62" x2="26" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="18" y1="98" x2="34" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="21" y1="108" x2="31" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="16" y="109" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">V</text>
+              <polyline points="26,62 48,62" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="48" y="54" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="65" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R1</text>
+              <line x1="82" y1="62" x2="102" y2="62" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="102" y="54" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="119" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R2</text>
+              <polyline points="136,62 158,62 158,86" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="150" y="86" width="16" height="34" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="145" y="107" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R3</text>
+              <polyline points="158,120 158,148 26,148" fill="none" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="93" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Single Path: Same I</text>
+              <text x="93" y="194" text-anchor="middle" font-size="10" fill="#0B2A4A">R_T = R1 + R2 + R3</text>
+              <text x="93" y="212" text-anchor="middle" font-size="9.5" fill="#4A5B70">V_T = V1 + V2 + V3</text>
+              <text x="93" y="229" text-anchor="middle" font-size="9" fill="#5B6675">I_T = I1 = I2 = I3</text>
+
+              <!-- Panel 2: PARALLEL R -->
+              <rect x="190" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="277" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">2. PARALLEL (R)</text>
+              <line x1="210" y1="62" x2="210" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="202" y1="98" x2="218" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="205" y1="108" x2="215" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="210" y1="62" x2="344" y2="62" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="210" y1="148" x2="344" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch 1 -->
+              <line x1="252" y1="62" x2="252" y2="85" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="244" y="85" width="16" height="38" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="252" y1="123" x2="252" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="239" y="108" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R1</text>
+              <!-- Branch 2 -->
+              <line x1="298" y1="62" x2="298" y2="85" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="290" y="85" width="16" height="38" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="298" y1="123" x2="298" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="285" y="108" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Branch 3 -->
+              <line x1="344" y1="62" x2="344" y2="85" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="336" y="85" width="16" height="38" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="344" y1="123" x2="344" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="331" y="108" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R3</text>
+              <circle cx="252" cy="62" r="3" fill="#0B2A4A"/><circle cx="298" cy="62" r="3" fill="#0B2A4A"/>
+              <circle cx="252" cy="148" r="3" fill="#0B2A4A"/><circle cx="298" cy="148" r="3" fill="#0B2A4A"/>
+              <text x="277" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">Shared Nodes: Same V</text>
+              <text x="277" y="194" text-anchor="middle" font-size="10" fill="#0B2A4A">1/R_T = 1/R1 + 1/R2 + 1/R3</text>
+              <text x="277" y="212" text-anchor="middle" font-size="9.5" fill="#4A5B70">I_T = I1 + I2 + I3</text>
+              <text x="277" y="229" text-anchor="middle" font-size="9" fill="#5B6675">V_T = V1 = V2 = V3</text>
+
+              <!-- Panel 3: SERIES-PARALLEL R -->
+              <rect x="374" y="8" width="174" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="461" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">3. SERIES–PARALLEL</text>
+              <line x1="392" y1="62" x2="392" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="384" y1="98" x2="400" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="387" y1="108" x2="397" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="392" y1="62" x2="410" y2="62" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="410" y="54" width="32" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="426" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B2A4A">R1</text>
+              <line x1="442" y1="62" x2="526" y2="62" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="392" y1="148" x2="526" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="472" y1="62" x2="472" y2="85" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="464" y="85" width="16" height="38" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="472" y1="123" x2="472" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="459" y="108" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R2</text>
+              <line x1="526" y1="62" x2="526" y2="85" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="518" y="85" width="16" height="38" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <line x1="526" y1="123" x2="526" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="513" y="108" text-anchor="end" font-size="9.5" font-weight="700" fill="#0B2A4A">R3</text>
+              <circle cx="472" cy="62" r="3" fill="#0B2A4A"/><circle cx="472" cy="148" r="3" fill="#0B2A4A"/>
+              <text x="461" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">R1 + (R2 || R3)</text>
+              <text x="461" y="194" text-anchor="middle" font-size="10" fill="#0B2A4A">R_P = (R2&times;R3)/(R2+R3)</text>
+              <text x="461" y="212" text-anchor="middle" font-size="9.5" fill="#4A5B70">R_T = R1 + R_P</text>
+              <text x="461" y="229" text-anchor="middle" font-size="9" fill="#5B6675">I_T splits into I2 + I3</text>
+
+              <!-- Panel 4: PARALLEL-SERIES R -->
+              <rect x="558" y="8" width="176" height="234" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="646" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">4. PARALLEL–SERIES</text>
+              <line x1="574" y1="62" x2="574" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="566" y1="98" x2="582" y2="98" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="569" y1="108" x2="579" y2="108" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="574" y1="62" x2="710" y2="62" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="574" y1="148" x2="710" y2="148" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Branch A: R1 + R2 -->
+              <line x1="632" y1="62" x2="632" y2="73" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="624" y="73" width="16" height="26" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="632" y1="99" x2="632" y2="111" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="624" y="111" width="16" height="26" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="632" y1="137" x2="632" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="620" y="90" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">R1</text>
+              <text x="620" y="128" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">R2</text>
+              <!-- Branch B: R3 + R4 -->
+              <line x1="710" y1="62" x2="710" y2="73" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="702" y="73" width="16" height="26" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="710" y1="99" x2="710" y2="111" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="702" y="111" width="16" height="26" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.6"/>
+              <line x1="710" y1="137" x2="710" y2="148" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="698" y="90" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">R3</text>
+              <text x="698" y="128" text-anchor="end" font-size="9" font-weight="700" fill="#0B2A4A">R4</text>
+              <circle cx="632" cy="62" r="3" fill="#0B2A4A"/><circle cx="632" cy="148" r="3" fill="#0B2A4A"/>
+              <text x="646" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#1F5FA8">(R1+R2) || (R3+R4)</text>
+              <text x="646" y="194" text-anchor="middle" font-size="10" fill="#0B2A4A">R_A = R1+R2, R_B = R3+R4</text>
+              <text x="646" y="212" text-anchor="middle" font-size="9.5" fill="#4A5B70">R_T = (R_A&times;R_B)/(R_A+R_B)</text>
+              <text x="646" y="229" text-anchor="middle" font-size="9" fill="#5B6675">Same V across Branch A &amp; B</text>
+            </svg>
+            <div class="diagram-caption">Figure 1.3A: Four fundamental Resistor (R) circuit configurations — Series, Parallel, Series–Parallel, and Parallel–Series.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Resistor Circuit Type</th><th>Key Concept &amp; Behaviour</th><th>Equivalent Resistance (<em>R<sub>T</sub></em>)</th><th>Voltage &amp; Current Equations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Series Circuit</strong></td>
+                  <td>Components connected end-to-end along a <strong>single current path</strong>. If one resistor opens, all current stops.</td>
+                  <td><em>R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + &hellip; + R<sub>n</sub></em><br><small>(Always &gt; largest resistor)</small></td>
+                  <td><em>I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub></em><br><em>V<sub>T</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></em><br>Voltage Divider: <em>V<sub>k</sub> = V<sub>T</sub> (R<sub>k</sub> / R<sub>T</sub>)</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Parallel Circuit</strong></td>
+                  <td>Components connected across the <strong>same two nodes</strong>, creating independent branches. If one branch opens, other branches keep working.</td>
+                  <td><em>1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + &hellip; + 1/R<sub>n</sub></em><br>2 resistors: <em>R<sub>T</sub> = (R<sub>1</sub>R<sub>2</sub>)/(R<sub>1</sub>+R<sub>2</sub>)</em><br><small>(Always &lt; smallest resistor)</small></td>
+                  <td><em>V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub></em><br><em>I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></em><br>Current Divider (2-branch): <em>I<sub>1</sub> = I<sub>T</sub> [R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)]</em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Series–Parallel</strong></td>
+                  <td>One or more series resistors feeding a parallel sub-network (e.g., <em>R<sub>1</sub></em> in series with <em>R<sub>2</sub> &parallel; R<sub>3</sub></em>).</td>
+                  <td>1. <em>R<sub>P</sub> = (R<sub>2</sub>R<sub>3</sub>)/(R<sub>2</sub>+R<sub>3</sub>)</em><br>2. <em>R<sub>T</sub> = R<sub>1</sub> + R<sub>P</sub></em></td>
+                  <td><em>I<sub>T</sub> = V<sub>S</sub> / R<sub>T</sub></em>, <em>V<sub>1</sub> = I<sub>T</sub>R<sub>1</sub></em><br><em>V<sub>P</sub> = V<sub>S</sub> &minus; V<sub>1</sub> = I<sub>T</sub>R<sub>P</sub></em><br><em>I<sub>2</sub> = V<sub>P</sub>/R<sub>2</sub></em>, <em>I<sub>3</sub> = V<sub>P</sub>/R<sub>3</sub></em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Parallel–Series</strong></td>
+                  <td>Two or more parallel branches where <strong>each branch contains series resistors</strong> (e.g., <em>(R<sub>1</sub>+R<sub>2</sub>) &parallel; (R<sub>3</sub>+R<sub>4</sub>)</em>).</td>
+                  <td>1. <em>R<sub>A</sub> = R<sub>1</sub> + R<sub>2</sub></em>; <em>R<sub>B</sub> = R<sub>3</sub> + R<sub>4</sub></em><br>2. <em>R<sub>T</sub> = (R<sub>A</sub>R<sub>B</sub>)/(R<sub>A</sub>+R<sub>B</sub>)</em></td>
+                  <td><em>V<sub>A</sub> = V<sub>B</sub> = V<sub>S</sub></em><br><em>I<sub>A</sub> = V<sub>S</sub>/R<sub>A</sub></em>, <em>I<sub>B</sub> = V<sub>S</sub>/R<sub>B</sub></em><br><em>I<sub>T</sub> = I<sub>A</sub> + I<sub>B</sub></em>; branch drops <em>V<sub>k</sub> = I<sub>branch</sub>R<sub>k</sub></em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Series vs Parallel Practical Field Comparison (BYJU'S / Science Academy Style for Mechanical Students) -->
+          <h4 style="color:#0B2A4A; margin:1.15rem 0 0.45rem;">Series vs Parallel: What Mechanical Technicians Must Know on Site <span class="auth-badge badge-supp">Field Practical</span></h4>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Feature</th><th>Series Circuit</th><th>Parallel Circuit</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Current Path</strong></td><td>Only <strong>1 single loop</strong> — every component carries the exact same current.</td><td><strong>Multiple independent branches</strong> — current splits across branches.</td></tr>
+                <tr><td><strong>If One Component Fails (Open)</strong></td><td><strong>Entire circuit stops working</strong> (broken loop).</td><td><strong>Other branches keep running</strong> normally — easier fault isolation.</td></tr>
+                <tr><td><strong>Voltage Across Loads</strong></td><td>Supply voltage is <strong>shared/divided</strong> (<em>V<sub>S</sub> = V<sub>1</sub> + V<sub>2</sub></em>).</td><td>Every load receives the <strong>full supply voltage</strong> (e.g., 230 V or 24 V).</td></tr>
+                <tr><td><strong>Adding More Loads</strong></td><td>Total resistance <strong>increases</strong> &rarr; circuit current decreases.</td><td>Total resistance <strong>decreases</strong> &rarr; total supply current increases (watch MCB rating!).</td></tr>
+                <tr><td><strong>Mechanical Field Examples</strong></td><td>Fuses &amp; MCBs (must break full current), <strong>Emergency-Stop (E-Stop)</strong> safety interlocks on CNC/presses, two 12 V truck batteries in series for a 24 V starter motor.</td><td>Workshop lighting, 13 A socket outlets, factory machines &amp; cooling fans connected independently to the same distribution board, dual 12 V batteries in parallel for higher cranking capacity.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3-Step Visual "Redraw & Reduce" Method (All About Circuits / Physics Classroom Style) -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 740 190" width="740" height="190" role="img" aria-label="Three-Step Redraw and Reduce Method for Combination Circuits">
+              <!-- STEP 0: ORIGINAL -->
+              <rect x="6" y="8" width="222" height="174" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="117" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">ORIGINAL CIRCUIT</text>
+              <line x1="24" y1="56" x2="24" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="16" y1="95" x2="32" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="19" y1="105" x2="29" y2="105" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="16" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="24" y1="56" x2="54" y2="56" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="54" y="48" width="34" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="71" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1=4&Omega;</text>
+              <line x1="88" y1="56" x2="196" y2="56" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="24" y1="146" x2="196" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Dashed box around parallel pair -->
+              <rect x="116" y="44" width="98" height="114" rx="6" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="138" y1="56" x2="138" y2="146" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="130" y="80" width="16" height="40" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="128" y="104" text-anchor="end" font-size="8.5" font-weight="700" fill="#0B2A4A">6&Omega;</text>
+              <line x1="196" y1="56" x2="196" y2="146" stroke="#0B2A4A" stroke-width="1.8"/>
+              <rect x="188" y="80" width="16" height="40" fill="#FFF4D6" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="184" y="104" text-anchor="end" font-size="8.5" font-weight="700" fill="#0B2A4A">12&Omega;</text>
+              <circle cx="138" cy="56" r="3" fill="#0B2A4A"/><circle cx="138" cy="146" r="3" fill="#0B2A4A"/>
+              <text x="117" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">Identify parallel group first</text>
+
+              <!-- Arrow 1 -->
+              <line x1="232" y1="95" x2="256" y2="95" stroke="#1F5FA8" stroke-width="2.5"/>
+              <polygon points="262,95 253,90 253,100" fill="#1F5FA8"/>
+
+              <!-- STEP 1: COLLAPSE PARALLEL -->
+              <rect x="266" y="8" width="206" height="174" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="369" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#1F5FA8">STEP 1: COLLAPSE PARALLEL</text>
+              <line x1="286" y1="56" x2="286" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="278" y1="95" x2="294" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="281" y1="105" x2="291" y2="105" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="278" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="286" y1="56" x2="322" y2="56" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="322" y="48" width="38" height="16" fill="#DCE9F7" stroke="#0B2A4A" stroke-width="1.8"/>
+              <text x="341" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#0B2A4A">R1=4&Omega;</text>
+              <line x1="360" y1="56" x2="432" y2="56" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="432" y1="56" x2="432" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="424" y="80" width="16" height="40" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+              <text x="418" y="104" text-anchor="end" font-size="9" font-weight="800" fill="#B45309">R_P=4&Omega;</text>
+              <line x1="286" y1="146" x2="432" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="369" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F5FA8">R_P = (6&times;12)/(6+12) = 4 &Omega;</text>
+
+              <!-- Arrow 2 -->
+              <line x1="476" y1="95" x2="500" y2="95" stroke="#16A34A" stroke-width="2.5"/>
+              <polygon points="506,95 497,90 497,100" fill="#16A34A"/>
+
+              <!-- STEP 2: SINGLE EQUIVALENT -->
+              <rect x="510" y="8" width="224" height="174" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+              <text x="622" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">STEP 2: SINGLE EQUIVALENT</text>
+              <line x1="538" y1="56" x2="538" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="530" y1="95" x2="546" y2="95" stroke="#C92A2A" stroke-width="2.6"/>
+              <line x1="533" y1="105" x2="543" y2="105" stroke="#0B2A4A" stroke-width="2"/>
+              <text x="530" y="122" font-size="9" font-weight="700" fill="#0B2A4A">24V</text>
+              <line x1="538" y1="56" x2="668" y2="56" stroke="#0B2A4A" stroke-width="2"/>
+              <line x1="668" y1="56" x2="668" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <rect x="658" y="78" width="20" height="44" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+              <text x="650" y="104" text-anchor="end" font-size="9.5" font-weight="800" fill="#15803D">R_T=8&Omega;</text>
+              <line x1="538" y1="146" x2="668" y2="146" stroke="#0B2A4A" stroke-width="2"/>
+              <!-- Red current arrow -->
+              <line x1="562" y1="45" x2="626" y2="45" stroke="#C92A2A" stroke-width="2"/>
+              <polygon points="632,45 624,41 624,49" fill="#C92A2A"/>
+              <text x="596" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#C92A2A">I_T = 24/8 = 3.0 A</text>
+              <text x="622" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">R_T = 4 + 4 = 8 &Omega; &rarr; Use Ohm's Law!</text>
+            </svg>
+            <div class="diagram-caption">Figure 1.3B: The "Redraw &amp; Reduce" method — simplify any combination circuit step-by-step into one equivalent resistance before finding current.</div>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-1-r-series",
+            title: "Resistor Case 1 — Series Resistor Circuit",
+            level: "Basic",
+            diagram: svgSeries({
+              title: "SERIES RESISTOR CIRCUIT (24 V DC)",
+              source: { type: 'dc', label: 'V_S = 24 V', sub: 'DC Supply' },
+              currentLabel: 'I_T = 1.0 A',
+              comps: [
+                { type: 'R', label: 'R1', val: '4 &Omega;', note: 'V1 = 4 V' },
+                { type: 'R', label: 'R2', val: '8 &Omega;', note: 'V2 = 8 V' },
+                { type: 'R', label: 'R3', val: '12 &Omega;', note: 'V3 = 12 V' }
+              ],
+              caption: "Schematic: Three resistors R<sub>1</sub> = 4 &Omega;, R<sub>2</sub> = 8 &Omega;, R<sub>3</sub> = 12 &Omega; connected in series across a 24 V DC source."
+            }),
+            problem: "Three resistors R<sub>1</sub> = 4 &Omega;, R<sub>2</sub> = 8 &Omega;, and R<sub>3</sub> = 12 &Omega; are connected in series across a 24 V DC supply. Calculate (a) total resistance R<sub>T</sub>, (b) circuit current I<sub>T</sub>, (c) voltage drop across each resistor (V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub>), and (d) total power P<sub>T</sub>.",
+            given: "<em>V<sub>S</sub></em> = 24 V, <em>R<sub>1</sub></em> = 4 &Omega;, <em>R<sub>2</sub></em> = 8 &Omega;, <em>R<sub>3</sub></em> = 12 &Omega;",
+            required: "(a) <em>R<sub>T</sub></em>, (b) <em>I<sub>T</sub></em>, (c) <em>V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub></em>, (d) <em>P<sub>T</sub></em>",
+            formula: "<em>R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></em> | <em>I<sub>T</sub> = V<sub>S</sub>/R<sub>T</sub></em> | <em>V<sub>k</sub> = I<sub>T</sub>R<sub>k</sub></em> | <em>P<sub>T</sub> = V<sub>S</sub>I<sub>T</sub></em>",
+            steps: "(a) <em>R<sub>T</sub></em> = 4 + 8 + 12 = <strong>24 &Omega;</strong><br>(b) <em>I<sub>T</sub></em> = 24 V / 24 &Omega; = <strong>1.0 A</strong> (identical through R<sub>1</sub>, R<sub>2</sub>, and R<sub>3</sub>)<br>(c) <em>V<sub>1</sub></em> = 1.0 &times; 4 = <strong>4.0 V</strong>; <em>V<sub>2</sub></em> = 1.0 &times; 8 = <strong>8.0 V</strong>; <em>V<sub>3</sub></em> = 1.0 &times; 12 = <strong>12.0 V</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;<em>KVL Check:</em> 4.0 + 8.0 + 12.0 = 24.0 V = <em>V<sub>S</sub></em> ✓<br>(d) <em>P<sub>T</sub></em> = 24 V &times; 1.0 A = <strong>24.0 W</strong>",
+            answer: "R<sub>T</sub> = 24 &Omega; | I<sub>T</sub> = 1.0 A | V<sub>1</sub> = 4 V, V<sub>2</sub> = 8 V, V<sub>3</sub> = 12 V | P<sub>T</sub> = 24.0 W",
+            interpretation: "In a series circuit, the largest resistor (12 &Omega;) drops the largest share of supply voltage (12 V = half of 24 V) while every component carries the exact same 1.0 A current."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-1-r-parallel",
+            title: "Resistor Case 2 — Parallel Resistor Circuit",
+            level: "Basic",
+            diagram: svgParallel({
+              title: "PARALLEL RESISTOR CIRCUIT (12 V DC)",
+              source: { type: 'dc', label: 'V_S = 12 V', sub: 'DC Supply' },
+              currentLabel: 'I_T = 6.0 A',
+              branches: [
+                { type: 'R', label: 'R1', val: '6 &Omega;', current: 'I1' },
+                { type: 'R', label: 'R2', val: '12 &Omega;', current: 'I2' },
+                { type: 'R', label: 'R3', val: '4 &Omega;', current: 'I3' }
+              ],
+              caption: "Schematic: Three parallel resistor branches (6 &Omega;, 12 &Omega;, 4 &Omega;) sharing the same 12 V DC supply nodes."
+            }),
+            problem: "Three resistors R<sub>1</sub> = 6 &Omega;, R<sub>2</sub> = 12 &Omega;, and R<sub>3</sub> = 4 &Omega; are connected in parallel across a 12 V DC supply. Calculate (a) total equivalent resistance R<sub>T</sub>, (b) each branch current (I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>), and (c) total supply current I<sub>T</sub>.",
+            given: "<em>V<sub>S</sub></em> = 12 V, <em>R<sub>1</sub></em> = 6 &Omega;, <em>R<sub>2</sub></em> = 12 &Omega;, <em>R<sub>3</sub></em> = 4 &Omega;",
+            required: "(a) <em>R<sub>T</sub></em>, (b) <em>I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub></em>, (c) <em>I<sub>T</sub></em>",
+            formula: "<em>1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub></em> | <em>I<sub>k</sub> = V<sub>S</sub>/R<sub>k</sub></em> | <em>I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></em>",
+            steps: "(a) <em>1/R<sub>T</sub></em> = 1/6 + 1/12 + 1/4 = (2 + 1 + 3)/12 = 6/12 = 0.50 S &rArr; <em>R<sub>T</sub></em> = 1 / 0.50 = <strong>2.0 &Omega;</strong><br>(b) Since every branch gets full 12 V:<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>1</sub></em> = 12 / 6 = <strong>2.0 A</strong>; <em>I<sub>2</sub></em> = 12 / 12 = <strong>1.0 A</strong>; <em>I<sub>3</sub></em> = 12 / 4 = <strong>3.0 A</strong><br>(c) <em>I<sub>T</sub></em> = 2.0 + 1.0 + 3.0 = <strong>6.0 A</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;<em>Ohm's Law Check:</em> <em>I<sub>T</sub></em> = <em>V<sub>S</sub> / R<sub>T</sub></em> = 12 V / 2.0 &Omega; = 6.0 A ✓",
+            answer: "R<sub>T</sub> = 2.0 &Omega; | I<sub>1</sub> = 2.0 A, I<sub>2</sub> = 1.0 A, I<sub>3</sub> = 3.0 A | I<sub>T</sub> = 6.0 A",
+            interpretation: "Notice that R<sub>T</sub> (2.0 &Omega;) is strictly smaller than the smallest branch resistor (4 &Omega;), and the smallest resistor carries the largest branch current (3.0 A)."
+          })}
+
           <!-- Closed-Loop Combination Circuit Diagram -->
           <div class="diagram-frame">
             <svg viewBox="0 0 560 210" width="560" height="210" role="img" aria-label="Series-Parallel DC Circuit with Current Arrows">
@@ -733,21 +1035,8 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
           </div>
 
           ${formatWorkedExample({
-            id: "we-1-1",
-            title: "Ohm's Law & Power Dissipation",
-            level: "Basic",
-            problem: "A 12 V automotive dashboard lamp draws a steady current of 0.50 A. Calculate (a) the lamp's operating resistance and (b) its power rating.",
-            given: "<em>V</em> = 12 V<br><em>I</em> = 0.50 A",
-            required: "(a) Resistance <em>R</em> (&Omega;)<br>(b) Power <em>P</em> (W)",
-            formula: "<em>R = V / I</em><br><em>P = V &times; I</em>",
-            steps: "(a) <em>R</em> = 12 V / 0.50 A = <strong>24 &Omega;</strong><br>(b) <em>P</em> = 12 V &times; 0.50 A = <strong>6.0 W</strong>",
-            answer: "R = 24 &Omega;, P = 6.0 W",
-            interpretation: "A 6 W lamp is safe to wire through standard thin automotive control cables and a 1 A or 2 A fuse."
-          })}
-
-          ${formatWorkedExample({
             id: "we-1-2",
-            title: "Series-Parallel Resistor Combination (Figure 1.3)",
+            title: "Resistor Case 3 — Series–Parallel Combination (Figure 1.3)",
             level: "Intermediate",
             problem: "Refer to Figure 1.3: a 24 V DC source supplies R<sub>1</sub> = 4 &Omega; in series with the parallel pair R<sub>2</sub> = 6 &Omega; and R<sub>3</sub> = 12 &Omega;. Find total resistance R<sub>T</sub>, total current I<sub>T</sub>, and the branch current I<sub>2</sub> through R<sub>2</sub>.",
             given: "<em>V</em> = 24 V, <em>R<sub>1</sub></em> = 4 &Omega;, <em>R<sub>2</sub></em> = 6 &Omega;, <em>R<sub>3</sub></em> = 12 &Omega;",
@@ -756,6 +1045,37 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
             steps: "1. Parallel pair: <em>R<sub>P</sub></em> = (6 &times; 12) / (6 + 12) = 72 / 18 = <strong>4 &Omega;</strong><br>2. Total resistance: <em>R<sub>T</sub></em> = 4 + 4 = <strong>8 &Omega;</strong><br>3. Total current: <em>I<sub>T</sub></em> = 24 V / 8 &Omega; = <strong>3.0 A</strong><br>4. Voltage across parallel pair: <em>V<sub>P</sub></em> = <em>I<sub>T</sub> &times; R<sub>P</sub></em> = 3.0 &times; 4 = <strong>12 V</strong><br>5. Branch current: <em>I<sub>2</sub></em> = <em>V<sub>P</sub> / R<sub>2</sub></em> = 12 V / 6 &Omega; = <strong>2.0 A</strong>",
             answer: "R<sub>T</sub> = 8 &Omega;, I<sub>T</sub> = 3.0 A, I<sub>2</sub> = 2.0 A (and I<sub>3</sub> = 1.0 A)",
             interpretation: "Notice that I<sub>2</sub> + I<sub>3</sub> = 2.0 + 1.0 = 3.0 A = I<sub>T</sub> (Kirchhoff's Current Law), and the smaller parallel resistor (6 &Omega;) carries twice the current of the 12 &Omega; branch."
+          })}
+
+          ${formatWorkedExample({
+            id: "we-1-r-parseries",
+            title: "Resistor Case 4 — Parallel–Series Resistor Circuit",
+            level: "Intermediate",
+            diagram: svgParallelSeries({
+              title: "PARALLEL–SERIES RESISTOR CIRCUIT (36 V DC)",
+              source: { type: 'dc', label: 'V_S = 36 V', sub: 'DC Supply' },
+              currentLabel: 'I_T = 6.0 A',
+              branchA: {
+                name: 'Branch A (R_A = 18 &Omega;)',
+                current: 'I_A',
+                c1: { type: 'R', label: 'R1', val: '6 &Omega;' },
+                c2: { type: 'R', label: 'R2', val: '12 &Omega;' }
+              },
+              branchB: {
+                name: 'Branch B (R_B = 9 &Omega;)',
+                current: 'I_B',
+                c1: { type: 'R', label: 'R3', val: '4 &Omega;' },
+                c2: { type: 'R', label: 'R4', val: '5 &Omega;' }
+              },
+              caption: "Schematic: Parallel–Series resistor network — Branch A (6 &Omega; + 12 &Omega;) in parallel with Branch B (4 &Omega; + 5 &Omega;) across 36 V DC."
+            }),
+            problem: "A 36 V DC supply feeds two parallel branches. Branch A contains R<sub>1</sub> = 6 &Omega; in series with R<sub>2</sub> = 12 &Omega;. Branch B contains R<sub>3</sub> = 4 &Omega; in series with R<sub>4</sub> = 5 &Omega;. Calculate (a) branch resistances R<sub>A</sub> and R<sub>B</sub>, (b) total resistance R<sub>T</sub>, (c) total current I<sub>T</sub>, (d) branch currents I<sub>A</sub> and I<sub>B</sub>, and (e) voltage across R<sub>2</sub>.",
+            given: "<em>V<sub>S</sub></em> = 36 V | Branch A: <em>R<sub>1</sub></em> = 6 &Omega;, <em>R<sub>2</sub></em> = 12 &Omega; | Branch B: <em>R<sub>3</sub></em> = 4 &Omega;, <em>R<sub>4</sub></em> = 5 &Omega;",
+            required: "(a) <em>R<sub>A</sub>, R<sub>B</sub></em>, (b) <em>R<sub>T</sub></em>, (c) <em>I<sub>T</sub></em>, (d) <em>I<sub>A</sub>, I<sub>B</sub></em>, (e) <em>V<sub>R2</sub></em>",
+            formula: "<em>R<sub>A</sub> = R<sub>1</sub>+R<sub>2</sub></em>, <em>R<sub>B</sub> = R<sub>3</sub>+R<sub>4</sub></em> | <em>R<sub>T</sub> = (R<sub>A</sub>R<sub>B</sub>)/(R<sub>A</sub>+R<sub>B</sub>)</em> | <em>I = V/R</em>",
+            steps: "(a) <em>R<sub>A</sub></em> = 6 + 12 = <strong>18 &Omega;</strong>; <em>R<sub>B</sub></em> = 4 + 5 = <strong>9 &Omega;</strong><br>(b) <em>R<sub>T</sub></em> = (18 &times; 9) / (18 + 9) = 162 / 27 = <strong>6.0 &Omega;</strong><br>(c) <em>I<sub>T</sub></em> = 36 V / 6.0 &Omega; = <strong>6.0 A</strong><br>(d) Both branches share the full 36 V supply:<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>I<sub>A</sub></em> = 36 / 18 = <strong>2.0 A</strong>; <em>I<sub>B</sub></em> = 36 / 9 = <strong>4.0 A</strong> (Check: 2.0 + 4.0 = 6.0 A ✓)<br>(e) <em>V<sub>R2</sub></em> = <em>I<sub>A</sub> &times; R<sub>2</sub></em> = 2.0 A &times; 12 &Omega; = <strong>24.0 V</strong> (and <em>V<sub>R1</sub></em> = 12.0 V; 12 + 24 = 36 V ✓)",
+            answer: "R<sub>A</sub> = 18 &Omega;, R<sub>B</sub> = 9 &Omega; | R<sub>T</sub> = 6.0 &Omega; | I<sub>T</sub> = 6.0 A | I<sub>A</sub> = 2.0 A, I<sub>B</sub> = 4.0 A | V<sub>R2</sub> = 24.0 V",
+            interpretation: "Always simplify series components inside each parallel branch first before applying the parallel combination formula."
           })}
 
           ${formatWorkedExample({
