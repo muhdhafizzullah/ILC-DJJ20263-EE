@@ -134,6 +134,27 @@
             <li><strong>2.2.3 Factors Affecting Electromagnetic Strength:</strong> (1) Magnitude of current <em>I</em>, (2) Number of coil turns <em>N</em>, (3) Core material permeability <em>&mu;</em>, and (4) Core length <em>l</em> / air gap.</li>
           </ul>
 
+          <!-- INTERACTIVE LAB 5B: FARADAY'S & LENZ'S LAW VISUAL INDUCTION SIMULATOR -->
+          <div class="sim-card">
+            <div class="sim-header"><span>🧲 Interactive Faraday's &amp; Lenz's Law Lab (Magnetic Field &amp; Induced Current)</span><span>Topic 2.2 Visual Simulator</span></div>
+            <div class="sim-body">
+              <p style="font-size:0.9rem; color:#4A5B70; margin-bottom:0.85rem;">Drag the bar magnet (or click <strong>Push IN</strong> / <strong>Pull OUT</strong>) to see the magnetic field lines, Lenz's opposing pole, induced current direction, and live Galvanometer needle deflection:</p>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                <button type="button" class="sim-btn far-preset" data-act="in" style="background:#16A34A; color:#FFF;">▶️ Push Magnet IN</button>
+                <button type="button" class="sim-btn far-preset" data-act="out" style="background:#1F5FA8; color:#FFF;">◀️ Pull Magnet OUT</button>
+                <button type="button" class="sim-btn" id="far-flip" style="background:#E0A526; color:#0B2A4A;">🔄 Magnet: S — N (North faces coil)</button>
+              </div>
+              <div class="sim-controls">
+                <div class="sim-field"><label for="far-pos">Drag Magnet Position (Left &harr; Inside Coil)</label><input type="range" id="far-pos" min="0" max="100" value="20" step="1"></div>
+                <div class="sim-field"><label for="far-turns">Coil Turns N</label><input type="number" id="far-turns" value="300" min="100" max="600" step="100"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A;">
+                <canvas id="lab-faraday-canvas" width="760" height="250" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-faraday-info" class="sim-output"></div>
+            </div>
+          </div>
+
           <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">2.2.4 Magnetic Quantities, Symbols &amp; SI Units</h3>
           <div class="eet-table-wrap">
             <table class="eet-table">

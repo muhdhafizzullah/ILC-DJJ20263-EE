@@ -663,6 +663,176 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
+  // LAB 5B (TOPIC 2.2): FARADAY'S & LENZ'S LAW VISUAL INDUCTION SIMULATOR
+  // =========================================================================
+  const farCanvas = document.getElementById('lab-faraday-canvas');
+  if (farCanvas) {
+    const ctx = farCanvas.getContext('2d');
+    const elPos = document.getElementById('far-pos');
+    const elTurns = document.getElementById('far-turns');
+    const elFlip = document.getElementById('far-flip');
+    const elInfo = document.getElementById('lab-faraday-info');
+
+    let magnetX = 20; // 0..100 slider
+    let prevX = 20;
+    let velocity = 0;
+    let flipped = false; // false: S-N (N faces right into coil), true: N-S (S faces right)
+    let autoTarget = null;
+
+    if (elPos) {
+      elPos.addEventListener('input', () => {
+        autoTarget = null;
+        magnetX = parseFloat(elPos.value);
+      });
+    }
+    if (elFlip) {
+      elFlip.addEventListener('click', () => {
+        flipped = !flipped;
+        elFlip.textContent = flipped ? '🔄 Magnet: N — S (South faces coil)' : '🔄 Magnet: S — N (North faces coil)';
+      });
+    }
+    document.querySelectorAll('.far-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-act');
+        if (act === 'in') autoTarget = 92;
+        else if (act === 'out') autoTarget = 8;
+        else autoTarget = null;
+      });
+    });
+
+    function tickFaraday() {
+      if (autoTarget !== null) {
+        const diff = autoTarget - magnetX;
+        if (Math.abs(diff) < 1.2) { magnetX = autoTarget; autoTarget = null; }
+        else magnetX += Math.sign(diff) * 2.2;
+        if (elPos) elPos.value = magnetX.toFixed(0);
+      }
+
+      const rawVel = magnetX - prevX;
+      velocity = velocity * 0.72 + rawVel * 0.28;
+      prevX = magnetX;
+
+      const N = parseInt(elTurns ? elTurns.value : 300, 10) || 300;
+      const poleSign = flipped ? -1 : 1; // +1 if N approaches coil
+      // Induced EMF proportional to -N * dPhi/dt (strongest near coil mouth x ~ 50..85)
+      const proximity = Math.exp(-Math.pow((magnetX - 72) / 36, 2));
+      const emf = velocity * poleSign * (N / 200) * proximity * 1.9;
+      const moving = Math.abs(emf) > 0.08;
+
+      const W = farCanvas.width, H = farCanvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, W, H);
+
+      // Coil position on right side
+      const coilX = 430, coilY = 128, coilW = 140, coilH = 74;
+
+      // Magnet pixel position
+      const magW = 136, magH = 44;
+      const mx = 36 + (magnetX / 100) * 370;
+      const my = coilY - magH / 2;
+
+      // 1. Magnetic Field Lines around Bar Magnet (N -> S outside)
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.lineWidth = 1.6;
+      [30, 54, 78].forEach(ry => {
+        ctx.beginPath();
+        ctx.ellipse(mx + magW / 2, coilY, magW * 0.68 + ry * 0.55, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // 2. Bar Magnet Body
+      const leftColor = flipped ? '#DC2626' : '#2563EB';
+      const rightColor = flipped ? '#2563EB' : '#DC2626';
+      ctx.fillStyle = leftColor;
+      ctx.fillRect(mx, my, magW / 2, magH);
+      ctx.fillStyle = rightColor;
+      ctx.fillRect(mx + magW / 2, my, magW / 2, magH);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.8;
+      ctx.strokeRect(mx, my, magW, magH);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 18px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(flipped ? 'N' : 'S', mx + magW * 0.25, coilY + 6);
+      ctx.fillText(flipped ? 'S' : 'N', mx + magW * 0.75, coilY + 6);
+
+      // 3. Stationary Copper Coil
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.7)';
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.fillRect(coilX, coilY - coilH / 2, coilW, coilH);
+      ctx.strokeRect(coilX, coilY - coilH / 2, coilW, coilH);
+
+      const turnsVis = Math.max(5, Math.min(12, Math.round(N / 50)));
+      ctx.strokeStyle = '#E0A526';
+      ctx.lineWidth = 4;
+      for (let i = 0; i < turnsVis; i++) {
+        const tx = coilX + 12 + ((coilW - 24) * i) / (turnsVis - 1);
+        ctx.beginPath();
+        ctx.moveTo(tx, coilY - coilH / 2 - 5);
+        ctx.lineTo(tx, coilY + coilH / 2 + 5);
+        ctx.stroke();
+      }
+
+      // 4. Induced Current Arrows & Lenz Pole Indicator on Coil Face
+      if (moving) {
+        const upArrow = emf > 0;
+        const inducedFacePole = (velocity > 0) ? (flipped ? 'S' : 'N') : (flipped ? 'N' : 'S');
+        ctx.fillStyle = inducedFacePole === 'N' ? '#EF4444' : '#38BDF8';
+        ctx.font = 'bold 15px "Segoe UI", sans-serif';
+        ctx.fillText(`Lenz Pole: ${inducedFacePole}`, coilX + 35, coilY - coilH / 2 - 14);
+
+        // Animated current arrows along top/bottom leads
+        ctx.fillStyle = '#22C55E';
+        ctx.font = 'bold 16px "Segoe UI", sans-serif';
+        ctx.fillText(upArrow ? 'I_induced ↑ (CW/Pos)' : 'I_induced ↓ (CCW/Neg)', coilX + coilW / 2, coilY + coilH / 2 + 24);
+      } else {
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = 'bold 13px "Segoe UI", sans-serif';
+        ctx.fillText('Magnet Stationary → dΦ/dt = 0 → I = 0 A', coilX + coilW / 2, coilY + coilH / 2 + 24);
+      }
+
+      // 5. Live Center-Zero Galvanometer Gauge on Far Right
+      const gx = 665, gy = 128, gr = 56;
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = 'bold 12px "Segoe UI", sans-serif';
+      ctx.fillText('G (Galvanometer)', gx, gy + 36);
+      ctx.fillText('−', gx - 34, gy - 8);
+      ctx.fillText('0', gx, gy - 36);
+      ctx.fillText('+', gx + 34, gy - 8);
+
+      const clampedAngle = Math.max(-1.1, Math.min(1.1, emf * 0.45));
+      const nx = gx + Math.sin(clampedAngle) * 42;
+      const ny = gy - Math.cos(clampedAngle) * 42;
+      ctx.strokeStyle = moving ? '#EF4444' : '#38BDF8';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(nx, ny); ctx.stroke();
+      ctx.fillStyle = '#E0A526';
+      ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Update explanation box
+      if (elInfo) {
+        if (!moving) {
+          elInfo.innerHTML = '<strong>Stationary Magnet (v = 0):</strong> Even if the magnet sits right inside the coil, magnetic flux is NOT changing (<em>d&Phi;/dt = 0</em>), so <strong>Induced EMF = 0 V</strong> and <strong>Induced Current = 0 A</strong>. Click <em>Push IN</em> or drag the slider!';
+        } else {
+          const dirTxt = velocity > 0 ? 'MOVING IN (Flux Increasing)' : 'PULLING OUT (Flux Decreasing)';
+          const oppTxt = velocity > 0 ? 'REPELS the incoming magnet' : 'ATTRACTS / pulls back the leaving magnet';
+          elInfo.innerHTML = `<strong>${dirTxt}:</strong> By <strong>Faraday's Law</strong> (<em>e = &minus;N d&Phi;/dt</em>), changing flux induces current (Galvanometer deflects <strong>${emf > 0 ? 'RIGHT +' : 'LEFT −'}</strong>). By <strong>Lenz's Law</strong>, the coil creates a magnetic pole that <strong>${oppTxt}</strong>!`;
+        }
+      }
+
+      requestAnimationFrame(tickFaraday);
+    }
+    requestAnimationFrame(tickFaraday);
+  }
+
+  // =========================================================================
   // LAB 6 (TOPIC 3.3 & 3.4): ANIMATED 3-PHASE INDUCTION MOTOR (Ns vs Nr)
   // =========================================================================
   const motorCanvas = document.getElementById('lab-motor-canvas');
