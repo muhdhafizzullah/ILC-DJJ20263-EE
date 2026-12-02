@@ -8,7 +8,7 @@ function check(cond, msg) {
 }
 
 console.log('=== 1. VERIFYING GENERATED HTML PAGES ===');
-const pages = ['index.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'glossary.html'];
+const pages = ['index.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'glossary.html', 'login.html', 'interactive_slides.html'];
 pages.forEach(p => {
   const full = path.join(__dirname, p);
   if (!fs.existsSync(full)) { check(false, `${p} missing`); return; }

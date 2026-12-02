@@ -314,6 +314,15 @@ const EETTracker = (function() {
 
     init: function(topicId) {
       updateStudentBar();
+
+      // Auto-prompt student login/registration on first visit (matching DJJ40352)
+      const profile = getProfile();
+      if (!profile && !window.location.pathname.endsWith('login.html')) {
+        setTimeout(() => {
+          showAuthModal('register');
+        }, 700);
+      }
+
       const data = getStorageData();
       document.querySelectorAll('input.section-chk').forEach(cb => {
         const tId = cb.getAttribute('data-topic');
