@@ -20,7 +20,11 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rlc-circuits" class="toc-link">7. R–L–C Circuits (4 Topologies &amp; 4 Examples)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">8. Interactive R / L / R-L / R-C / R-L-C Explorer</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">9. Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
-        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">10. ✍️ Paper-Work Practice &amp; Upload Checker</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-pfc" class="toc-link">10. Power Factor Correction (PFC) &amp; Tariff</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-protection" class="toc-link">11. Protection: Fuse, MCB, RCCB &amp; Earthing</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-starters" class="toc-link">12. Motor Starters: DOL vs Star–Delta (Y–&Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-vfd-cables" class="toc-link">13. VFD Inverter Basics &amp; Cable Sizing Guide</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-paper-check" class="toc-link">14. ✍️ Paper-Work Practice &amp; Upload Checker</a></div></li>
       </ul>
     </aside>
 
@@ -33,7 +37,7 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
 
       <div class="callout-box callout-info" style="margin-bottom:1.4rem;">
         <strong>📘 Academic Purpose of Extra Notes:</strong>
-        Core examination outcomes are covered in <strong>Topics 1.0–5.0</strong>. This <strong>Extra Notes</strong> hub collects practical, field-essential topics — starting with <em>Combination Circuits (R, L, C)</em>, <em>DC vs AC Behaviour</em>, <em>AC R–C / R–L / R–L–C Impedance</em>, and <em>Single-Phase vs Three-Phase (Star Y / Delta &Delta;) Systems</em> — and serves as an expandable reference for additional industrial topics (such as Power Factor Correction, Protective Devices, and Motor Starters).
+        Core examination outcomes are covered in <strong>Topics 1.0–5.0</strong>. This <strong>Extra Notes</strong> hub collects practical, field-essential topics for mechanical engineers on site: <em>Combination Circuits (R, L, C)</em>, <em>DC vs AC Behaviour</em>, <em>AC R–C / R–L / R–L–C Impedance</em>, <em>Single-Phase vs Three-Phase (Star Y / Delta &Delta;)</em>, <em>Power Factor Correction</em>, <em>Electrical Protection &amp; Earthing</em>, <em>DOL vs Star–Delta Motor Starters</em>, and <em>VFD Basics &amp; Cable Sizing</em>.
       </div>
 
       <!-- SECTION 1: TOPOLOGIES -->
@@ -1343,12 +1347,414 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         </div>
       </section>
 
-      <!-- SECTION 9: PAPER-WORK UPLOAD & AUTO-CHECKER FOR ALL CIRCUIT TYPES -->
+      <!-- SECTION 10: POWER FACTOR CORRECTION (PFC) & INDUSTRIAL TARIFF -->
+      <section id="sec-pfc" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">10. Power Factor Correction (PFC) &amp; Industrial Tariff <span class="auth-badge badge-supp">Extra Field Topic</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Mechanical plants are filled with <strong>inductive loads</strong> (induction motors, air compressors, chillers, pumps, welding transformers). These loads draw both <strong>Real Power (<var>P</var>, kW)</strong> to do mechanical shaft work and <strong>Reactive Power (<var>Q</var>, kvar)</strong> to magnetise motor coils. A low lagging power factor (<var>cos&phi;</var> &lt; 0.85) forces extra current through cables and transformers, causing higher heat losses (<var>I</var><sup>2</sup><var>R</var>) and triggering <strong>TNB Malaysia Power Factor Surcharge penalties</strong> (for commercial/industrial accounts below <strong>0.85</strong>).</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 250" width="700" height="250" role="img" aria-label="AC Power Triangle Showing Power Factor Correction with Capacitor Bank">
+              <rect x="6" y="6" width="688" height="238" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">AC Power Triangle: Before vs After Capacitor Bank Correction</text>
+
+              <!-- Left: Power Triangle -->
+              <!-- Real Power P horizontal base -->
+              <line x1="55" y1="205" x2="355" y2="205" stroke="#0B2A4A" stroke-width="3"/>
+              <polygon points="355,205 345,200 345,210" fill="#0B2A4A"/>
+              <text x="205" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Real Power P (kW) — Unchanged Mechanical Work</text>
+
+              <!-- Original Q1 vertical (Red) -->
+              <line x1="355" y1="205" x2="355" y2="62" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="5,3"/>
+              <!-- Corrected Q2 vertical (Green) -->
+              <line x1="355" y1="205" x2="355" y2="142" stroke="#16A34A" stroke-width="3.2"/>
+              <!-- Capacitor bank Qc downward arrow (Blue) -->
+              <line x1="378" y1="62" x2="378" y2="142" stroke="#1F5FA8" stroke-width="3"/>
+              <polygon points="378,142 373,132 383,132" fill="#1F5FA8"/>
+              <text x="390" y="106" font-size="11.5" font-weight="800" fill="#1F5FA8">Q_C (Capacitor Bank)</text>
+              <text x="390" y="121" font-size="10.5" fill="#4A5B70">Cancels excess Q_L</text>
+
+              <text x="390" y="176" font-size="11" font-weight="700" fill="#15803D">Q_2 (Reduced kvar)</text>
+
+              <!-- Original Apparent Power S1 (Red dashed hypotenuse) -->
+              <line x1="55" y1="205" x2="355" y2="62" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+              <text x="182" y="114" font-size="11.5" font-weight="700" fill="#B91C1C" transform="rotate(-25.5 182 114)">S_1 (High kVA, Low PF)</text>
+
+              <!-- Corrected Apparent Power S2 (Green solid hypotenuse) -->
+              <line x1="55" y1="205" x2="355" y2="142" stroke="#16A34A" stroke-width="3"/>
+              <text x="208" y="167" font-size="11.5" font-weight="800" fill="#15803D" transform="rotate(-11.8 208 167)">S_2 (Lower kVA, High PF)</text>
+
+              <!-- Angles phi1 and phi2 -->
+              <path d="M 110 205 A 55 55 0 0 0 104 181" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="122" y="178" font-size="11" font-weight="700" fill="#DC2626">&phi;1</text>
+              <path d="M 140 205 A 85 85 0 0 0 138 188" fill="none" stroke="#16A34A" stroke-width="2"/>
+              <text x="148" y="196" font-size="11" font-weight="700" fill="#15803D">&phi;2</text>
+
+              <!-- Right Box: Industrial Impact Summary -->
+              <rect x="520" y="48" width="160" height="175" rx="7" fill="#EFF6FB" stroke="#93C5FD"/>
+              <text x="600" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">Why Engineers Add PFC</text>
+              <text x="530" y="92" font-size="10.5" fill="#1E293B">&bull; Avoid TNB penalty</text>
+              <text x="538" y="106" font-size="10" fill="#475569">(keep PF &ge; 0.85)</text>
+              <text x="530" y="128" font-size="10.5" fill="#1E293B">&bull; Lower line current I_L</text>
+              <text x="538" y="142" font-size="10" fill="#475569">(less cable heating)</text>
+              <text x="530" y="164" font-size="10.5" fill="#1E293B">&bull; Free up transformer</text>
+              <text x="538" y="178" font-size="10" fill="#475569">kVA capacity</text>
+              <text x="530" y="200" font-size="10.5" fill="#15803D" font-weight="700">&bull; Same motor torque!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.4: Power Triangle showing how connecting a parallel Capacitor Bank (<em>Q<sub>C</sub></em>) cancels inductive reactive power, reducing total apparent power (<em>S<sub>1</sub> &rarr; S<sub>2</sub></em>) and supply current without changing useful mechanical output (<em>P</em>).</div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Power Factor &amp; Apparent Power</div>
+              <div class="formula-math">cos&phi; = <span class="frac"><span class="num"><var>P</var></span><span class="den"><var>S</var></span></span> &nbsp;|&nbsp; <var>S</var> = &radic;(<var>P</var><sup>2</sup> + <var>Q</var><sup>2</sup>)</div>
+              <div class="formula-units"><em>P</em> in kW, <em>Q</em> in kvar, <em>S</em> in kVA. Target industrial PF: <strong>0.90–0.95 lagging</strong>.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Required Capacitor Bank Size (Q<sub>C</sub>)</div>
+              <div class="formula-math"><var>Q</var><sub>C</sub> = <var>P</var> (tan&phi;<sub>1</sub> &minus; tan&phi;<sub>2</sub>)</div>
+              <div class="formula-units">Units: <strong>kvar</strong>. Installed in parallel via an Automatic Power Factor Regulator (APFR).</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">3-Phase Line Current Reduction</div>
+              <div class="formula-math"><var>I</var><sub>L</sub> = <span class="frac"><span class="num"><var>P</var></span><span class="den">&radic;3 <var>V</var><sub>L</sub> cos&phi;</span></span></div>
+              <div class="formula-units">Higher <em>cos&phi;</em> &rarr; directly lower line current <em>I<sub>L</sub></em> for the same kW load!</div>
+            </div>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-c-7",
+            title: "Power Factor Correction for a 30 kW Mechanical Workshop (400 V, 3-Phase)",
+            level: "Intermediate",
+            problem: "A mechanical workshop runs 3-phase lathes, compressors, and pumps drawing a total real power of P = 30 kW from a 400 V, 50 Hz supply at a poor power factor of 0.70 lagging (incurring TNB surcharge). Calculate: (a) the required capacitor bank rating Q<sub>C</sub> (in kvar) to improve power factor to 0.90 lagging, and (b) the 3-phase line current before and after correction.",
+            given: "<em>P</em> = 30 kW, <em>V<sub>L</sub></em> = 400 V, <em>cos&phi;<sub>1</sub></em> = 0.70, <em>cos&phi;<sub>2</sub></em> = 0.90",
+            required: "(a) Capacitor bank <em>Q<sub>C</sub></em> (kvar), (b) Line currents <em>I<sub>1</sub></em> and <em>I<sub>2</sub></em> (A)",
+            formula: "<em>&phi; = cos<sup>&minus;1</sup>(PF)</em>, &nbsp; <em>Q<sub>C</sub> = P(tan&phi;<sub>1</sub> &minus; tan&phi;<sub>2</sub>)</em>, &nbsp; <em>I<sub>L</sub> = P / (&radic;3 V<sub>L</sub> cos&phi;)</em>",
+            steps: "<strong>(a) Capacitor Bank Rating Q<sub>C</sub>:</strong><br>&bull; <em>&phi;<sub>1</sub></em> = cos<sup>&minus;1</sup>(0.70) = 45.57&deg; &rarr; tan&phi;<sub>1</sub> = 1.0202<br>&bull; <em>&phi;<sub>2</sub></em> = cos<sup>&minus;1</sup>(0.90) = 25.84&deg; &rarr; tan&phi;<sub>2</sub> = 0.4843<br>&bull; <em>Q<sub>C</sub></em> = 30 &times; (1.0202 &minus; 0.4843) = 30 &times; 0.5359 = <strong>16.08 kvar</strong> (install a standard <strong>18 kvar</strong> or <strong>20 kvar</strong> bank)<br><br><strong>(b) Supply Line Current Before vs After:</strong><br>&bull; Before: <em>I<sub>1</sub></em> = 30,000 / (&radic;3 &times; 400 &times; 0.70) = <strong>61.86 A</strong><br>&bull; After: <em>I<sub>2</sub></em> = 30,000 / (&radic;3 &times; 400 &times; 0.90) = <strong>48.11 A</strong><br>&bull; Current saved = 61.86 &minus; 48.11 = <strong>13.75 A (22.2% reduction!)</strong>",
+            answer: "Q<sub>C</sub> = 16.08 kvar | Line current drops from 61.86 A to 48.11 A",
+            interpretation: "Improving PF from 0.70 to 0.90 eliminates the TNB penalty and cuts feeder current by 22.2% — freeing capacity for new workshop machinery without upgrading the main incoming cable."
+          })}
+        </div>
+      </section>
+
+      <!-- SECTION 11: ELECTRICAL PROTECTION & EARTHING -->
+      <section id="sec-protection" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">11. Electrical Protection: Fuse, MCB, MCCB, RCCB &amp; Earthing <span class="auth-badge badge-supp">Extra Field Topic</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>In any workshop or factory, mechanical technicians interact with <strong>Distribution Boards (DB)</strong> daily. Knowing <em>which</em> protective device tripped immediately tells you <em>what</em> type of fault happened (overload, short circuit, or dangerous earth leakage to a machine body).</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 225" width="700" height="225" role="img" aria-label="Workshop Distribution Board Protection Chain with Main Switch, RCCB, MCB, and Protective Earthing">
+              <rect x="6" y="6" width="688" height="213" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">Typical Workshop Distribution Board (DB) Protection &amp; Earthing Chain</text>
+
+              <!-- Supply -->
+              <rect x="20" y="55" width="74" height="62" rx="6" fill="#0B2A4A"/>
+              <text x="57" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TNB Supply</text>
+              <text x="57" y="98" text-anchor="middle" font-size="10" fill="#FFE6A8">230V / 400V</text>
+
+              <!-- Live (Red) & Neutral (Blue) bus lines -->
+              <line x1="94" y1="74" x2="128" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="94" y1="98" x2="128" y2="98" stroke="#2563EB" stroke-width="2.8"/>
+
+              <!-- Main Switch / Isolator -->
+              <rect x="128" y="55" width="84" height="62" rx="6" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="2"/>
+              <text x="170" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">Main Switch</text>
+              <text x="170" y="94" text-anchor="middle" font-size="9.5" fill="#475569">Isolator / MCCB</text>
+              <text x="170" y="108" text-anchor="middle" font-size="9" fill="#1F5FA8">Manual OFF</text>
+
+              <line x1="212" y1="74" x2="246" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="212" y1="98" x2="246" y2="98" stroke="#2563EB" stroke-width="2.8"/>
+
+              <!-- RCCB / ELCB -->
+              <rect x="246" y="55" width="112" height="62" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <text x="302" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E">RCCB / ELCB</text>
+              <text x="302" y="92" text-anchor="middle" font-size="9.5" fill="#78350F">30 mA (Shock)</text>
+              <text x="302" y="106" text-anchor="middle" font-size="9" fill="#B45309">100 mA (Main/Fire)</text>
+
+              <line x1="358" y1="74" x2="394" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="358" y1="98" x2="552" y2="98" stroke="#2563EB" stroke-width="2.6"/>
+
+              <!-- MCB -->
+              <rect x="394" y="55" width="112" height="62" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="450" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">MCB (Type C)</text>
+              <text x="450" y="92" text-anchor="middle" font-size="9.5" fill="#1E40AF">Overload + Short</text>
+              <text x="450" y="106" font-size="9" text-anchor="middle" fill="#1E40AF">16 A / 20 A / 32 A</text>
+
+              <!-- Live out to machine -->
+              <line x1="506" y1="74" x2="552" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+
+              <!-- Metal-Body Machine / Motor -->
+              <rect x="552" y="48" width="124" height="78" rx="7" fill="#F1F5F9" stroke="#334155" stroke-width="2.4"/>
+              <text x="614" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">CNC / Pump /</text>
+              <text x="614" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">Motor Frame</text>
+              <text x="614" y="110" text-anchor="middle" font-size="9.5" fill="#DC2626" font-weight="700">Metal Casing</text>
+
+              <!-- Protective Earth (PE) Green/Yellow path from machine frame to Earth Electrode -->
+              <line x1="614" y1="126" x2="614" y2="165" stroke="#16A34A" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="614" y1="165" x2="170" y2="165" stroke="#16A34A" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="170" y1="165" x2="170" y2="186" stroke="#16A34A" stroke-width="3"/>
+              <!-- Earth Symbol -->
+              <line x1="154" y1="186" x2="186" y2="186" stroke="#16A34A" stroke-width="2.8"/>
+              <line x1="160" y1="193" x2="180" y2="193" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="166" y1="200" x2="174" y2="200" stroke="#16A34A" stroke-width="2"/>
+
+              <text x="392" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Protective Earth (PE — Green/Yellow Cable) Bonded to Metal Frame</text>
+              <text x="170" y="213" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Earth Electrode (R &lt; 10 &Omega;)</text>
+              <text x="470" y="195" text-anchor="middle" font-size="10" fill="#475569">If Live touches frame &rarr; fault current leaks to Earth &rarr; RCCB trips in &lt; 40 ms!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.5: Coordination between Main Isolator, RCCB (earth leakage / shock protection), MCB (overcurrent protection), and Protective Earthing (PE) on industrial machinery.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Device</th><th>What It Protects Against</th><th>Resettable?</th><th>Typical Industrial / Workshop Rating</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Fuse (HRC / Cartridge)</strong></td><td>Short circuit &amp; severe overload</td><td>No (replace element)</td><td>High fault breaking capacity; backup protection on main feeders &amp; control circuits</td></tr>
+                <tr><td><strong>MCB</strong> (Miniature Circuit Breaker)</td><td>Overload (thermal) + Short circuit (magnetic)</td><td>Yes (toggle switch)</td><td>Up to 100 A. <strong>Type B</strong> (lighting), <strong>Type C</strong> (sockets/small motors), <strong>Type D</strong> (heavy motor inrush)</td></tr>
+                <tr><td><strong>MCCB</strong> (Moulded Case CB)</td><td>Heavy overload + high short-circuit current</td><td>Yes (adjustable trip)</td><td>100 A – 1600 A; main incoming breaker for factory DB panels &amp; chillers</td></tr>
+                <tr><td><strong>RCCB / ELCB</strong> (Residual Current CB)</td><td><strong>Earth leakage &amp; electric shock</strong> (measures <em>I<sub>L</sub> &minus; I<sub>N</sub></em>)</td><td>Yes (press Test button monthly!)</td><td><strong>30 mA</strong> (socket outlets / human safety) &amp; <strong>100 mA</strong> (main board / fire protection). Does <em>not</em> trip on overload!</td></tr>
+                <tr><td><strong>Thermal Overload Relay (TOR)</strong></td><td>Motor sustained overload &amp; phase loss</td><td>Yes (manual/auto)</td><td>Mounted below motor contactor; set to exact motor nameplate Full Load Current (FLC)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box callout-warn">
+            <strong>⚠️ Golden Workshop Safety Rule:</strong> Never replace a repeatedly tripping <strong>16 A MCB</strong> with a <strong>32 A MCB</strong>! The breaker is sized to protect the <em>cable insulation</em> from melting and starting a fire. Always find the root cause (jammed pump bearing, seized shaft, or loose terminal) first.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 12: INDUSTRIAL MOTOR STARTERS (DOL vs STAR-DELTA) -->
+      <section id="sec-starters" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">12. Industrial Motor Starters: DOL vs Star–Delta (Y–&Delta;) <span class="auth-badge badge-supp">Extra Field Topic</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>When a 3-phase squirrel-cage induction motor starts from standstill (<em>N<sub>r</sub> = 0</em>), its initial <strong>inrush (locked-rotor) current</strong> spikes to <strong>6&times; to 8&times; Full Load Current (FLC)</strong>. For small motors (&le; 5.5 kW), a simple <strong>Direct-On-Line (DOL)</strong> starter is fine. For medium-to-large pumps, fans, and compressors (7.5 kW – 37 kW), a <strong>Star–Delta (Y–&Delta;)</strong> starter reduces starting current to <strong>1/3 (33%)</strong> of DOL to prevent voltage dips and breaker tripping.</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 265" width="700" height="265" role="img" aria-label="DOL vs Star-Delta Motor Starter Starting Current vs Speed Graph and Contactor Architecture">
+              <rect x="6" y="6" width="688" height="253" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">Starting Current Comparison: Direct-On-Line (DOL) vs Star–Delta (Y–&Delta;)</text>
+
+              <!-- LEFT PANEL: Academic X-Y Plot (Starting Current vs Speed) -->
+              <rect x="20" y="40" width="380" height="205" rx="6" fill="#0F172A" stroke="#334155"/>
+              <!-- Plot box: x=76..382 (W=306), y=62..200 (H=138) -->
+              <rect x="76" y="62" width="306" height="138" fill="#0B1324" stroke="#475569" stroke-width="1"/>
+              <!-- Y grid & ticks: 0, 2, 4, 6, 8 (x FLC) -->
+              <line x1="76" y1="62" x2="382" y2="62" stroke="#1E293B"/><text x="70" y="66" text-anchor="end" font-size="9.5" fill="#CBD5E1">8&times;</text>
+              <line x1="76" y1="96.5" x2="382" y2="96.5" stroke="#1E293B"/><text x="70" y="100" text-anchor="end" font-size="9.5" fill="#CBD5E1">6&times;</text>
+              <line x1="76" y1="131" x2="382" y2="131" stroke="#1E293B"/><text x="70" y="135" text-anchor="end" font-size="9.5" fill="#CBD5E1">4&times;</text>
+              <line x1="76" y1="165.5" x2="382" y2="165.5" stroke="#1E293B"/><text x="70" y="169" text-anchor="end" font-size="9.5" fill="#CBD5E1">2&times;</text>
+              <line x1="76" y1="200" x2="382" y2="200" stroke="#64748B" stroke-width="1.3"/><text x="70" y="203" text-anchor="end" font-size="9.5" fill="#CBD5E1">0</text>
+              <!-- 1x FLC dashed line -->
+              <line x1="76" y1="182.75" x2="382" y2="182.75" stroke="#22C55E" stroke-width="1" stroke-dasharray="4,3"/>
+              <text x="378" y="179" text-anchor="end" font-size="8.5" font-weight="700" fill="#86EFAC">1&times; FLC (Rated)</text>
+
+              <!-- X grid & ticks: 0%, 25%, 50%, 75%, 100% Speed -->
+              <line x1="76" y1="62" x2="76" y2="200" stroke="#64748B" stroke-width="1.3"/><text x="76" y="214" text-anchor="middle" font-size="9.5" fill="#CBD5E1">0%</text>
+              <line x1="152.5" y1="62" x2="152.5" y2="200" stroke="#1E293B"/><text x="152.5" y="214" text-anchor="middle" font-size="9.5" fill="#CBD5E1">25%</text>
+              <line x1="229" y1="62" x2="229" y2="200" stroke="#1E293B"/><text x="229" y="214" text-anchor="middle" font-size="9.5" fill="#CBD5E1">50%</text>
+              <line x1="305.5" y1="62" x2="305.5" y2="200" stroke="#1E293B"/><text x="305.5" y="214" text-anchor="middle" font-size="9.5" fill="#CBD5E1">75%</text>
+              <line x1="382" y1="62" x2="382" y2="200" stroke="#1E293B"/><text x="382" y="214" text-anchor="middle" font-size="9.5" fill="#CBD5E1">100%</text>
+
+              <!-- DOL Curve (Red): starts at ~6.5x FLC (y=88), drops near 85-96% speed to 1x FLC (y=183) -->
+              <path d="M 76 88 C 180 90, 290 95, 336 122 C 354 142, 362 178, 372 183" fill="none" stroke="#EF4444" stroke-width="2.8"/>
+              <text x="165" y="81" font-size="10" font-weight="700" fill="#FCA5A5">DOL (~6.5&times; FLC)</text>
+
+              <!-- Star-Delta Curve (Cyan): starts at ~2.2x FLC (y=162), switches to Delta at ~80% speed (x=321) with brief spike, then settles at 1x FLC -->
+              <path d="M 76 162 C 170 163, 270 164, 321 169 L 325 130 C 344 152, 358 178, 372 183" fill="none" stroke="#38BDF8" stroke-width="2.8"/>
+              <text x="155" y="154" font-size="10" font-weight="700" fill="#7DD3FC">Star Mode (~2.2&times; FLC = 1/3 DOL)</text>
+              <!-- Switchover vertical marker at 80% -->
+              <line x1="321" y1="62" x2="321" y2="200" stroke="#E0A526" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="318" y="74" text-anchor="end" font-size="8.5" font-weight="700" fill="#FDE047">Y &rarr; &Delta; Timer (~80%)</text>
+
+              <!-- Axis Titles -->
+              <text x="229" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E0A526">Motor Rotor Speed (% of Synchronous Speed N_s)</text>
+              <text x="36" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E0A526" transform="rotate(-90 36 131)">Line Current (Multiple of FLC)</text>
+
+              <!-- RIGHT PANEL: Contactor Sequence Summary -->
+              <rect x="414" y="40" width="266" height="205" rx="6" fill="#FFFFFF" stroke="#C9D3E0"/>
+              <text x="547" y="61" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2A4A">Star–Delta Control Sequence</text>
+
+              <rect x="428" y="74" width="238" height="46" rx="5" fill="#EFF6FB" stroke="#93C5FD"/>
+              <text x="438" y="91" font-size="10.5" font-weight="800" fill="#1E3A8A">Step 1: START (Star Y, 5–10 sec)</text>
+              <text x="438" y="107" font-size="9.5" fill="#334155">Main (KM1) + Star (KM2) ON &rarr; V_P = 230 V</text>
+
+              <rect x="428" y="128" width="238" height="46" rx="5" fill="#FEFCE8" stroke="#FACC15"/>
+              <text x="438" y="145" font-size="10.5" font-weight="800" fill="#854D0E">Step 2: TIMER SWITCHOVER (~80% N_s)</text>
+              <text x="438" y="161" font-size="9.5" fill="#334155">Star (KM2) OFF &rarr; 50 ms pause &rarr; Delta (KM3) ON</text>
+
+              <rect x="428" y="182" width="238" height="48" rx="5" fill="#F0FDF4" stroke="#86EFAC"/>
+              <text x="438" y="199" font-size="10.5" font-weight="800" fill="#166534">Step 3: FULL RUN (Delta &Delta;)</text>
+              <text x="438" y="215" font-size="9.5" fill="#334155">Main (KM1) + Delta (KM3) ON &rarr; V_P = 400 V</text>
+            </svg>
+            <div class="diagram-caption">Figure C.6: Comparison of motor starting current vs rotor speed for DOL and Star–Delta starters, showing the 1/3 inrush reduction in Star mode and timed transition to Delta at ~80% speed.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Feature</th><th>Direct-On-Line (DOL) Starter</th><th>Star–Delta (Y–&Delta;) Starter</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Typical Motor Size</strong></td><td>Small motors: <strong>&le; 5.5 kW (7.5 HP)</strong></td><td>Medium/Large motors: <strong>7.5 kW – 37 kW (10–50 HP)</strong></td></tr>
+                <tr><td><strong>Starting Current</strong></td><td><strong>100%</strong> of locked-rotor current (6&times;–8&times; FLC)</td><td><strong>33% (1/3)</strong> of DOL current (~2&times;–2.6&times; FLC)</td></tr>
+                <tr><td><strong>Starting Torque</strong></td><td><strong>100%</strong> full starting torque (good for loaded conveyors)</td><td><strong>33% (1/3)</strong> starting torque (best for light-start centrifugal pumps &amp; fans)</td></tr>
+                <tr><td><strong>Motor Wiring Needed</strong></td><td>3 cables (U1, V1, W1)</td><td><strong>6 cables</strong> (U1–U2, V1–V2, W1–W2) to terminal box</td></tr>
+                <tr><td><strong>Hardware Required</strong></td><td>1 Contactor + 1 Thermal Overload Relay</td><td>3 Contactors (Main, Star, Delta) + Timer + Electrical Interlock</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box callout-info">
+            <strong>🔧 Maintenance Engineer Field Tip (Overload Relay Setting):</strong> In a Star–Delta starter, if the Thermal Overload Relay (TOR) is installed in the <em>main incoming line</em>, set it to <strong>1.0 &times; FLC</strong>. If it is wired <em>inside the Delta phase loop</em> (very common in industrial panels), set it to <strong>0.58 &times; FLC</strong> (since <em>I<sub>P</sub> = I<sub>L</sub> / &radic;3 = 0.577 I<sub>L</sub></em>)!
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 13: VFD INVERTER BASICS & CABLE SIZING QUICK GUIDE -->
+      <section id="sec-vfd-cables" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">13. Variable Frequency Drive (VFD) Basics &amp; Cable Sizing Guide <span class="auth-badge badge-supp">Extra Field Topic</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>A <strong>Variable Frequency Drive (VFD / AC Inverter)</strong> controls the speed of a 3-phase induction motor smoothly from 0% to 100% by varying supply frequency <var>f</var> (recall Topic 3.4: <em>N<sub>s</sub> = 120f / P</em>) while keeping the <strong>Voltage-to-Frequency ratio (<em>V/f</em>) constant</strong> so the motor maintains rated torque without magnetic saturation. On centrifugal pumps and HVAC fans, VFDs unlock massive energy savings through the <strong>Mechanical Affinity Laws</strong>.</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 265" width="700" height="265" role="img" aria-label="VFD 3-Stage Architecture and Centrifugal Pump/Fan Affinity Law Power vs Speed Curve">
+              <rect x="6" y="6" width="688" height="253" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">Variable Frequency Drive (VFD) Architecture &amp; Cubic Energy-Saving Curve</text>
+
+              <!-- TOP: VFD 3-STAGE BLOCK DIAGRAM -->
+              <rect x="20" y="38" width="110" height="48" rx="6" fill="#0B2A4A"/>
+              <text x="75" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3-Phase AC In</text>
+              <text x="75" y="74" text-anchor="middle" font-size="9.5" fill="#FFE6A8">400 V, Fixed 50 Hz</text>
+
+              <line x1="130" y1="62" x2="156" y2="62" stroke="#0B2A4A" stroke-width="2.2"/>
+              <polygon points="156,62 148,57 148,67" fill="#0B2A4A"/>
+
+              <rect x="156" y="38" width="122" height="48" rx="6" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="1.8"/>
+              <text x="217" y="58" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2A4A">1. Rectifier</text>
+              <text x="217" y="74" text-anchor="middle" font-size="9.5" fill="#475569">AC &rarr; Pulsating DC</text>
+
+              <line x1="278" y1="62" x2="304" y2="62" stroke="#0B2A4A" stroke-width="2.2"/>
+              <polygon points="304,62 296,57 296,67" fill="#0B2A4A"/>
+
+              <rect x="304" y="38" width="118" height="48" rx="6" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+              <text x="363" y="58" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854D0E">2. DC Bus Filter</text>
+              <text x="363" y="74" text-anchor="middle" font-size="9.5" fill="#713F12">Smooth ~565 V DC</text>
+
+              <line x1="422" y1="62" x2="448" y2="62" stroke="#0B2A4A" stroke-width="2.2"/>
+              <polygon points="448,62 440,57 440,67" fill="#0B2A4A"/>
+
+              <rect x="448" y="38" width="124" height="48" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+              <text x="510" y="58" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">3. IGBT Inverter</text>
+              <text x="510" y="74" text-anchor="middle" font-size="9.5" fill="#15803D">PWM Variable V &amp; f</text>
+
+              <line x1="572" y1="62" x2="598" y2="62" stroke="#0B2A4A" stroke-width="2.2"/>
+              <polygon points="598,62 590,57 590,67" fill="#0B2A4A"/>
+
+              <rect x="598" y="38" width="82" height="48" rx="6" fill="#1F5FA8"/>
+              <text x="639" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3-&phi; Motor</text>
+              <text x="639" y="74" text-anchor="middle" font-size="9" fill="#DCE9F7">0–50 Hz Soft</text>
+
+              <!-- BOTTOM LEFT: AFFINITY LAW X-Y PLOT (Power % vs Speed %) -->
+              <rect x="20" y="98" width="380" height="150" rx="6" fill="#0F172A" stroke="#334155"/>
+              <!-- Plot box: x=76..382 (W=306), y=110..208 (H=98) -->
+              <rect x="76" y="110" width="306" height="98" fill="#0B1324" stroke="#475569"/>
+              <!-- Y grid & ticks: 0%, 50%, 100% -->
+              <line x1="76" y1="110" x2="382" y2="110" stroke="#1E293B"/><text x="70" y="114" text-anchor="end" font-size="9" fill="#CBD5E1">100%</text>
+              <line x1="76" y1="159" x2="382" y2="159" stroke="#1E293B"/><text x="70" y="163" text-anchor="end" font-size="9" fill="#CBD5E1">50%</text>
+              <line x1="76" y1="208" x2="382" y2="208" stroke="#64748B" stroke-width="1.2"/><text x="70" y="211" text-anchor="end" font-size="9" fill="#CBD5E1">0%</text>
+              <!-- X grid & ticks: 0%, 50%, 80%, 100% -->
+              <line x1="76" y1="110" x2="76" y2="208" stroke="#64748B" stroke-width="1.2"/><text x="76" y="220" text-anchor="middle" font-size="9" fill="#CBD5E1">0%</text>
+              <line x1="229" y1="110" x2="229" y2="208" stroke="#1E293B"/><text x="229" y="220" text-anchor="middle" font-size="9" fill="#CBD5E1">50%</text>
+              <line x1="320.8" y1="110" x2="320.8" y2="208" stroke="#E0A526" stroke-dasharray="3,3"/><text x="320.8" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#FDE047">80%</text>
+              <line x1="382" y1="110" x2="382" y2="208" stroke="#1E293B"/><text x="382" y="220" text-anchor="middle" font-size="9" fill="#CBD5E1">100%</text>
+
+              <!-- Linear Flow Line Q prop N (dashed grey) -->
+              <line x1="76" y1="208" x2="382" y2="110" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,3"/>
+              <text x="200" y="142" font-size="9.5" fill="#CBD5E1">Flow Q &prop; N</text>
+
+              <!-- Cubic Power Curve P prop N^3 (bright green): (0,208) -> (0.5, 195.8) -> (0.8, 157.8) -> (1.0, 110) -->
+              <path d="M 76 208 Q 255 206, 320.8 157.8 T 382 110" fill="none" stroke="#22C55E" stroke-width="2.8"/>
+              <circle cx="320.8" cy="157.8" r="4" fill="#FDE047"/>
+              <text x="313" y="152" text-anchor="end" font-size="9.5" font-weight="700" fill="#FDE047">80% Speed = 51.2% Power!</text>
+
+              <!-- Axis titles -->
+              <text x="229" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#E0A526">Motor / Pump Speed (% Rated, 0–50 Hz)</text>
+              <text x="35" y="159" text-anchor="middle" font-size="10" font-weight="700" fill="#E0A526" transform="rotate(-90 35 159)">Power P (%)</text>
+
+              <!-- BOTTOM RIGHT: AFFINITY LAW FORMULAS -->
+              <rect x="414" y="98" width="266" height="150" rx="6" fill="#FFFFFF" stroke="#C9D3E0"/>
+              <text x="547" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">Centrifugal Pump &amp; Fan Laws</text>
+              <text x="428" y="142" font-size="10.5" fill="#1E293B">1. Flow Rate: <tspan font-weight="700" fill="#1F5FA8">Q_2 / Q_1 = (N_2 / N_1)</tspan></text>
+              <text x="428" y="166" font-size="10.5" fill="#1E293B">2. Pressure / Head: <tspan font-weight="700" fill="#1F5FA8">H_2 / H_1 = (N_2 / N_1)&sup2;</tspan></text>
+              <text x="428" y="190" font-size="10.5" fill="#1E293B">3. Shaft Power: <tspan font-weight="800" fill="#15803D">P_2 / P_1 = (N_2 / N_1)&sup3;</tspan></text>
+              <text x="428" y="218" font-size="9.5" fill="#475569">Slowing a pump by 20% (50 &rarr; 40 Hz)</text>
+              <text x="428" y="233" font-size="9.5" font-weight="700" fill="#15803D">cuts electricity bill by almost HALF (48.8%)!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.7: VFD 3-stage power conversion (Rectifier &rarr; DC Bus &rarr; IGBT PWM Inverter) and the Mechanical Affinity Law cubic power curve (<em>P &prop; N<sup>3</sup></em>).</div>
+          </div>
+
+          ${formatWorkedExample({
+            id: "we-c-8",
+            title: "VFD Speed Control & Affinity Law Energy Savings on a 15 kW Centrifugal Pump",
+            level: "Basic",
+            problem: "A 4-pole, 3-phase centrifugal chilled-water pump draws P<sub>1</sub> = 15 kW at full speed (f<sub>1</sub> = 50 Hz). During off-peak hours, a VFD reduces supply frequency to f<sub>2</sub> = 40 Hz (80% speed). Calculate: (a) the new synchronous speed N<sub>s2</sub>, (b) the new shaft power P<sub>2</sub>, and (c) the monthly energy saved (in kWh) if run at 40 Hz for 10 hours/day over 30 days.",
+            given: "<em>P</em> = 4 poles, <em>P<sub>1</sub></em> = 15 kW, <em>f<sub>1</sub></em> = 50 Hz, <em>f<sub>2</sub></em> = 40 Hz, Operating time = 10 h/day &times; 30 days = 300 h/month",
+            required: "(a) <em>N<sub>s2</sub></em> (rpm), (b) <em>P<sub>2</sub></em> (kW), (c) Monthly Energy Saved (kWh)",
+            formula: "<em>N<sub>s</sub> = 120f / P</em>, &nbsp; <em>P<sub>2</sub> = P<sub>1</sub> (f<sub>2</sub> / f<sub>1</sub>)<sup>3</sup></em>, &nbsp; <em>Energy Saved = (P<sub>1</sub> &minus; P<sub>2</sub>) &times; t</em>",
+            steps: "<strong>(a) New Synchronous Speed:</strong> <em>N<sub>s2</sub></em> = (120 &times; 40) / 4 = <strong>1200 rpm</strong> (down from 1500 rpm)<br><strong>(b) New Power Consumption (Cubic Law):</strong> <em>P<sub>2</sub></em> = 15 &times; (40 / 50)<sup>3</sup> = 15 &times; (0.8)<sup>3</sup> = 15 &times; 0.512 = <strong>7.68 kW</strong><br><strong>(c) Power &amp; Monthly Energy Saved:</strong><br>&bull; Power saved: &Delta;<em>P</em> = 15 &minus; 7.68 = <strong>7.32 kW (48.8% reduction!)</strong><br>&bull; Monthly savings: <em>E<sub>saved</sub></em> = 7.32 kW &times; 300 h = <strong>2,196 kWh/month</strong>",
+            answer: "N<sub>s2</sub> = 1200 rpm | P<sub>2</sub> = 7.68 kW | Monthly Saving = 2,196 kWh",
+            interpretation: "Instead of throttling a centrifugal pump with a mechanical valve (which wastes energy as friction heat), using a VFD cuts electricity usage nearly in half for a modest 20% reduction in flow."
+          })}
+
+          <h3 style="margin-top:1.35rem; color:#0B2A4A;">Quick Field Reference: Standard Malaysian Copper Cable Sizing (PVC / XLPE)</h3>
+          <p>When specifying or inspecting workshop circuits, cable cross-sectional area (mm<sup>2</sup>) must safely carry the load current without overheating and keep voltage drop within <strong>&le; 4%</strong> (MS IEC 60364 / Suruhanjaya Tenaga guideline).</p>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Copper Cable Size</th><th>Typical MCB Rating</th><th>Approx. Safe Current (Enclosed)</th><th>Common Workshop / Building Application</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1.5 mm<sup>2</sup></strong></td><td>6 A – 10 A</td><td>~13–15 A</td><td>Lighting circuits, control panel indicator lamps &amp; PLC signals</td></tr>
+                <tr><td><strong>2.5 mm<sup>2</sup></strong></td><td>16 A – 20 A</td><td>~18–24 A</td><td>13 A power socket outlets (radial/ring), small bench drills &amp; fans</td></tr>
+                <tr><td><strong>4.0 mm<sup>2</sup></strong></td><td>25 A – 32 A</td><td>~25–32 A</td><td>Air-conditioning units, water heaters, small 1-phase/3-phase compressors</td></tr>
+                <tr><td><strong>6.0 mm<sup>2</sup></strong></td><td>32 A – 40 A</td><td>~32–41 A</td><td>Workshop sub-distribution boards, 3-phase welders, 7.5–11 kW motors</td></tr>
+                <tr><td><strong>10.0 mm<sup>2</sup></strong></td><td>50 A – 63 A</td><td>~45–57 A</td><td>Main incoming domestic/small workshop feeder, heavy 15–22 kW machinery</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 14: PAPER-WORK UPLOAD & AUTO-CHECKER FOR ALL CIRCUIT TYPES -->
       <section id="sec-paper-check" class="topic-section open">
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">10. ✍️ Paper-Work Calculation Practice &amp; Photo Upload Checker</h2>
+            <h2 class="section-title">14. ✍️ Paper-Work Calculation Practice &amp; Photo Upload Checker</h2>
           </div>
         </div>
         <div class="section-body">

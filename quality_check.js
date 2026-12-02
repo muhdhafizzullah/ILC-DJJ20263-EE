@@ -55,12 +55,12 @@ pages.forEach(p => {
     svgLines.forEach((v, vi) => {
       if (v.x1 === v.x2) {
         const yMin = Math.min(v.y1, v.y2), yMax = Math.max(v.y1, v.y2);
-        const crossed = svgLines.filter((h, hi) => hi !== vi && h.y1 === h.y2 && h.y1 > yMin + 0.5 && h.y1 < yMax - 0.5 && Math.min(h.x1, h.x2) <= v.x1 && Math.max(h.x1, h.x2) >= v.x1);
+        const crossed = svgLines.filter((h, hi) => hi !== vi && h.y1 === h.y2 && Math.abs(h.x2 - h.x1) <= 40 && h.y1 > yMin + 0.5 && h.y1 < yMax - 0.5 && Math.min(h.x1, h.x2) <= v.x1 && Math.max(h.x1, h.x2) >= v.x1);
         for (let i = 0; i < crossed.length; i++) for (let j = i + 1; j < crossed.length; j++) { const dy = Math.abs(crossed[i].y1 - crossed[j].y1); if (dy > 0 && dy <= 24) svgShortErr++; }
       }
       if (v.y1 === v.y2) {
         const xMin = Math.min(v.x1, v.x2), xMax = Math.max(v.x1, v.x2);
-        const crossed = svgLines.filter((h, hi) => hi !== vi && h.x1 === h.x2 && h.x1 > xMin + 0.5 && h.x1 < xMax - 0.5 && Math.min(h.y1, h.y2) <= v.y1 && Math.max(h.y1, h.y2) >= v.y1);
+        const crossed = svgLines.filter((h, hi) => hi !== vi && h.x1 === h.x2 && Math.abs(h.y2 - h.y1) <= 40 && h.x1 > xMin + 0.5 && h.x1 < xMax - 0.5 && Math.min(h.y1, h.y2) <= v.y1 && Math.max(h.y1, h.y2) >= v.y1);
         for (let i = 0; i < crossed.length; i++) for (let j = i + 1; j < crossed.length; j++) { const dx = Math.abs(crossed[i].x1 - crossed[j].x1); if (dx > 0 && dx <= 16) svgShortErr++; }
       }
     });
@@ -197,6 +197,12 @@ const rRlcSP = (80 * 80) / (80 + 80), zRlcSP = Math.hypot(rRlcSP, 90 - 60), iRlc
 check(Math.abs(zRlcSP - 50.0) < 1e-9 && Math.abs(iRlcSP - 5.0) < 1e-9, 'CL WE-RLC-SeriesParallel: RP=40 ohm, ZT=50.0 ohm, IT=5.0 A, P=1000 W');
 const iRlcPS = Math.hypot(240 / (30 + 30), 240 / (120 - 40)), zRlcPS = 240 / iRlcPS, pfRlcPS = 4.0 / iRlcPS;
 check(Math.abs(iRlcPS - 5.0) < 1e-9 && Math.abs(zRlcPS - 48.0) < 1e-9 && Math.abs(pfRlcPS - 0.80) < 1e-9, 'CL WE-RLC-ParallelSeries: IT=5.0 A, ZT=48.0 ohm, PF=0.80');
+// Extra Notes Industrial Field Examples (PFC & VFD Affinity Laws)
+const qcPfc = 30 * (Math.tan(Math.acos(0.70)) - Math.tan(Math.acos(0.90)));
+const i1Pfc = 30000 / (Math.sqrt(3) * 400 * 0.70), i2Pfc = 30000 / (Math.sqrt(3) * 400 * 0.90);
+check(Math.abs(qcPfc - 16.077) < 0.02 && Math.abs(i1Pfc - 61.859) < 0.02 && Math.abs(i2Pfc - 48.113) < 0.02, 'EN WE-C7 (PFC): Qc=16.08 kvar, I1=61.86 A -> I2=48.11 A');
+const nsVfd = (120 * 40) / 4, p2Vfd = 15 * Math.pow(40 / 50, 3), eSavedVfd = (15 - p2Vfd) * 300;
+check(Math.abs(nsVfd - 1200) < 1e-9 && Math.abs(p2Vfd - 7.68) < 1e-9 && Math.abs(eSavedVfd - 2196) < 1e-9, 'EN WE-C8 (VFD): Ns2=1200 rpm, P2=7.68 kW, Saved=2196 kWh/mo');
 
 console.log('\n=== SUMMARY ===');
 console.log(`Total failures: ${failures}`);

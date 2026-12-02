@@ -231,6 +231,34 @@ const EET_SEARCH_INDEX = [
     "keywords": "extra notes three phase 3 phase single phase star wye delta 400v 230v 120 degree waveform power"
   },
   {
+    "topic": "Extra Notes",
+    "title": "10. Power Factor Correction (PFC) & TNB Industrial Tariff",
+    "url": "circuits_lab.html#sec-pfc",
+    "snippet": "Power triangle (kW, kvar, kVA), TNB 0.85 PF surcharge penalty, capacitor bank sizing Qc = P(tan φ1 - tan φ2), and 3-phase line current reduction.",
+    "keywords": "extra notes power factor correction pfc capacitor bank kvar kva tnb penalty tariff power triangle"
+  },
+  {
+    "topic": "Extra Notes",
+    "title": "11. Electrical Protection: Fuse, MCB, MCCB, RCCB & Earthing",
+    "url": "circuits_lab.html#sec-protection",
+    "snippet": "Workshop Distribution Board (DB) protection chain: Main Switch, 30 mA / 100 mA RCCB/ELCB, MCB Type B/C/D, Thermal Overload Relay, and Protective Earthing (PE).",
+    "keywords": "extra notes protection fuse mcb mccb rccb elcb earthing grounding pe distribution board db 30ma safety"
+  },
+  {
+    "topic": "Extra Notes",
+    "title": "12. Industrial Motor Starters: DOL vs Star–Delta (Y–Δ)",
+    "url": "circuits_lab.html#sec-starters",
+    "snippet": "Induction motor inrush current (6x-8x FLC), DOL vs Star-Delta starting current and torque curves (1/3 reduction), 3-contactor sequence, and overload relay setting (0.58 FLC).",
+    "keywords": "extra notes motor starter dol direct on line star delta inrush current contactor thermal overload relay flc"
+  },
+  {
+    "topic": "Extra Notes",
+    "title": "13. Variable Frequency Drive (VFD) Basics & Cable Sizing Guide",
+    "url": "circuits_lab.html#sec-vfd-cables",
+    "snippet": "VFD 3-stage architecture (Rectifier, DC Bus, IGBT PWM), V/f ratio, centrifugal pump/fan Affinity Laws (P ∝ N³), energy savings, and Malaysian copper cable sizing table.",
+    "keywords": "extra notes vfd inverter frequency drive affinity law cubic power energy saving cable sizing mm2 copper mcb"
+  },
+  {
     "topic": "Glossary",
     "title": "DJJ20263 Course Glossary (32 Terms)",
     "url": "glossary.html",
