@@ -339,15 +339,25 @@
         acMsg.textContent = '⏳ Mencipta kod akses ' + code + ' di Google Sheet...';
         fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain; charset=utf-8' },
           body: JSON.stringify({ action: 'create_code', code, label, hours })
-        }).then(() => {
-          acMsg.style.color = '#166534';
-          acMsg.textContent = '✓ Kod Akses "' + code + '" berjaya dicipta & diaktifkan! Memuat semula senarai...';
-          document.getElementById('ac-code').value = '';
-          setTimeout(loadDashboard, 1000);
-        });
+        })
+          .then(r => r.json())
+          .then(res => {
+            if (!res || !res.ok) {
+              acMsg.style.color = '#991B1B';
+              acMsg.textContent = '✗ Gagal cipta kod: ' + ((res && res.error) || 'Pastikan Code.gs di Apps Script telah dikemas kini ke versi baharu (Manage deployments → New version).');
+              return;
+            }
+            acMsg.style.color = '#166534';
+            acMsg.textContent = '✓ Kod Akses "' + code + '" berjaya disimpan dalam Google Sheet! Memuat semula senarai...';
+            document.getElementById('ac-code').value = '';
+            loadDashboard();
+          })
+          .catch(() => {
+            acMsg.style.color = '#991B1B';
+            acMsg.textContent = '✗ Gagal menghubungi Apps Script. Sila pastikan anda sudah Deploy versi baharu Code.gs.';
+          });
       });
 
       function renderTables(query = '') {
@@ -397,7 +407,13 @@
             if (!data || !data.ok) throw new Error((data && data.error) || 'Format respons tidak sah');
             allStudents = data.students || [];
             allRecords = data.records || [];
-            allCodes = data.codes || [];
+            if (typeof data.codes === 'undefined') {
+              acMsg.style.color = '#B45309';
+              acMsg.textContent = '⚠️ Apps Script anda masih menggunakan versi lama (tiada tab Access_Codes). Klik "Copy Code.gs" di Bahagian 4, tampal di Apps Script, kemudian Deploy → Manage deployments → Edit → New version!';
+              allCodes = [];
+            } else {
+              allCodes = data.codes || [];
+            }
             const classes = new Set(allStudents.map(s => s.studentClass).filter(Boolean));
             document.getElementById('kpi-students').textContent = allStudents.length;
             document.getElementById('kpi-records').textContent = allRecords.length;
