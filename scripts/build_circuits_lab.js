@@ -2411,5 +2411,5 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'circuits_lab.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'circuits_lab.html'), html, 'utf8');
 console.log('Generated circuits_lab.html successfully.');

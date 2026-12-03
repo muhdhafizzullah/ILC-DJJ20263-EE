@@ -356,5 +356,5 @@ const html = `${getHead('Topic 5.0: Practical & Laboratory Skills')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'topic5.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'topic5.html'), html, 'utf8');
 console.log('Generated topic5.html successfully.');

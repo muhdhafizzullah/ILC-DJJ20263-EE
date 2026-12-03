@@ -19,7 +19,7 @@ const forbiddenMalayUI = [
 ];
 
 pages.forEach(p => {
-  const full = path.join(__dirname, p);
+  const full = path.join(__dirname, '..', p);
   if (!fs.existsSync(full)) { check(false, `${p} missing`); return; }
   const html = fs.readFileSync(full, 'utf8');
   const size = fs.statSync(full).size;
@@ -75,7 +75,7 @@ const jsFiles = [
   'assets/js/labs-canvas.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js'
 ];
 jsFiles.forEach(f => {
-  const full = path.join(__dirname, f);
+  const full = path.join(__dirname, '..', f);
   const exists = fs.existsSync(full);
   check(exists, `JS asset ${f} exists`);
   if (exists) {
@@ -92,18 +92,18 @@ jsFiles.forEach(f => {
 });
 
 ['assets/css/style.css', 'assets/css/components.css', 'assets/css/eet-extras.css',
- 'assets/img/pmm-logo.png', 'google-sheets/Code.gs', '_headers'].forEach(f => {
-  check(fs.existsSync(path.join(__dirname, f)), `Asset ${f} exists`);
+ 'assets/img/pmm-logo.png', 'google-sheets/Code.gs'].forEach(f => {
+  check(fs.existsSync(path.join(__dirname, '..', f)), `Asset ${f} exists`);
 });
-check(!fs.existsSync(path.join(__dirname, 'vercel.json')), 'GitHub Pages only: no vercel.json present');
+check(!fs.existsSync(path.join(__dirname, '..', 'vercel.json')), 'GitHub Pages only: no vercel.json present');
 
 for (let t = 1; t <= 5; t++) {
   const fb = `fallback-content/topic${t}-notes-and-quiz.txt`;
-  check(fs.existsSync(path.join(__dirname, fb)), `Fallback ${fb} exists`);
+  check(fs.existsSync(path.join(__dirname, '..', fb)), `Fallback ${fb} exists`);
 }
 
 console.log('\n=== 3. VERIFYING GOOGLE APPS SCRIPT (Code.gs) PURE-ASCII & 4-TAB CONTRACT ===');
-const codeGs = fs.readFileSync(path.join(__dirname, 'google-sheets', 'Code.gs'), 'utf8');
+const codeGs = fs.readFileSync(path.join(__dirname, '..', 'google-sheets', 'Code.gs'), 'utf8');
 check(/^[\x00-\x7F]*$/.test(codeGs), 'Code.gs is 100% pure ASCII');
 check(codeGs.startsWith('var '), 'Code.gs starts directly with var on line 1 (no leading /**)');
 ['Users', 'TAC_Codes', 'Access_Codes', 'Rekod_Kemajuan_Kuiz'].forEach(tab => {
@@ -113,19 +113,19 @@ check(codeGs.includes("action === 'verify_code'") && codeGs.includes("action ===
 check(!codeGs.includes('mode: \'no-cors\''), 'Code.gs has no no-cors references');
 
 console.log('\n=== 4. VERIFYING DASHBOARD & LIVE SLIDES ARCHITECTURE ===');
-const dashHtml = fs.readFileSync(path.join(__dirname, 'lecturer_dashboard.html'), 'utf8');
+const dashHtml = fs.readFileSync(path.join(__dirname, '..', 'lecturer_dashboard.html'), 'utf8');
 check(dashHtml.includes('id="studentsTbody"') && dashHtml.includes('id="staffTbody"'), 'lecturer_dashboard.html separates studentsTbody and staffTbody');
 check(
   dashHtml.includes('id="kpi-students"') && dashHtml.includes('id="kpi-records"') &&
   dashHtml.includes('id="kpi-classes"') && dashHtml.includes('id="kpi-active-codes"'),
   'lecturer_dashboard.html includes all 4 KPI cards'
 );
-const slidesHtml = fs.readFileSync(path.join(__dirname, 'interactive_slides.html'), 'utf8');
+const slidesHtml = fs.readFileSync(path.join(__dirname, '..', 'interactive_slides.html'), 'utf8');
 check(slidesHtml.includes('pmm/djj20263/live/'), 'interactive_slides.html uses isolated MQTT topic pmm/djj20263/live/');
 check(slidesHtml.includes("transform = 'none'"), 'interactive_slides.html enforces transform = none at 100% zoom');
 
 console.log('\n=== 5. VERIFYING ZERO PLAINTEXT PASSWORDS & ZERO NO-CORS ===');
-const trackerSrc = fs.readFileSync(path.join(__dirname, 'assets', 'js', 'tracker.js'), 'utf8');
+const trackerSrc = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'tracker.js'), 'utf8');
 check(!trackerSrc.includes("mode: 'no-cors'"), 'tracker.js uses real JSON POST (no silent mode: no-cors)');
 check(!codeGs.includes('muhdhafiz123') && !dashHtml.includes('muhdhafiz123'), 'Zero plaintext passwords in Code.gs and dashboard');
 
@@ -209,7 +209,7 @@ check(Math.abs(bTor - 0.20) < 1e-9 && Math.abs(phiTor - 5e-4) < 1e-12 && Math.ab
 // Fixed-Value Reference Studio (24 combinations) & OCR Photo Scanner
 const { REF_CASES } = require('./build_ref_studio_data');
 check(Object.keys(REF_CASES).length === 24, 'Fixed-Value Circuit Reference Studio contains all 24 combinations (6 types x 4 topologies)');
-const calcCheckerSrc = fs.readFileSync(path.join(__dirname, 'assets', 'js', 'calc-checker.js'), 'utf8');
+const calcCheckerSrc = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'calc-checker.js'), 'utf8');
 check(calcCheckerSrc.includes('scanPaperPhoto') && calcCheckerSrc.includes('tesseract.js'), 'calc-checker.js integrates Tesseract.js OCR photo scanner');
 check(calcCheckerSrc.includes('MAX_ATTEMPTS = 3') && calcCheckerSrc.includes('qualityErrors'), 'calc-checker.js enforces 3-submission limit and explicit image/handwriting error diagnostics');
 

@@ -91,5 +91,5 @@ const html = `${getHead('Course Glossary')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'glossary.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'glossary.html'), html, 'utf8');
 console.log('Generated glossary.html successfully.');

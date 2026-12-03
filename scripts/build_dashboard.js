@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, getCommonScripts } = require('./build_helpers');
 
-const codeGsContent = fs.readFileSync(path.join(__dirname, 'google-sheets', 'Code.gs'), 'utf8');
+const codeGsContent = fs.readFileSync(path.join(__dirname, '..', 'google-sheets', 'Code.gs'), 'utf8');
 
 const extraCss = `
   .dash-wrap { max-width: 1260px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; flex: 1; }
@@ -482,5 +482,5 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'lecturer_dashboard.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'lecturer_dashboard.html'), html, 'utf8');
 console.log('Generated lecturer_dashboard.html (100% English + Separate Student/Staff Tables) successfully.');

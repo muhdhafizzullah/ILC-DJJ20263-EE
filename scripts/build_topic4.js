@@ -502,5 +502,5 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'topic4.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'topic4.html'), html, 'utf8');
 console.log('Generated topic4.html successfully.');

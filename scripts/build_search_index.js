@@ -51,5 +51,5 @@ const searchIndex = [
 ];
 
 const out = `const EET_SEARCH_INDEX = ${JSON.stringify(searchIndex, null, 2)};\n`;
-fs.writeFileSync(path.join(__dirname, 'assets', 'js', 'search-data.js'), out, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'assets', 'js', 'search-data.js'), out, 'utf8');
 console.log('Generated assets/js/search-data.js successfully.');

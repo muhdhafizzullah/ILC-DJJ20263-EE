@@ -1527,5 +1527,5 @@ const html = `<!DOCTYPE html>
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'interactive_slides.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'interactive_slides.html'), html, 'utf8');
 console.log('Generated interactive_slides.html (52 slides across 6 decks) successfully.');

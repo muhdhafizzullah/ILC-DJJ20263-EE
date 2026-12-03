@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 12:04 (+08:00)  
-> **Latest Synced Commit:** Strict 3-submission limit per student + explicit blurry/lighting/OCR legibility error diagnostics on `main`  
-> **Project Status:** ✅ 100% Aligned & Cited with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 12:08 (+08:00)  
+> **Latest Synced Commit:** Clean GitHub root layout (`scripts/` folder + removed `_headers`) on `main`  
+> **Project Status:** ✅ Clean Root Structure, 100% Aligned & Cited with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 
@@ -56,8 +56,8 @@
 6. **Always Rebuild & Run QA Before Pushing:**
    ```powershell
    git pull origin main
-   node build_all.js
-   node quality_check.js   # Must report: Total failures: 0
+   node scripts/build_all.js
+   node scripts/quality_check.js   # Must report: Total failures: 0
    git add <changed-files>
    git commit -m "your message"
    git push origin main

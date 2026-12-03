@@ -1252,5 +1252,5 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'topic1.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'topic1.html'), html, 'utf8');
 console.log('Generated topic1.html successfully.');

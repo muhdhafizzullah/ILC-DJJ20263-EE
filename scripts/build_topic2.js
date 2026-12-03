@@ -968,5 +968,5 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'topic2.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'topic2.html'), html, 'utf8');
 console.log('Generated topic2.html successfully.');

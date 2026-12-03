@@ -279,5 +279,5 @@ const html = `${getHead('Course Overview', extraCss)}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'index.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'index.html'), html, 'utf8');
 console.log('Generated index.html successfully.');

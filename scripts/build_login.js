@@ -543,5 +543,5 @@ const loginHtml = `<!DOCTYPE html>
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'login.html'), loginHtml, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'login.html'), loginHtml, 'utf8');
 console.log('Generated login.html (100% English, 3-Layer TAC + 60s Cooldown + Offline SHA-256 Fallback) successfully.');

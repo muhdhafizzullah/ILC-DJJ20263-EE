@@ -433,5 +433,5 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(__dirname, 'topic3.html'), html, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'topic3.html'), html, 'utf8');
 console.log('Generated topic3.html successfully.');

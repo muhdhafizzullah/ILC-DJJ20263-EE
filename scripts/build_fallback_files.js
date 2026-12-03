@@ -114,7 +114,7 @@ const topics = [
   }
 ];
 
-const outDir = path.join(__dirname, 'fallback-content');
+const outDir = path.join(__dirname, '..', 'fallback-content');
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
 topics.forEach(t => {
