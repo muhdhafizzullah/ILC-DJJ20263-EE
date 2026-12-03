@@ -4,6 +4,47 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Collapsible Left Sidebar (Topic Contents Hide / Expand)
+  const pageWrap = document.querySelector('.page-wrapper');
+  const sidebar = pageWrap ? pageWrap.querySelector('.sidebar') : null;
+  const contentArea = pageWrap ? pageWrap.querySelector('.content-area') : null;
+  if (pageWrap && sidebar && contentArea) {
+    const SIDEBAR_KEY = 'djj20263_sidebar_collapsed';
+    const titleEl = sidebar.querySelector('.sidebar-title');
+    const hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.className = 'sidebar-hide-btn';
+    hideBtn.setAttribute('aria-expanded', 'true');
+    hideBtn.title = 'Hide Topic Contents to expand reading area';
+    hideBtn.innerHTML = '&#x276E; Hide';
+    if (titleEl) titleEl.appendChild(hideBtn);
+
+    const expandBar = document.createElement('div');
+    expandBar.className = 'sidebar-expand-bar';
+    const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'sidebar-expand-btn';
+    expandBtn.setAttribute('aria-expanded', 'false');
+    expandBtn.title = 'Expand Topic Contents sidebar';
+    expandBtn.innerHTML = '&#9776; Show Topic Contents &#x276F;';
+    expandBar.appendChild(expandBtn);
+    contentArea.insertBefore(expandBar, contentArea.firstChild);
+
+    function setSidebarCollapsed(collapsed) {
+      pageWrap.classList.toggle('sidebar-collapsed', collapsed);
+      hideBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      expandBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (e) {}
+    }
+
+    hideBtn.addEventListener('click', () => setSidebarCollapsed(true));
+    expandBtn.addEventListener('click', () => setSidebarCollapsed(false));
+
+    try {
+      if (localStorage.getItem(SIDEBAR_KEY) === '1') setSidebarCollapsed(true);
+    } catch (e) {}
+  }
+
   // 1. Collapsible Sections
   const sectionHeaders = document.querySelectorAll('.section-header');
   sectionHeaders.forEach(header => {
