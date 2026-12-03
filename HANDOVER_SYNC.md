@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 12:51 (+08:00)  
-> **Latest Synced Commit:** Added Admin-only User Management (Add, Edit, Assign Role/Level, Suspend/Activate, Remove) in `lecturer_dashboard.html` & `google-sheets/Code.gs`, plus strict Admin/Staff RBAC check in `login.html` on `main`  
-> **Project Status:** ✅ Admin User CRUD & RBAC, Collapsible Sidebar UX, Clean Root Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 13:01 (+08:00)  
+> **Latest Synced Commit:** Renamed menu & page to **Admin Dashboard** (Admin-only gate in `auth.js` & `tracker.js`; regular Staff gets Course Content + Live Slides only; `JMHZ` keeps dual `admin,staff` roles) on `main`  
+> **Project Status:** ✅ Admin-Only Dashboard & User CRUD, Collapsible Sidebar UX, Clean Root Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 

@@ -88,10 +88,10 @@
     var allowed = false;
 
     if (isDashboardPage) {
-      if (isStaffOrAdmin(session)) {
+      if (isAdmin(session)) {
         allowed = true;
       } else {
-        window.location.replace(session ? 'index.html' : 'login.html#staff');
+        window.location.replace(session ? 'index.html' : 'login.html#admin');
       }
     } else {
       if (session && (session.matric || isStaffOrAdmin(session))) {

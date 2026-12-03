@@ -227,7 +227,7 @@ const loginHtml = `<!DOCTYPE html>
       <!-- STAFF / ADMIN SECTION (Lecturer Code JMHZ or Email + Offline SHA-256 Fallback) -->
       <div id="section-staff" class="role-section">
         <div class="staff-note" id="staff-role-desc">
-          <strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your <strong>Staff Code (JMHZ)</strong> or PMM email to access the Staff Dashboard &amp; Live Classroom Slides.
+          <strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your <strong>Staff Code</strong> or PMM email to access Course Content &amp; Live Classroom Slides.
         </div>
         <form id="page-staff-form">
           <div class="form-group">
@@ -298,11 +298,11 @@ const loginHtml = `<!DOCTYPE html>
           secStudent.classList.remove('active'); secStaff.classList.add('active');
           if (val === 'admin') {
             staffNameLabel.textContent = 'Admin Code or PMM Email (e.g., JMHZ)';
-            staffDesc.innerHTML = '<strong>👑 Course Administrator Mode:</strong> Full access to Staff Dashboard (Access Codes, Student Management, Password Reset) &amp; <strong>Live Classroom Slides (MQTT)</strong>.';
+            staffDesc.innerHTML = '<strong>👑 Course Administrator Mode:</strong> Full access to <strong>Admin Dashboard</strong> (Access Codes, Add/Edit/Remove Users &amp; Roles, Password Reset) &amp; <strong>Live Classroom Slides (MQTT)</strong>.';
             staffSubmitBtn.textContent = '👑 Login as Admin & Enter Course →';
           } else {
-            staffNameLabel.textContent = 'Staff Code or PMM Email (e.g., JMHZ)';
-            staffDesc.innerHTML = '<strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your <strong>Staff Code (JMHZ)</strong> or PMM email for Staff Dashboard &amp; <strong>Live Classroom Slides</strong>.';
+            staffNameLabel.textContent = 'Staff Code or PMM Email';
+            staffDesc.innerHTML = '<strong>🛡️ Staff / Lecturer Mode:</strong> Log in using your Staff Code or PMM email to access Course Content &amp; <strong>Live Classroom Slides (MQTT)</strong>.';
             staffSubmitBtn.textContent = '🛡️ Login as Staff & Enter Course →';
           }
         }
@@ -316,7 +316,10 @@ const loginHtml = `<!DOCTYPE html>
       const existing = EETTracker.getProfile();
       if (existing && (existing.role === 'admin' || existing.role === 'staff')) {
         banner.style.display = 'block';
-        banner.innerHTML = \`🛡️ Active session: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Course Hub</a> &bull; <a href="lecturer_dashboard.html" style="font-weight:700; color:#14304E;">Staff Dashboard</a> &bull; <a href="interactive_slides.html" style="font-weight:700; color:#14304E;">Live Slides &rarr;</a>\`;
+        const dashLink = existing.role === 'admin'
+          ? ' &bull; <a href="lecturer_dashboard.html" style="font-weight:700; color:#14304E;">Admin Dashboard</a>'
+          : '';
+        banner.innerHTML = \`🛡️ Active session: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Course Hub</a>\${dashLink} &bull; <a href="interactive_slides.html" style="font-weight:700; color:#14304E;">Live Slides &rarr;</a>\`;
       } else if (existing && existing.matric) {
         banner.style.display = 'block';
         banner.innerHTML = \`✓ Active session: <strong>\${existing.name} (\${existing.matric})</strong>. <a href="index.html" style="font-weight:700; color:#14304E;">Enter Course Hub &rarr;</a>\`;

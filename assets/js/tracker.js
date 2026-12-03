@@ -102,14 +102,18 @@ const EETTracker = (function() {
 
     const profile = getProfile();
     if (profile && (profile.role === 'admin' || profile.role === 'staff')) {
-      const badgeLabel = profile.role === 'admin' ? 'ADMIN' : 'STAFF';
+      const isAdminRole = profile.role === 'admin';
+      const badgeLabel = isAdminRole ? 'ADMIN' : 'STAFF';
+      const adminDashBtn = isAdminRole
+        ? '<a href="lecturer_dashboard.html" class="btn-auth-action" style="background:#16A34A; color:#FFFFFF; text-decoration:none; font-weight:700;">🛡️ Admin Dashboard</a>'
+        : '';
       bar.innerHTML = `
         <div class="student-info">
           <span style="background:#E0A526; color:#0B2A4A; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.78rem;">🛡️ ${badgeLabel}</span>
           <span class="student-badge-logged">${profile.name} (${profile.matric || 'JKM PMM'})</span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <a href="lecturer_dashboard.html" class="btn-auth-action" style="background:#16A34A; color:#FFFFFF; text-decoration:none; font-weight:700;">📊 Staff Dashboard</a>
+          ${adminDashBtn}
           <a href="interactive_slides.html" class="btn-auth-action" style="background:#E0A526; color:#0B2A4A; text-decoration:none; font-weight:700;">📡 Live Slides</a>
           <button type="button" class="btn-auth-action" id="btn-change-student">🚪 Logout</button>
         </div>

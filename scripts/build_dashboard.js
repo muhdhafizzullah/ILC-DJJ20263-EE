@@ -44,15 +44,15 @@ const extraCss = `
   @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
 `;
 
-const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
+const html = `${getHead('Admin Dashboard (Admin Only)', extraCss)}
 <body>
   ${getHeader('')}
 
   <main id="main-content" class="dash-wrap">
     <div class="topic-header">
-      <span class="topic-badge" id="dash-role-pill">🛡️ ADMIN &amp; STAFF ACCESS ONLY &bull; DJJ20263</span>
-      <h1 class="topic-title">📊 Staff Dashboard &amp; User Management</h1>
-      <p class="topic-meta">Manage dynamic class access codes, monitor registered students, manage user accounts &amp; role levels (Admin only), and track quiz &amp; topic progress directly from Google Sheets.</p>
+      <span class="topic-badge" id="dash-role-pill">🛡️ ADMIN ACCESS ONLY &bull; DJJ20263</span>
+      <h1 class="topic-title">📊 Admin Dashboard &amp; User Management</h1>
+      <p class="topic-meta">Restricted to Course Administrators. Manage dynamic class access codes, add/edit/remove users, assign user roles, and monitor quiz &amp; topic progress directly from Google Sheets.</p>
     </div>
 
     <!-- 4 Top KPI Cards -->
