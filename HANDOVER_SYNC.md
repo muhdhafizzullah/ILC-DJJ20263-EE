@@ -1,7 +1,7 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 13:02 (+08:00)  
-> **Latest Synced Commit:** Renamed menu & page to **Admin Dashboard** (Admin-only gate in `auth.js` & `tracker.js`; full Admin User CRUD & Role Assignment in `Code.gs` + `lecturer_dashboard.html`; regular Staff gets Course Content + Live Slides only; `JMHZ` keeps dual `admin,staff` roles) on `main`  
+> **Last Updated:** 2026-12-03 21:47 (+08:00)  
+> **Latest Synced Commit:** Updated `AGENTS.md` and `HANDOVER_SYNC.md` via `/learn` (added SVG engineering plot axes + `<= 40 px` QA plate-length filter, Mechanical-Diploma level & semantic HTML math guardrail, OneDrive-safe Git flag `-c windows.appendAtomically=false`, and latest local OneDrive workspace path) on `main`  
 > **Project Status:** ✅ Admin-Only Dashboard & User CRUD, Collapsible Sidebar UX, Clean `scripts/` Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
@@ -10,6 +10,7 @@
 
 | Item | Value |
 |---|---|
+| **Local Workspace Path (OneDrive)** | `C:\Users\emhzx\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC-DJJ20263-EET` |
 | **Live Website (GitHub Pages)** | `https://muhdhafizzullah.github.io/ILC-DJJ20263-EET/` |
 | **GitHub Repository** | `https://github.com/muhdhafizzullah/ILC-DJJ20263-EET.git` (`main` branch) |
 | **Live Google Apps Script (`/exec`)** | `https://script.google.com/macros/s/AKfycbzyqMinna8Q8riamGqnuskBXo4JR-19wZFWuN_zg6l734vY0aA67VH_0cldyS2kOUjA/exec` |
@@ -55,14 +56,14 @@
 3. **100% English ILC UI:** Keep all website UI text, diagnostics, quizzes, login, dashboard, and email templates in clean English (official names like *Politeknik Merlimau Melaka* and sheet tab `Rekod_Kemajuan_Kuiz` stay unchanged).
 4. **GitHub Pages Only:** Pure static HTML5/CSS3/Vanilla JS — no build frameworks, no Streamlit, no `vercel.json`, no `_headers`.
 5. **Keep Heavy Source Files Out of Git:** `materials/` (large `.pptx`, raw video, and local `materials/ebook/NOTA DJJ20263.pdf`) stays local/OneDrive only and is excluded from Git commits. Only lightweight web assets (`assets/slides/*.pdf`, `assets/video/*.mp4`, `assets/img/*`) are committed.
-6. **Always Rebuild & Run QA Before Pushing:**
+6. **Always Rebuild & Run QA Before Pushing (OneDrive-Safe Git on Windows):**
    ```powershell
    git pull origin main
    node scripts/build_all.js
    node scripts/quality_check.js   # Must report: Total failures: 0
    git add <changed-files>
-   git commit -m "your message"
-   git push origin main
+   git -c windows.appendAtomically=false commit -m "your message"
+   git -c windows.appendAtomically=false push origin main
    ```
 
 ---

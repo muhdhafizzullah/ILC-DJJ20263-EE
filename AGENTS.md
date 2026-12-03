@@ -19,13 +19,14 @@
 - **No wires shorting across plates:** Never draw a single continuous `<line>` across a DC battery or capacitor symbol. Split the wire into two segments terminating cleanly at the outer faces of the plates (verified automatically by `scripts/quality_check.js`).
 - **Orthogonal 90° closed-loop wiring:** Route circuit schematic wires strictly horizontally/vertically with clear junction nodes; avoid diagonal connecting wires.
 - **Shared SVG helpers:** Place reusable circuit topology SVGs (Series, Parallel, Series–Parallel, Parallel–Series) in `scripts/build_circuit_svgs.js` rather than duplicating inline SVG markup.
-- **Academic axes on waveform canvases:** All oscilloscope/waveform `<canvas>` plots (AC/DC, 3-phase, rectifier) must display labelled X-axis (time/angle with units) and Y-axis (voltage/current with zero-line and scale ticks).
+- **Academic axes on waveform & engineering plots:** All oscilloscope `<canvas>` plots (AC/DC, 3-phase, rectifier) and inline `<svg>` engineering curves (e.g., DOL vs Star–Delta current, VFD Affinity Laws) must display labelled X-axis and Y-axis with units, zero-line, and numeric scale ticks. When maintaining the plate-shorting check in `scripts/quality_check.js`, restrict perpendicular plate segments to `<= 40 px` so full-width chart gridlines do not trigger false positives.
 
 ## Content, Integrated Extensions & Search Index Hygiene
 
 - **Integrated Curriculum (No Extra Notes Nav Link):** Applied industrial extensions (3-Phase Star/Delta, PFC, DC vs AC R–C/R–L/R–L–C, 24-Topology Reference Studio, DOL vs Star–Delta, VFD & Affinity Laws, Electrical Protection, Malaysian Cable Sizing) live in `scripts/extra_notes_sections.js` and are embedded directly into Topics 1, 2, 3, and 5. Keep `circuits_lab.html` as a lightweight redirect directory without adding an `Extra Notes` top-nav link.
 - **Keep Search & QA in sync:** Whenever adding new sections or worked examples to any topic, also update `scripts/build_search_index.js` and add corresponding arithmetic verification checks to `scripts/quality_check.js`.
 - **100% English ILC UI & Zero Dummy Data:** Keep all website UI text, diagnostics (*"Why Doesn't This Work?"*), quizzes, and email templates in English (retain official names such as *Politeknik Merlimau Melaka* and sheet tab `Rekod_Kemajuan_Kuiz`). Never seed dummy student records/codes or plaintext passwords.
+- **Mechanical-Diploma Level & Semantic HTML Math:** Keep circuit theory and worked examples practical and field-oriented for Mechanical Engineering (DKM) students (Ohm's Law, Redraw & Reduce, Pythagoras, Affinity Laws — avoid heavy complex `j`-operator algebra). Format all equations using semantic HTML (`<var>`, `<sub>`, `<sup>`, `<span class="frac">`, HTML entities) with zero raw LaTeX delimiters (`\frac`, `\(`, `$$`).
 
 ## Google Apps Script & Admin Dashboard Contract
 
@@ -37,3 +38,4 @@
 
 - **Exclude raw `materials/` from Git:** Keep heavy source files (`.pptx`, raw media) in local/OneDrive `materials/` only. Copy only lightweight web-ready assets (`assets/slides/*.pdf`, `assets/video/*.mp4`, `assets/img/*`) into `assets/`.
 - **Update `HANDOVER_SYNC.md` after every push:** After completing changes and pushing to `origin main`, update `HANDOVER_SYNC.md` with the latest commit hash, summary of changes, and any pending items so work can resume seamlessly on any PC via `git pull origin main`.
+- **OneDrive-Safe Git Writes on Windows:** Because this workspace lives inside OneDrive, pass `-c windows.appendAtomically=false` to `git commit` and `git push` (or set it in local `.git/config`) to avoid `.git/logs/HEAD: Invalid argument` reflog errors.
