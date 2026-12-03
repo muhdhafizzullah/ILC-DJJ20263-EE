@@ -131,7 +131,20 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
                 <li><em>Closed-Loop:</em> Uses a feedback sensor to compare actual output against setpoint and automatically correct error (e.g., inverter air-conditioner, CNC servo axis, boiler temperature controller).</li>
               </ul>
             </li>
-            <li><strong>4.1.2 Engineering Diagrams:</strong> <em>Block diagram</em> (functional signal flow), <em>Schematic diagram</em> (electrical symbols &amp; connections), <em>Terminal diagram</em> (numbered terminal strip connections), <em>Layout/Wiring diagram</em> (physical panel placement &amp; wire routes), <em>Ladder diagram</em> (PLC rung-based control logic), and <em>Flowchart</em> (step-by-step algorithm).</li>
+            <li><strong>4.1.2 Engineering Control Diagrams:</strong></li>
+          </ul>
+          <div class="eet-table-wrap" style="margin:0.5rem 0 1rem;">
+            <table class="eet-table">
+              <thead><tr><th>Diagram Type</th><th>Definition</th><th>Purpose &amp; Advantages</th><th>Typical Application</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Block Diagram</strong></td><td>High-level functional blocks connected by directional arrows.</td><td>Shows overall signal/energy flow without wiring clutter; fast system understanding.</td><td>Control loop overview, system architecture.</td></tr>
+                <tr><td><strong>Schematic Diagram</strong></td><td>Standardised IEC/IEEE electrical symbols showing circuit logic &amp; connections.</td><td>Essential for circuit analysis, calculation, and fault troubleshooting.</td><td>PCB design, motor starter control circuits.</td></tr>
+                <tr><td><strong>Terminal Diagram</strong></td><td>Shows physical numbered terminals and wire/cable termination points.</td><td>Guides technicians exactly where to land cables; reduces wiring errors.</td><td>Control panels, PLC I/O terminal strips.</td></tr>
+                <tr><td><strong>Layout / Wiring Diagram</strong></td><td>Shows physical component placement and cable routing inside an enclosure or building.</td><td>Guides physical assembly, panel fabrication, and maintenance access.</td><td>Electrical floor plans, DB cabinets, PCB layout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
             <li><strong>4.1.3 Analogue vs Digital Signals:</strong> Analogue signals vary continuously over time (e.g., 0–10 V temperature sensor, 4–20 mA pressure loop). Digital signals take discrete binary states: Logic <strong>0 (LOW)</strong> and Logic <strong>1 (HIGH)</strong>—immune to small noise and ideal for microcontrollers/PLCs.</li>
           </ul>
 
@@ -149,6 +162,40 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
                 <tr><td><strong>XNOR</strong></td><td><em>Y = (A &oplus; B)&#773;</em></td><td>HIGH when inputs are EQUAL.</td><td><strong>1</strong>, 0, 0, <strong>1</strong></td></tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- Digital Logic Timing Diagram SVG (Aligned to eBook 4.1.5) -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 600 190" width="600" height="190" role="img" aria-label="Digital Logic Gate Timing Diagrams for AND, OR, and NOT">
+              <text x="300" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2A4A">Logic Gate Timing Diagram (Inputs A, B &rarr; AND, OR, NOT Outputs)</text>
+              <!-- Vertical time grid -->
+              <line x1="110" y1="28" x2="110" y2="176" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <line x1="220" y1="28" x2="220" y2="176" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <line x1="330" y1="28" x2="330" y2="176" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <line x1="440" y1="28" x2="440" y2="176" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <line x1="550" y1="28" x2="550" y2="176" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+              <!-- Input A: 0, 0, 1, 1 -->
+              <text x="98" y="47" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">Input A</text>
+              <polyline points="110,50 330,50 330,32 550,32" fill="none" stroke="#1E69AA" stroke-width="2.5"/>
+              <text x="165" y="46" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="275" y="46" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="385" y="46" text-anchor="middle" font-size="10" fill="#1E69AA" font-weight="700">1</text><text x="495" y="46" text-anchor="middle" font-size="10" fill="#1E69AA" font-weight="700">1</text>
+              <!-- Input B: 0, 1, 0, 1 -->
+              <text x="98" y="79" text-anchor="end" font-size="11.5" font-weight="800" fill="#0B2A4A">Input B</text>
+              <polyline points="110,82 220,82 220,64 330,64 330,82 440,82 440,64 550,64" fill="none" stroke="#1E69AA" stroke-width="2.5"/>
+              <text x="165" y="78" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="275" y="78" text-anchor="middle" font-size="10" fill="#1E69AA" font-weight="700">1</text><text x="385" y="78" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="495" y="78" text-anchor="middle" font-size="10" fill="#1E69AA" font-weight="700">1</text>
+              <!-- AND (A.B): 0, 0, 0, 1 -->
+              <text x="98" y="111" text-anchor="end" font-size="11.5" font-weight="800" fill="#166534">AND (A&middot;B)</text>
+              <polyline points="110,114 440,114 440,96 550,96" fill="none" stroke="#16A34A" stroke-width="2.5"/>
+              <text x="165" y="110" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="275" y="110" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="385" y="110" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="495" y="110" text-anchor="middle" font-size="10" fill="#166534" font-weight="700">1</text>
+              <!-- OR (A+B): 0, 1, 1, 1 -->
+              <text x="98" y="143" text-anchor="end" font-size="11.5" font-weight="800" fill="#B45309">OR (A+B)</text>
+              <polyline points="110,146 220,146 220,128 550,128" fill="none" stroke="#D97706" stroke-width="2.5"/>
+              <text x="165" y="142" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="275" y="142" text-anchor="middle" font-size="10" fill="#B45309" font-weight="700">1</text><text x="385" y="142" text-anchor="middle" font-size="10" fill="#B45309" font-weight="700">1</text><text x="495" y="142" text-anchor="middle" font-size="10" fill="#B45309" font-weight="700">1</text>
+              <!-- NOT A: 1, 1, 0, 0 -->
+              <text x="98" y="173" text-anchor="end" font-size="11.5" font-weight="800" fill="#C92A2A">NOT A</text>
+              <polyline points="110,158 330,158 330,176 550,176" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+              <text x="165" y="172" text-anchor="middle" font-size="10" fill="#C92A2A" font-weight="700">1</text><text x="275" y="172" text-anchor="middle" font-size="10" fill="#C92A2A" font-weight="700">1</text><text x="385" y="172" text-anchor="middle" font-size="10" fill="#475569">0</text><text x="495" y="172" text-anchor="middle" font-size="10" fill="#475569">0</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.0: Digital timing diagram showing how AND, OR, and NOT gate outputs respond over time to binary inputs A and B.</div>
           </div>
 
           <h3 style="color:#0B2A4A; margin:1rem 0 0.5rem;">4.1.5 Binary System &amp; Key Laws of Boolean Algebra</h3>
@@ -176,7 +223,22 @@ const html = `${getHead('Topic 4.0: Automation Control System')}
         <div class="section-body">
           <ul>
             <li><strong>4.2.1 Switches as Input Devices:</strong> Momentary push-buttons (Normally Open NO for Start, Normally Closed NC for Emergency Stop), toggle switches (SPST/SPDT), mechanical limit switches (end-of-travel detection), and selector switches.</li>
-            <li><strong>4.2.2 Sensors &amp; Transducers:</strong> A <em>transducer</em> converts one energy form into another; a <em>sensor</em> detects physical parameters (LM35/thermocouple for temperature, inductive proximity sensor for metal parts, ultrasonic for distance/level, LDR/photoelectric for light/object counting).</li>
+            <li><strong>4.2.2 Sensors &amp; Transducers:</strong> A <em>transducer</em> converts energy from one physical form into another (typically converting a physical quantity into an electrical signal). Common automation sensors:</li>
+          </ul>
+          <div class="eet-table-wrap" style="margin:0.5rem 0 1rem;">
+            <table class="eet-table">
+              <thead><tr><th>Sensor Type</th><th>Operating Principle &amp; Function</th><th>Industrial / Automation Use</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Proximity Sensor</strong></td><td>Detects presence of nearby objects without physical contact (inductive for metals, capacitive for non-metals).</td><td>Conveyor part counting, robotic gripper detection.</td></tr>
+                <tr><td><strong>Motion Sensor (PIR)</strong></td><td>Passive Infrared sensor detects changes in thermal infrared radiation when warm bodies move across its field of view.</td><td>Smart lighting, security &amp; workspace safety zones.</td></tr>
+                <tr><td><strong>Infrared (IR) Sensor</strong></td><td>Emits and/or detects invisible infrared radiation to sense obstacles, line tracking, or reflective targets.</td><td>Line-following robots, optical object counters.</td></tr>
+                <tr><td><strong>Pressure Sensor</strong></td><td>Converts fluid, gas, or pneumatic pressure into a proportional electrical signal (e.g., 4–20 mA or 0–10 V).</td><td>Hydraulic presses, pneumatic cylinders, boilers.</td></tr>
+                <tr><td><strong>Temperature Sensor</strong></td><td>Measures thermal changes using resistance/voltage shifts (e.g., LM35 IC, RTD PT100, Thermocouple).</td><td>HVAC control, motor winding overheat protection.</td></tr>
+                <tr><td><strong>Position Sensor</strong></td><td>Measures linear or angular displacement (e.g., rotary encoder, potentiometer, LVDT, Hall-effect sensor).</td><td>CNC axis feedback, servo motor angle control.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
             <li><strong>4.2.3 Interfacing Input-Output Modules:</strong>
               <ul>
                 <li><strong>(a) Transistor as Digital Switch:</strong> A microcontroller pin (~20 mA max) cannot drive a 12 V relay/motor directly. A small base current drives an NPN transistor into <em>saturation</em> (closed switch) or <em>cut-off</em> (open switch) to safely control the higher-current load, protected by a reverse flyback diode.</li>

@@ -112,7 +112,7 @@
                 <li><em>Diamagnetic</em> (copper, bismuth, water): weakly repelled (&mu;<sub>r</sub> slightly &lt; 1).</li>
               </ul>
             </li>
-            <li><strong>2.1.3 Electrostatic Charges:</strong> Stationary electric charges produce an electric field. <strong>Like charges repel</strong> (+/+ or &minus;/&minus;); <strong>unlike charges attract</strong> (+/&minus;). Electrostatic force follows Coulomb's Law: <em>F = k q<sub>1</sub>q<sub>2</sub> / r<sup>2</sup></em>. Used in capacitors, laser printers, and electrostatic paint spraying.</li>
+            <li><strong>2.1.3 Electrostatic Charges:</strong> Stationary electric charges produce an electric field (triboelectric charging when two insulating surfaces rub or separate). <strong>Like charges repel</strong> (+/+ or &minus;/&minus;); <strong>unlike charges attract</strong> (+/&minus;). Electrostatic discharge can attract dust/damage electronics or ignite flammable vapours; <em>neutralization</em> occurs when excess charge is safely discharged to ground. Force follows Coulomb's Law: <em>F = k q<sub>1</sub>q<sub>2</sub> / r<sup>2</sup></em>.</li>
           </ul>
         </div>
       </section>
@@ -168,6 +168,32 @@
               </tbody>
             </table>
           </div>
+
+          
+  <div class="worked-example" id="we-2-toroid">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Toroidal Iron Ring Magnetic Circuit (H, B, Flux & Reluctance) <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">A closed iron ring has a mean diameter of <strong>d = 20 cm</strong> and cross-sectional area <strong>A = 25 cm<sup>2</sup></strong>. It is wound uniformly with <strong>N = 400 turns</strong> carrying a DC current of <strong>I = 1.0 A</strong>. Given relative permeability <strong>&mu;<sub>r</sub> = 250</strong> (&mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup> H/m), calculate: (a) mean path length <em>l</em>, (b) magnetic field strength <em>H</em>, (c) flux density <em>B</em>, (d) total flux <em>&Phi;</em>, and (e) magnetic reluctance <em>S</em>.</div>
+      
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>d</em> = 20 cm = 0.20 m, <em>A</em> = 25 cm<sup>2</sup> = 25 &times; 10<sup>&minus;4</sup> m<sup>2</sup>, <em>N</em> = 400 turns, <em>I</em> = 1.0 A, <em>&mu;<sub>r</sub></em> = 250</div>
+          <div class="we-box"><strong>Required</strong>(a) <em>l</em> (m), (b) <em>H</em> (At/m), (c) <em>B</em> (T), (d) <em>&Phi;</em> (Wb), (e) <em>S</em> (At/Wb)</div>
+          <div class="we-box"><strong>Formula</strong><em>l = &pi; d</em> &nbsp;|&nbsp; <em>H = N I / l</em> &nbsp;|&nbsp; <em>B = &mu;<sub>0</sub> &mu;<sub>r</sub> H</em> &nbsp;|&nbsp; <em>&Phi; = B A</em> &nbsp;|&nbsp; <em>S = N I / &Phi;</em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          1. Mean length: <em>l</em> = &pi; &times; 0.20 = <strong>0.6283 m</strong><br>2. Field strength: <em>H</em> = (400 &times; 1.0) / 0.6283 = <strong>636.62 At/m</strong><br>3. Flux density: <em>B</em> = (4&pi; &times; 10<sup>&minus;7</sup>) &times; 250 &times; 636.62 = <strong>0.2000 T</strong> (Wb/m<sup>2</sup>)<br>4. Total flux: <em>&Phi;</em> = 0.2000 &times; (25 &times; 10<sup>&minus;4</sup>) = <strong>5.0 &times; 10<sup>&minus;4</sup> Wb = 0.50 mWb</strong><br>5. Reluctance: <em>S</em> = 400 / (5.0 &times; 10<sup>&minus;4</sup>) = <strong>800,000 At/Wb (8.0 &times; 10<sup>5</sup> At/Wb)</strong>
+        </div>
+        <div class="we-ans">Final Answer: l = 0.6283 m | H = 636.62 At/m | B = 0.20 T | &Phi; = 0.50 mWb | S = 8.0 &times; 10<sup>5</sup> At/Wb</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Always convert cm<sup>2</sup> to m<sup>2</sup> by multiplying by 10<sup>&minus;4</sup> (NOT 10<sup>&minus;2</sup>). High &mu;<sub>r</sub> silicon-steel cores keep reluctance S low so modest coil current produces strong magnetic flux.</div>
+      </div>
+    </div>
+  </div>
         </div>
       </section>
 

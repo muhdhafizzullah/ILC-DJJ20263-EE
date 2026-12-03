@@ -128,7 +128,23 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
           <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-1"><span>Mark as done</span></label>
         </div>
         <div class="section-body">
-          <p><strong>Electrical technology</strong> deals mainly with generating, transmitting, and converting high-power electrical energy (e.g., motors, transformers, distribution cables). <strong>Electronic technology</strong> controls low-power electron flow using semiconductor devices (e.g., diodes, transistors, integrated circuits) for signal processing and automation <span class="auth-badge badge-supp">Supplementary</span>.</p>
+          <p><strong>Electrical technology</strong> deals mainly with generating, transmitting, and converting high-power electrical energy (power stations, transmission lines, motors, transformers). <strong>Electronic technology</strong> studies and controls low-power electron flow using semiconductor devices (diodes, transistors, integrated circuits) for computation, communication, sensors, and control systems.</p>
+          <ul>
+            <li><strong>Two Types of Electricity:</strong> <em>Static electricity</em> (stationary charge with no continuous directional electron flow) vs. <em>Dynamic electricity</em> (continuous electron flow in a specific direction through a closed circuit).</li>
+            <li><strong>Common Electrical Energy Conversions:</strong> Light energy (lamp), Heat energy (iron/heater), Sound energy (radio/speaker), and Kinetic energy (electric motor).</li>
+          </ul>
+
+          <h3 style="color:#0B2A4A; margin:1.1rem 0 0.5rem;">Conductors, Insulators &amp; Semiconductors</h3>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead><tr><th>Material Class</th><th>Electrical Behaviour</th><th>Examples</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Conductor</strong></td><td>Allows electric current to flow easily due to abundant free electrons (very low resistivity &rho;).</td><td>Copper, Aluminium, Iron.</td></tr>
+                <tr><td><strong>Insulator</strong></td><td>Prevents electric current flow under normal conditions; valence electrons are tightly bound to atoms.</td><td>Rubber, PVC, Glass, Dry Air.</td></tr>
+                <tr><td><strong>Semiconductor</strong></td><td>Conductivity lies between a conductor and an insulator; has <strong>4 valence electrons</strong> and is used to fabricate electronic components.</td><td>Silicon (Si), Germanium (Ge).</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3 style="color:#0B2A4A; margin:1.1rem 0 0.5rem;">1.1.1 &amp; 1.1.2 Standard Components, Symbols &amp; Functions</h3>
           <div class="eet-table-wrap">
@@ -686,6 +702,33 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
               <div class="formula-math"><var>R</var><sub>S</sub> = <var>R</var><sub>1</sub> + <var>R</var><sub>2</sub> &nbsp;|&nbsp; <span class="frac"><span>1</span><span><var>R</var><sub>P</sub></span></span> = <span class="frac"><span>1</span><span><var>R</var><sub>1</sub></span></span> + <span class="frac"><span>1</span><span><var>R</var><sub>2</sub></span></span></div>
               <div class="formula-units">Series: same <em>I</em>, voltages add. Parallel: same <em>V</em>, currents add.</div>
             </div>
+          </div>
+
+          <!-- Ohm's Law V-I Linear Graph & V-I-R Triangle (Aligned to eBook 1.4.2) -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 600 185" width="600" height="185" role="img" aria-label="Ohms Law V-I Linear Graph and V-I-R Formula Triangle">
+              <!-- Left: V-I Graph -->
+              <text x="155" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2A4A">Ohm's Law Graph: V vs I (Constant R)</text>
+              <line x1="65" y1="150" x2="265" y2="150" stroke="#0B2A4A" stroke-width="2.2"/>
+              <line x1="65" y1="150" x2="65" y2="30" stroke="#0B2A4A" stroke-width="2.2"/>
+              <polygon points="265,146 274,150 265,154" fill="#0B2A4A"/>
+              <polygon points="61,34 65,25 69,34" fill="#0B2A4A"/>
+              <line x1="65" y1="150" x2="235" y2="48" stroke="#1E69AA" stroke-width="3"/>
+              <text x="180" y="72" font-size="11.5" font-weight="700" fill="#1E69AA">Slope = R (constant)</text>
+              <text x="48" y="38" text-anchor="end" font-size="11.5" font-weight="700" fill="#0B2A4A">V (V)</text>
+              <text x="265" y="168" text-anchor="end" font-size="11.5" font-weight="700" fill="#0B2A4A">I (A)</text>
+              <text x="60" y="164" text-anchor="end" font-size="10.5" fill="#4A5B70">0</text>
+              <!-- Right: V-I-R Triangle -->
+              <text x="455" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0B2A4A">Ohm's Law Memory Triangle</text>
+              <polygon points="455,34 375,154 535,154" fill="#EFF6FB" stroke="#0B2A4A" stroke-width="2.5"/>
+              <line x1="415" y1="94" x2="495" y2="94" stroke="#0B2A4A" stroke-width="2.2"/>
+              <line x1="455" y1="94" x2="455" y2="154" stroke="#0B2A4A" stroke-width="2.2"/>
+              <text x="455" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#C92A2A">V</text>
+              <text x="424" y="136" text-anchor="middle" font-size="22" font-weight="800" fill="#1E69AA">I</text>
+              <text x="486" y="136" text-anchor="middle" font-size="22" font-weight="800" fill="#166534">R</text>
+              <text x="455" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4A5B70">Cover one letter: V = I &times; R | I = V / R | R = V / I</text>
+            </svg>
+            <div class="diagram-caption">Figure 1.4: Linear V–I characteristic for an ohmic resistor (constant R &amp; temperature) and the V–I–R memory triangle.</div>
           </div>
 
           ${formatWorkedExample({

@@ -259,6 +259,34 @@ const EET_SEARCH_INDEX = [
     "keywords": "extra notes vfd inverter frequency drive affinity law cubic power energy saving cable sizing mm2 copper mcb"
   },
   {
+    "topic": "Extra Notes",
+    "title": "8. Fixed-Value Interactive Circuit Reference Studio (24 Topologies)",
+    "url": "circuits_lab.html#sec-calc",
+    "snippet": "Lecturer-locked preset reference examples for R, L, C, R-C, R-L, and R-L-C across Series, Parallel, Series-Parallel, and Parallel-Series with guided step-by-step reveal.",
+    "keywords": "extra notes fixed value reference studio 24 topologies r l c rc rl rlc series parallel guided steps"
+  },
+  {
+    "topic": "Extra Notes",
+    "title": "14. Paper-Work Photo Scanner (OCR) & Automated Feedback",
+    "url": "circuits_lab.html#sec-paper-check",
+    "snippet": "Capture/upload handwritten paper working, scan via client-side Tesseract.js OCR, receive automated lecturer feedback comments, and compare side-by-side.",
+    "keywords": "paper work photo scanner ocr tesseract handwritten feedback check"
+  },
+  {
+    "topic": "Topic 2.0",
+    "title": "2.2 Toroidal Iron Ring Magnetic Circuit (H, B, Flux & Reluctance)",
+    "url": "topic2.html#we-2-toroid",
+    "snippet": "Worked example calculating mean path length l = πd, field strength H = NI/l, flux density B = μ0μrH, flux Φ = BA, and reluctance S = NI/Φ.",
+    "keywords": "toroid iron ring magnetic circuit reluctance permeability flux density h b phi s"
+  },
+  {
+    "topic": "Topic 4.0",
+    "title": "4.1 Control Diagrams, Logic Timing Diagrams & 6 Sensor Types",
+    "url": "topic4.html#sec-4-1",
+    "snippet": "Block, Schematic, Terminal, and Layout/Wiring diagrams, AND/OR/NOT digital timing diagrams, and Proximity, PIR, IR, Pressure, Temperature, and Position sensors.",
+    "keywords": "terminal diagram layout wiring timing diagram proximity pir infrared pressure temperature position sensor"
+  },
+  {
     "topic": "Glossary",
     "title": "DJJ20263 Course Glossary (32 Terms)",
     "url": "glossary.html",

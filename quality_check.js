@@ -203,6 +203,14 @@ const i1Pfc = 30000 / (Math.sqrt(3) * 400 * 0.70), i2Pfc = 30000 / (Math.sqrt(3)
 check(Math.abs(qcPfc - 16.077) < 0.02 && Math.abs(i1Pfc - 61.859) < 0.02 && Math.abs(i2Pfc - 48.113) < 0.02, 'EN WE-C7 (PFC): Qc=16.08 kvar, I1=61.86 A -> I2=48.11 A');
 const nsVfd = (120 * 40) / 4, p2Vfd = 15 * Math.pow(40 / 50, 3), eSavedVfd = (15 - p2Vfd) * 300;
 check(Math.abs(nsVfd - 1200) < 1e-9 && Math.abs(p2Vfd - 7.68) < 1e-9 && Math.abs(eSavedVfd - 2196) < 1e-9, 'EN WE-C8 (VFD): Ns2=1200 rpm, P2=7.68 kW, Saved=2196 kWh/mo');
+// Topic 2 Toroidal Iron Ring Worked Example (eBook 2.2.6 aligned)
+const lTor = Math.PI * 0.20, hTor = (400 * 1.0) / lTor, bTor = 4 * Math.PI * 1e-7 * 250 * hTor, phiTor = bTor * 25e-4, sTor = 400 / phiTor;
+check(Math.abs(bTor - 0.20) < 1e-9 && Math.abs(phiTor - 5e-4) < 1e-12 && Math.abs(sTor - 8e5) < 1e-6, 'T2 WE-Toroid: B=0.20 T, Phi=0.50 mWb, S=8.0e5 At/Wb');
+// Fixed-Value Reference Studio (24 combinations) & OCR Photo Scanner
+const { REF_CASES } = require('./build_ref_studio_data');
+check(Object.keys(REF_CASES).length === 24, 'Fixed-Value Circuit Reference Studio contains all 24 combinations (6 types x 4 topologies)');
+const calcCheckerSrc = fs.readFileSync(path.join(__dirname, 'assets', 'js', 'calc-checker.js'), 'utf8');
+check(calcCheckerSrc.includes('scanPaperPhoto') && calcCheckerSrc.includes('tesseract.js'), 'calc-checker.js integrates Tesseract.js OCR photo scanner');
 
 console.log('\n=== SUMMARY ===');
 console.log(`Total failures: ${failures}`);

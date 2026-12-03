@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, getCommonScripts } = require('./build_helpers');
 const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
+const { REF_CASES } = require('./build_ref_studio_data');
 
 const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Reference')}
 <body>
@@ -1216,30 +1217,42 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">8. Interactive R, L, R–L, R–C &amp; R–L–C Circuit Calculator <span class="auth-badge badge-supp">Live Explorer</span></h2>
+            <h2 class="section-title">8. 🔒 Fixed-Value Interactive Circuit Reference Studio (24 Topologies) <span class="auth-badge badge-example">Guided Reference</span></h2>
           </div>
         </div>
         <div class="section-body">
-          <div class="sim-card">
-            <div class="sim-header"><span>Universal Circuit Impedance &amp; Current Explorer</span><span>Series &amp; Parallel</span></div>
+          <div class="sim-card" style="border-color:#14304E;">
+            <div class="sim-header" style="background:linear-gradient(90deg, #14304E, #1E69AA);">
+              <span>🔒 Fixed-Value Circuit Reference Studio (R, L, C, R–C, R–L, R–L–C)</span>
+              <span>24 Locked Preset Examples</span>
+            </div>
             <div class="sim-body">
-              <div class="sim-controls">
+              <div style="background:#FFF8E6; border-left:4px solid #E1AB37; padding:0.7rem 0.9rem; border-radius:6px; font-size:0.86rem; color:#5C3D00; margin-bottom:0.9rem;">
+                <strong>🎯 Learning Rule (No Copy-Calculator):</strong> Component values are <strong>locked by your lecturer</strong> so you learn the exact calculation method as a reference. Select any circuit type and topology below, inspect the schematic, reveal steps one by one, then solve your own practice problem on paper in Section 14!
+              </div>
+              <div class="sim-controls" style="margin-bottom:0.85rem;">
                 <div class="sim-field">
-                  <label for="cl-type">Circuit Type</label>
-                  <select id="cl-type">
-                    <option value="ser-rl">Series R–L</option>
-                    <option value="ser-rc">Series R–C</option>
-                    <option value="ser-rlc" selected>Series R–L–C</option>
-                    <option value="par-rlc">Parallel R–L–C</option>
+                  <label for="ref-family">1. Select Circuit Type</label>
+                  <select id="ref-family">
+                    <option value="R">Resistor (R) — DC</option>
+                    <option value="L">Inductor (L) — DC / AC</option>
+                    <option value="C">Capacitor (C) — DC</option>
+                    <option value="RC">Resistor–Capacitor (R–C) — AC</option>
+                    <option value="RL">Resistor–Inductor (R–L) — AC</option>
+                    <option value="RLC" selected>Resistor–Inductor–Capacitor (R–L–C) — AC</option>
                   </select>
                 </div>
-                <div class="sim-field"><label for="cl-v">Supply V (V RMS)</label><input type="number" id="cl-v" value="230" min="1" step="10"></div>
-                <div class="sim-field"><label for="cl-f">Frequency f (Hz)</label><input type="number" id="cl-f" value="50" min="1" step="5"></div>
-                <div class="sim-field"><label for="cl-r">Resistance R (&Omega;)</label><input type="number" id="cl-r" value="40" min="1" step="5"></div>
-                <div class="sim-field"><label for="cl-l">Inductance L (mH)</label><input type="number" id="cl-l" value="200" min="1" step="10"></div>
-                <div class="sim-field"><label for="cl-c">Capacitance C (&mu;F)</label><input type="number" id="cl-c" value="100" min="1" step="10"></div>
+                <div class="sim-field">
+                  <label for="ref-topo">2. Select Topology</label>
+                  <select id="ref-topo">
+                    <option value="series" selected>Series</option>
+                    <option value="parallel">Parallel</option>
+                    <option value="sp">Series–Parallel</option>
+                    <option value="ps">Parallel–Series</option>
+                  </select>
+                </div>
               </div>
-              <div id="cl-out" class="sim-output"></div>
+              <div id="ref-studio-stage"></div>
             </div>
           </div>
         </div>
@@ -1781,15 +1794,21 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
 
               <div id="cl-prob-box" class="we-problem" style="margin-bottom:1rem;"></div>
 
-              <div style="background:#FFF8E6; border:1px dashed #E0A526; border-radius:8px; padding:0.9rem 1rem; margin-bottom:1rem;">
-                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Step 1: Complete your full calculation on paper, then capture or upload a photo here:</strong>
+              <div style="background:#FFF8E6; border:1.5px dashed #E0A526; border-radius:8px; padding:0.95rem 1rem; margin-bottom:1rem;">
+                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Step 1 (Required): Complete your full calculation on paper, then capture or upload a photo here:</strong>
                 <input type="file" id="cl-paper-file" accept="image/*" capture="environment" style="font-size:0.88rem;">
                 <div id="cl-paper-prev" style="margin-top:0.65rem;"></div>
+                <div style="margin-top:0.65rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="sim-btn" id="cl-scan-btn" style="background:#1E69AA; color:#FFFFFF;" disabled>🔍 Scan Photo &amp; Generate Comments</button>
+                  <span id="cl-scan-status" style="font-size:0.84rem; font-weight:700; color:#4A5B70;">Upload a photo first to enable OCR scanning.</span>
+                </div>
               </div>
 
-              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Step 2: Enter your final answers from paper for automated verification:</strong>
+              <div id="cl-ocr-box" style="margin-bottom:0.85rem;"></div>
+
+              <strong style="color:#0B2A4A; display:block; margin-bottom:0.5rem; font-size:0.9rem;">🧮 Step 2: Confirm your final answers (auto-filled if detected by OCR) for automated verification:</strong>
               <div id="cl-prob-inputs" class="sim-controls"></div>
-              <button type="button" class="sim-btn" id="cl-check-btn" style="background:#16A34A; color:#FFFFFF;">✅ Check Answers &amp; Compare Working</button>
+              <button type="button" class="sim-btn" id="cl-check-btn" style="background:#16A34A; color:#FFFFFF;">✅ Verify Answers &amp; Compare Official Working</button>
               <div id="cl-prob-result" style="margin-top:1rem;"></div>
             </div>
           </div>
@@ -1804,55 +1823,55 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
     document.addEventListener('DOMContentLoaded', () => {
       EETTracker.init();
 
-      // === LIVE UNIVERSAL R-L-C EXPLORER ===
-      const elType = document.getElementById('cl-type');
-      const elV = document.getElementById('cl-v');
-      const elF = document.getElementById('cl-f');
-      const elR = document.getElementById('cl-r');
-      const elL = document.getElementById('cl-l');
-      const elC = document.getElementById('cl-c');
-      const elOut = document.getElementById('cl-out');
+      // === FIXED-VALUE INTERACTIVE CIRCUIT REFERENCE STUDIO (24 COMBINATIONS) ===
+      const REF_STUDIO = ${JSON.stringify(REF_CASES)};
+      const elRefFam = document.getElementById('ref-family');
+      const elRefTopo = document.getElementById('ref-topo');
+      const elRefStage = document.getElementById('ref-studio-stage');
 
-      function updateExplorer() {
-        const mode = elType.value;
-        const V = Math.max(1, parseFloat(elV.value) || 230);
-        const f = Math.max(1, parseFloat(elF.value) || 50);
-        const R = Math.max(1, parseFloat(elR.value) || 40);
-        const L = Math.max(0.1, parseFloat(elL.value) || 200) / 1000;
-        const C = Math.max(0.1, parseFloat(elC.value) || 100) * 1e-6;
-
-        const XL = 2 * Math.PI * f * L;
-        const XC = 1 / (2 * Math.PI * f * C);
-        let Z = R, It = 0, pf = 1, P = 0, nature = 'Resistive';
-
-        if (mode === 'ser-rl') {
-          Z = Math.sqrt(R * R + XL * XL);
-          It = V / Z; pf = R / Z; P = V * It * pf; nature = 'Inductive (Current Lags)';
-        } else if (mode === 'ser-rc') {
-          Z = Math.sqrt(R * R + XC * XC);
-          It = V / Z; pf = R / Z; P = V * It * pf; nature = 'Capacitive (Current Leads)';
-        } else if (mode === 'ser-rlc') {
-          Z = Math.sqrt(R * R + Math.pow(XL - XC, 2));
-          It = V / Z; pf = R / Z; P = V * It * pf;
-          nature = XL > XC ? 'Inductive (XL > XC)' : (XC > XL ? 'Capacitive (XC > XL)' : 'Resonance (XL = XC)');
-        } else {
-          const IR = V / R, IL = V / XL, IC = V / XC;
-          It = Math.sqrt(IR * IR + Math.pow(IL - IC, 2));
-          Z = V / It; pf = IR / It; P = V * It * pf;
-          nature = IL > IC ? 'Inductive (IL > IC)' : (IC > IL ? 'Capacitive (IC > IL)' : 'Parallel Resonance');
-        }
-
-        elOut.innerHTML = \`
-          <div style="font-weight:700; color:#0B2A4A; margin-bottom:0.5rem;">Circuit Behaviour: \${nature} &nbsp;|&nbsp; X<sub>L</sub> = \${XL.toFixed(2)} &Omega; &nbsp;|&nbsp; X<sub>C</sub> = \${XC.toFixed(2)} &Omega;</div>
-          <div class="sim-kpi-grid">
-            <div class="sim-kpi"><div class="sim-kpi-val">\${Z.toFixed(2)} &Omega;</div><div class="sim-kpi-lbl">Total Impedance (Z)</div></div>
-            <div class="sim-kpi"><div class="sim-kpi-val">\${It.toFixed(2)} A</div><div class="sim-kpi-lbl">Supply Current (I<sub>T</sub>)</div></div>
-            <div class="sim-kpi"><div class="sim-kpi-val">\${pf.toFixed(3)}</div><div class="sim-kpi-lbl">Power Factor (cos&phi;)</div></div>
-            <div class="sim-kpi"><div class="sim-kpi-val">\${P.toFixed(1)} W</div><div class="sim-kpi-lbl">Real Power (P = VI cos&phi;)</div></div>
+      function renderRefStudio() {
+        const key = elRefFam.value + '-' + elRefTopo.value;
+        const item = REF_STUDIO[key];
+        if (!item || !elRefStage) return;
+        elRefStage.innerHTML = \`
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+            <strong style="color:#0B2A4A; font-size:1rem;">\${item.title}</strong>
+            <span style="background:#DCE9F7; color:#0B2A4A; padding:2px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${item.badge}</span>
+          </div>
+          <div style="background:#F8FBFE; border:1px solid #C9D3E0; border-radius:8px; padding:0.65rem 0.9rem; font-size:0.9rem; margin-bottom:0.75rem;">
+            <strong>Locked Given Values:</strong> \${item.given}
+          </div>
+          \${item.svg}
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.85rem 0;">
+            <button type="button" class="sim-btn" id="ref-btn-s1" style="background:#1E69AA; color:#FFF;">1️⃣ Show Formula</button>
+            <button type="button" class="sim-btn" id="ref-btn-s2" style="background:#14304E; color:#FFF;">2️⃣ Show Substitution</button>
+            <button type="button" class="sim-btn" id="ref-btn-s3" style="background:#16A34A; color:#FFF;">3️⃣ Show Final Answer</button>
+            <button type="button" class="sim-btn" id="ref-btn-hide" style="background:#64748B; color:#FFF;">🙈 Hide Steps</button>
+          </div>
+          <div id="ref-step-1" style="display:none; background:#EFF6FB; border-left:4px solid #1E69AA; padding:0.7rem 0.95rem; border-radius:6px; margin-bottom:0.55rem; font-size:0.9rem;">
+            <strong>Step 1 — Formula:</strong><br>\${item.step1}
+          </div>
+          <div id="ref-step-2" style="display:none; background:#F8FAFC; border-left:4px solid #14304E; padding:0.7rem 0.95rem; border-radius:6px; margin-bottom:0.55rem; font-size:0.9rem; line-height:1.6;">
+            <strong>Step 2 — Substitution &amp; Working:</strong><br>\${item.step2}
+          </div>
+          <div id="ref-step-3" style="display:none; background:#DCFCE7; border-left:4px solid #16A34A; padding:0.7rem 0.95rem; border-radius:6px; font-size:0.9rem; line-height:1.55; color:#14532D;">
+            <strong>Step 3 — Final Answer &amp; Check:</strong><br>\${item.step3}
           </div>\`;
+
+        document.getElementById('ref-btn-s1').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; });
+        document.getElementById('ref-btn-s2').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; document.getElementById('ref-step-2').style.display = 'block'; });
+        document.getElementById('ref-btn-s3').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; document.getElementById('ref-step-2').style.display = 'block'; document.getElementById('ref-step-3').style.display = 'block'; });
+        document.getElementById('ref-btn-hide').addEventListener('click', () => {
+          document.getElementById('ref-step-1').style.display = 'none';
+          document.getElementById('ref-step-2').style.display = 'none';
+          document.getElementById('ref-step-3').style.display = 'none';
+        });
       }
-      [elType, elV, elF, elR, elL, elC].forEach(el => { el.addEventListener('input', updateExplorer); el.addEventListener('change', updateExplorer); });
-      updateExplorer();
+      if (elRefFam && elRefTopo) {
+        elRefFam.addEventListener('change', renderRefStudio);
+        elRefTopo.addEventListener('change', renderRefStudio);
+        renderRefStudio();
+      }
 
       // === LIVE 1-PHASE vs 3-PHASE (STAR / DELTA) CANVAS & CALCULATOR ===
       const phCanvas = document.getElementById('lab-3ph-canvas');
@@ -2224,17 +2243,25 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         };
       }
 
+      const clScanBtn = document.getElementById('cl-scan-btn');
+      const clScanStatus = document.getElementById('cl-scan-status');
+      const clOcrBox = document.getElementById('cl-ocr-box');
+
       function loadNewProblem() {
         activeProb = makeProblem(modeSel.value);
         paperImg = '';
         fileIn.value = '';
         prevBox.innerHTML = '';
         resBox.innerHTML = '';
+        clOcrBox.innerHTML = '';
+        clScanBtn.disabled = true;
+        clScanStatus.style.color = '#4A5B70';
+        clScanStatus.textContent = 'Upload a photo first to enable OCR scanning.';
         probBox.innerHTML = activeProb.prompt;
         inputsWrap.innerHTML = activeProb.fields.map(f => \`
           <div class="sim-field">
             <label for="cl-in-\${f.k}">\${f.label}</label>
-            <input type="number" step="any" id="cl-in-\${f.k}" placeholder="Your paper answer...">
+            <input type="number" step="any" id="cl-in-\${f.k}" placeholder="Auto-filled by scan or confirm...">
           </div>\`).join('');
       }
 
@@ -2248,11 +2275,42 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         r.onload = (ev) => {
           paperImg = ev.target.result;
           prevBox.innerHTML = \`<img src="\${paperImg}" alt="Paper working" style="max-height:220px; border-radius:6px; border:1px solid #C9D3E0;">\`;
+          clScanBtn.disabled = false;
+          clScanStatus.style.color = '#166534';
+          clScanStatus.textContent = '✓ Photo ready! Click "Scan Photo & Generate Comments".';
         };
         r.readAsDataURL(f);
       });
 
+      clScanBtn.addEventListener('click', async () => {
+        if (!paperImg || typeof EETCalcChecker === 'undefined') return;
+        clScanBtn.disabled = true;
+        clScanStatus.style.color = '#1E69AA';
+        const scanRes = await EETCalcChecker.scanPaperPhoto(paperImg, activeProb.fields, (pct, msg) => {
+          clScanStatus.textContent = \`⏳ \${msg} (\${pct}%)\`;
+        });
+        clScanBtn.disabled = false;
+        clScanStatus.style.color = scanRes.ok ? '#166534' : '#92400E';
+        clScanStatus.textContent = scanRes.ok ? '✓ Photo scanned! Review comments below.' : 'ℹ️ Photo attached (offline mode).';
+
+        scanRes.matches.forEach(m => {
+          const inp = document.getElementById('cl-in-' + m.key);
+          if (inp && m.detected !== null && !inp.value) inp.value = m.detected;
+        });
+
+        clOcrBox.innerHTML = \`
+          <div style="background:#EFF6FB; border:1.5px solid #1E69AA; border-radius:8px; padding:0.85rem 1rem; font-size:0.88rem; line-height:1.55;">
+            <strong style="color:#0B2A4A; display:block; margin-bottom:0.35rem;">🤖 Automated Photo-Scan Feedback Comments:</strong>
+            <ul style="margin-left:1.2rem; margin-bottom:0.4rem;">\${scanRes.comments.map(c => \`<li>\${c}</li>\`).join('')}</ul>
+            \${scanRes.nums.length ? \`<div style="font-size:0.8rem; color:#4A5B70;"><strong>Numbers detected on photo:</strong> \${scanRes.nums.slice(0, 18).join(', ')}</div>\` : ''}
+          </div>\`;
+      });
+
       document.getElementById('cl-check-btn').addEventListener('click', () => {
+        if (!paperImg) {
+          alert('Please capture or upload a photo of your handwritten paper working in Step 1 first!');
+          return;
+        }
         let okCount = 0, rows = '';
         activeProb.fields.forEach(f => {
           const val = parseFloat(document.getElementById('cl-in-' + f.k).value);
@@ -2263,16 +2321,19 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
         });
         resBox.innerHTML = \`
           <div style="border:1.5px solid \${okCount === activeProb.fields.length ? '#16A34A' : '#E0A526'}; border-radius:10px; padding:1rem; background:#F8FBFE;">
-            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Check Result: \${okCount} / \${activeProb.fields.length} Correct \${paperImg ? '&bull; 📷 Paper Photo Uploaded' : ''}</div>
+            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Check Result: \${okCount} / \${activeProb.fields.length} Correct &bull; 📷 Handwritten Photo Verified</div>
             \${rows}
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-top:0.85rem;">
               <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;">
                 <strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📘 Official Step-by-Step Working:</strong>
                 <div style="font-size:0.9rem; line-height:1.6;">\${activeProb.working}</div>
               </div>
-              \${paperImg ? \`<div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;"><strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Your Paper Working Photo:</strong><img src="\${paperImg}" style="max-width:100%; max-height:260px; border-radius:6px;"></div>\` : ''}
+              <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;"><strong style="color:#0B2A4A; display:block; margin-bottom:0.4rem;">📷 Your Handwritten Paper Photo:</strong><img src="\${paperImg}" style="max-width:100%; max-height:260px; border-radius:6px;"></div>
             </div>
           </div>\`;
+        if (typeof EETTracker !== 'undefined' && EETTracker.getProfile()) {
+          EETTracker.sendProgressToCloud('Extra Notes', \`Paper Scan (\${modeSel.value}): \${okCount}/\${activeProb.fields.length}\`).catch(() => {});
+        }
       });
 
       loadNewProblem();

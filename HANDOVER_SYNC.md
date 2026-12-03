@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 11:08 (+08:00)  
-> **Latest Synced Commit:** `daff3da` (plus repo URL update) on `main`  
-> **Project Status:** ✅ 100% Standardized with ILC DJJ40352, Extra Notes & 4 Industrial Topics Added, `AGENTS.md` Updated, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 11:39 (+08:00)  
+> **Latest Synced Commit:** eBook alignment + 24-Topology Fixed-Value Reference Studio + Tesseract.js OCR Photo Scanner on `main`  
+> **Project Status:** ✅ 100% Aligned with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 
@@ -28,7 +28,7 @@
 - `topic3.html` (`build_topic3.js`) — Official 3.1–3.4 + Animated 3-Phase Induction Motor Canvas Lab + Slip Calculator + Paper-Work Auto-Checker + 10-Q Quiz + Official Topic 3 PDF bar.
 - `topic4.html` (`build_topic4.js`) — Official 4.1–4.4 + Interactive Logic Gate Simulator + H-Bridge Q1–Q4 Motor Driver Lab + Paper-Work Auto-Checker + 10-Q Quiz + Official Topic 4 PDF bar.
 - `topic5.html` (`build_topic5.js`) — Official 5.1–5.3 (no fabricated lab sheets) + 4-Band Resistor Colour Code Decoder & DMM Safety Trainer + Paper-Work Auto-Checker + 10-Q Quiz + Official Topic 5 PDF bar.
-- `circuits_lab.html` (`build_circuits_lab.js` + `build_circuit_svgs.js`) — **Extra Notes**: Practical 4-topology notes & SVG schematics (R, L, C, RC, RL, RLC), DC vs AC R-C/R-L/R-L-C guide, Single-Phase vs Three-Phase (**Star Y & Delta Δ**) with academic X/Y axes, **4 Industrial Field Topics** (Power Factor Correction, Protection & Earthing, DOL vs Star-Delta Starters, VFD & Cable Sizing), 14+ worked examples, and Paper-Work Auto-Checker.
+- `circuits_lab.html` (`build_circuits_lab.js` + `build_circuit_svgs.js` + `build_ref_studio_data.js`) — **Extra Notes**: Practical 4-topology notes & SVG schematics (R, L, C, RC, RL, RLC), DC vs AC R-C/R-L/R-L-C guide, **🔒 Fixed-Value Interactive Circuit Reference Studio (24 locked preset combinations — anti-copy guided reference)**, Single-Phase vs Three-Phase (**Star Y & Delta Δ**) with academic X/Y axes, **4 Industrial Field Topics** (PFC, Protection/Earthing, DOL vs Star-Delta, VFD & Cable Sizing), and **📸 Photo-Scan OCR Paper Working Checker (Tesseract.js)**.
 - `glossary.html` (`build_glossary.js`) — 32 searchable EET terms.
 - `login.html` (`build_login.js`) — 100% English Unified Role Dropdown (`Student` / `Staff` / `Admin`), 3-Layer Registration (live `verify_code` before TAC + 60s resend cooldown + 6-digit Email TAC), Self-Service Password Reset (+ 60s cooldown), `?api=` auto-sync banner, and Online + Offline SHA-256 fallback for Admin/Staff.
 - `lecturer_dashboard.html` (`build_dashboard.js`) — 100% English Admin/Staff-only dashboard, 4 KPI cards (students & student classes only), Google Sheets URL + `🔄 Reload All Data` + `🔗 Copy Student Registration Link`, dynamic `Access_Codes` manager (`datetime-local`), **separate `studentsTbody` (Students Only) & `staffTbody` (Admin & Staff)** tables, Quiz/Progress search & CSV export, and 1-click Copy `Code.gs`.
