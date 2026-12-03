@@ -333,8 +333,9 @@ const html = `${getHead('Topic 5.0: Practical & Laboratory Skills')}
       </section>
 
       <div class="ref-box">
-        <h3>Topic 5.0 References (APA 7th Edition)</h3>
+        <h3>Topic 5.0 Sources &amp; References (APA 7th Edition)</h3>
         <ol>
+          <li>Department of Mechanical Engineering, Politeknik Merlimau Melaka. (2025). <em>DJJ20263 Electrical and Electronic Technology — Official Signed Course Outline (04.08.2025)</em>.</li>
           <li>Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
           <li>Floyd, T. L., &amp; Buchla, D. M. (2021). <em>Principles of Electric Circuits: Conventional Current</em> (10th ed.). Pearson Education (US).</li>
         </ol>

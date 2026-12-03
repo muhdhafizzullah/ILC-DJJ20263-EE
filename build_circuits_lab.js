@@ -1814,6 +1814,18 @@ const html = `${getHead('Extra Notes: Applied Electrical Circuits & Field Refere
           </div>
         </div>
       </section>
+
+      <div class="ref-box">
+        <h3>Extra Notes Sources &amp; References (APA 7th Edition)</h3>
+        <ol>
+          <li>Aizura Abu Bakar, &amp; Nor Hamidah Yatim. (2025). <em>Electrical &amp; Electronic Technology (DJJ20263 Course Notes)</em>. Department of Mechanical Engineering (JKM), Politeknik Merlimau Melaka.</li>
+          <li>Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
+          <li>Floyd, T. L., &amp; Buchla, D. M. (2021). <em>Principles of Electric Circuits: Conventional Current</em> (10th ed.). Pearson Education (US).</li>
+          <li>Hambley, A. R. (2019). <em>Electrical Engineering: Principles &amp; Applications</em> (7th ed.). Pearson Education Limited.</li>
+          <li>Suruhanjaya Tenaga (Energy Commission Malaysia). <em>MS IEC 60364: Electrical Installations of Buildings</em> &amp; <em>IEC 60445 Cable Colour Code</em>.</li>
+          <li>Tenaga Nasional Berhad (TNB). <em>Electricity Supply Application Handbook (ESAH) &amp; Industrial Power Factor Surcharge Guidelines</em>.</li>
+        </ol>
+      </div>
     </main>
   </div>
 

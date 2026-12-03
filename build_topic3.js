@@ -409,8 +409,10 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
       </section>
 
       <div class="ref-box">
-        <h3>Topic 3.0 References (APA 7th Edition)</h3>
+        <h3>Topic 3.0 Sources &amp; References (APA 7th Edition)</h3>
         <ol>
+          <li>Aizura Abu Bakar, &amp; Nor Hamidah Yatim. (2025). <em>Electrical &amp; Electronic Technology (DJJ20263 Course Notes, Chapter 3: Motor and Generator)</em>. Department of Mechanical Engineering (JKM), Politeknik Merlimau Melaka.</li>
+          <li>Department of Mechanical Engineering, Politeknik Merlimau Melaka. (2025). <em>DJJ20263 Electrical and Electronic Technology — Official Signed Course Outline (04.08.2025)</em>.</li>
           <li>Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
           <li>Hambley, A. R. (2019). <em>Electrical Engineering: Principles &amp; Applications</em> (7th ed.). Pearson Education Limited.</li>
         </ol>

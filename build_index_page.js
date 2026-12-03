@@ -235,13 +235,16 @@ const html = `${getHead('Course Overview', extraCss)}
     <section class="hub-panel">
       <h2>Official References &amp; Lecturer Review Notes</h2>
       <div class="ref-box" style="margin-top:0;">
-        <h3>Official Course Outline References (APA 7th Edition) <span class="auth-badge badge-official">Official Syllabus</span></h3>
+        <h3>Official Course Outline &amp; E-Book References (APA 7th Edition) <span class="auth-badge badge-official">Official Sources</span></h3>
         <ol>
-          <li><strong>Main:</strong> Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
+          <li><strong>Course Notes (PMM E-Book):</strong> Aizura Abu Bakar, &amp; Nor Hamidah Yatim. (2025). <em>Electrical &amp; Electronic Technology (DJJ20263 Course Notes)</em>. Department of Mechanical Engineering (JKM), Politeknik Merlimau Melaka.</li>
+          <li><strong>Official Syllabus:</strong> Department of Mechanical Engineering, Politeknik Merlimau Melaka. (2025). <em>DJJ20263 Electrical and Electronic Technology — Signed Course Outline (Dated 04.08.2025)</em>.</li>
+          <li><strong>Main Textbook:</strong> Bird, J. (2022). <em>Bird's Electrical Circuit Theory and Technology</em> (7th ed.). Taylor &amp; Francis.</li>
           <li><strong>Additional:</strong> Floyd, T. L., &amp; Buchla, D. M. (2021). <em>Principles of Electric Circuits: Conventional Current</em> (10th ed.). Pearson Education (US).</li>
           <li><strong>Additional:</strong> Bird, J. (2021). <em>Bird's Electrical and Electronic Principles and Technology</em> (7th ed.). Routledge. <em>[Review note: Publisher copyright record shows 2022; verify before formal citation.]</em></li>
           <li><strong>Additional:</strong> Hambley, A. R. (2019). <em>Electrical Engineering: Principles &amp; Applications</em> (7th ed.). Pearson Education Limited.</li>
           <li><strong>Additional:</strong> Wang, M. (2019). <em>Understandable Electric Circuits: Key concepts</em> (2nd ed.). Institution of Engineering and Technology. <em>[Review note: Verify edition details online before citing.]</em></li>
+          <li><strong>Malaysian Standards:</strong> Suruhanjaya Tenaga (Energy Commission Malaysia) — <em>MS IEC 60038 / MS IEC 60364 / IEC 60445 Cable Colour Code</em> &amp; Tenaga Nasional Berhad (TNB) Grid &amp; Tariff Guidelines.</li>
         </ol>
       </div>
 
