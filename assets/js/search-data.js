@@ -217,60 +217,67 @@ const EET_SEARCH_INDEX = [
     "keywords": "extra notes rl circuit series parallel series-parallel parallel-series inductive reactance xl lagging power factor impedance"
   },
   {
-    "topic": "Extra Notes",
-    "title": "7. R-L-C Circuits: Series, Parallel, Series-Parallel & Parallel-Series",
-    "url": "circuits_lab.html#sec-rlc-circuits",
-    "snippet": "AC R-L-C impedance Z, resonance, net reactance XL-XC, power factor correction, 4-topology SVG schematics, and 4 worked examples.",
-    "keywords": "extra notes rlc circuit series parallel series-parallel parallel-series resonance power factor correction xl xc impedance"
-  },
-  {
-    "topic": "Extra Notes",
-    "title": "9. Single-Phase vs Three-Phase (Star Y & Delta Δ) Waveforms & Power",
-    "url": "circuits_lab.html#sec-3phase",
+    "topic": "Topic 1.0",
+    "title": "1.5 Single-Phase vs Three-Phase (Star Y & Delta Δ) Waveforms & Power",
+    "url": "topic1.html#sec-3phase",
     "snippet": "Single-phase 230 V vs 3-phase 400 V Star (Y) and Delta (Δ) connections, 120° displaced waveforms, line vs phase voltage/current, and 3-phase power calculations.",
-    "keywords": "extra notes three phase 3 phase single phase star wye delta 400v 230v 120 degree waveform power"
+    "keywords": "three phase 3 phase single phase star wye delta 400v 230v 120 degree waveform power"
   },
   {
-    "topic": "Extra Notes",
-    "title": "10. Power Factor Correction (PFC) & TNB Industrial Tariff",
-    "url": "circuits_lab.html#sec-pfc",
+    "topic": "Topic 1.0",
+    "title": "1.6 Power Factor Correction (PFC) & TNB Industrial Tariff",
+    "url": "topic1.html#sec-pfc",
     "snippet": "Power triangle (kW, kvar, kVA), TNB 0.85 PF surcharge penalty, capacitor bank sizing Qc = P(tan φ1 - tan φ2), and 3-phase line current reduction.",
-    "keywords": "extra notes power factor correction pfc capacitor bank kvar kva tnb penalty tariff power triangle"
+    "keywords": "power factor correction pfc capacitor bank kvar kva tnb penalty tariff power triangle"
   },
   {
-    "topic": "Extra Notes",
-    "title": "11. Electrical Protection: Fuse, MCB, MCCB, RCCB & Earthing",
-    "url": "circuits_lab.html#sec-protection",
-    "snippet": "Workshop Distribution Board (DB) protection chain: Main Switch, 30 mA / 100 mA RCCB/ELCB, MCB Type B/C/D, Thermal Overload Relay, and Protective Earthing (PE).",
-    "keywords": "extra notes protection fuse mcb mccb rccb elcb earthing grounding pe distribution board db 30ma safety"
+    "topic": "Topic 2.0",
+    "title": "2.5 DC vs AC Behaviour & AC Impedance (R-C, R-L & R-L-C)",
+    "url": "topic2.html#sec-dc-vs-ac",
+    "snippet": "How capacitors and inductors behave in DC steady state vs AC 50 Hz, capacitive reactance XC, inductive reactance XL, and impedance Z.",
+    "keywords": "dc vs ac behaviour rc rl rlc reactance impedance xl xc 50hz"
   },
   {
-    "topic": "Extra Notes",
-    "title": "12. Industrial Motor Starters: DOL vs Star–Delta (Y–Δ)",
-    "url": "circuits_lab.html#sec-starters",
-    "snippet": "Induction motor inrush current (6x-8x FLC), DOL vs Star-Delta starting current and torque curves (1/3 reduction), 3-contactor sequence, and overload relay setting (0.58 FLC).",
-    "keywords": "extra notes motor starter dol direct on line star delta inrush current contactor thermal overload relay flc"
+    "topic": "Topic 2.0",
+    "title": "2.7–2.9 R-C, R-L & R-L-C Circuits (4 Topologies & 12 Examples)",
+    "url": "topic2.html#sec-rc-circuits",
+    "snippet": "AC R-C, R-L, and R-L-C circuits across Series, Parallel, Series-Parallel, and Parallel-Series with publication-grade SVG schematics and 12 worked examples.",
+    "keywords": "rc rl rlc circuit series parallel series-parallel parallel-series resonance impedance worked examples"
   },
   {
-    "topic": "Extra Notes",
-    "title": "13. Variable Frequency Drive (VFD) Basics & Cable Sizing Guide",
-    "url": "circuits_lab.html#sec-vfd-cables",
-    "snippet": "VFD 3-stage architecture (Rectifier, DC Bus, IGBT PWM), V/f ratio, centrifugal pump/fan Affinity Laws (P ∝ N³), energy savings, and Malaysian copper cable sizing table.",
-    "keywords": "extra notes vfd inverter frequency drive affinity law cubic power energy saving cable sizing mm2 copper mcb"
-  },
-  {
-    "topic": "Extra Notes",
-    "title": "8. Fixed-Value Interactive Circuit Reference Studio (24 Topologies)",
-    "url": "circuits_lab.html#sec-calc",
+    "topic": "Topic 2.0",
+    "title": "2.10 Fixed-Value Interactive Circuit Reference Studio (24 Topologies)",
+    "url": "topic2.html#sec-live-calc",
     "snippet": "Lecturer-locked preset reference examples for R, L, C, R-C, R-L, and R-L-C across Series, Parallel, Series-Parallel, and Parallel-Series with guided step-by-step reveal.",
-    "keywords": "extra notes fixed value reference studio 24 topologies r l c rc rl rlc series parallel guided steps"
+    "keywords": "fixed value reference studio 24 topologies r l c rc rl rlc series parallel guided steps"
   },
   {
-    "topic": "Extra Notes",
-    "title": "14. Paper-Work Photo Scanner (OCR) & Automated Feedback",
-    "url": "circuits_lab.html#sec-paper-check",
-    "snippet": "Capture/upload handwritten paper working, scan via client-side Tesseract.js OCR, receive automated lecturer feedback comments, and compare side-by-side.",
-    "keywords": "paper work photo scanner ocr tesseract handwritten feedback check"
+    "topic": "Topic 3.0",
+    "title": "3.5 Industrial Motor Starters: DOL vs Star–Delta (Y–Δ)",
+    "url": "topic3.html#sec-starters",
+    "snippet": "Induction motor inrush current (6x-8x FLC), DOL vs Star-Delta starting current and torque curves (1/3 reduction), 3-contactor sequence, and overload relay setting (0.58 FLC).",
+    "keywords": "motor starter dol direct on line star delta inrush current contactor thermal overload relay flc"
+  },
+  {
+    "topic": "Topic 3.0",
+    "title": "3.6 Variable Frequency Drive (VFD) Basics & Affinity Laws",
+    "url": "topic3.html#sec-vfd",
+    "snippet": "VFD 3-stage architecture (Rectifier, DC Bus, IGBT PWM), V/f ratio, centrifugal pump/fan Affinity Laws (P ∝ N³), and energy savings.",
+    "keywords": "vfd inverter frequency drive affinity law cubic power energy saving"
+  },
+  {
+    "topic": "Topic 5.0",
+    "title": "5.4 Electrical Protection: Fuse, MCB, MCCB, RCCB & Earthing",
+    "url": "topic5.html#sec-protection",
+    "snippet": "Workshop Distribution Board (DB) protection chain: Main Switch, 30 mA / 100 mA RCCB/ELCB, MCB Type B/C/D, Thermal Overload Relay, and Protective Earthing (PE).",
+    "keywords": "protection fuse mcb mccb rccb elcb earthing grounding pe distribution board db 30ma safety"
+  },
+  {
+    "topic": "Topic 5.0",
+    "title": "5.5 Malaysian Copper Cable Sizing Guide (MS IEC 60364)",
+    "url": "topic5.html#sec-cable-sizing",
+    "snippet": "Standard Malaysian copper cable cross-sectional sizes (1.5 to 10 mm²), MCB ratings, current capacity, and 4% voltage drop guideline.",
+    "keywords": "cable sizing mm2 copper mcb ms iec 60364 voltage drop workshop wiring"
   },
   {
     "topic": "Topic 2.0",

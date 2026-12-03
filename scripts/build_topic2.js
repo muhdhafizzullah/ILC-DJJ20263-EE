@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
+const { topic2Html } = require('./extra_notes_sections');
+const { REF_CASES } = require('./build_ref_studio_data');
 
 const topic2Quiz = [
   {
@@ -109,6 +111,9 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-4" class="section-chk" data-topic="2" data-section="sec-2-4"><a href="#sec-2-4" class="toc-link">2.4 Inductance, Capacitors &amp; Transformers</a></div></li>
         <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-inductor" class="toc-link">&rdsh; 2.4.7A Inductor (L) Circuits (4 Types)</a></div></li>
         <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-2-4-capacitor" class="toc-link">&rdsh; 2.4.7B Capacitor (C) Circuits (4 Types)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-dc-vs-ac" class="toc-link">2.5 DC vs AC Behaviour (R–C, R–L, R–L–C)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-rc-circuits" class="toc-link">2.7–2.9 R–C, R–L &amp; R–L–C (4 Topologies)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-live-calc" class="toc-link">2.10 🔒 Fixed-Value Reference Studio (24)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-sim" class="section-chk" data-topic="2" data-section="sec-2-sim"><a href="#sec-2-sim" class="toc-link">⚡ Interactive Transformer Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-2-quiz" class="section-chk" data-topic="2" data-section="sec-2-quiz"><a href="#sec-2-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -928,6 +933,8 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
         </div>
       </section>
 
+      ${topic2Html}
+
       <!-- QUIZ -->
       <section id="sec-2-quiz" class="topic-section open">
         <div class="section-header">
@@ -963,6 +970,54 @@ const html = `${getHead('Topic 2.0: Electromagnetisms and Electrostatic')}
       EETTracker.init('2');
       EETQuiz.init('2', topic2QuizData);
       EETCalcChecker.init(2);
+
+      // Fixed-Value Interactive Circuit Reference Studio (24 Topologies)
+      const REF_STUDIO = ${JSON.stringify(REF_CASES)};
+      const elRefFam = document.getElementById('ref-family');
+      const elRefTopo = document.getElementById('ref-topo');
+      const elRefStage = document.getElementById('ref-studio-stage');
+      function renderRefStudio() {
+        if (!elRefFam || !elRefTopo || !elRefStage) return;
+        const item = REF_STUDIO[elRefFam.value + '-' + elRefTopo.value];
+        if (!item) return;
+        elRefStage.innerHTML = \`
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+            <strong style="color:#0B2A4A; font-size:1rem;">\${item.title}</strong>
+            <span style="background:#DCE9F7; color:#0B2A4A; padding:2px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">\${item.badge}</span>
+          </div>
+          <div style="background:#F8FBFE; border:1px solid #C9D3E0; border-radius:8px; padding:0.65rem 0.9rem; font-size:0.9rem; margin-bottom:0.75rem;">
+            <strong>Locked Given Values:</strong> \${item.given}
+          </div>
+          \${item.svg}
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.85rem 0;">
+            <button type="button" class="sim-btn" id="ref-btn-s1" style="background:#1E69AA; color:#FFF;">1️⃣ Show Formula</button>
+            <button type="button" class="sim-btn" id="ref-btn-s2" style="background:#14304E; color:#FFF;">2️⃣ Show Substitution</button>
+            <button type="button" class="sim-btn" id="ref-btn-s3" style="background:#16A34A; color:#FFF;">3️⃣ Show Final Answer</button>
+            <button type="button" class="sim-btn" id="ref-btn-hide" style="background:#64748B; color:#FFF;">🙈 Hide Steps</button>
+          </div>
+          <div id="ref-step-1" style="display:none; background:#EFF6FB; border-left:4px solid #1E69AA; padding:0.7rem 0.95rem; border-radius:6px; margin-bottom:0.55rem; font-size:0.9rem;">
+            <strong>Step 1 — Formula:</strong><br>\${item.step1}
+          </div>
+          <div id="ref-step-2" style="display:none; background:#F8FAFC; border-left:4px solid #14304E; padding:0.7rem 0.95rem; border-radius:6px; margin-bottom:0.55rem; font-size:0.9rem; line-height:1.6;">
+            <strong>Step 2 — Substitution &amp; Working:</strong><br>\${item.step2}
+          </div>
+          <div id="ref-step-3" style="display:none; background:#DCFCE7; border-left:4px solid #16A34A; padding:0.7rem 0.95rem; border-radius:6px; font-size:0.9rem; line-height:1.55; color:#14532D;">
+            <strong>Step 3 — Final Answer &amp; Check:</strong><br>\${item.step3}
+          </div>\`;
+        document.getElementById('ref-btn-s1').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; });
+        document.getElementById('ref-btn-s2').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; document.getElementById('ref-step-2').style.display = 'block'; });
+        document.getElementById('ref-btn-s3').addEventListener('click', () => { document.getElementById('ref-step-1').style.display = 'block'; document.getElementById('ref-step-2').style.display = 'block'; document.getElementById('ref-step-3').style.display = 'block'; });
+        document.getElementById('ref-btn-hide').addEventListener('click', () => {
+          document.getElementById('ref-step-1').style.display = 'none';
+          document.getElementById('ref-step-2').style.display = 'none';
+          document.getElementById('ref-step-3').style.display = 'none';
+        });
+      }
+      if (elRefFam && elRefTopo) {
+        elRefFam.addEventListener('change', renderRefStudio);
+        elRefTopo.addEventListener('change', renderRefStudio);
+        renderRefStudio();
+      }
     });
   </script>
 </body>

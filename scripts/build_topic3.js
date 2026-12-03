@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
+const { topic3Html } = require('./extra_notes_sections');
 
 const topic3Quiz = [
   {
@@ -106,6 +107,8 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-2" class="section-chk" data-topic="3" data-section="sec-3-2"><a href="#sec-3-2" class="toc-link">3.2 Basic Machine Components</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-3" class="section-chk" data-topic="3" data-section="sec-3-3"><a href="#sec-3-3" class="toc-link">3.3 Operating Principles, Fleming's Rules &amp; DC vs AC</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-4" class="section-chk" data-topic="3" data-section="sec-3-4"><a href="#sec-3-4" class="toc-link">3.4 Synchronous Speed, Slip, Rotor Speed &amp; Frequency</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-starters" class="toc-link">3.5 Motor Starters: DOL vs Star–Delta (Y–&Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-vfd" class="toc-link">3.6 Variable Frequency Drive (VFD) &amp; Affinity Laws</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-sim" class="section-chk" data-topic="3" data-section="sec-3-sim"><a href="#sec-3-sim" class="toc-link">⚡ Induction Motor Slip &amp; Speed Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-3-quiz" class="section-chk" data-topic="3" data-section="sec-3-quiz"><a href="#sec-3-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -392,6 +395,8 @@ const html = `${getHead('Topic 3.0: Motor & Generator')}
           <div id="calc-checker-3"></div>
         </div>
       </section>
+
+      ${topic3Html}
 
       <!-- QUIZ -->
       <section id="sec-3-quiz" class="topic-section open">

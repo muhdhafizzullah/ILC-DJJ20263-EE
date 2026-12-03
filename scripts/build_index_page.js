@@ -154,18 +154,11 @@ const html = `${getHead('Course Overview', extraCss)}
       <a href="topic5.html" class="topic-card">
         <div class="card-top"><span class="card-badge">Topic 5.0</span><span class="card-weeks">W3, W6–W9, W11 • Practical</span></div>
         <div class="card-heading">Practical &amp; Laboratory Skills</div>
-        <div class="card-summary">Lab safety &amp; SOP, multimeter, DC supply, oscilloscope &amp; breadboard operation, data collection, graph plotting, measurement uncertainty, and CLO3 independent laboratory report writing.</div>
+        <div class="card-summary">Lab safety &amp; SOP, electrical protection (Fuse/MCB/RCCB/Earthing), Malaysian copper cable sizing, multimeter/oscilloscope operation, measurement uncertainty, and CLO3 report writing.</div>
         <div class="card-progress-wrap">
           <div class="card-prog-row"><span>Progress</span><span id="hub-pct-5">0%</span></div>
           <div class="card-prog-bg"><div class="card-prog-fill" id="hub-bar-5"></div></div>
         </div>
-      </a>
-
-      <a href="circuits_lab.html" class="topic-card" style="background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%); border-color:#93C5FD;">
-        <div class="card-top"><span class="card-badge" style="background:#DBEAFE; color:#1E3A8A; border-color:#60A5FA;">Extra Notes</span><span class="card-weeks">Field &amp; Applied Topics</span></div>
-        <div class="card-heading">Extra Notes: Applied Circuits &amp; Industrial Power</div>
-        <div class="card-summary">Essential real-world topics beyond the core syllabus for mechanical engineers: DC vs AC behaviour, AC R–C/R–L/R–L–C impedance, Single-Phase vs 3-Phase (Star Y / Delta &Delta;) waveforms, interactive explorers, and expandable field notes.</div>
-        <div style="font-size:0.85rem; font-weight:700; color:#1F5FA8; margin-top:auto;">Open Extra Notes &rarr;</div>
       </a>
 
       <a href="glossary.html" class="topic-card" style="background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);">

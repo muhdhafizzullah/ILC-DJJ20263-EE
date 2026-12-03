@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
+const { topic5Html } = require('./extra_notes_sections');
 
 const topic5Quiz = [
   {
@@ -105,6 +106,8 @@ const html = `${getHead('Topic 5.0: Practical & Laboratory Skills')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-1" class="section-chk" data-topic="5" data-section="sec-5-1"><a href="#sec-5-1" class="toc-link">5.1 Lab Safety &amp; Organising Experiments (SOP)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-2" class="section-chk" data-topic="5" data-section="sec-5-2"><a href="#sec-5-2" class="toc-link">5.2 Data Gathering, Graphs &amp; Uncertainty</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-3" class="section-chk" data-topic="5" data-section="sec-5-3"><a href="#sec-5-3" class="toc-link">5.3 Laboratory Equipment Operation</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-protection" class="toc-link">5.4 Electrical Protection: Fuse, MCB, RCCB &amp; Earthing</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-cable-sizing" class="toc-link">5.5 Malaysian Copper Cable Sizing Guide</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-report" class="section-chk" data-topic="5" data-section="sec-5-report"><a href="#sec-5-report" class="toc-link">📄 CLO3 Laboratory Report Guide</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-quiz" class="section-chk" data-topic="5" data-section="sec-5-quiz"><a href="#sec-5-quiz" class="toc-link">📝 Lab Skills Quiz (10 Qs)</a></div></li>
       </ul>
@@ -316,6 +319,8 @@ const html = `${getHead('Topic 5.0: Practical & Laboratory Skills')}
           </ol>
         </div>
       </section>
+
+      ${topic5Html}
 
       <!-- QUIZ -->
       <section id="sec-5-quiz" class="topic-section open">

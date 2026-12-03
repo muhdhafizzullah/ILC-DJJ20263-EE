@@ -40,7 +40,6 @@
         <li><a href="topic3.html" class="">Topic 3: Motor &amp; Gen</a></li>
         <li><a href="topic4.html" class="">Topic 4: Automation</a></li>
         <li><a href="topic5.html" class="">Topic 5: Practical</a></li>
-        <li><a href="circuits_lab.html" class="" style="color:#7DD3FC; font-weight:700;">📘 Extra Notes</a></li>
         <li><a href="interactive_slides.html" style="color:#E1AB37; font-weight:700;">📡 Live Slides</a></li>
         <li><a href="glossary.html" class="">Glossary</a></li>
         <li><a href="login.html" style="color:#93C5FD; font-weight:700;">🔐 Login Portal</a></li>
@@ -71,6 +70,8 @@
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-3" class="section-chk" data-topic="1" data-section="sec-1-3"><a href="#sec-1-3" class="toc-link">1.3 Direct Current (DC) &amp; Alternate Current (AC)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-4" class="section-chk" data-topic="1" data-section="sec-1-4"><a href="#sec-1-4" class="toc-link">1.4 Fundamental Quantities, Ohm's Law &amp; Circuits</a></div></li>
         <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-1-4-resistor-circuits" class="toc-link">&rdsh; 1.4.4 Resistor Circuits (4 Types)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">1.5 Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-pfc" class="toc-link">1.6 Power Factor Correction (PFC) &amp; TNB Tariff</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-sim" class="section-chk" data-topic="1" data-section="sec-1-sim"><a href="#sec-1-sim" class="toc-link">⚡ Interactive Circuit &amp; Energy Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-quiz" class="section-chk" data-topic="1" data-section="sec-1-quiz"><a href="#sec-1-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -1378,6 +1379,227 @@
         </div>
       </section>
 
+      <section id="sec-3phase" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">1.5 Single-Phase vs Three-Phase: Star (Y) &amp; Delta (&Delta;) Connections <span class="auth-badge badge-official">Syllabus 1.2.3 &amp; 1.3.1</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p><strong>Single-Phase (1-&phi;, 230 V, 50 Hz):</strong> Uses 1 Live (L) + 1 Neutral (N) + Earth (PE) for homes, lighting, and light loads. <strong>Three-Phase (3-&phi;, 400 V, 50 Hz):</strong> Uses three alternating voltages (L1, L2, L3) displaced by <strong>120&deg;</strong> for smooth, high-efficiency industrial power delivery and self-starting 3-phase motors.</p>
+
+          <!-- Star (Y) vs Delta (Δ) SVG Diagram -->
+          <div class="diagram-frame">
+            <svg viewBox="0 0 660 225" width="660" height="225" role="img" aria-label="Star (Y) and Delta Three-Phase Connection Diagrams">
+              <!-- STAR (Y) -->
+              <rect x="10" y="10" width="310" height="205" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="165" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">STAR (Y / Wye) Connection</text>
+              <!-- Center Neutral -->
+              <circle cx="165" cy="122" r="5" fill="#0B2A4A"/>
+              <text x="176" y="126" font-size="11" font-weight="700" fill="#0B2A4A">N (Neutral)</text>
+              <!-- 3 legs -->
+              <line x1="165" y1="122" x2="165" y2="55" stroke="#B91C1C" stroke-width="3.5"/>
+              <line x1="165" y1="122" x2="98" y2="162" stroke="#D97706" stroke-width="3.5"/>
+              <line x1="165" y1="122" x2="232" y2="162" stroke="#1F5FA8" stroke-width="3.5"/>
+              <circle cx="165" cy="55" r="4" fill="#B91C1C"/><text x="174" y="58" font-size="11" font-weight="700" fill="#B91C1C">L1 (Brown/Red)</text>
+              <circle cx="98" cy="162" r="4" fill="#D97706"/><text x="32" y="176" font-size="11" font-weight="700" fill="#B45309">L2 (Black/Yel)</text>
+              <circle cx="232" cy="162" r="4" fill="#1F5FA8"/><text x="238" y="176" font-size="11" font-weight="700" fill="#1F5FA8">L3 (Grey/Blue)</text>
+              <text x="165" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2A4A">V_L = &radic;3 &times; V_P  (400 V / 230 V)  |  I_L = I_P</text>
+
+              <!-- DELTA (Δ) -->
+              <rect x="340" y="10" width="310" height="205" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="495" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">DELTA (&Delta;) Connection</text>
+              <!-- Triangle -->
+              <line x1="495" y1="56" x2="425" y2="162" stroke="#B91C1C" stroke-width="3.5"/>
+              <line x1="425" y1="162" x2="565" y2="162" stroke="#D97706" stroke-width="3.5"/>
+              <line x1="565" y1="162" x2="495" y2="56" stroke="#1F5FA8" stroke-width="3.5"/>
+              <circle cx="495" cy="56" r="4.5" fill="#0B2A4A"/><text x="506" y="59" font-size="11" font-weight="700" fill="#0B2A4A">L1</text>
+              <circle cx="425" cy="162" r="4.5" fill="#0B2A4A"/><text x="404" y="176" font-size="11" font-weight="700" fill="#0B2A4A">L2</text>
+              <circle cx="565" cy="162" r="4.5" fill="#0B2A4A"/><text x="574" y="176" font-size="11" font-weight="700" fill="#0B2A4A">L3</text>
+              <text x="495" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6675">No Neutral Wire</text>
+              <text x="495" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2A4A">V_L = V_P  (400 V)  |  I_L = &radic;3 &times; I_P</text>
+            </svg>
+            <div class="diagram-caption">Figure C.3: Three-Phase Star (Y) connection (with Neutral point N) vs Delta (&Delta;) closed-loop connection.</div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Star (Y) Formulas</div>
+              <div class="formula-math"><var>V</var><sub>L</sub> = &radic;3 <var>V</var><sub>P</sub> &nbsp;|&nbsp; <var>I</var><sub>L</sub> = <var>I</var><sub>P</sub></div>
+              <div class="formula-units">In Malaysia: <em>V<sub>P</sub> = 400 / &radic;3 = 230.9 V</em> (~230 V domestic).</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Delta (&Delta;) Formulas</div>
+              <div class="formula-math"><var>V</var><sub>L</sub> = <var>V</var><sub>P</sub> &nbsp;|&nbsp; <var>I</var><sub>L</sub> = &radic;3 <var>I</var><sub>P</sub></div>
+              <div class="formula-units">Each winding gets full 400 V &rarr; 3&times; higher power than same load in Star!</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">3-Phase Total Power (Both Y &amp; &Delta;)</div>
+              <div class="formula-math"><var>P</var> = &radic;3 <var>V</var><sub>L</sub> <var>I</var><sub>L</sub> cos&phi;</div>
+              <div class="formula-units">Apparent: <em>S = &radic;3 V<sub>L</sub> I<sub>L</sub></em> (VA) | Reactive: <em>Q = &radic;3 V<sub>L</sub> I<sub>L</sub> sin&phi;</em> (var).</div>
+            </div>
+          </div>
+
+          <!-- Interactive 1-Phase vs 3-Phase (Star / Delta) Waveform & Calculator -->
+          <div class="sim-card">
+            <div class="sim-header"><span>⚡ Interactive Single-Phase vs Three-Phase (Star Y / Delta &Delta;) Lab</span><span>Live 120&deg; Waveforms + Power</span></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="sim-field">
+                  <label for="ph-mode">System &amp; Connection</label>
+                  <select id="ph-mode">
+                    <option value="1ph">Single-Phase (1-&phi;, 230 V)</option>
+                    <option value="star" selected>Three-Phase STAR (Y) — 400 V Line</option>
+                    <option value="delta">Three-Phase DELTA (&Delta;) — 400 V Line</option>
+                  </select>
+                </div>
+                <div class="sim-field"><label for="ph-vl">Supply Line Voltage V<sub>L</sub> (V RMS)</label><input type="number" id="ph-vl" value="400" min="10" step="10"></div>
+                <div class="sim-field"><label for="ph-zp">Load Impedance per Phase Z<sub>P</sub> (&Omega;)</label><input type="number" id="ph-zp" value="20" min="1" step="2"></div>
+                <div class="sim-field"><label for="ph-pf">Power Factor (cos&phi;)</label><input type="number" id="ph-pf" value="0.85" min="0.1" max="1" step="0.05"></div>
+              </div>
+              <div style="border-radius:8px; overflow:hidden; border:1px solid #334155; background:#0F172A; margin-bottom:0.85rem;">
+                <canvas id="lab-3ph-canvas" width="760" height="320" style="width:100%; height:auto; display:block;"></canvas>
+              </div>
+              <div id="lab-3ph-out" class="sim-output"></div>
+            </div>
+          </div>
+
+          
+  <div class="worked-example" id="we-c-6">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Three-Phase Star (Y) vs Delta (Δ) Balanced Load (400 V Malaysia Supply) <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">Three identical coils each of impedance Z<sub>P</sub> = 20 &Omega; and power factor 0.80 lagging are connected to a 400 V, 50 Hz 3-phase supply. Calculate the Line Current I<sub>L</sub> and Total Real Power P when connected in (a) Star (Y), and (b) Delta (&Delta;).</div>
+      
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>V<sub>L</sub></em> = 400 V, <em>Z<sub>P</sub></em> = 20 &Omega;, <em>cos&phi;</em> = 0.80</div>
+          <div class="we-box"><strong>Required</strong>(a) Star <em>I<sub>L</sub></em> &amp; <em>P</em>, (b) Delta <em>I<sub>L</sub></em> &amp; <em>P</em></div>
+          <div class="we-box"><strong>Formula</strong>Star: <em>V<sub>P</sub> = V<sub>L</sub>/&radic;3</em>, <em>I<sub>L</sub> = I<sub>P</sub> = V<sub>P</sub>/Z<sub>P</sub></em><br>Delta: <em>V<sub>P</sub> = V<sub>L</sub></em>, <em>I<sub>P</sub> = V<sub>P</sub>/Z<sub>P</sub></em>, <em>I<sub>L</sub> = &radic;3 I<sub>P</sub></em><br>Power: <em>P = &radic;3 V<sub>L</sub> I<sub>L</sub> cos&phi;</em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          <strong>(a) Star (Y):</strong><br>&bull; <em>V<sub>P</sub></em> = 400 / &radic;3 = 230.94 V &rarr; <em>I<sub>L</sub> = I<sub>P</sub></em> = 230.94 / 20 = <strong>11.55 A</strong><br>&bull; <em>P<sub>Y</sub></em> = &radic;3 &times; 400 &times; 11.55 &times; 0.80 = <strong>6400 W (6.40 kW)</strong><br><br><strong>(b) Delta (&Delta;):</strong><br>&bull; <em>V<sub>P</sub></em> = 400 V &rarr; <em>I<sub>P</sub></em> = 400 / 20 = 20.0 A &rarr; <em>I<sub>L</sub></em> = &radic;3 &times; 20.0 = <strong>34.64 A</strong><br>&bull; <em>P<sub>&Delta;</sub></em> = &radic;3 &times; 400 &times; 34.64 &times; 0.80 = <strong>19,200 W (19.20 kW)</strong>
+        </div>
+        <div class="we-ans">Final Answer: Star: I<sub>L</sub> = 11.55 A, P = 6.40 kW | Delta: I<sub>L</sub> = 34.64 A, P = 19.20 kW</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Delta draws exactly 3&times; the line current and delivers 3&times; the power of Star — that is why industrial Star–Delta motor starters start in Star (1/3 starting current) and switch to Delta for full running torque!</div>
+      </div>
+    </div>
+  </div>
+        </div>
+      </section>
+
+<section id="sec-pfc" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">1.6 Power Factor Correction (PFC) &amp; Industrial Tariff <span class="auth-badge badge-supp">Applied Extension</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Mechanical plants are filled with <strong>inductive loads</strong> (induction motors, air compressors, chillers, pumps, welding transformers). These loads draw both <strong>Real Power (<var>P</var>, kW)</strong> to do mechanical shaft work and <strong>Reactive Power (<var>Q</var>, kvar)</strong> to magnetise motor coils. A low lagging power factor (<var>cos&phi;</var> &lt; 0.85) forces extra current through cables and transformers, causing higher heat losses (<var>I</var><sup>2</sup><var>R</var>) and triggering <strong>TNB Malaysia Power Factor Surcharge penalties</strong> (for commercial/industrial accounts below <strong>0.85</strong>).</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 250" width="700" height="250" role="img" aria-label="AC Power Triangle Showing Power Factor Correction with Capacitor Bank">
+              <rect x="6" y="6" width="688" height="238" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">AC Power Triangle: Before vs After Capacitor Bank Correction</text>
+
+              <!-- Left: Power Triangle -->
+              <!-- Real Power P horizontal base -->
+              <line x1="55" y1="205" x2="355" y2="205" stroke="#0B2A4A" stroke-width="3"/>
+              <polygon points="355,205 345,200 345,210" fill="#0B2A4A"/>
+              <text x="205" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A4A">Real Power P (kW) — Unchanged Mechanical Work</text>
+
+              <!-- Original Q1 vertical (Red) -->
+              <line x1="355" y1="205" x2="355" y2="62" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="5,3"/>
+              <!-- Corrected Q2 vertical (Green) -->
+              <line x1="355" y1="205" x2="355" y2="142" stroke="#16A34A" stroke-width="3.2"/>
+              <!-- Capacitor bank Qc downward arrow (Blue) -->
+              <line x1="378" y1="62" x2="378" y2="142" stroke="#1F5FA8" stroke-width="3"/>
+              <polygon points="378,142 373,132 383,132" fill="#1F5FA8"/>
+              <text x="390" y="106" font-size="11.5" font-weight="800" fill="#1F5FA8">Q_C (Capacitor Bank)</text>
+              <text x="390" y="121" font-size="10.5" fill="#4A5B70">Cancels excess Q_L</text>
+
+              <text x="390" y="176" font-size="11" font-weight="700" fill="#15803D">Q_2 (Reduced kvar)</text>
+
+              <!-- Original Apparent Power S1 (Red dashed hypotenuse) -->
+              <line x1="55" y1="205" x2="355" y2="62" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6,4"/>
+              <text x="182" y="114" font-size="11.5" font-weight="700" fill="#B91C1C" transform="rotate(-25.5 182 114)">S_1 (High kVA, Low PF)</text>
+
+              <!-- Corrected Apparent Power S2 (Green solid hypotenuse) -->
+              <line x1="55" y1="205" x2="355" y2="142" stroke="#16A34A" stroke-width="3"/>
+              <text x="208" y="167" font-size="11.5" font-weight="800" fill="#15803D" transform="rotate(-11.8 208 167)">S_2 (Lower kVA, High PF)</text>
+
+              <!-- Angles phi1 and phi2 -->
+              <path d="M 110 205 A 55 55 0 0 0 104 181" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="122" y="178" font-size="11" font-weight="700" fill="#DC2626">&phi;1</text>
+              <path d="M 140 205 A 85 85 0 0 0 138 188" fill="none" stroke="#16A34A" stroke-width="2"/>
+              <text x="148" y="196" font-size="11" font-weight="700" fill="#15803D">&phi;2</text>
+
+              <!-- Right Box: Industrial Impact Summary -->
+              <rect x="520" y="48" width="160" height="175" rx="7" fill="#EFF6FB" stroke="#93C5FD"/>
+              <text x="600" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">Why Engineers Add PFC</text>
+              <text x="530" y="92" font-size="10.5" fill="#1E293B">&bull; Avoid TNB penalty</text>
+              <text x="538" y="106" font-size="10" fill="#475569">(keep PF &ge; 0.85)</text>
+              <text x="530" y="128" font-size="10.5" fill="#1E293B">&bull; Lower line current I_L</text>
+              <text x="538" y="142" font-size="10" fill="#475569">(less cable heating)</text>
+              <text x="530" y="164" font-size="10.5" fill="#1E293B">&bull; Free up transformer</text>
+              <text x="538" y="178" font-size="10" fill="#475569">kVA capacity</text>
+              <text x="530" y="200" font-size="10.5" fill="#15803D" font-weight="700">&bull; Same motor torque!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.4: Power Triangle showing how connecting a parallel Capacitor Bank (<em>Q<sub>C</sub></em>) cancels inductive reactive power, reducing total apparent power (<em>S<sub>1</sub> &rarr; S<sub>2</sub></em>) and supply current without changing useful mechanical output (<em>P</em>).</div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-label">Power Factor &amp; Apparent Power</div>
+              <div class="formula-math">cos&phi; = <span class="frac"><span class="num"><var>P</var></span><span class="den"><var>S</var></span></span> &nbsp;|&nbsp; <var>S</var> = &radic;(<var>P</var><sup>2</sup> + <var>Q</var><sup>2</sup>)</div>
+              <div class="formula-units"><em>P</em> in kW, <em>Q</em> in kvar, <em>S</em> in kVA. Target industrial PF: <strong>0.90–0.95 lagging</strong>.</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">Required Capacitor Bank Size (Q<sub>C</sub>)</div>
+              <div class="formula-math"><var>Q</var><sub>C</sub> = <var>P</var> (tan&phi;<sub>1</sub> &minus; tan&phi;<sub>2</sub>)</div>
+              <div class="formula-units">Units: <strong>kvar</strong>. Installed in parallel via an Automatic Power Factor Regulator (APFR).</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-label">3-Phase Line Current Reduction</div>
+              <div class="formula-math"><var>I</var><sub>L</sub> = <span class="frac"><span class="num"><var>P</var></span><span class="den">&radic;3 <var>V</var><sub>L</sub> cos&phi;</span></span></div>
+              <div class="formula-units">Higher <em>cos&phi;</em> &rarr; directly lower line current <em>I<sub>L</sub></em> for the same kW load!</div>
+            </div>
+          </div>
+
+          
+  <div class="worked-example" id="we-c-7">
+    <div class="we-header">
+      <span class="we-title">Worked Example: Power Factor Correction for a 30 kW Mechanical Workshop (400 V, 3-Phase) <span class="auth-badge badge-example">Lecturer-Created Example</span></span>
+      <span class="we-level level-inter">Intermediate</span>
+    </div>
+    <div class="we-body">
+      <div class="we-problem">A mechanical workshop runs 3-phase lathes, compressors, and pumps drawing a total real power of P = 30 kW from a 400 V, 50 Hz supply at a poor power factor of 0.70 lagging (incurring TNB surcharge). Calculate: (a) the required capacitor bank rating Q<sub>C</sub> (in kvar) to improve power factor to 0.90 lagging, and (b) the 3-phase line current before and after correction.</div>
+      
+      <button type="button" class="we-steps-toggle">Show Step-by-Step Solution</button>
+      <div class="we-solution">
+        <div class="we-grid">
+          <div class="we-box"><strong>Given (with Units &amp; Conversions)</strong><em>P</em> = 30 kW, <em>V<sub>L</sub></em> = 400 V, <em>cos&phi;<sub>1</sub></em> = 0.70, <em>cos&phi;<sub>2</sub></em> = 0.90</div>
+          <div class="we-box"><strong>Required</strong>(a) Capacitor bank <em>Q<sub>C</sub></em> (kvar), (b) Line currents <em>I<sub>1</sub></em> and <em>I<sub>2</sub></em> (A)</div>
+          <div class="we-box"><strong>Formula</strong><em>&phi; = cos<sup>&minus;1</sup>(PF)</em>, &nbsp; <em>Q<sub>C</sub> = P(tan&phi;<sub>1</sub> &minus; tan&phi;<sub>2</sub>)</em>, &nbsp; <em>I<sub>L</sub> = P / (&radic;3 V<sub>L</sub> cos&phi;)</em></div>
+        </div>
+        <div class="we-box" style="margin-bottom:0.5rem;">
+          <strong>Step-by-Step Calculation</strong>
+          <strong>(a) Capacitor Bank Rating Q<sub>C</sub>:</strong><br>&bull; <em>&phi;<sub>1</sub></em> = cos<sup>&minus;1</sup>(0.70) = 45.57&deg; &rarr; tan&phi;<sub>1</sub> = 1.0202<br>&bull; <em>&phi;<sub>2</sub></em> = cos<sup>&minus;1</sup>(0.90) = 25.84&deg; &rarr; tan&phi;<sub>2</sub> = 0.4843<br>&bull; <em>Q<sub>C</sub></em> = 30 &times; (1.0202 &minus; 0.4843) = 30 &times; 0.5359 = <strong>16.08 kvar</strong> (install a standard <strong>18 kvar</strong> or <strong>20 kvar</strong> bank)<br><br><strong>(b) Supply Line Current Before vs After:</strong><br>&bull; Before: <em>I<sub>1</sub></em> = 30,000 / (&radic;3 &times; 400 &times; 0.70) = <strong>61.86 A</strong><br>&bull; After: <em>I<sub>2</sub></em> = 30,000 / (&radic;3 &times; 400 &times; 0.90) = <strong>48.11 A</strong><br>&bull; Current saved = 61.86 &minus; 48.11 = <strong>13.75 A (22.2% reduction!)</strong>
+        </div>
+        <div class="we-ans">Final Answer: Q<sub>C</sub> = 16.08 kvar | Line current drops from 61.86 A to 48.11 A</div>
+        <div class="we-interp"><strong>Engineering Interpretation:</strong> Improving PF from 0.70 to 0.90 eliminates the TNB penalty and cuts feeder current by 22.2% — freeing capacity for new workshop machinery without upgrading the main incoming cable.</div>
+      </div>
+    </div>
+  </div>
+        </div>
+      </section>
+
       <!-- QUIZ SECTION -->
       <section id="sec-1-quiz" class="topic-section open">
         <div class="section-header">
@@ -1450,6 +1672,253 @@
       EETTracker.init('1');
       EETQuiz.init('1', topic1QuizData);
       EETCalcChecker.init(1);
+      // === LIVE 1-PHASE vs 3-PHASE (STAR / DELTA) CANVAS & CALCULATOR ===
+      const phCanvas = document.getElementById('lab-3ph-canvas');
+      if (phCanvas) {
+        const pCtx = phCanvas.getContext('2d');
+        const elPhMode = document.getElementById('ph-mode');
+        const elPhVl = document.getElementById('ph-vl');
+        const elPhZp = document.getElementById('ph-zp');
+        const elPhPf = document.getElementById('ph-pf');
+        const elPhOut = document.getElementById('lab-3ph-out');
+
+        function render3Ph() {
+          const mode = elPhMode.value;
+          const VL = Math.max(10, parseFloat(elPhVl.value) || (mode === '1ph' ? 230 : 400));
+          const Zp = Math.max(1, parseFloat(elPhZp.value) || 20);
+          const pf = Math.max(0.1, Math.min(1, parseFloat(elPhPf.value) || 0.85));
+
+          // Compute electrical quantities first so Y-axis reflects true physical voltage
+          let Vp = VL, Ip = 0, IL = 0, P = 0;
+          if (mode === '1ph') {
+            Vp = VL; Ip = VL / Zp; IL = Ip; P = VL * IL * pf;
+          } else if (mode === 'star') {
+            Vp = VL / Math.sqrt(3); Ip = Vp / Zp; IL = Ip; P = Math.sqrt(3) * VL * IL * pf;
+          } else {
+            Vp = VL; Ip = Vp / Zp; IL = Math.sqrt(3) * Ip; P = Math.sqrt(3) * VL * IL * pf;
+          }
+          const VpPeak = Vp * Math.SQRT2;
+
+          // Neat symmetric engineering Y-axis scale (4 divisions above & below 0 V)
+          const stepOpts = [5, 10, 20, 25, 50, 100, 150, 200, 250, 500, 1000, 2000, 5000];
+          const targetPeak = Math.max(10, VpPeak * 1.18);
+          let yStep = Math.ceil(targetPeak / 400) * 100;
+          for (let s = 0; s < stepOpts.length; s++) {
+            if (stepOpts[s] * 4 >= targetPeak) { yStep = stepOpts[s]; break; }
+          }
+          const yMax = yStep * 4;
+
+          const W = phCanvas.width, H = phCanvas.height;
+          pCtx.clearRect(0, 0, W, H);
+          pCtx.fillStyle = '#0F172A';
+          pCtx.fillRect(0, 0, W, H);
+
+          const padL = 74, padR = 24, padT = 36, padB = 56;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const cy = padT + plotH / 2;
+
+          const mapX = (deg) => padL + (deg / 540) * plotW;
+          const mapY = (v) => cy - (v / yMax) * (plotH / 2);
+
+          // Plot area background
+          pCtx.fillStyle = '#0B1324';
+          pCtx.fillRect(padL, padT, plotW, plotH);
+
+          // Horizontal gridlines & Y-axis ticks (-yMax to +yMax)
+          pCtx.font = '11px "Segoe UI", sans-serif';
+          for (let j = -4; j <= 4; j++) {
+            const val = j * yStep;
+            const y = mapY(val);
+            pCtx.strokeStyle = j === 0 ? '#64748B' : '#1E293B';
+            pCtx.lineWidth = j === 0 ? 1.8 : 1;
+            pCtx.beginPath();
+            pCtx.moveTo(padL, y);
+            pCtx.lineTo(padL + plotW, y);
+            pCtx.stroke();
+
+            // Left tick mark
+            pCtx.strokeStyle = '#94A3B8';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(padL - 5, y);
+            pCtx.lineTo(padL, y);
+            pCtx.stroke();
+
+            // Numeric Y tick label
+            pCtx.fillStyle = j === 0 ? '#E2E8F0' : '#94A3B8';
+            pCtx.textAlign = 'right';
+            const lbl = val > 0 ? '+' + val : String(val);
+            pCtx.fillText(lbl, padL - 9, y + 4);
+          }
+
+          // Vertical gridlines & X-axis ticks (0° to 540° = 0 ms to 30 ms at 50 Hz)
+          for (let deg = 0; deg <= 540; deg += 60) {
+            const x = mapX(deg);
+            pCtx.save();
+            if (deg === 360) {
+              pCtx.strokeStyle = '#475569';
+              pCtx.lineWidth = 1.4;
+              pCtx.setLineDash([5, 4]);
+            } else {
+              pCtx.strokeStyle = '#1E293B';
+              pCtx.lineWidth = 1;
+            }
+            pCtx.beginPath();
+            pCtx.moveTo(x, padT);
+            pCtx.lineTo(x, padT + plotH);
+            pCtx.stroke();
+            pCtx.restore();
+
+            // Bottom tick mark
+            pCtx.strokeStyle = '#94A3B8';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(x, padT + plotH);
+            pCtx.lineTo(x, padT + plotH + 5);
+            pCtx.stroke();
+
+            // Electrical angle tick label
+            pCtx.fillStyle = deg === 360 ? '#FDE047' : '#CBD5E1';
+            pCtx.font = deg === 360 ? 'bold 11px "Segoe UI", sans-serif' : '11px "Segoe UI", sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText(deg + '°', x, padT + plotH + 17);
+
+            // Time tick label (ms at 50 Hz: 360° = 20 ms)
+            if (deg % 180 === 0) {
+              const tMs = (deg / 360) * 20;
+              pCtx.fillStyle = '#94A3B8';
+              pCtx.font = '10px "Segoe UI", sans-serif';
+              pCtx.fillText(deg === 360 ? '20 ms (T)' : tMs + ' ms', x, padT + plotH + 31);
+            }
+          }
+
+          // Peak voltage dashed reference lines (+Vp and -Vp)
+          const yPosPk = mapY(VpPeak);
+          const yNegPk = mapY(-VpPeak);
+          pCtx.save();
+          pCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+          pCtx.lineWidth = 1;
+          pCtx.setLineDash([5, 4]);
+          pCtx.beginPath(); pCtx.moveTo(padL, yPosPk); pCtx.lineTo(padL + plotW, yPosPk); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL, yNegPk); pCtx.lineTo(padL + plotW, yNegPk); pCtx.stroke();
+          pCtx.restore();
+
+          pCtx.font = 'bold 10px "Segoe UI", sans-serif';
+          pCtx.textAlign = 'right';
+          pCtx.fillStyle = '#CBD5E1';
+          pCtx.fillText('+Vp = +' + VpPeak.toFixed(0) + ' V', padL + plotW - 6, yPosPk - 4);
+          pCtx.fillText('-Vp = -' + VpPeak.toFixed(0) + ' V', padL + plotW - 6, yNegPk + 12);
+
+          // Plot outer frame & bold X/Y axis lines with arrowheads
+          pCtx.strokeStyle = '#334155';
+          pCtx.lineWidth = 1.2;
+          pCtx.strokeRect(padL, padT, plotW, plotH);
+
+          pCtx.strokeStyle = '#94A3B8';
+          pCtx.lineWidth = 1.6;
+          // Y-axis line + top arrow
+          pCtx.beginPath(); pCtx.moveTo(padL, padT + plotH); pCtx.lineTo(padL, padT); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL - 4, padT + 7); pCtx.lineTo(padL, padT); pCtx.lineTo(padL + 4, padT + 7); pCtx.stroke();
+          // X-axis bottom line & 0 V right arrow
+          pCtx.beginPath(); pCtx.moveTo(padL, padT + plotH); pCtx.lineTo(padL + plotW, padT + plotH); pCtx.stroke();
+          pCtx.beginPath(); pCtx.moveTo(padL + plotW - 7, cy - 4); pCtx.lineTo(padL + plotW, cy); pCtx.lineTo(padL + plotW - 7, cy + 4); pCtx.stroke();
+
+          // Waveforms (clipped to plot region)
+          const phases = mode === '1ph'
+            ? [{ deg: 0, peakAt: 90, color: '#EF4444', label: 'L1 (Single-Phase, 0°)' }]
+            : [
+                { deg: 0, peakAt: 90, color: '#EF4444', label: 'L1 (0°)' },
+                { deg: -120, peakAt: 210, color: '#E0A526', label: 'L2 (-120°)' },
+                { deg: -240, peakAt: 330, color: '#38BDF8', label: 'L3 (-240°)' }
+              ];
+
+          pCtx.save();
+          pCtx.beginPath();
+          pCtx.rect(padL, padT, plotW, plotH);
+          pCtx.clip();
+
+          phases.forEach((ph) => {
+            pCtx.strokeStyle = ph.color;
+            pCtx.lineWidth = 2.6;
+            pCtx.beginPath();
+            for (let deg = 0; deg <= 540; deg += 1) {
+              const x = mapX(deg);
+              const v = VpPeak * Math.sin(((deg + ph.deg) * Math.PI) / 180);
+              const y = mapY(v);
+              if (deg === 0) pCtx.moveTo(x, y); else pCtx.lineTo(x, y);
+            }
+            pCtx.stroke();
+
+            // Peak marker dot
+            const px = mapX(ph.peakAt);
+            const py = mapY(VpPeak);
+            pCtx.fillStyle = ph.color;
+            pCtx.beginPath();
+            pCtx.arc(px, py, 4, 0, Math.PI * 2);
+            pCtx.fill();
+          });
+
+          // 120° Phase-displacement annotation between L1 peak (90°) and L2 peak (210°)
+          if (mode !== '1ph') {
+            const x1 = mapX(90);
+            const x2 = mapX(210);
+            const yArr = Math.max(padT + 14, yPosPk - 11);
+            pCtx.strokeStyle = '#FDE047';
+            pCtx.lineWidth = 1.4;
+            pCtx.beginPath(); pCtx.moveTo(x1, yArr); pCtx.lineTo(x2, yArr); pCtx.stroke();
+            // Left & right arrowheads
+            pCtx.beginPath(); pCtx.moveTo(x1 + 6, yArr - 3.5); pCtx.lineTo(x1, yArr); pCtx.lineTo(x1 + 6, yArr + 3.5); pCtx.stroke();
+            pCtx.beginPath(); pCtx.moveTo(x2 - 6, yArr - 3.5); pCtx.lineTo(x2, yArr); pCtx.lineTo(x2 - 6, yArr + 3.5); pCtx.stroke();
+            pCtx.fillStyle = '#0B1324';
+            pCtx.fillRect((x1 + x2) / 2 - 52, yArr - 8, 104, 14);
+            pCtx.fillStyle = '#FDE047';
+            pCtx.font = 'bold 10.5px "Segoe UI", sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('Δφ = 120° (6.67 ms)', (x1 + x2) / 2, yArr + 3);
+          }
+          pCtx.restore();
+
+          // Top Legend & Voltage Summary
+          pCtx.textAlign = 'left';
+          pCtx.font = 'bold 12px "Segoe UI", sans-serif';
+          phases.forEach((ph, idx) => {
+            pCtx.fillStyle = ph.color;
+            pCtx.fillText('━ ' + ph.label, padL + idx * 126, 22);
+          });
+          pCtx.textAlign = 'right';
+          pCtx.fillStyle = '#CBD5E1';
+          pCtx.font = '600 11px "Segoe UI", sans-serif';
+          pCtx.fillText('Phase RMS: ' + Vp.toFixed(1) + ' V  |  Peak: ±' + VpPeak.toFixed(1) + ' V', padL + plotW, 22);
+
+          // X-Axis & Y-Axis Academic Titles
+          pCtx.fillStyle = '#E0A526';
+          pCtx.font = 'bold 12px "Segoe UI", sans-serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText('Electrical Angle ωt [degrees]  /  Time t [ms]  (50 Hz Supply, T = 20 ms)', padL + plotW / 2, H - 8);
+
+          pCtx.save();
+          pCtx.translate(18, padT + plotH / 2);
+          pCtx.rotate(-Math.PI / 2);
+          pCtx.fillText('Phase Voltage v(t) [V]', 0, 0);
+          pCtx.restore();
+
+          elPhOut.innerHTML = `
+            <div class="sim-kpi-grid">
+              <div class="sim-kpi"><div class="sim-kpi-val">${Vp.toFixed(1)} V</div><div class="sim-kpi-lbl">Phase Voltage (V<sub>P</sub> rms)</div></div>
+              <div class="sim-kpi"><div class="sim-kpi-val">${Ip.toFixed(2)} A</div><div class="sim-kpi-lbl">Phase Current (I<sub>P</sub>)</div></div>
+              <div class="sim-kpi"><div class="sim-kpi-val">${IL.toFixed(2)} A</div><div class="sim-kpi-lbl">Line Current (I<sub>L</sub>)</div></div>
+              <div class="sim-kpi"><div class="sim-kpi-val">${(P / 1000).toFixed(2)} kW</div><div class="sim-kpi-lbl">Total Real Power (P)</div></div>
+            </div>`;
+        }
+
+        elPhMode.addEventListener('change', () => {
+          elPhVl.value = elPhMode.value === '1ph' ? 230 : 400;
+          render3Ph();
+        });
+        [elPhVl, elPhZp, elPhPf].forEach(el => el.addEventListener('input', render3Ph));
+        render3Ph();
+      }
     });
   </script>
 </body>

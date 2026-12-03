@@ -40,7 +40,6 @@
         <li><a href="topic3.html" class="">Topic 3: Motor &amp; Gen</a></li>
         <li><a href="topic4.html" class="">Topic 4: Automation</a></li>
         <li><a href="topic5.html" class="active">Topic 5: Practical</a></li>
-        <li><a href="circuits_lab.html" class="" style="color:#7DD3FC; font-weight:700;">📘 Extra Notes</a></li>
         <li><a href="interactive_slides.html" style="color:#E1AB37; font-weight:700;">📡 Live Slides</a></li>
         <li><a href="glossary.html" class="">Glossary</a></li>
         <li><a href="login.html" style="color:#93C5FD; font-weight:700;">🔐 Login Portal</a></li>
@@ -68,6 +67,8 @@
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-1" class="section-chk" data-topic="5" data-section="sec-5-1"><a href="#sec-5-1" class="toc-link">5.1 Lab Safety &amp; Organising Experiments (SOP)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-2" class="section-chk" data-topic="5" data-section="sec-5-2"><a href="#sec-5-2" class="toc-link">5.2 Data Gathering, Graphs &amp; Uncertainty</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-3" class="section-chk" data-topic="5" data-section="sec-5-3"><a href="#sec-5-3" class="toc-link">5.3 Laboratory Equipment Operation</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-protection" class="toc-link">5.4 Electrical Protection: Fuse, MCB, RCCB &amp; Earthing</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-cable-sizing" class="toc-link">5.5 Malaysian Copper Cable Sizing Guide</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-report" class="section-chk" data-topic="5" data-section="sec-5-report"><a href="#sec-5-report" class="toc-link">📄 CLO3 Laboratory Report Guide</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-5-quiz" class="section-chk" data-topic="5" data-section="sec-5-quiz"><a href="#sec-5-quiz" class="toc-link">📝 Lab Skills Quiz (10 Qs)</a></div></li>
       </ul>
@@ -301,6 +302,129 @@
           </ol>
         </div>
       </section>
+
+      <section id="sec-protection" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">5.4 Electrical Protection: Fuse, MCB, MCCB, RCCB &amp; Earthing <span class="auth-badge badge-supp">Applied Extension</span></h2>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>In any workshop or factory, mechanical technicians interact with <strong>Distribution Boards (DB)</strong> daily. Knowing <em>which</em> protective device tripped immediately tells you <em>what</em> type of fault happened (overload, short circuit, or dangerous earth leakage to a machine body).</p>
+
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 225" width="700" height="225" role="img" aria-label="Workshop Distribution Board Protection Chain with Main Switch, RCCB, MCB, and Protective Earthing">
+              <rect x="6" y="6" width="688" height="213" rx="8" fill="#F8FBFE" stroke="#C9D3E0"/>
+              <text x="350" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2A4A">Typical Workshop Distribution Board (DB) Protection &amp; Earthing Chain</text>
+
+              <!-- Supply -->
+              <rect x="20" y="55" width="74" height="62" rx="6" fill="#0B2A4A"/>
+              <text x="57" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">TNB Supply</text>
+              <text x="57" y="98" text-anchor="middle" font-size="10" fill="#FFE6A8">230V / 400V</text>
+
+              <!-- Live (Red) & Neutral (Blue) bus lines -->
+              <line x1="94" y1="74" x2="128" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="94" y1="98" x2="128" y2="98" stroke="#2563EB" stroke-width="2.8"/>
+
+              <!-- Main Switch / Isolator -->
+              <rect x="128" y="55" width="84" height="62" rx="6" fill="#EFF6FB" stroke="#1F5FA8" stroke-width="2"/>
+              <text x="170" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2A4A">Main Switch</text>
+              <text x="170" y="94" text-anchor="middle" font-size="9.5" fill="#475569">Isolator / MCCB</text>
+              <text x="170" y="108" text-anchor="middle" font-size="9" fill="#1F5FA8">Manual OFF</text>
+
+              <line x1="212" y1="74" x2="246" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="212" y1="98" x2="246" y2="98" stroke="#2563EB" stroke-width="2.8"/>
+
+              <!-- RCCB / ELCB -->
+              <rect x="246" y="55" width="112" height="62" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <text x="302" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E">RCCB / ELCB</text>
+              <text x="302" y="92" text-anchor="middle" font-size="9.5" fill="#78350F">30 mA (Shock)</text>
+              <text x="302" y="106" text-anchor="middle" font-size="9" fill="#B45309">100 mA (Main/Fire)</text>
+
+              <line x1="358" y1="74" x2="394" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+              <line x1="358" y1="98" x2="552" y2="98" stroke="#2563EB" stroke-width="2.6"/>
+
+              <!-- MCB -->
+              <rect x="394" y="55" width="112" height="62" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="450" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">MCB (Type C)</text>
+              <text x="450" y="92" text-anchor="middle" font-size="9.5" fill="#1E40AF">Overload + Short</text>
+              <text x="450" y="106" font-size="9" text-anchor="middle" fill="#1E40AF">16 A / 20 A / 32 A</text>
+
+              <!-- Live out to machine -->
+              <line x1="506" y1="74" x2="552" y2="74" stroke="#DC2626" stroke-width="2.8"/>
+
+              <!-- Metal-Body Machine / Motor -->
+              <rect x="552" y="48" width="124" height="78" rx="7" fill="#F1F5F9" stroke="#334155" stroke-width="2.4"/>
+              <text x="614" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">CNC / Pump /</text>
+              <text x="614" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B2A4A">Motor Frame</text>
+              <text x="614" y="110" text-anchor="middle" font-size="9.5" fill="#DC2626" font-weight="700">Metal Casing</text>
+
+              <!-- Protective Earth (PE) Green/Yellow path from machine frame to Earth Electrode -->
+              <line x1="614" y1="126" x2="614" y2="165" stroke="#16A34A" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="614" y1="165" x2="170" y2="165" stroke="#16A34A" stroke-width="3" stroke-dasharray="8,4"/>
+              <line x1="170" y1="165" x2="170" y2="186" stroke="#16A34A" stroke-width="3"/>
+              <!-- Earth Symbol -->
+              <line x1="154" y1="186" x2="186" y2="186" stroke="#16A34A" stroke-width="2.8"/>
+              <line x1="160" y1="193" x2="180" y2="193" stroke="#16A34A" stroke-width="2.4"/>
+              <line x1="166" y1="200" x2="174" y2="200" stroke="#16A34A" stroke-width="2"/>
+
+              <text x="392" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Protective Earth (PE — Green/Yellow Cable) Bonded to Metal Frame</text>
+              <text x="170" y="213" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Earth Electrode (R &lt; 10 &Omega;)</text>
+              <text x="470" y="195" text-anchor="middle" font-size="10" fill="#475569">If Live touches frame &rarr; fault current leaks to Earth &rarr; RCCB trips in &lt; 40 ms!</text>
+            </svg>
+            <div class="diagram-caption">Figure C.5: Coordination between Main Isolator, RCCB (earth leakage / shock protection), MCB (overcurrent protection), and Protective Earthing (PE) on industrial machinery.</div>
+          </div>
+
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Device</th><th>What It Protects Against</th><th>Resettable?</th><th>Typical Industrial / Workshop Rating</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Fuse (HRC / Cartridge)</strong></td><td>Short circuit &amp; severe overload</td><td>No (replace element)</td><td>High fault breaking capacity; backup protection on main feeders &amp; control circuits</td></tr>
+                <tr><td><strong>MCB</strong> (Miniature Circuit Breaker)</td><td>Overload (thermal) + Short circuit (magnetic)</td><td>Yes (toggle switch)</td><td>Up to 100 A. <strong>Type B</strong> (lighting), <strong>Type C</strong> (sockets/small motors), <strong>Type D</strong> (heavy motor inrush)</td></tr>
+                <tr><td><strong>MCCB</strong> (Moulded Case CB)</td><td>Heavy overload + high short-circuit current</td><td>Yes (adjustable trip)</td><td>100 A – 1600 A; main incoming breaker for factory DB panels &amp; chillers</td></tr>
+                <tr><td><strong>RCCB / ELCB</strong> (Residual Current CB)</td><td><strong>Earth leakage &amp; electric shock</strong> (measures <em>I<sub>L</sub> &minus; I<sub>N</sub></em>)</td><td>Yes (press Test button monthly!)</td><td><strong>30 mA</strong> (socket outlets / human safety) &amp; <strong>100 mA</strong> (main board / fire protection). Does <em>not</em> trip on overload!</td></tr>
+                <tr><td><strong>Thermal Overload Relay (TOR)</strong></td><td>Motor sustained overload &amp; phase loss</td><td>Yes (manual/auto)</td><td>Mounted below motor contactor; set to exact motor nameplate Full Load Current (FLC)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box callout-warn">
+            <strong>⚠️ Golden Workshop Safety Rule:</strong> Never replace a repeatedly tripping <strong>16 A MCB</strong> with a <strong>32 A MCB</strong>! The breaker is sized to protect the <em>cable insulation</em> from melting and starting a fire. Always find the root cause (jammed pump bearing, seized shaft, or loose terminal) first.
+          </div>
+        </div>
+      </section>
+
+<section id="sec-cable-sizing" class="topic-section open">
+  <div class="section-header">
+    <div class="section-title-wrap">
+      <span class="section-toggle-icon">▶</span>
+      <h2 class="section-title">5.5 Malaysian Copper Cable Sizing Guide (MS IEC 60364) <span class="auth-badge badge-supp">Applied Extension</span></h2>
+    </div>
+    <label class="section-done-control"><input type="checkbox" class="section-chk" data-topic="5" data-section="sec-cable-sizing"><span>Mark as done</span></label>
+  </div>
+  <div class="section-body">
+    <h3 style="margin-top:1.35rem; color:#0B2A4A;">Quick Field Reference: Standard Malaysian Copper Cable Sizing (PVC / XLPE)</h3>
+          <p>When specifying or inspecting workshop circuits, cable cross-sectional area (mm<sup>2</sup>) must safely carry the load current without overheating and keep voltage drop within <strong>&le; 4%</strong> (MS IEC 60364 / Suruhanjaya Tenaga guideline).</p>
+          <div class="eet-table-wrap">
+            <table class="eet-table">
+              <thead>
+                <tr><th>Copper Cable Size</th><th>Typical MCB Rating</th><th>Approx. Safe Current (Enclosed)</th><th>Common Workshop / Building Application</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1.5 mm<sup>2</sup></strong></td><td>6 A – 10 A</td><td>~13–15 A</td><td>Lighting circuits, control panel indicator lamps &amp; PLC signals</td></tr>
+                <tr><td><strong>2.5 mm<sup>2</sup></strong></td><td>16 A – 20 A</td><td>~18–24 A</td><td>13 A power socket outlets (radial/ring), small bench drills &amp; fans</td></tr>
+                <tr><td><strong>4.0 mm<sup>2</sup></strong></td><td>25 A – 32 A</td><td>~25–32 A</td><td>Air-conditioning units, water heaters, small 1-phase/3-phase compressors</td></tr>
+                <tr><td><strong>6.0 mm<sup>2</sup></strong></td><td>32 A – 40 A</td><td>~32–41 A</td><td>Workshop sub-distribution boards, 3-phase welders, 7.5–11 kW motors</td></tr>
+                <tr><td><strong>10.0 mm<sup>2</sup></strong></td><td>50 A – 63 A</td><td>~45–57 A</td><td>Main incoming domestic/small workshop feeder, heavy 15–22 kW machinery</td></tr>
+              </tbody>
+            </table>
+          </div>
+        
+  </div>
+</section>
 
       <!-- QUIZ -->
       <section id="sec-5-quiz" class="topic-section open">

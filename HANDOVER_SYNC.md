@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 12:08 (+08:00)  
-> **Latest Synced Commit:** Clean GitHub root layout (`scripts/` folder + removed `_headers`) on `main`  
-> **Project Status:** ✅ Clean Root Structure, 100% Aligned & Cited with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 12:32 (+08:00)  
+> **Latest Synced Commit:** All Extra Notes seamlessly integrated into Topics 1, 2, 3 & 5; Extra Notes nav link removed on `main`  
+> **Project Status:** ✅ Clean Root Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 

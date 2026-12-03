@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { getHead, getHeader, getFooter, formatWorkedExample, formatSyncCard, formatSlideDeckBar, getCommonScripts } = require('./build_helpers');
 const { svgSeries, svgParallel, svgSeriesParallel, svgParallelSeries } = require('./build_circuit_svgs');
+const { topic1Html, topic1Script } = require('./extra_notes_sections');
 
 const topic1Quiz = [
   {
@@ -104,6 +105,8 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-3" class="section-chk" data-topic="1" data-section="sec-1-3"><a href="#sec-1-3" class="toc-link">1.3 Direct Current (DC) &amp; Alternate Current (AC)</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-4" class="section-chk" data-topic="1" data-section="sec-1-4"><a href="#sec-1-4" class="toc-link">1.4 Fundamental Quantities, Ohm's Law &amp; Circuits</a></div></li>
         <li class="toc-item" style="padding-left:1.35rem; font-size:0.84rem;"><div class="toc-link-wrapper"><a href="#sec-1-4-resistor-circuits" class="toc-link">&rdsh; 1.4.4 Resistor Circuits (4 Types)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-3phase" class="toc-link">1.5 Single-Phase vs 3-Phase (Star Y &amp; Delta &Delta;)</a></div></li>
+        <li class="toc-item"><div class="toc-link-wrapper"><a href="#sec-pfc" class="toc-link">1.6 Power Factor Correction (PFC) &amp; TNB Tariff</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-sim" class="section-chk" data-topic="1" data-section="sec-1-sim"><a href="#sec-1-sim" class="toc-link">⚡ Interactive Circuit &amp; Energy Simulator</a></div></li>
         <li class="toc-item"><div class="toc-link-wrapper"><input type="checkbox" id="toc-chk-sec-1-quiz" class="section-chk" data-topic="1" data-section="sec-1-quiz"><a href="#sec-1-quiz" class="toc-link">📝 Reinforcement Quiz (10 Qs)</a></div></li>
       </ul>
@@ -1211,6 +1214,8 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
         </div>
       </section>
 
+      ${topic1Html}
+
       <!-- QUIZ SECTION -->
       <section id="sec-1-quiz" class="topic-section open">
         <div class="section-header">
@@ -1247,6 +1252,7 @@ const html = `${getHead('Topic 1.0: Introduction to Electrical and Electronic')}
       EETTracker.init('1');
       EETQuiz.init('1', topic1QuizData);
       EETCalcChecker.init(1);
+      ${topic1Script}
     });
   </script>
 </body>
