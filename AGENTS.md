@@ -16,22 +16,22 @@
 
 ## SVG Schematics & Canvas Graphs
 
-- **No wires shorting across plates:** Never draw a single continuous `<line>` across a DC battery or capacitor symbol. Split the wire into two segments terminating cleanly at the outer faces of the plates (verified automatically by `quality_check.js`).
+- **No wires shorting across plates:** Never draw a single continuous `<line>` across a DC battery or capacitor symbol. Split the wire into two segments terminating cleanly at the outer faces of the plates (verified automatically by `scripts/quality_check.js`).
 - **Orthogonal 90° closed-loop wiring:** Route circuit schematic wires strictly horizontally/vertically with clear junction nodes; avoid diagonal connecting wires.
-- **Shared SVG helpers:** Place reusable circuit topology SVGs (Series, Parallel, Series–Parallel, Parallel–Series) in `build_circuit_svgs.js` rather than duplicating inline SVG markup.
+- **Shared SVG helpers:** Place reusable circuit topology SVGs (Series, Parallel, Series–Parallel, Parallel–Series) in `scripts/build_circuit_svgs.js` rather than duplicating inline SVG markup.
 - **Academic axes on waveform canvases:** All oscilloscope/waveform `<canvas>` plots (AC/DC, 3-phase, rectifier) must display labelled X-axis (time/angle with units) and Y-axis (voltage/current with zero-line and scale ticks).
 
-## Content, Extra Notes & Search Index Hygiene
+## Content, Integrated Extensions & Search Index Hygiene
 
-- **Extra Notes naming:** Display `Extra Notes` in UI navigation while keeping the filename `circuits_lab.html` for backward link compatibility.
-- **Keep Search & QA in sync:** Whenever adding new sections or worked examples to any topic or `build_circuits_lab.js`, also update `build_search_index.js` and add corresponding arithmetic verification checks to `quality_check.js`.
+- **Integrated Curriculum (No Extra Notes Nav Link):** Applied industrial extensions (3-Phase Star/Delta, PFC, DC vs AC R–C/R–L/R–L–C, 24-Topology Reference Studio, DOL vs Star–Delta, VFD & Affinity Laws, Electrical Protection, Malaysian Cable Sizing) live in `scripts/extra_notes_sections.js` and are embedded directly into Topics 1, 2, 3, and 5. Keep `circuits_lab.html` as a lightweight redirect directory without adding an `Extra Notes` top-nav link.
+- **Keep Search & QA in sync:** Whenever adding new sections or worked examples to any topic, also update `scripts/build_search_index.js` and add corresponding arithmetic verification checks to `scripts/quality_check.js`.
 - **100% English ILC UI & Zero Dummy Data:** Keep all website UI text, diagnostics (*"Why Doesn't This Work?"*), quizzes, and email templates in English (retain official names such as *Politeknik Merlimau Melaka* and sheet tab `Rekod_Kemajuan_Kuiz`). Never seed dummy student records/codes or plaintext passwords.
 
-## Google Apps Script & Dashboard Contract
+## Google Apps Script & Admin Dashboard Contract
 
 - **`google-sheets/Code.gs`:** Must remain 100% pure-ASCII and start directly with `var ` on line 1 (never a leading `/**` block comment).
 - **Real JSON requests:** All Apps Script `POST` calls must use `Content-Type: text/plain; charset=utf-8` and parse real JSON responses — never use silent `mode: 'no-cors'`.
-- **Separate Student vs. Admin/Staff tables:** In `lecturer_dashboard.html`, keep students (`studentsTbody`) strictly separated from Admin/Staff (`staffTbody`), and count only `role === 'student'` for student and class KPIs.
+- **Admin-Only Dashboard & Strict RBAC:** `lecturer_dashboard.html` is titled **Admin Dashboard** and restricted strictly to `role === 'admin'` (via `auth.js` pre-paint gate, `tracker.js` status bar, and `isAdminActor_` server check in `Code.gs`). Regular `staff` accounts only access Course Content and Live Slides; only designated Course Administrators (such as `JMHZ`) hold dual `admin,staff` roles. Keep students (`studentsTbody`) strictly separated from Admin/Staff (`staffTbody`), and count only `role === 'student'` for student and class KPIs.
 
 ## Git & Multi-PC Handover Workflow
 
