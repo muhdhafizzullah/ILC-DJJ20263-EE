@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 11:05 (+08:00)  
-> **Latest Synced Commit:** `92ebb96` (plus `AGENTS.md` & handover sync) on `main`  
-> **Project Status:** ✅ 100% Standardized with ILC DJJ40352, Extra Notes & 4 Industrial Topics Added, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 11:08 (+08:00)  
+> **Latest Synced Commit:** `daff3da` (plus repo URL update) on `main`  
+> **Project Status:** ✅ 100% Standardized with ILC DJJ40352, Extra Notes & 4 Industrial Topics Added, `AGENTS.md` Updated, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 
@@ -10,8 +10,8 @@
 
 | Item | Value |
 |---|---|
-| **Live Website (GitHub Pages)** | `https://muhdhafizzullah.github.io/ILC-DJJ20263-EE/` |
-| **GitHub Repository** | `https://github.com/muhdhafizzullah/ILC-DJJ20263-EE.git` (`main` branch) |
+| **Live Website (GitHub Pages)** | `https://muhdhafizzullah.github.io/ILC-DJJ20263-EET/` |
+| **GitHub Repository** | `https://github.com/muhdhafizzullah/ILC-DJJ20263-EET.git` (`main` branch) |
 | **Live Google Apps Script (`/exec`)** | `https://script.google.com/macros/s/AKfycbzyqMinna8Q8riamGqnuskBXo4JR-19wZFWuN_zg6l734vY0aA67VH_0cldyS2kOUjA/exec` |
 | **MQTT Live Slides Broker** | `wss://broker.emqx.io:8084/mqtt` (isolated topic: `pmm/djj20263/live/<ROOM_CODE>/...`) |
 | **Admin / Staff Code** | `JMHZ` (`muhdhafizzullah@pmm.edu.my`, SHA-256 hash only — never plaintext in repo) |
