@@ -211,6 +211,7 @@ const { REF_CASES } = require('./build_ref_studio_data');
 check(Object.keys(REF_CASES).length === 24, 'Fixed-Value Circuit Reference Studio contains all 24 combinations (6 types x 4 topologies)');
 const calcCheckerSrc = fs.readFileSync(path.join(__dirname, 'assets', 'js', 'calc-checker.js'), 'utf8');
 check(calcCheckerSrc.includes('scanPaperPhoto') && calcCheckerSrc.includes('tesseract.js'), 'calc-checker.js integrates Tesseract.js OCR photo scanner');
+check(calcCheckerSrc.includes('MAX_ATTEMPTS = 3') && calcCheckerSrc.includes('qualityErrors'), 'calc-checker.js enforces 3-submission limit and explicit image/handwriting error diagnostics');
 
 console.log('\n=== SUMMARY ===');
 console.log(`Total failures: ${failures}`);

@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 11:46 (+08:00)  
-> **Latest Synced Commit:** Complete APA 7th source citations (Aizura & Nor Hamidah 2025 eBook + Course Outline + ST/TNB) across all 7 content pages on `main`  
-> **Project Status:** ✅ 100% Aligned & Cited with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 12:04 (+08:00)  
+> **Latest Synced Commit:** Strict 3-submission limit per student + explicit blurry/lighting/OCR legibility error diagnostics on `main`  
+> **Project Status:** ✅ 100% Aligned & Cited with Local eBook (`NOTA DJJ20263.pdf` — NOT pushed to GitHub), 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 

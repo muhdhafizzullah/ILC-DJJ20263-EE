@@ -2533,15 +2533,25 @@
                 </div>
               </div>
 
+              <div id="cl-att-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; background:#EFF6FB; border:1px solid #C9D3E0; border-radius:8px; padding:0.55rem 0.9rem; margin-bottom:0.85rem; font-size:0.86rem;">
+                <span><strong>📌 Submission Rule:</strong> Maximum <strong>3 submissions</strong> per student. Blurry photos or unclear handwriting count as a submission and display the exact error reason.</span>
+                <span id="cl-att-badge" style="background:#E0A526; color:#0B2A4A; padding:2px 10px; border-radius:999px; font-weight:800; font-size:0.8rem;">Submissions: 0 / 3</span>
+              </div>
+
               <div id="cl-prob-box" class="we-problem" style="margin-bottom:1rem;"></div>
 
-              <div style="background:#FFF8E6; border:1.5px dashed #E0A526; border-radius:8px; padding:0.95rem 1rem; margin-bottom:1rem;">
-                <strong style="color:#7A5308; display:block; margin-bottom:0.4rem;">📷 Step 1 (Required): Complete your full calculation on paper, then capture or upload a photo here:</strong>
+              <div id="cl-lock-notice" style="display:none; background:#FEE2E2; border:2px solid #DC2626; border-radius:8px; padding:0.9rem 1rem; color:#7F1D1D; font-weight:700; margin-bottom:0.85rem;">
+                🔒 Maximum 3 submissions reached for Extra Notes. Blurry photos or unclear handwriting count toward the 3-submission limit. Contact your lecturer if you require a reset.
+              </div>
+
+              <div id="cl-upload-box" style="background:#FFF8E6; border:1.5px dashed #E0A526; border-radius:8px; padding:0.95rem 1rem; margin-bottom:1rem;">
+                <strong style="color:#7A5308; display:block; margin-bottom:0.3rem;">📷 Step 1 (Required — Max 3 Submissions): Complete your full calculation on paper, then capture or upload a clear photo:</strong>
+                <div style="font-size:0.82rem; color:#92400E; margin-bottom:0.5rem;">⚠️ <strong>Important:</strong> Each scan counts as 1 submission (including blurry/dark photos or unreadable handwriting).</div>
                 <input type="file" id="cl-paper-file" accept="image/*" capture="environment" style="font-size:0.88rem;">
                 <div id="cl-paper-prev" style="margin-top:0.65rem;"></div>
                 <div style="margin-top:0.65rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="sim-btn" id="cl-scan-btn" style="background:#1E69AA; color:#FFFFFF;" disabled>🔍 Scan Photo &amp; Generate Comments</button>
-                  <span id="cl-scan-status" style="font-size:0.84rem; font-weight:700; color:#4A5B70;">Upload a photo first to enable OCR scanning.</span>
+                  <button type="button" class="sim-btn" id="cl-scan-btn" style="background:#1E69AA; color:#FFFFFF;" disabled>🔍 Scan Photo &amp; Submit (0/3)</button>
+                  <span id="cl-scan-status" style="font-size:0.84rem; font-weight:700; color:#4A5B70;">Upload a clear photo first to enable scanning.</span>
                 </div>
               </div>
 
@@ -3025,22 +3035,44 @@
       const clScanBtn = document.getElementById('cl-scan-btn');
       const clScanStatus = document.getElementById('cl-scan-status');
       const clOcrBox = document.getElementById('cl-ocr-box');
+      const clAttBadge = document.getElementById('cl-att-badge');
+      const clLockNotice = document.getElementById('cl-lock-notice');
+      const clUploadBox = document.getElementById('cl-upload-box');
+      const clCheckBtn = document.getElementById('cl-check-btn');
+      const CL_SCOPE = 'extra_notes';
+      let clScannedCurrent = false;
+
+      function syncClLimitUI() {
+        const used = (typeof EETCalcChecker !== 'undefined') ? EETCalcChecker.getAttemptsUsed(CL_SCOPE) : 0;
+        const maxA = (typeof EETCalcChecker !== 'undefined') ? EETCalcChecker.MAX_ATTEMPTS : 3;
+        const locked = used >= maxA;
+        clAttBadge.textContent = `Submissions: ${used} / ${maxA}`;
+        clAttBadge.style.background = locked ? '#DC2626' : '#E0A526';
+        clAttBadge.style.color = locked ? '#FFFFFF' : '#0B2A4A';
+        clLockNotice.style.display = locked ? 'block' : 'none';
+        clUploadBox.style.display = locked ? 'none' : 'block';
+        clCheckBtn.disabled = locked;
+        if (!locked) clScanBtn.textContent = `🔍 Scan Photo & Submit (${used}/${maxA})`;
+        return locked;
+      }
 
       function loadNewProblem() {
         activeProb = makeProblem(modeSel.value);
         paperImg = '';
+        clScannedCurrent = false;
         fileIn.value = '';
         prevBox.innerHTML = '';
         resBox.innerHTML = '';
         clOcrBox.innerHTML = '';
         clScanBtn.disabled = true;
         clScanStatus.style.color = '#4A5B70';
-        clScanStatus.textContent = 'Upload a photo first to enable OCR scanning.';
+        clScanStatus.textContent = 'Upload a clear photo first to enable scanning.';
         probBox.innerHTML = activeProb.prompt;
+        const locked = syncClLimitUI();
         inputsWrap.innerHTML = activeProb.fields.map(f => `
           <div class="sim-field">
             <label for="cl-in-${f.k}">${f.label}</label>
-            <input type="number" step="any" id="cl-in-${f.k}" placeholder="Auto-filled by scan or confirm...">
+            <input type="number" step="any" id="cl-in-${f.k}" placeholder="Auto-filled by scan or confirm..." ${locked ? 'disabled' : ''}>
           </div>`).join('');
       }
 
@@ -3056,38 +3088,62 @@
           prevBox.innerHTML = `<img src="${paperImg}" alt="Paper working" style="max-height:220px; border-radius:6px; border:1px solid #C9D3E0;">`;
           clScanBtn.disabled = false;
           clScanStatus.style.color = '#166534';
-          clScanStatus.textContent = '✓ Photo ready! Click "Scan Photo & Generate Comments".';
+          clScanStatus.textContent = '✓ Photo ready! Click "Scan Photo & Submit".';
         };
         r.readAsDataURL(f);
       });
 
       clScanBtn.addEventListener('click', async () => {
         if (!paperImg || typeof EETCalcChecker === 'undefined') return;
+        if (EETCalcChecker.getAttemptsUsed(CL_SCOPE) >= EETCalcChecker.MAX_ATTEMPTS) { syncClLimitUI(); return; }
+
+        // Always count submission (even if blurry/dark or handwriting is unclear)
+        const attemptNum = EETCalcChecker.incrementAttempt(CL_SCOPE);
+        const maxA = EETCalcChecker.MAX_ATTEMPTS;
+        clAttBadge.textContent = `Submissions: ${attemptNum} / ${maxA}`;
         clScanBtn.disabled = true;
         clScanStatus.style.color = '#1E69AA';
+
         const scanRes = await EETCalcChecker.scanPaperPhoto(paperImg, activeProb.fields, (pct, msg) => {
           clScanStatus.textContent = `⏳ ${msg} (${pct}%)`;
         });
-        clScanBtn.disabled = false;
-        clScanStatus.style.color = scanRes.ok ? '#166534' : '#92400E';
-        clScanStatus.textContent = scanRes.ok ? '✓ Photo scanned! Review comments below.' : 'ℹ️ Photo attached (offline mode).';
+        clScannedCurrent = true;
 
         scanRes.matches.forEach(m => {
           const inp = document.getElementById('cl-in-' + m.key);
           if (inp && m.detected !== null && !inp.value) inp.value = m.detected;
         });
 
-        clOcrBox.innerHTML = `
-          <div style="background:#EFF6FB; border:1.5px solid #1E69AA; border-radius:8px; padding:0.85rem 1rem; font-size:0.88rem; line-height:1.55;">
-            <strong style="color:#0B2A4A; display:block; margin-bottom:0.35rem;">🤖 Automated Photo-Scan Feedback Comments:</strong>
-            <ul style="margin-left:1.2rem; margin-bottom:0.4rem;">${scanRes.comments.map(c => `<li>${c}</li>`).join('')}</ul>
-            ${scanRes.nums.length ? `<div style="font-size:0.8rem; color:#4A5B70;"><strong>Numbers detected on photo:</strong> ${scanRes.nums.slice(0, 18).join(', ')}</div>` : ''}
-          </div>`;
+        clOcrBox.innerHTML = EETCalcChecker.renderScanFeedbackHtml(scanRes, attemptNum);
+
+        if (attemptNum >= maxA) {
+          clAttBadge.style.background = '#DC2626';
+          clAttBadge.style.color = '#FFFFFF';
+          clScanBtn.disabled = true;
+          fileIn.disabled = true;
+          clScanBtn.textContent = `🔒 Limit Reached (${attemptNum}/${maxA})`;
+          clScanStatus.style.color = '#991B1B';
+          clScanStatus.textContent = `Submission ${attemptNum}/${maxA} recorded (final attempt used).`;
+        } else {
+          clScanBtn.disabled = false;
+          clScanBtn.textContent = `🔍 Scan Photo & Submit (${attemptNum}/${maxA})`;
+          clScanStatus.style.color = scanRes.unclear ? '#991B1B' : '#166534';
+          clScanStatus.textContent = scanRes.unclear
+            ? `✗ Unclear photo/handwriting (Submission ${attemptNum}/${maxA} counted).`
+            : `✓ Photo scanned (Submission ${attemptNum}/${maxA}).`;
+        }
+
+        if (typeof EETTracker !== 'undefined' && EETTracker.getProfile()) {
+          const tag = scanRes.unclear
+            ? `Extra Notes Scan #${attemptNum}/${maxA} (Unclear: ${scanRes.errorReasons[0] || 'Low clarity'})`
+            : `Extra Notes Scan #${attemptNum}/${maxA} (Clear)`;
+          EETTracker.sendProgressToCloud('Extra Notes', tag).catch(() => {});
+        }
       });
 
-      document.getElementById('cl-check-btn').addEventListener('click', () => {
-        if (!paperImg) {
-          alert('Please capture or upload a photo of your handwritten paper working in Step 1 first!');
+      clCheckBtn.addEventListener('click', () => {
+        if (!paperImg || !clScannedCurrent) {
+          alert('Please upload a photo and click "Scan Photo & Submit" in Step 1 first!');
           return;
         }
         let okCount = 0, rows = '';
@@ -3098,9 +3154,10 @@
           if (ok) okCount++;
           rows += `<div style="padding:0.45rem 0.7rem; border-radius:6px; margin-bottom:0.4rem; background:${ok ? '#DCFCE7' : '#FEE2E2'}; color:${ok ? '#166534' : '#991B1B'}; font-size:0.9rem;">${ok ? '✅' : '❌'} <strong>${f.label}:</strong> Your answer = <em>${isNaN(val) ? 'Empty' : val} ${f.unit}</em> | Expected = <strong>${f.exp.toFixed(2)} ${f.unit}</strong></div>`;
         });
+        const usedNow = (typeof EETCalcChecker !== 'undefined') ? EETCalcChecker.getAttemptsUsed(CL_SCOPE) : 1;
         resBox.innerHTML = `
           <div style="border:1.5px solid ${okCount === activeProb.fields.length ? '#16A34A' : '#E0A526'}; border-radius:10px; padding:1rem; background:#F8FBFE;">
-            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Check Result: ${okCount} / ${activeProb.fields.length} Correct &bull; 📷 Handwritten Photo Verified</div>
+            <div style="font-weight:800; color:#0B2A4A; margin-bottom:0.65rem;">Check Result: ${okCount} / ${activeProb.fields.length} Correct &bull; 📷 Submission ${usedNow}/3 Verified</div>
             ${rows}
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-top:0.85rem;">
               <div style="background:#FFFFFF; border:1px solid #C9D3E0; border-radius:8px; padding:0.85rem;">
@@ -3111,7 +3168,7 @@
             </div>
           </div>`;
         if (typeof EETTracker !== 'undefined' && EETTracker.getProfile()) {
-          EETTracker.sendProgressToCloud('Extra Notes', `Paper Scan (${modeSel.value}): ${okCount}/${activeProb.fields.length}`).catch(() => {});
+          EETTracker.sendProgressToCloud('Extra Notes', `Paper Scan #${usedNow}/3 (${modeSel.value}): ${okCount}/${activeProb.fields.length}`).catch(() => {});
         }
       });
 
