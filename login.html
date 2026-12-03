@@ -497,7 +497,10 @@
           const online = await postApi({ action: 'login', identifier: rawInput, password: pass });
           if (online && online.ok && online.user) {
             const uRole = String(online.user.role || '').toLowerCase();
-            if (uRole.includes('admin') || uRole.includes('staff')) {
+            const canEnterRole = (role === 'admin')
+              ? uRole.includes('admin')
+              : (uRole.includes('staff') || uRole.includes('admin'));
+            if (canEnterRole) {
               const roleLabel = role === 'admin' ? 'Admin' : 'Staff';
               EETTracker.setProfile({
                 role,
@@ -511,6 +514,11 @@
               setTimeout(() => window.location.replace(getSafeNext('index.html')), 400);
               return;
             }
+            msg.style.color = '#991B1B';
+            msg.textContent = role === 'admin'
+              ? '✗ Your account does not have Admin privileges. Select Staff or contact an Admin.'
+              : '✗ Your account does not have Staff/Lecturer privileges.';
+            return;
           }
         } catch (netErr) {
           // Proceed to offline SHA-256 fallback below

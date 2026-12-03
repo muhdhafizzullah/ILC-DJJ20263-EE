@@ -96,6 +96,40 @@ function findUser_(u, identifier) {
   return null;
 }
 
+function isPrimaryAdminRow_(row) {
+  var em = String(row[0] || '').trim().toLowerCase();
+  var mc = String(row[5] || '').trim().toUpperCase();
+  return em === ADMIN_EMAIL.toLowerCase() || mc === ADMIN_CODE.toUpperCase();
+}
+
+function normalizeRole_(rawRole) {
+  var parts = String(rawRole || 'student').toLowerCase().split(',');
+  var hasAdmin = false;
+  var hasStaff = false;
+  var hasStudent = false;
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    if (p === 'admin') hasAdmin = true;
+    else if (p === 'staff') hasStaff = true;
+    else if (p === 'student') hasStudent = true;
+  }
+  if (hasAdmin && hasStaff) return 'admin,staff';
+  if (hasAdmin) return 'admin';
+  if (hasStaff) return 'staff';
+  if (hasStudent) return 'student';
+  return 'student';
+}
+
+function isAdminActor_(u, actorId) {
+  var target = String(actorId || '').trim();
+  if (!target) return false;
+  var found = findUser_(u, target);
+  if (!found) return false;
+  if (String(found.row[8] || '').trim().toLowerCase() !== 'active') return false;
+  var roleStr = String(found.row[3] || '').toLowerCase();
+  return roleStr.indexOf('admin') !== -1;
+}
+
 function checkCode_(c, rawCode) {
   var target = String(rawCode || '').trim().toUpperCase();
   if (!target) return { ok: false, error: 'Lecturer Access Code (Kod Akses) is required.' };
@@ -415,6 +449,153 @@ function doPost(e) {
         } catch (mailErr) {}
       }
       return out_({ ok: true, email: targetUser.row[0], temp_password: tempPw });
+    }
+
+    if (act === 'admin_add_user') {
+      var actorAdd = b.actor_email || b.actor_matric || '';
+      if (!isAdminActor_(s.u, actorAdd)) {
+        return out_({ ok: false, error: 'Unauthorized: Admin role required to add users.' });
+      }
+      var nEmail = String(b.email || '').trim().toLowerCase();
+      var nName = String(b.name || '').trim();
+      var nMatric = String(b.matric || '').trim().toUpperCase();
+      var nClass = String(b.student_class || b.studentClass || '').trim().toUpperCase();
+      var nRole = normalizeRole_(b.role || 'student');
+      var nStatus = String(b.status || 'active').trim().toLowerCase() === 'suspended' ? 'suspended' : 'active';
+      var nPw = String(b.password || '').trim();
+      if (!nEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nEmail)) {
+        return out_({ ok: false, error: 'Valid email address is required.' });
+      }
+      if (!nName || !nMatric) {
+        return out_({ ok: false, error: 'Full Name and Matric No. / Staff Code are required.' });
+      }
+      if (nPw && nPw.length < 6) {
+        return out_({ ok: false, error: 'Password must be at least 6 characters (or leave blank to auto-generate).' });
+      }
+      if (findUser_(s.u, nEmail) || findUser_(s.u, nMatric)) {
+        return out_({ ok: false, error: 'A user with this Email or Matric/Staff Code already exists.' });
+      }
+      if (!nPw) {
+        nPw = 'PMM' + Math.floor(100000 + Math.random() * 900000);
+      }
+      var addSalt = Utilities.getUuid().slice(0, 12);
+      var addAccessTag = nRole.indexOf('admin') !== -1 ? 'ADMIN' : (nRole.indexOf('staff') !== -1 ? 'STAFF' : 'ADMIN-ADDED');
+      s.u.appendRow([
+        nEmail, hashPw_(nPw, addSalt), addSalt, nRole, nName, nMatric,
+        nClass || (nRole === 'student' ? 'DKM' : 'JKM PMM'), 'TRUE', nStatus,
+        nowIso, '', addAccessTag
+      ]);
+      if (b.send_email) {
+        try {
+          MailApp.sendEmail({
+            to: nEmail,
+            subject: '[' + COURSE_TITLE + '] Your ILC Account Has Been Created',
+            body: 'Hello ' + nName + ',\n\nAn administrator has created your DJJ20263 ILC account.\n\nRole: ' + nRole.toUpperCase() + '\nID / Matric / Code: ' + nMatric + '\nEmail: ' + nEmail + '\nTemporary Password: ' + nPw + '\n\nPlease log in and change your password via Forgot/Reset Password if needed.\nDepartment of Mechanical Engineering, Politeknik Merlimau Melaka.'
+          });
+        } catch (addMailErr) {}
+      }
+      return out_({
+        ok: true,
+        user: { email: nEmail, role: nRole, name: nName, matric: nMatric, studentClass: nClass, status: nStatus },
+        temp_password: nPw
+      });
+    }
+
+    if (act === 'admin_edit_user') {
+      var actorEdit = b.actor_email || b.actor_matric || '';
+      if (!isAdminActor_(s.u, actorEdit)) {
+        return out_({ ok: false, error: 'Unauthorized: Admin role required to edit users.' });
+      }
+      var origId = b.original_email || b.original_matric || b.email || b.matric;
+      var editTarget = findUser_(s.u, origId);
+      if (!editTarget) return out_({ ok: false, error: 'Target user not found.' });
+
+      var eEmail = String(b.email || editTarget.row[0] || '').trim().toLowerCase();
+      var eName = String(b.name || editTarget.row[4] || '').trim();
+      var eMatric = String(b.matric || editTarget.row[5] || '').trim().toUpperCase();
+      var eClass = String(typeof b.student_class !== 'undefined' ? b.student_class : (typeof b.studentClass !== 'undefined' ? b.studentClass : editTarget.row[6])).trim().toUpperCase();
+      var eRole = normalizeRole_(b.role || editTarget.row[3]);
+      var eStatus = String(b.status || editTarget.row[8] || 'active').trim().toLowerCase() === 'suspended' ? 'suspended' : 'active';
+      var eNewPw = String(b.new_password || '').trim();
+
+      if (!eEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eEmail)) {
+        return out_({ ok: false, error: 'Valid email address is required.' });
+      }
+      if (!eName || !eMatric) {
+        return out_({ ok: false, error: 'Full Name and Matric No. / Staff Code are required.' });
+      }
+      if (isPrimaryAdminRow_(editTarget.row)) {
+        if (eRole.indexOf('admin') === -1) {
+          return out_({ ok: false, error: 'Cannot remove Admin role from the primary system administrator.' });
+        }
+        if (eStatus !== 'active') {
+          return out_({ ok: false, error: 'Cannot suspend the primary system administrator.' });
+        }
+      }
+
+      var dupEmail = findUser_(s.u, eEmail);
+      if (dupEmail && dupEmail.rowIndex !== editTarget.rowIndex) {
+        return out_({ ok: false, error: 'Another user already uses that email address.' });
+      }
+      var dupMatric = findUser_(s.u, eMatric);
+      if (dupMatric && dupMatric.rowIndex !== editTarget.rowIndex) {
+        return out_({ ok: false, error: 'Another user already uses that Matric No. / Staff Code.' });
+      }
+
+      s.u.getRange(editTarget.rowIndex, 1).setValue(eEmail);
+      s.u.getRange(editTarget.rowIndex, 4).setValue(eRole);
+      s.u.getRange(editTarget.rowIndex, 5).setValue(eName);
+      s.u.getRange(editTarget.rowIndex, 6).setValue(eMatric);
+      s.u.getRange(editTarget.rowIndex, 7).setValue(eClass);
+      s.u.getRange(editTarget.rowIndex, 9).setValue(eStatus);
+
+      if (eNewPw) {
+        if (eNewPw.length < 6) {
+          return out_({ ok: false, error: 'New password must be at least 6 characters.' });
+        }
+        var editSalt = Utilities.getUuid().slice(0, 12);
+        s.u.getRange(editTarget.rowIndex, 2).setValue(hashPw_(eNewPw, editSalt));
+        s.u.getRange(editTarget.rowIndex, 3).setValue(editSalt);
+      }
+
+      return out_({
+        ok: true,
+        user: { email: eEmail, role: eRole, name: eName, matric: eMatric, studentClass: eClass, status: eStatus }
+      });
+    }
+
+    if (act === 'admin_set_role') {
+      var actorRole = b.actor_email || b.actor_matric || '';
+      if (!isAdminActor_(s.u, actorRole)) {
+        return out_({ ok: false, error: 'Unauthorized: Admin role required to assign roles.' });
+      }
+      var roleTarget = findUser_(s.u, b.email || b.matric);
+      if (!roleTarget) return out_({ ok: false, error: 'User not found.' });
+      var nextRole = normalizeRole_(b.role || 'student');
+      if (isPrimaryAdminRow_(roleTarget.row) && nextRole.indexOf('admin') === -1) {
+        return out_({ ok: false, error: 'Cannot remove Admin role from the primary system administrator.' });
+      }
+      s.u.getRange(roleTarget.rowIndex, 4).setValue(nextRole);
+      return out_({ ok: true, email: roleTarget.row[0], matric: roleTarget.row[5], role: nextRole });
+    }
+
+    if (act === 'admin_delete_user') {
+      var actorDel = b.actor_email || b.actor_matric || '';
+      if (!isAdminActor_(s.u, actorDel)) {
+        return out_({ ok: false, error: 'Unauthorized: Admin role required to remove users.' });
+      }
+      var delTarget = findUser_(s.u, b.email || b.matric);
+      if (!delTarget) return out_({ ok: false, error: 'User not found.' });
+      if (isPrimaryAdminRow_(delTarget.row)) {
+        return out_({ ok: false, error: 'Cannot remove the primary system administrator.' });
+      }
+      var actorRow = findUser_(s.u, actorDel);
+      if (actorRow && actorRow.rowIndex === delTarget.rowIndex) {
+        return out_({ ok: false, error: 'Cannot remove your own currently signed-in Admin account.' });
+      }
+      var deletedInfo = { email: delTarget.row[0], matric: delTarget.row[5], name: delTarget.row[4] };
+      s.u.deleteRow(delTarget.rowIndex);
+      return out_({ ok: true, deleted: deletedInfo });
     }
 
     // Progress / Quiz Score Submission

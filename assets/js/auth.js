@@ -41,6 +41,11 @@
     return !!(s && (s.role === 'admin' || s.role === 'staff'));
   }
 
+  function isAdmin(p) {
+    var s = p || getSession();
+    return !!(s && s.role === 'admin');
+  }
+
   function getApiUrl() {
     try {
       var u = localStorage.getItem(cfg.ENDPOINT_KEY);
@@ -106,6 +111,7 @@
     getSession: getSession,
     setSession: setSession,
     isStaffOrAdmin: isStaffOrAdmin,
+    isAdmin: isAdmin,
     getApiUrl: getApiUrl,
     setApiUrl: setApiUrl,
     sha256Hex: sha256Hex,

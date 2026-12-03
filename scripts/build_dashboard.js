@@ -20,6 +20,28 @@ const extraCss = `
   .kpi-lbl { font-size: 0.82rem; color: #DCE9F7; }
   .url-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
   .url-input { flex: 1; min-width: 260px; padding: 0.65rem 0.85rem; border: 1.5px solid #C9D3E0; border-radius: 8px; font-size: 0.92rem; }
+  .action-btn-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  .btn-mini { padding: 4px 8px !important; font-size: 0.76rem !important; border-radius: 6px !important; white-space: nowrap; }
+  .eet-modal-backdrop {
+    position: fixed; inset: 0; background: rgba(11, 42, 74, 0.58);
+    display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem;
+  }
+  .eet-modal-backdrop.open { display: flex; }
+  .eet-modal {
+    background: #FFFFFF; border-radius: 14px; max-width: 540px; width: 100%;
+    padding: 1.4rem 1.5rem; box-shadow: 0 20px 45px rgba(11,42,74,0.32);
+    border-top: 5px solid #0B2A4A; max-height: 92vh; overflow-y: auto;
+  }
+  .eet-modal h3 { color: #0B2A4A; margin: 0 0 0.85rem; font-size: 1.15rem; }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .modal-field { display: flex; flex-direction: column; gap: 0.28rem; margin-bottom: 0.75rem; }
+  .modal-field label { font-size: 0.82rem; font-weight: 700; color: #0B2A4A; }
+  .modal-field input, .modal-field select {
+    padding: 0.55rem 0.7rem; border: 1.5px solid #C9D3E0; border-radius: 8px; font-size: 0.9rem;
+  }
+  .modal-field input:focus, .modal-field select:focus { outline: none; border-color: #1F5FA8; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
+  @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
 `;
 
 const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
@@ -28,9 +50,9 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
 
   <main id="main-content" class="dash-wrap">
     <div class="topic-header">
-      <span class="topic-badge">🛡️ ADMIN &amp; STAFF ACCESS ONLY &bull; DJJ20263</span>
-      <h1 class="topic-title">📊 Staff Dashboard &amp; Student Management</h1>
-      <p class="topic-meta">Manage dynamic class access codes, monitor registered students, separate Admin/Staff accounts, and track quiz &amp; topic progress directly from Google Sheets.</p>
+      <span class="topic-badge" id="dash-role-pill">🛡️ ADMIN &amp; STAFF ACCESS ONLY &bull; DJJ20263</span>
+      <h1 class="topic-title">📊 Staff Dashboard &amp; User Management</h1>
+      <p class="topic-meta">Manage dynamic class access codes, monitor registered students, manage user accounts &amp; role levels (Admin only), and track quiz &amp; topic progress directly from Google Sheets.</p>
     </div>
 
     <!-- 4 Top KPI Cards -->
@@ -91,13 +113,15 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
         <h2 style="margin:0; border:none; padding:0;">2. 🎓 Registered Students List (Students Only)</h2>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <input type="text" id="filter-student" placeholder="Search name / matric / class..." style="padding:0.45rem 0.75rem; border:1px solid #C9D3E0; border-radius:6px; font-size:0.88rem;">
+          <button type="button" class="sim-btn admin-only-el" id="btn-add-student" style="background:#16A34A; color:#FFF; display:none;">➕ Add User</button>
           <button type="button" class="sim-btn" id="btn-export-csv" style="background:#0B2A4A; color:#FFF;">📥 Export CSV (Students)</button>
         </div>
       </div>
+      <div id="user-mgmt-msg" style="font-size:0.86rem; font-weight:700; margin-bottom:0.6rem;"></div>
       <div class="eet-table-wrap">
         <table class="eet-table">
           <thead>
-            <tr><th>#</th><th>Matric No.</th><th>Full Name</th><th>Email</th><th>Class</th><th>Access Code</th><th>Admin Action</th></tr>
+            <tr><th>#</th><th>Matric No.</th><th>Full Name</th><th>Email</th><th>Class</th><th>Status</th><th>Action</th></tr>
           </thead>
           <tbody id="studentsTbody">
             <tr><td colspan="7" style="text-align:center; color:#5B6675;">Enter your Google Apps Script Web App URL above to load registered students.</td></tr>
@@ -108,11 +132,14 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
 
     <!-- Section 3: Registered Admin & Staff List (Separate Table) -->
     <section class="dash-card" style="border-left:5px solid #1F5FA8;">
-      <h2>3. 🛡️ Registered Admin &amp; Staff List (Separate Table)</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+        <h2 style="margin:0; border:none; padding:0;">3. 🛡️ Registered Admin &amp; Staff List (Separate Table)</h2>
+        <button type="button" class="sim-btn admin-only-el" id="btn-add-staff" style="background:#1F5FA8; color:#FFF; display:none;">➕ Add Staff / Admin</button>
+      </div>
       <div class="eet-table-wrap">
         <table class="eet-table">
           <thead>
-            <tr><th>#</th><th>Staff Code</th><th>Full Name</th><th>Email</th><th>Department / Unit</th><th>Role</th><th>Admin Action</th></tr>
+            <tr><th>#</th><th>Staff Code</th><th>Full Name</th><th>Email</th><th>Dept / Unit</th><th>Role &amp; Status</th><th>Action</th></tr>
           </thead>
           <tbody id="staffTbody">
             <tr><td colspan="7" style="text-align:center; color:#5B6675;">No admin or staff records loaded yet.</td></tr>
@@ -155,6 +182,75 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
       <button type="button" class="sim-btn" id="btn-copy-codegs" style="margin-bottom:0.75rem;">📋 Copy Code.gs</button>
       <pre id="codegs-pre" style="background:#0F172A; color:#E2E8F0; padding:1rem; border-radius:8px; max-height:260px; overflow:auto; font-size:0.8rem; line-height:1.45;"></pre>
     </section>
+
+    <!-- Admin-Only Add / Edit / Assign Role User Modal -->
+    <div id="user-crud-modal" class="eet-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ucm-title">
+      <div class="eet-modal">
+        <h3 id="ucm-title">➕ Add New User</h3>
+        <form id="ucm-form">
+          <input type="hidden" id="ucm-mode" value="add">
+          <input type="hidden" id="ucm-orig-email" value="">
+          <input type="hidden" id="ucm-orig-matric" value="">
+
+          <div class="modal-field">
+            <label for="ucm-name">Full Name</label>
+            <input type="text" id="ucm-name" placeholder="e.g., Ahmad Syafiq bin Razak" required>
+          </div>
+
+          <div class="modal-grid">
+            <div class="modal-field">
+              <label for="ucm-matric">Matric No. / Staff Code</label>
+              <input type="text" id="ucm-matric" placeholder="e.g., 14DKM25F1001 or JKM02" style="text-transform:uppercase;" required>
+            </div>
+            <div class="modal-field">
+              <label for="ucm-class">Class / Department</label>
+              <input type="text" id="ucm-class" placeholder="e.g., DKM2A or JKM PMM" style="text-transform:uppercase;">
+            </div>
+          </div>
+
+          <div class="modal-field">
+            <label for="ucm-email">Email Address</label>
+            <input type="email" id="ucm-email" placeholder="user@pmm.edu.my or student@gmail.com" required>
+          </div>
+
+          <div class="modal-grid">
+            <div class="modal-field">
+              <label for="ucm-role">User Level / Role</label>
+              <select id="ucm-role" required>
+                <option value="student">Student</option>
+                <option value="staff">Staff (Lecturer)</option>
+                <option value="admin">Admin</option>
+                <option value="admin,staff">Admin + Staff</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="ucm-status">Account Status</label>
+              <select id="ucm-status" required>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-field">
+            <label for="ucm-password" id="ucm-pw-label">Password (optional — leave blank to auto-generate)</label>
+            <input type="text" id="ucm-password" placeholder="Min. 6 characters (optional)">
+          </div>
+
+          <label id="ucm-sendmail-wrap" style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; color:#0B2A4A; margin-top:0.25rem; cursor:pointer;">
+            <input type="checkbox" id="ucm-sendmail" checked>
+            <span>Email login credentials to the user</span>
+          </label>
+
+          <div id="ucm-msg" style="margin-top:0.65rem; font-size:0.85rem; font-weight:700;"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="sim-btn" id="ucm-cancel" style="background:#E2E8F0; color:#0B2A4A;">Cancel</button>
+            <button type="submit" class="sim-btn" id="ucm-save" style="background:#16A34A; color:#FFF;">💾 Save User</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </main>
 
   ${getFooter()}
@@ -172,13 +268,59 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
       const tbRecords = document.getElementById('tb-records');
       const tbCodes = document.getElementById('tb-codes');
       const acMsg = document.getElementById('ac-msg');
+      const userMgmtMsg = document.getElementById('user-mgmt-msg');
       const filterInput = document.getElementById('filter-student');
       const filterRecordInput = document.getElementById('filter-record');
 
+      const currentSession = (window.EETAuth && window.EETAuth.getSession()) || {};
+      const isAdmin = !!(window.EETAuth && window.EETAuth.isAdmin());
+      const rolePill = document.getElementById('dash-role-pill');
+      if (rolePill) {
+        rolePill.textContent = isAdmin
+          ? '🛡️ ADMIN MODE (FULL USER MANAGEMENT) • DJJ20263'
+          : '👨‍🏫 STAFF MODE (VIEW & ACCESS CODES) • DJJ20263';
+      }
+      if (isAdmin) {
+        document.querySelectorAll('.admin-only-el').forEach(el => { el.style.display = 'inline-flex'; });
+      }
+
+      let allUsersMap = {};
       let allStudents = [];
       let allStaff = [];
       let allRecords = [];
       let allCodes = [];
+
+      function escHtml(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeRoleClient(rawRole) {
+        const parts = String(rawRole || 'student').toLowerCase().split(',').map(s => s.trim());
+        const hasA = parts.includes('admin');
+        const hasS = parts.includes('staff');
+        if (hasA && hasS) return 'admin,staff';
+        if (hasA) return 'admin';
+        if (hasS) return 'staff';
+        return 'student';
+      }
+
+      function isPrimaryAdminUser(u) {
+        const em = String((u && u.email) || '').trim().toLowerCase();
+        const mc = String((u && u.matric) || '').trim().toUpperCase();
+        return em === 'muhdhafizzullah@pmm.edu.my' || mc === 'JMHZ';
+      }
+
+      function isSelfUser(u) {
+        const em = String((u && u.email) || '').trim().toLowerCase();
+        const mc = String((u && u.matric) || '').trim().toUpperCase();
+        const myEm = String(currentSession.email || '').trim().toLowerCase();
+        const myMc = String(currentSession.matric || '').trim().toUpperCase();
+        return (myEm && em === myEm) || (myMc && mc === myMc);
+      }
 
       function isStaffUser(u) {
         const roleStr = String((u && u.role) || '').toLowerCase();
@@ -291,7 +433,140 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
           });
       });
 
-      function bindResetButtons(containerEl) {
+      // === ADMIN USER CRUD MODAL (ADD / EDIT / ASSIGN ROLE / REMOVE) ===
+      const ucmModal = document.getElementById('user-crud-modal');
+      const ucmForm = document.getElementById('ucm-form');
+      const ucmTitle = document.getElementById('ucm-title');
+      const ucmMode = document.getElementById('ucm-mode');
+      const ucmOrigEmail = document.getElementById('ucm-orig-email');
+      const ucmOrigMatric = document.getElementById('ucm-orig-matric');
+      const ucmName = document.getElementById('ucm-name');
+      const ucmMatric = document.getElementById('ucm-matric');
+      const ucmClass = document.getElementById('ucm-class');
+      const ucmEmail = document.getElementById('ucm-email');
+      const ucmRole = document.getElementById('ucm-role');
+      const ucmStatus = document.getElementById('ucm-status');
+      const ucmPw = document.getElementById('ucm-password');
+      const ucmPwLabel = document.getElementById('ucm-pw-label');
+      const ucmSendMailWrap = document.getElementById('ucm-sendmail-wrap');
+      const ucmSendMail = document.getElementById('ucm-sendmail');
+      const ucmMsg = document.getElementById('ucm-msg');
+      const ucmSaveBtn = document.getElementById('ucm-save');
+
+      function openUserModal(mode, userObj, defaultRole) {
+        if (!isAdmin) return;
+        ucmMode.value = mode;
+        ucmMsg.textContent = '';
+        ucmPw.value = '';
+        if (mode === 'add') {
+          ucmTitle.textContent = defaultRole === 'staff' ? '➕ Add New Staff / Admin' : '➕ Add New User';
+          ucmOrigEmail.value = '';
+          ucmOrigMatric.value = '';
+          ucmName.value = '';
+          ucmMatric.value = '';
+          ucmClass.value = defaultRole === 'staff' ? 'JKM PMM' : '';
+          ucmEmail.value = '';
+          ucmRole.value = defaultRole || 'student';
+          ucmStatus.value = 'active';
+          ucmPwLabel.textContent = 'Password (optional — leave blank to auto-generate)';
+          ucmSendMailWrap.style.display = 'flex';
+          ucmSendMail.checked = true;
+          ucmSaveBtn.textContent = '➕ Create User';
+        } else {
+          ucmTitle.textContent = '✏️ Edit User & Assign Role';
+          ucmOrigEmail.value = userObj.email || '';
+          ucmOrigMatric.value = userObj.matric || '';
+          ucmName.value = userObj.name || '';
+          ucmMatric.value = userObj.matric || '';
+          ucmClass.value = userObj.studentClass || '';
+          ucmEmail.value = userObj.email || '';
+          ucmRole.value = normalizeRoleClient(userObj.role);
+          ucmStatus.value = String(userObj.status || 'active').toLowerCase() === 'suspended' ? 'suspended' : 'active';
+          ucmPwLabel.textContent = 'New Password (optional — leave blank to keep current password)';
+          ucmSendMailWrap.style.display = 'none';
+          ucmSaveBtn.textContent = '💾 Save Changes';
+        }
+        ucmModal.classList.add('open');
+        setTimeout(() => ucmName.focus(), 50);
+      }
+
+      function closeUserModal() {
+        ucmModal.classList.remove('open');
+      }
+
+      const btnAddStudent = document.getElementById('btn-add-student');
+      const btnAddStaff = document.getElementById('btn-add-staff');
+      if (btnAddStudent) btnAddStudent.addEventListener('click', () => openUserModal('add', null, 'student'));
+      if (btnAddStaff) btnAddStaff.addEventListener('click', () => openUserModal('add', null, 'staff'));
+      document.getElementById('ucm-cancel').addEventListener('click', closeUserModal);
+      ucmModal.addEventListener('click', (e) => { if (e.target === ucmModal) closeUserModal(); });
+
+      ucmForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const url = EETTracker.getScriptUrl();
+        if (!url || !url.startsWith('https://script.google.com/')) {
+          ucmMsg.style.color = '#991B1B';
+          ucmMsg.textContent = '✗ Please save your Google Apps Script Web App URL in Section 1 first.';
+          return;
+        }
+        const mode = ucmMode.value;
+        const payload = {
+          action: mode === 'add' ? 'admin_add_user' : 'admin_edit_user',
+          actor_email: currentSession.email || '',
+          actor_matric: currentSession.matric || '',
+          original_email: ucmOrigEmail.value,
+          original_matric: ucmOrigMatric.value,
+          name: ucmName.value.trim(),
+          matric: ucmMatric.value.trim().toUpperCase(),
+          student_class: ucmClass.value.trim().toUpperCase(),
+          email: ucmEmail.value.trim().toLowerCase(),
+          role: ucmRole.value,
+          status: ucmStatus.value
+        };
+        const pwVal = ucmPw.value.trim();
+        if (mode === 'add') {
+          if (pwVal) payload.password = pwVal;
+          payload.send_email = !!ucmSendMail.checked;
+        } else if (pwVal) {
+          payload.new_password = pwVal;
+        }
+
+        ucmSaveBtn.disabled = true;
+        ucmMsg.style.color = '#1F5FA8';
+        ucmMsg.textContent = mode === 'add' ? '⏳ Creating user account...' : '⏳ Saving user updates...';
+
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(r => r.json())
+          .then(res => {
+            ucmSaveBtn.disabled = false;
+            if (!res || !res.ok) {
+              ucmMsg.style.color = '#991B1B';
+              const errMsg = (res && res.error) || 'Failed. Ensure the latest Code.gs (Section 5) is deployed as a New version.';
+              ucmMsg.textContent = '✗ ' + errMsg;
+              return;
+            }
+            closeUserModal();
+            if (userMgmtMsg) {
+              userMgmtMsg.style.color = '#166534';
+              userMgmtMsg.textContent = mode === 'add'
+                ? \`✓ User \${payload.name} (\${payload.matric}) added as \${payload.role.toUpperCase()}!\` + (res.temp_password ? \` Temporary Password: \${res.temp_password}\` : '')
+                : \`✓ Updated \${payload.name} (\${payload.matric}) — Role: \${payload.role.toUpperCase()}, Status: \${payload.status.toUpperCase()}.\`;
+            }
+            loadDashboard();
+          })
+          .catch(() => {
+            ucmSaveBtn.disabled = false;
+            ucmMsg.style.color = '#991B1B';
+            ucmMsg.textContent = '✗ Connection error. Check Web App URL and re-deploy latest Code.gs if needed.';
+          });
+      });
+
+      function bindUserActionButtons(containerEl) {
         if (!containerEl) return;
         containerEl.querySelectorAll('.btn-admin-reset').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -313,9 +588,80 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
             });
           });
         });
+
+        if (!isAdmin) return;
+
+        containerEl.querySelectorAll('.btn-admin-edit').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-key');
+            const u = allUsersMap[key];
+            if (u) openUserModal('edit', u);
+          });
+        });
+
+        containerEl.querySelectorAll('.btn-admin-delete').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const email = btn.getAttribute('data-email');
+            const matric = btn.getAttribute('data-matric');
+            const name = btn.getAttribute('data-name');
+            if (!confirm(\`Permanently remove user \${name} (\${matric} / \${email}) from Google Sheets?\\n\\nThis action cannot be undone.\`)) return;
+            const url = EETTracker.getScriptUrl();
+            if (userMgmtMsg) {
+              userMgmtMsg.style.color = '#1F5FA8';
+              userMgmtMsg.textContent = \`⏳ Removing \${name} (\${matric})...\`;
+            }
+            fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+              body: JSON.stringify({
+                action: 'admin_delete_user',
+                actor_email: currentSession.email || '',
+                actor_matric: currentSession.matric || '',
+                email,
+                matric
+              })
+            }).then(r => r.json()).then(res => {
+              if (res && res.ok) {
+                if (userMgmtMsg) {
+                  userMgmtMsg.style.color = '#166534';
+                  userMgmtMsg.textContent = \`✓ User \${name} (\${matric}) removed successfully.\`;
+                }
+                loadDashboard();
+              } else {
+                const errText = (res && res.error) || 'Failed to remove user. Ensure latest Code.gs is deployed as a New version.';
+                if (userMgmtMsg) { userMgmtMsg.style.color = '#991B1B'; userMgmtMsg.textContent = '✗ ' + errText; }
+                alert('✗ ' + errText);
+              }
+            }).catch(() => {
+              alert('✗ Connection error while removing user.');
+            });
+          });
+        });
+      }
+
+      function renderStatusBadge(status) {
+        const isSusp = String(status || 'active').toLowerCase() === 'suspended';
+        return isSusp
+          ? '<span style="background:#FEE2E2; color:#991B1B; padding:2px 7px; border-radius:999px; font-weight:700; font-size:0.72rem;">SUSPENDED</span>'
+          : '<span style="background:#DCFCE7; color:#166534; padding:2px 7px; border-radius:999px; font-weight:700; font-size:0.72rem;">ACTIVE</span>';
+      }
+
+      function renderUserActions(u, key) {
+        const safeEmail = escHtml(u.email || '');
+        const safeMatric = escHtml(u.matric || '');
+        const safeName = escHtml(u.name || '');
+        const resetBtn = \`<button type="button" class="sim-btn btn-mini btn-admin-reset" data-email="\${safeEmail}" data-matric="\${safeMatric}" style="background:#0B2A4A; color:#FFF;">🔑 Reset PW</button>\`;
+        if (!isAdmin) return \`<div class="action-btn-group">\${resetBtn}</div>\`;
+        const editBtn = \`<button type="button" class="sim-btn btn-mini btn-admin-edit" data-key="\${escHtml(key)}" style="background:#1F5FA8; color:#FFF;">✏️ Edit / Role</button>\`;
+        const canDelete = !isPrimaryAdminUser(u) && !isSelfUser(u);
+        const delBtn = canDelete
+          ? \`<button type="button" class="sim-btn btn-mini btn-admin-delete" data-email="\${safeEmail}" data-matric="\${safeMatric}" data-name="\${safeName}" style="background:#DC2626; color:#FFF;">🗑️ Remove</button>\`
+          : '';
+        return \`<div class="action-btn-group">\${editBtn}\${resetBtn}\${delBtn}</div>\`;
       }
 
       function renderStudentsAndStaff(query = '') {
+        allUsersMap = {};
         const q = query.trim().toLowerCase();
         const filtered = allStudents.filter(s =>
           String(s.name).toLowerCase().includes(q) ||
@@ -327,34 +673,42 @@ const html = `${getHead('Staff Dashboard (Admin / Staff)', extraCss)}
         } else if (filtered.length === 0) {
           studentsTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">No students match your search query.</td></tr>';
         } else {
-          studentsTbody.innerHTML = filtered.map((s, idx) => \`
+          studentsTbody.innerHTML = filtered.map((s, idx) => {
+            const key = 'stu_' + idx + '_' + (s.email || s.matric);
+            allUsersMap[key] = s;
+            return \`
             <tr>
               <td>\${idx + 1}</td>
-              <td><strong>\${s.matric}</strong></td><td>\${s.name}</td>
-              <td>\${s.email || '-'}</td><td>\${s.studentClass || '-'}</td><td>\${s.accessCode || '-'}</td>
-              <td><button type="button" class="sim-btn btn-admin-reset" data-email="\${s.email || ''}" data-matric="\${s.matric}" style="padding:4px 9px; font-size:0.78rem; background:#0B2A4A; color:#FFF;">🔑 Reset Password</button></td>
-            </tr>\`).join('');
-          bindResetButtons(studentsTbody);
+              <td><strong>\${escHtml(s.matric)}</strong></td><td>\${escHtml(s.name)}</td>
+              <td>\${escHtml(s.email || '-')}</td><td>\${escHtml(s.studentClass || '-')}</td>
+              <td>\${renderStatusBadge(s.status)}</td>
+              <td>\${renderUserActions(s, key)}</td>
+            </tr>\`;
+          }).join('');
+          bindUserActionButtons(studentsTbody);
         }
 
         if (allStaff.length === 0) {
           staffTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#5B6675;">No registered admin or staff accounts found.</td></tr>';
         } else {
           staffTbody.innerHTML = allStaff.map((u, idx) => {
+            const key = 'stf_' + idx + '_' + (u.email || u.matric);
+            allUsersMap[key] = u;
             const roleBadges = String(u.role || 'staff').split(',').map(r => r.trim().toUpperCase()).filter(Boolean).map(r => {
               const bg = r === 'ADMIN' ? '#FEF3C7' : '#DBEAFE';
               const fg = r === 'ADMIN' ? '#92400E' : '#1E40AF';
-              return \`<span style="background:\${bg}; color:\${fg}; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.75rem; margin-right:4px;">\${r}</span>\`;
+              return \`<span style="background:\${bg}; color:\${fg}; padding:2px 7px; border-radius:999px; font-weight:700; font-size:0.72rem; margin-right:4px;">\${escHtml(r)}</span>\`;
             }).join('');
             return \`
             <tr>
               <td>\${idx + 1}</td>
-              <td><strong>\${u.matric}</strong></td><td>\${u.name}</td>
-              <td>\${u.email || '-'}</td><td>\${u.studentClass || 'JKM PMM'}</td><td>\${roleBadges}</td>
-              <td><button type="button" class="sim-btn btn-admin-reset" data-email="\${u.email || ''}" data-matric="\${u.matric}" style="padding:4px 9px; font-size:0.78rem; background:#0B2A4A; color:#FFF;">🔑 Reset Password</button></td>
+              <td><strong>\${escHtml(u.matric)}</strong></td><td>\${escHtml(u.name)}</td>
+              <td>\${escHtml(u.email || '-')}</td><td>\${escHtml(u.studentClass || 'JKM PMM')}</td>
+              <td>\${roleBadges} \${renderStatusBadge(u.status)}</td>
+              <td>\${renderUserActions(u, key)}</td>
             </tr>\`;
           }).join('');
-          bindResetButtons(staffTbody);
+          bindUserActionButtons(staffTbody);
         }
       }
 
