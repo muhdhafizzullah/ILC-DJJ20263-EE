@@ -31,6 +31,7 @@ A mobile-first, zero-dependency **Interactive Learning Course (ILC)** built in v
 
 ## 📁 Repository Structure
 ```text
+├── AGENTS.md, HANDOVER_SYNC.md, README.md
 ├── index.html, topic1..5.html, glossary.html, login.html
 ├── lecturer_dashboard.html, interactive_slides.html, circuits_lab.html
 ├── assets/
@@ -57,6 +58,9 @@ node scripts/build_all.js
 node scripts/quality_check.js   # Must report: Total failures: 0
 ```
 
-### Hosting
+> **Windows + OneDrive Git Tip:** When committing/pushing from a OneDrive-synced folder on Windows, pass `-c windows.appendAtomically=false` to `git commit` and `git push` to avoid `.git/logs/HEAD: Invalid argument` reflog errors.
+
+### Hosting & Multi-PC Handover
 - Hosted purely as a static site on **GitHub Pages** (`main` branch).
 - Backend sync powered by **Google Apps Script** (`google-sheets/Code.gs`) connected to Google Sheets.
+- See [`AGENTS.md`](AGENTS.md) for workspace guardrails and [`HANDOVER_SYNC.md`](HANDOVER_SYNC.md) for multi-PC handover status and live endpoints.

@@ -1,8 +1,8 @@
 # 🔄 HANDOVER & MULTI-PC SYNC — ILC DJJ20263 (Electrical & Electronic Technology)
 
-> **Last Updated:** 2026-12-03 21:47 (+08:00)  
-> **Latest Synced Commit:** Updated `AGENTS.md` and `HANDOVER_SYNC.md` via `/learn` (added SVG engineering plot axes + `<= 40 px` QA plate-length filter, Mechanical-Diploma level & semantic HTML math guardrail, OneDrive-safe Git flag `-c windows.appendAtomically=false`, and latest local OneDrive workspace path) on `main`  
-> **Project Status:** ✅ Admin-Only Dashboard & User CRUD, Collapsible Sidebar UX, Clean `scripts/` Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, QA `Total failures: 0`, Live on GitHub Pages
+> **Last Updated:** 2026-12-03 23:29 (+08:00)  
+> **Latest Synced Commit:** Synced all Markdown docs (`README.md`, `AGENTS.md`, `HANDOVER_SYNC.md`) with current `scripts/` architecture, Mechanical-Diploma & SVG plot guardrails, OneDrive-safe Windows Git flags, latest local workspace path, and verified live Admin (`JMHZ`) login status on `main`  
+> **Project Status:** ✅ Admin-Only Dashboard & User CRUD, Collapsible Sidebar UX, Clean `scripts/` Structure, All Applied Extensions Integrated into Topics 1–5, 100% Aligned & Cited with Local eBook, 3-Submission OCR Policy Active, Live Admin Login Verified, QA `Total failures: 0`, Live on GitHub Pages
 
 ---
 
